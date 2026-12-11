@@ -1,0 +1,43 @@
+{
+  "id": "cart-edit-options",
+  "title": "Editing a line's options updates it in place",
+  "screen": "Cart",
+  "area": "CART",
+  "stories": [
+    "US-CART-02",
+    "US-MENU-03"
+  ],
+  "refs": [
+    "CART-FR-007"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/Cart-Compact.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "cart-with-items"
+  },
+  "steps": [
+    {
+      "invoke": "CartBadge.Button"
+    },
+    {
+      "invoke": "Cart.Line.latte.Edit"
+    },
+    {
+      "select": "ItemDetail.Option.latte-milk-whole"
+    },
+    {
+      "invoke": "ItemDetail.UpdateCartLine"
+    },
+    {
+      "expect": "Cart.Line.latte.Options",
+      "contains": "Whole"
+    },
+    {
+      "expect": "Cart.Line.latte.Price",
+      "equals": "$10.00"
+    },
+    {
+      "screenshot": "Latte with whole milk"
+    }
+  ]
+}

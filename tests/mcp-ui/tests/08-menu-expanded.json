@@ -1,0 +1,53 @@
+{
+  "id": "menu-expanded",
+  "title": "At desktop width categories become a side list",
+  "screen": "Menu",
+  "area": "MENU",
+  "stories": [
+    "US-MENU-01"
+  ],
+  "refs": [
+    "MENU-FR-002"
+  ],
+  "mockup": "sdlc/03-design/mockups/menu/Menu-Expanded.png",
+  "setup": {
+    "size": "expanded",
+    "store": "elm-street",
+    "tab": "Menu"
+  },
+  "steps": [
+    {
+      "expect": "Menu.CategoryList",
+      "visible": true
+    },
+    {
+      "expect": "Menu.CategorySelector",
+      "absent": true,
+      "say": "Expect the chip row to be hidden"
+    },
+    {
+      "listItem": "Menu.CategoryList",
+      "text": "Breads"
+    },
+    {
+      "expect": "Menu.Item.sourdough-loaf",
+      "visible": true
+    },
+    {
+      "listItem": "Menu.CategoryList",
+      "text": "Pastries"
+    },
+    {
+      "expect": "Menu.Item.almond-croissant",
+      "visible": true
+    },
+    {
+      "expect": "Menu.Item.sourdough-loaf",
+      "absent": true,
+      "say": "Expect breads to be filtered out"
+    },
+    {
+      "screenshot": "Expanded menu, Pastries"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order status · Expanded</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="flex: 0 0 240px; background: var(--color-surface-container-low)"><dc-import name="KitSideNav" active="orders" hint-size="240px,360px"></dc-import></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="KitTopBar" title="Order #A123" back="{{ yes }}" back-href="Orders-Expanded.dc.html" show-store="{{ no }}" cart-count="{{ zero }}" cart-href="Cart-Expanded.dc.html" store-href="StorePicker-Expanded.dc.html" hint-size="100%,64px"></dc-import>
+<main style="box-sizing: border-box; width: 100%; max-width: 1200px; padding: 32px var(--page-gutter-expanded) 48px; display: flex; flex-direction: column; gap: 24px">
+
+<section style="display: flex; flex-direction: column; gap: 24px; padding: 24px; border-radius: 28px; background: var(--color-surface-container-low)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">Order Status</span>
+<h1 data-automation-id="OrderStatus.Status" aria-live="polite" style="margin: 0; display: flex; align-items: center; gap: 12px; font: var(--headline-large)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-tertiary)"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Ready for pickup</h1>
+<span data-automation-id="OrderStatus.PickupTime" style="font: var(--body-large); color: var(--color-on-surface-variant)">Ready at 7:44 AM, a minute ahead of the 7:45 AM estimate</span>
+</div>
+<div style="display: flex; align-items: center; gap: 4px">
+<span data-automation-id="OrderStatus.LastUpdated" style="font: var(--body-small); color: var(--color-on-surface-variant)">Updates automatically · Updated 7:44 AM</span>
+<div data-automation-id="OrderStatus.Refresh"><x-import component-from-global-scope="DesignSystem_0f59e7.IconButton" icon="Redo" label="Refresh order status"></x-import></div>
+</div>
+</div>
+<ol aria-label="Order progress" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+<li data-automation-id="{{ s.id }}" aria-label="{{ s.aria }}" style="display: flex; flex-direction: column; gap: 8px">
+<div style="height: 8px; border-radius: 999px; background: {{ s.bar }}"></div>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="flex: none; width: 28px; height: 28px; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{ s.bg }}; color: {{ s.fg }}; border: 2px solid {{ s.ring }}; font: var(--label-medium)">{{ s.mark }}</span>
+<span style="font: {{ s.font }}">{{ s.label }}</span>
+</div>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant); padding-left: 36px">{{ s.state }}</span>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<section data-automation-id="OrderStatus.PickupInstructions" style="display: flex; gap: 16px; padding: 24px; border-radius: 12px; background: var(--color-tertiary-container); color: var(--color-on-tertiary-container)">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 9h18M3 15h18"/><path d="M5 9v12M19 9v12"/><path d="M8 5h8v4H8z"/></svg>
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font: var(--title-large)">How to pick up</h2><p style="margin: 0; font: var(--body-large)">Pickup shelf by the door. Show order #A123. No need to wait in line.</p></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 12px; background: var(--color-surface-container-low)">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font: var(--title-large)">Your order</h2><span data-automation-id="OrderStatus.OrderNumber" style="font: var(--title-medium); color: var(--color-primary)">#A123</span></div>
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+<div style="display: flex; gap: 12px; font: var(--body-large)">
+<span style="flex: none; min-width: 32px; font: var(--label-large); color: var(--color-on-surface-variant)">{{ l.qty }}</span>
+<div style="flex: 1 1 auto; display: flex; flex-direction: column"><span>{{ l.name }}</span><span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ l.opts }}</span></div>
+<span style="font: var(--label-large)">{{ l.price }}</span>
+</div>
+</sc-for>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import>
+<div style="display: flex; justify-content: space-between; font: var(--title-medium)"><span>Total paid</span><span>$11.42</span></div>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">Paid with Visa ending in 4242</span>
+</section>
+</div>
+
+<aside data-automation-id="OrderStatus.Store" style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 12px; border: 1px solid var(--color-outline-variant); background: var(--color-surface)">
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">Pickup Store</span>
+<span style="font: var(--title-large)">Elm Street</span>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">1420 Elm Street, Seattle, WA 98101</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--hc-available-container); color: var(--hc-on-available-container); font: var(--label-large)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Open until 7:00 PM</span>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import>
+<p style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">This order can't be cancelled now because we've started on it. Questions about your order? Call the store.</p>
+<a href="tel:+12065550142" data-automation-id="OrderStatus.CallStore" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-secondary-container); color: var(--color-on-secondary-container); font: var(--label-large); text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call (206) 555-0142</a>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+    const defs = [['Received', 'Received', 'Done · 7:33 AM'], ['Preparing', 'Preparing', 'Done · 7:36 AM'], ['ReadyForPickup', 'Ready for pickup', 'Now · 7:44 AM'], ['PickedUp', 'Picked up', 'Not yet']];
+    return {
+      yes: true, no: false, zero: 0,
+      steps: defs.map(([k, label, state], i) => {
+        const done = i < 2, cur = i === 2;
+        return {
+          id: 'OrderStatus.Step.' + k, label, state, aria: label + ', ' + state, mark: String(i + 1),
+          bar: done || cur ? 'var(--color-primary)' : 'var(--color-surface-container-highest)',
+          bg: done || cur ? 'var(--color-primary)' : 'var(--color-surface)',
+          fg: done || cur ? 'var(--color-on-primary)' : 'var(--color-on-surface-variant)',
+          ring: done || cur ? 'var(--color-primary)' : 'var(--color-outline)',
+          font: cur ? 'var(--title-medium)' : 'var(--body-large)',
+        };
+      }),
+      lines: [
+        { qty: '1×', name: 'Oat milk latte', opts: 'Large · Oat milk', price: '$5.60' },
+        { qty: '1×', name: 'Almond croissant', opts: 'Warmed', price: '$4.75' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

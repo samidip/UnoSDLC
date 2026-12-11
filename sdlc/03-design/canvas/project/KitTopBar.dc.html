@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kit: top bar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<header style="box-sizing: border-box; width: 100%; min-height: 64px; display: flex; align-items: center; gap: 8px; padding: 8px 12px 8px 8px; background: var(--color-surface); color: var(--color-on-surface); font-family: var(--font-family); border-bottom: 1px solid var(--color-outline-variant)">
+<sc-if value="{{ back }}" hint-placeholder-val="{{ false }}">
+<a href="{{ backHref }}" aria-label="Back" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px; color: var(--color-on-surface); text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+</sc-if>
+<sc-if value="{{ showBrand }}" hint-placeholder-val="{{ true }}">
+<span style="padding-left: 8px; font-family: var(--font-family-display); font-size: 22px; line-height: 28px; font-weight: 600; color: var(--color-primary); white-space: nowrap">Hearth &amp; Crumb</span>
+</sc-if>
+<sc-if value="{{ hasTitle }}" hint-placeholder-val="{{ false }}">
+<span style="font: var(--title-large); color: var(--color-on-surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ title }}</span>
+</sc-if>
+<div style="flex: 1 1 auto"></div>
+<sc-if value="{{ showStore }}" hint-placeholder-val="{{ true }}">
+<a href="{{ storeHref }}" aria-label="Pickup store: {{ store }}. Change store" style="display: flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 8px 0 10px; border-radius: 8px; border: 1px solid var(--color-outline); color: var(--color-on-surface); text-decoration: none; font: var(--label-large); white-space: nowrap; max-width: 190px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--color-primary)"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+<span style="overflow: hidden; text-overflow: ellipsis">{{ store }}</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m7 10 5 5 5-5"/></svg>
+</a>
+</sc-if>
+<a href="{{ cartHref }}" aria-label="Cart, {{ cartCount }} items" style="position: relative; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px; color: var(--color-on-surface); text-decoration: none">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+<sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+<span style="position: absolute; top: 6px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: var(--color-error); color: var(--color-on-error); font: 500 11px/16px var(--font-family); text-align: center">{{ cartCount }}</span>
+</sc-if>
+</a>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title":{"editor":"text","default":""},"back":{"editor":"boolean","default":false},"backHref":{"editor":null,"default":"Home-Compact.dc.html"},"store":{"editor":"text","default":"Elm Street"},"showStore":{"editor":"boolean","default":true},"cartCount":{"editor":"int","default":2,"min":0,"max":99},"cartHref":{"editor":null,"default":"Cart-Compact.dc.html"},"storeHref":{"editor":null,"default":"StorePicker-Compact.dc.html"},"$preview":{"width":390,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const title = p.title ?? '';
+    const back = p.back ?? false;
+    const cartCount = p.cartCount ?? 2;
+    return {
+      title, back,
+      hasTitle: title.length > 0,
+      showBrand: !back && title.length === 0,
+      backHref: p.backHref ?? 'Home-Compact.dc.html',
+      store: p.store ?? 'Elm Street',
+      showStore: p.showStore ?? true,
+      storeHref: p.storeHref ?? 'StorePicker-Compact.dc.html',
+      cartHref: p.cartHref ?? 'Cart-Compact.dc.html',
+      cartCount,
+      hasItems: cartCount > 0,
+    };
+  }
+}
+</script>
+</body>
+</html>

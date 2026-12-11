@@ -1,0 +1,394 @@
+<Page x:Class="HearthCrumb.Presentation.Orders.CheckoutPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:controls="using:HearthCrumb.Presentation.Controls"
+      xmlns:local="using:HearthCrumb.Presentation.Orders"
+      xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      Background="{ThemeResource BackgroundBrush}"
+      AutomationProperties.AutomationId="Checkout.Page">
+  <!--
+    US-ORDER-01 / WI-ORDER-01a (screens/checkout.md, ui-contract "Checkout"): ASAP pickup, Guest + card.
+    Compact: one column, Place order in a footer outside the scroller (DI-13: it never covers the summary).
+    Medium/Expanded: form left, order summary right; the footer's button aligns under the summary column.
+    Scheduled pickup is shown disabled with an explanation (PD-12, DI-12). Wallets are WI-ORDER-01b (I3).
+    Pushed page: NavigationBar with back, no store chip (RC-1). Full-width text fields (RC-2).
+  -->
+  <Page.Resources>
+    <local:VisibleWhenConverter x:Key="VisibleWhen" />
+    <local:VisibleWhenConverter x:Key="CollapsedWhen" Invert="True" />
+    <local:NotConverter x:Key="Not" />
+    <Thickness x:Key="FooterPaddingCompact">16,12,16,12</Thickness>
+    <Thickness x:Key="FooterPaddingMedium">24,12,24,16</Thickness>
+    <Thickness x:Key="FooterPaddingExpanded">32,12,32,16</Thickness>
+  </Page.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <utu:NavigationBar x:Uid="Checkout.NavigationBar" Content="Checkout" AutomationProperties.AutomationId="Checkout.NavigationBar" />
+
+    <controls:OfflineBanner Grid.Row="1" Visibility="{Binding IsOnline, Converter={StaticResource CollapsedWhen}}" />
+
+    <mvux:FeedView Grid.Row="2"
+                   Source="{Binding Session}"
+                   ProgressTemplate="{StaticResource FeedProgressTemplate}"
+                   ErrorTemplate="{StaticResource FeedErrorTemplate}"
+                   NoneTemplate="{StaticResource FeedNoneTemplate}">
+      <mvux:FeedView.ValueTemplate>
+        <DataTemplate>
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ScrollViewer>
+              <Grid MaxWidth="{StaticResource MaxContentWidth}"
+                    HorizontalAlignment="Stretch"
+                    Padding="{utu:Responsive Narrow={StaticResource PageGutterCompact}, Normal={StaticResource PageGutterMedium}, Wide={StaticResource PageGutterExpanded}}"
+                    ColumnSpacing="32"
+                    RowSpacing="24">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Form column -->
+                <StackPanel Spacing="24">
+
+                  <!-- Cart needs attention (CART-FR-011): checkout proceeds only when the Cart can check out -->
+                  <utu:CardContentControl HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Style="{StaticResource FilledCardContentControlStyle}"
+                                          Visibility="{Binding Data.IsBlocked, Converter={StaticResource VisibleWhen}}"
+                                          AutomationProperties.AutomationId="Checkout.Blocked">
+                    <StackPanel Spacing="12" Padding="16">
+                      <TextBlock Text="{Binding Data.BlockedText}" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
+                      <Button x:Uid="Checkout.BackToCart"
+                              Content="Review cart"
+                              Command="{Binding Parent.BackToCart}"
+                              Style="{StaticResource FilledButtonStyle}"
+                              MinHeight="{StaticResource MinTouchTarget}"
+                              AutomationProperties.AutomationId="Checkout.BackToCart" />
+                    </StackPanel>
+                  </utu:CardContentControl>
+
+                  <!-- Pickup Store -->
+                  <StackPanel Spacing="12">
+                    <TextBlock x:Uid="Checkout.StoreHeader" Text="Pickup Store" Style="{StaticResource TitleLarge}" AutomationProperties.HeadingLevel="Level2" />
+                    <utu:CardContentControl HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Style="{StaticResource OutlinedCardContentControlStyle}">
+                      <Grid ColumnSpacing="16" Padding="16">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="&#xE719;" Foreground="{ThemeResource PrimaryBrush}" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                        <StackPanel Grid.Column="1" Spacing="2" AutomationProperties.AutomationId="Checkout.Store">
+                          <TextBlock Text="{Binding Data.StoreName}" Style="{StaticResource TitleMedium}" TextWrapping="WrapWholeWords" />
+                          <TextBlock Text="{Binding Data.StoreAddress}" Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" TextWrapping="WrapWholeWords" />
+                        </StackPanel>
+                      </Grid>
+                    </utu:CardContentControl>
+                    <!-- ORDER-FR-001: store stopped accepting orders / closed -->
+                    <Border Background="{ThemeResource ErrorContainerBrush}"
+                            CornerRadius="12"
+                            Padding="16"
+                            Visibility="{Binding Data.StoreNotAcceptingText, Converter={StaticResource VisibleWhen}}"
+                            AutomationProperties.AutomationId="Checkout.StoreNotAccepting"
+                            AutomationProperties.LiveSetting="Assertive">
+                      <TextBlock Text="{Binding Data.StoreNotAcceptingText}" Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnErrorContainerBrush}" TextWrapping="WrapWholeWords" />
+                    </Border>
+                  </StackPanel>
+
+                  <!-- Pickup Time: ASAP; Scheduled disabled in R1 with an explanation (PD-12) -->
+                  <StackPanel Spacing="12">
+                    <TextBlock x:Uid="Checkout.PickupTimeHeader" Text="Pickup Time" Style="{StaticResource TitleLarge}" AutomationProperties.HeadingLevel="Level2" />
+                    <utu:ChipGroup SelectionMode="Single" Style="{StaticResource FilterChipGroupStyle}">
+                      <utu:Chip x:Uid="Checkout.PickupTime.Asap"
+                                Content="ASAP"
+                                IsChecked="True"
+                                Style="{StaticResource FilterChipStyle}"
+                                MinHeight="{StaticResource MinTouchTarget}"
+                                AutomationProperties.AutomationId="Checkout.PickupTime.Asap" />
+                      <utu:Chip x:Uid="Checkout.PickupTime.Schedule"
+                                Content="Scheduled"
+                                IsEnabled="False"
+                                Style="{StaticResource FilterChipStyle}"
+                                MinHeight="{StaticResource MinTouchTarget}"
+                                AutomationProperties.AutomationId="Checkout.PickupTime.Schedule" />
+                    </utu:ChipGroup>
+                    <Border Background="{ThemeResource PrimaryContainerBrush}"
+                            CornerRadius="16"
+                            Padding="16"
+                            AutomationProperties.AutomationId="Checkout.AsapEstimate"
+                            AutomationProperties.LiveSetting="Polite">
+                      <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="&#xE823;" Foreground="{ThemeResource OnPrimaryContainerBrush}" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                          <TextBlock Text="{Binding Data.AsapEstimateText}" Style="{StaticResource TitleMedium}" Foreground="{ThemeResource OnPrimaryContainerBrush}" TextWrapping="NoWrap" />
+                          <TextBlock Text="{Binding Data.AsapDetailText}" Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnPrimaryContainerBrush}" TextWrapping="WrapWholeWords" />
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                    <Grid ColumnSpacing="8">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <FontIcon Glyph="&#xE946;" FontSize="16" Foreground="{ThemeResource OnSurfaceVariantBrush}" VerticalAlignment="Top" AutomationProperties.AccessibilityView="Raw" />
+                      <TextBlock Grid.Column="1"
+                                 x:Uid="Checkout.ScheduleComingSoon"
+                                 Text="Ordering for a later time is coming soon. For now we'll have your order ready as soon as possible."
+                                 Style="{StaticResource BodyMedium}"
+                                 Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                                 TextWrapping="WrapWholeWords"
+                                 AutomationProperties.AutomationId="Checkout.PickupTime.Schedule.Reason" />
+                    </Grid>
+                  </StackPanel>
+
+                  <!-- Contact details (Guest, ORDER-FR-003, D-02) -->
+                  <StackPanel Spacing="12">
+                    <TextBlock x:Uid="Checkout.ContactHeader" Text="Contact details" Style="{StaticResource TitleLarge}" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock x:Uid="Checkout.GuestNote" Text="Checking out as a guest. We use these only for this order." Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" TextWrapping="WrapWholeWords" />
+                    <StackPanel Spacing="4">
+                      <TextBox x:Uid="Checkout.Contact.Name"
+                               Header="Full name"
+                               Text="{Binding Parent.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                               Style="{StaticResource OutlinedTextBoxStyle}"
+                               HorizontalAlignment="Stretch"
+                               IsEnabled="{Binding Parent.IsSubmitting, Converter={StaticResource Not}}"
+                               AutomationProperties.AutomationId="Checkout.Contact.Name" />
+                      <TextBlock Text="{Binding Parent.NameError}"
+                                 Style="{StaticResource BodySmall}"
+                                 Foreground="{ThemeResource ErrorBrush}"
+                                 Visibility="{Binding Parent.NameError, Converter={StaticResource VisibleWhen}}"
+                                 AutomationProperties.AutomationId="Checkout.Contact.Name.Error"
+                                 AutomationProperties.LiveSetting="Assertive" />
+                    </StackPanel>
+                    <StackPanel Spacing="4">
+                      <TextBox x:Uid="Checkout.Contact.Email"
+                               Header="Email"
+                               InputScope="EmailSmtpAddress"
+                               Text="{Binding Parent.Email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                               Style="{StaticResource OutlinedTextBoxStyle}"
+                               HorizontalAlignment="Stretch"
+                               IsEnabled="{Binding Parent.IsSubmitting, Converter={StaticResource Not}}"
+                               AutomationProperties.AutomationId="Checkout.Contact.Email" />
+                      <TextBlock x:Uid="Checkout.Contact.EmailHint" Text="We send your confirmation here" Style="{StaticResource BodySmall}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+                      <TextBlock Text="{Binding Parent.EmailError}"
+                                 Style="{StaticResource BodySmall}"
+                                 Foreground="{ThemeResource ErrorBrush}"
+                                 Visibility="{Binding Parent.EmailError, Converter={StaticResource VisibleWhen}}"
+                                 AutomationProperties.AutomationId="Checkout.Contact.Email.Error"
+                                 AutomationProperties.LiveSetting="Assertive" />
+                    </StackPanel>
+                    <StackPanel Spacing="4">
+                      <TextBox x:Uid="Checkout.Contact.Phone"
+                               Header="Mobile number"
+                               InputScope="TelephoneNumber"
+                               Text="{Binding Parent.Phone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                               Style="{StaticResource OutlinedTextBoxStyle}"
+                               HorizontalAlignment="Stretch"
+                               IsEnabled="{Binding Parent.IsSubmitting, Converter={StaticResource Not}}"
+                               AutomationProperties.AutomationId="Checkout.Contact.Phone" />
+                      <TextBlock x:Uid="Checkout.Contact.PhoneHint" Text="Only used if there is a problem with your order" Style="{StaticResource BodySmall}" Foreground="{ThemeResource OnSurfaceVariantBrush}" TextWrapping="WrapWholeWords" />
+                      <TextBlock Text="{Binding Parent.PhoneError}"
+                                 Style="{StaticResource BodySmall}"
+                                 Foreground="{ThemeResource ErrorBrush}"
+                                 Visibility="{Binding Parent.PhoneError, Converter={StaticResource VisibleWhen}}"
+                                 AutomationProperties.AutomationId="Checkout.Contact.Phone.Error"
+                                 AutomationProperties.LiveSetting="Assertive" />
+                    </StackPanel>
+                  </StackPanel>
+
+                  <!-- Payment: card via the processor's hosted element (R-01, NFR-SEC-01). Wallets: WI-ORDER-01b. -->
+                  <StackPanel Spacing="12">
+                    <TextBlock x:Uid="Checkout.PaymentHeader" Text="Payment" Style="{StaticResource TitleLarge}" AutomationProperties.HeadingLevel="Level2" />
+                    <utu:CardContentControl HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Style="{StaticResource OutlinedCardContentControlStyle}">
+                      <StackPanel Spacing="12" Padding="16">
+                        <RadioButton x:Uid="Checkout.PaymentMethod.Card"
+                                     Content="Credit or debit card"
+                                     IsChecked="True"
+                                     MinHeight="{StaticResource MinTouchTarget}"
+                                     AutomationProperties.AutomationId="Checkout.PaymentMethod.Card" />
+                        <Border Background="{ThemeResource HCSurfaceContainerLowBrush}"
+                                BorderBrush="{ThemeResource OutlineVariantBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="16"
+                                AutomationProperties.AutomationId="Checkout.CardHost">
+                          <TextBlock Text="{Binding Parent.CardHostText}" Style="{StaticResource BodyMedium}" TextWrapping="WrapWholeWords" />
+                        </Border>
+                        <Grid ColumnSpacing="8">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <FontIcon Glyph="&#xE72E;" FontSize="16" Foreground="{ThemeResource OnSurfaceVariantBrush}" VerticalAlignment="Top" AutomationProperties.AccessibilityView="Raw" />
+                          <TextBlock Grid.Column="1"
+                                     x:Uid="Checkout.CardSecure"
+                                     Text="Entered in our payment partner's secure form. We never see your full card number."
+                                     Style="{StaticResource BodySmall}"
+                                     Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                                     TextWrapping="WrapWholeWords" />
+                        </Grid>
+                      </StackPanel>
+                    </utu:CardContentControl>
+                  </StackPanel>
+                </StackPanel>
+
+                <!-- Order summary: below the form at Compact, right column at Medium/Expanded -->
+                <utu:CardContentControl HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Grid.Row="{utu:Responsive Narrow=1, Normal=0}"
+                                        Grid.Column="{utu:Responsive Narrow=0, Normal=1}"
+                                        Width="{utu:Responsive Narrow=NaN, Normal=320, Wide=380}"
+                                        VerticalAlignment="Top"
+                                        Style="{StaticResource FilledCardContentControlStyle}">
+                  <StackPanel Spacing="12" Padding="20">
+                    <TextBlock x:Uid="Checkout.SummaryHeader" Text="Order summary" Style="{StaticResource TitleLarge}" AutomationProperties.HeadingLevel="Level2" />
+                    <ItemsRepeater ItemsSource="{Binding Data.Lines}">
+                      <ItemsRepeater.Layout>
+                        <StackLayout Spacing="12" />
+                      </ItemsRepeater.Layout>
+                      <ItemsRepeater.ItemTemplate>
+                        <DataTemplate>
+                          <Grid ColumnSpacing="12" AutomationProperties.AutomationId="{Binding AutomationId}">
+                            <Grid.ColumnDefinitions>
+                              <ColumnDefinition Width="32" />
+                              <ColumnDefinition Width="*" />
+                              <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding QuantityText}" Style="{StaticResource BodyLarge}" />
+                            <StackPanel Grid.Column="1">
+                              <TextBlock Text="{Binding Name}" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
+                              <TextBlock Text="{Binding Details}" Style="{StaticResource BodySmall}" Foreground="{ThemeResource OnSurfaceVariantBrush}" TextWrapping="WrapWholeWords" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="{Binding PriceText}" Style="{StaticResource BodyLarge}" TextWrapping="NoWrap" />
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                    <utu:Divider />
+                    <!-- Totals (no tip, D-12). PriceSummary (004) not available yet: rows bound here. -->
+                    <Grid RowSpacing="8">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                      </Grid.ColumnDefinitions>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                      </Grid.RowDefinitions>
+                      <TextBlock x:Uid="Checkout.SubtotalLabel" Text="Subtotal" Style="{StaticResource BodyLarge}" />
+                      <TextBlock Grid.Column="1" Text="{Binding Data.SubtotalText}" Style="{StaticResource BodyLarge}" TextWrapping="NoWrap" AutomationProperties.AutomationId="Checkout.Subtotal" />
+                      <TextBlock Grid.Row="1" x:Uid="Checkout.DiscountLabel" Text="Discount" Style="{StaticResource BodyLarge}" Visibility="{Binding Data.HasDiscount, Converter={StaticResource VisibleWhen}}" />
+                      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Data.DiscountText}" Style="{StaticResource BodyLarge}" TextWrapping="NoWrap" Visibility="{Binding Data.HasDiscount, Converter={StaticResource VisibleWhen}}" AutomationProperties.AutomationId="Checkout.Discount" />
+                      <TextBlock Grid.Row="2" Text="{Binding Data.TaxLabel}" Style="{StaticResource BodyLarge}" />
+                      <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Data.TaxText}" Style="{StaticResource BodyLarge}" TextWrapping="NoWrap" AutomationProperties.AutomationId="Checkout.Tax" />
+                      <TextBlock Grid.Row="3" x:Uid="Checkout.TotalLabel" Text="Total" Style="{StaticResource TitleLarge}" />
+                      <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Data.TotalText}" Style="{StaticResource TitleLarge}" TextWrapping="NoWrap" AutomationProperties.AutomationId="Checkout.Total" />
+                    </Grid>
+                  </StackPanel>
+                </utu:CardContentControl>
+              </Grid>
+            </ScrollViewer>
+
+            <!-- Footer outside the scroller (DI-13). At Medium/Expanded the button sits under the summary column. -->
+            <Border Grid.Row="1"
+                    Background="{ThemeResource SurfaceBrush}"
+                    BorderBrush="{ThemeResource OutlineVariantBrush}"
+                    BorderThickness="0,1,0,0">
+              <Grid MaxWidth="{StaticResource MaxContentWidth}"
+                    Padding="{utu:Responsive Narrow={StaticResource FooterPaddingCompact}, Normal={StaticResource FooterPaddingMedium}, Wide={StaticResource FooterPaddingExpanded}}"
+                    ColumnSpacing="32"
+                    RowSpacing="8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="{utu:Responsive Narrow=0, Normal=1}"
+                            Grid.ColumnSpan="{utu:Responsive Narrow=2, Normal=1}"
+                            Width="{utu:Responsive Narrow=NaN, Normal=320, Wide=380}"
+                            Spacing="8">
+                  <!-- Decline / conflict / network (US-ORDER-01 S6): plain reason, Cart kept -->
+                  <Border Background="{ThemeResource ErrorContainerBrush}"
+                          CornerRadius="12"
+                          Padding="12"
+                          Visibility="{Binding Parent.ErrorMessage, Converter={StaticResource VisibleWhen}}"
+                          AutomationProperties.AutomationId="Checkout.Error"
+                          AutomationProperties.LiveSetting="Assertive">
+                    <StackPanel Spacing="8">
+                      <TextBlock Text="{Binding Parent.ErrorMessage}" Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnErrorContainerBrush}" TextWrapping="WrapWholeWords" />
+                      <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{Binding Parent.IsDeclined, Converter={StaticResource VisibleWhen}}">
+                        <Button x:Uid="Checkout.ChooseOtherMethod"
+                                Content="Use a different card"
+                                Command="{Binding Parent.ChooseOtherMethod}"
+                                Style="{StaticResource TextButtonStyle}"
+                                MinHeight="{StaticResource MinTouchTarget}"
+                                AutomationProperties.AutomationId="Checkout.ChooseOtherMethod" />
+                        <Button x:Uid="Checkout.Retry"
+                                Content="Try again"
+                                Command="{Binding Parent.PlaceOrder}"
+                                Style="{StaticResource OutlinedButtonStyle}"
+                                MinHeight="{StaticResource MinTouchTarget}"
+                                AutomationProperties.AutomationId="Checkout.Retry" />
+                      </StackPanel>
+                    </StackPanel>
+                  </Border>
+                  <!-- D-09: Place order disabled offline, with the reason -->
+                  <TextBlock x:Uid="Checkout.OfflineNotice"
+                             Text="Checkout needs a connection. Reconnect to place your order."
+                             Style="{StaticResource BodyMedium}"
+                             Foreground="{ThemeResource ErrorBrush}"
+                             TextWrapping="WrapWholeWords"
+                             Visibility="{Binding Parent.IsOnline, Converter={StaticResource CollapsedWhen}}"
+                             AutomationProperties.AutomationId="Checkout.OfflineNotice" />
+                  <Grid>
+                    <Button Command="{Binding Parent.PlaceOrder}"
+                            Style="{StaticResource FilledButtonStyle}"
+                            HorizontalAlignment="Stretch"
+                            MinHeight="56"
+                            IsEnabled="{Binding Data.CanPlaceOrder}"
+                            Visibility="{Binding Parent.IsOnline, Converter={StaticResource VisibleWhen}}"
+                            AutomationProperties.AutomationId="Checkout.PlaceOrder">
+                      <TextBlock Text="{Binding Data.PlaceOrderText}" TextWrapping="NoWrap" />
+                    </Button>
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="12"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Visibility="{Binding Parent.IsSubmitting, Converter={StaticResource VisibleWhen}}"
+                                AutomationProperties.AutomationId="Checkout.Progress"
+                                AutomationProperties.LiveSetting="Polite">
+                      <ProgressRing IsActive="True" Width="24" Height="24" />
+                      <TextBlock x:Uid="Checkout.Placing" Text="Placing your order" Style="{StaticResource LabelLarge}" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Grid>
+                  <TextBlock x:Uid="Checkout.ChargedOnce"
+                             Text="You'll be charged once, when you place your order."
+                             Style="{StaticResource BodySmall}"
+                             Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                             HorizontalAlignment="Center"
+                             TextAlignment="Center"
+                             TextWrapping="WrapWholeWords" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </Grid>
+        </DataTemplate>
+      </mvux:FeedView.ValueTemplate>
+    </mvux:FeedView>
+  </Grid>
+</Page>

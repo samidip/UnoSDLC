@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home &amp; Cart · States</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="width: 1680px; height: 1810px; display: flex; flex-direction: column; gap: 40px; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="display: flex; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">Home · Loading</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; border: 1px solid var(--color-outline-variant); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; background: var(--color-background)">
+<dc-import name="KitTopBar" hint-size="390px,64px"></dc-import>
+<main aria-busy="true" style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<div style="width: 70%; height: 32px; border-radius: 8px; background: var(--color-surface-container-high)"></div>
+<div style="height: 48px; border-radius: 12px; background: var(--color-surface-container-high)"></div>
+<div style="height: 180px; border-radius: 12px; background: var(--color-surface-container-high)"></div>
+<div style="width: 40%; height: 20px; border-radius: 8px; background: var(--color-surface-container-high)"></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><div style="height: 200px; border-radius: 12px; background: var(--color-surface-container-high)"></div><div style="height: 200px; border-radius: 12px; background: var(--color-surface-container-high)"></div></div>
+<div style="display: flex; justify-content: center; padding-top: 8px"><x-import component-from-global-scope="DesignSystem_0f59e7.ProgressIndicator" type="circular"></x-import></div>
+</main>
+<dc-import name="KitTabBar" active="home" hint-size="390px,80px"></dc-import>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">Home · Offline</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; border: 1px solid var(--color-outline-variant); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; background: var(--color-background)">
+<dc-import name="KitTopBar" hint-size="390px,64px"></dc-import>
+<div data-automation-id="Home.OfflineBanner" role="status" style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--color-surface-inverse); color: var(--color-on-surface-inverse); font: var(--body-medium)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M3 3l18 18"/></svg>You're offline. Showing what we saved at 9:41 AM.</div>
+<main style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<span style="font: var(--headline-small)">Good morning, Maya</span>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: var(--color-surface-container-low)">
+<span style="font: var(--title-large)">Elm Street</span>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">Last updated 9:41 AM · pickup estimate unavailable offline</span>
+<a data-automation-id="Home.StartOrder" href="Menu-Compact.dc.html" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Browse saved menu</a>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">Checkout needs a connection. You can still build your Cart.</span>
+</div>
+<span style="font: var(--title-medium)">Fresh today</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ stale }}" as="f" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 12px; background: var(--color-surface-container-low)"><dc-import name="KitPhoto" kind="{{ f.kind }}" label="{{ f.label }}" height="{{ h100 }}" radius="{{ r8 }}" hint-size="100%,100px"></dc-import><span style="font: var(--title-small)">{{ f.name }}</span><span style="font: var(--label-large)">{{ f.price }}</span></div>
+</sc-for>
+</div>
+</main>
+<dc-import name="KitTabBar" active="home" hint-size="390px,80px"></dc-import>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">Cart · Empty</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; border: 1px solid var(--color-outline-variant); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Your cart" back="{{ yes }}" back-href="Menu-Compact.dc.html" show-store="{{ no }}" cart-count="{{ zero }}" hint-size="390px,64px"></dc-import>
+<main data-automation-id="Cart.Empty" style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 32px; text-align: center">
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--color-primary-container)"/><path d="M34 48h52l-5 44H39z" fill="var(--color-surface)" stroke="var(--color-primary)" stroke-width="3" stroke-linejoin="round"/><path d="M48 48v-6a12 12 0 0 1 24 0v6" stroke="var(--color-primary)" stroke-width="3" stroke-linecap="round"/></svg>
+<span style="font: var(--headline-small)">Your cart is empty</span>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">Browse the menu to add fresh bakes for pickup at Elm Street.</span>
+<a data-automation-id="Cart.BrowseMenu" href="Menu-Compact.dc.html" style="display: flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Browse menu</a>
+</main>
+<dc-import name="KitTabBar" active="none" hint-size="390px,80px"></dc-import>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">Cart · Error</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; border: 1px solid var(--color-outline-variant); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Your cart" back="{{ yes }}" back-href="Menu-Compact.dc.html" show-store="{{ no }}" cart-count="{{ zero }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<div data-automation-id="Cart.Error" role="alert" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: var(--color-error-container); color: var(--color-on-error-container)">
+<span style="display: flex; align-items: center; gap: 8px; font: var(--title-small)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>We couldn't load your cart</span>
+<span style="font: var(--body-medium)">Something went wrong on our side. Your items are safe in your account. Try again in a moment.</span>
+<div data-automation-id="Cart.Retry" style="align-self: flex-start"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" icon="Redo">Retry</x-import></div>
+</div>
+</main>
+<dc-import name="KitTabBar" active="none" hint-size="390px,80px"></dc-import>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">Home · No Pickup Store (Guest)</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; border: 1px solid var(--color-outline-variant); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; background: var(--color-background)">
+<dc-import name="KitTopBar" store="Choose a store" cart-count="{{ zero }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<a data-automation-id="Home.SignInPrompt" href="SignIn-Compact.dc.html" style="align-self: flex-start; display: flex; align-items: center; gap: 8px; height: 44px; color: var(--color-primary); font: var(--label-large); text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Sign in to earn rewards</a>
+<div data-automation-id="Home.ChooseStorePrompt" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: var(--color-primary-container); color: var(--color-on-primary-container)">
+<span style="font: var(--title-medium)">Where are you picking up?</span>
+<span style="font: var(--body-medium)">Choose a Pickup Store to see prices, what's available today, and pickup times.</span>
+<a data-automation-id="Home.StartOrder" href="StorePicker-Compact.dc.html" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Choose a store</a>
+</div>
+<span style="font: var(--title-medium)">Featured at Hearth &amp; Crumb</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ chain }}" as="f" hint-placeholder-count="4">
+<a data-automation-id="{{ f.id }}" href="ItemDetail-Compact.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 8px 8px 12px; border-radius: 12px; background: var(--color-surface-container-low); color: var(--color-on-surface); text-decoration: none"><dc-import name="KitPhoto" kind="{{ f.kind }}" label="{{ f.label }}" height="{{ h100 }}" radius="{{ r8 }}" hint-size="100%,100px"></dc-import><span style="font: var(--title-small)">{{ f.name }}</span></a>
+</sc-for>
+</div>
+</main>
+<dc-import name="KitTabBar" active="home" hint-size="390px,80px"></dc-import>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">Home · Featured section error (others still load)</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; border: 1px solid var(--color-outline-variant); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; background: var(--color-background)">
+<dc-import name="KitTopBar" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<span style="font: var(--headline-small)">Good morning, Maya</span>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: var(--color-surface-container-low)">
+<span style="font: var(--title-large)">Elm Street</span>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">Open until 7:00 PM · Ready in ~10 min</span>
+<a href="Menu-Compact.dc.html" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Start order</a>
+</div>
+<span style="font: var(--title-medium)">Fresh today</span>
+<div role="alert" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: var(--color-error-container); color: var(--color-on-error-container)">
+<span style="font: var(--body-medium)">We couldn't load today's featured bakes. The full menu still works.</span>
+<div data-automation-id="Home.Featured.Retry" style="align-self: flex-start"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" icon="Redo">Retry</x-import></div>
+</div>
+</main>
+<dc-import name="KitTabBar" active="home" hint-size="390px,80px"></dc-import>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">Cart · Offline (edits sync later)</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; border: 1px solid var(--color-outline-variant); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Your cart" back="{{ yes }}" back-href="Menu-Compact.dc.html" show-store="{{ no }}" hint-size="390px,64px"></dc-import>
+<div role="status" style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--color-surface-inverse); color: var(--color-on-surface-inverse); font: var(--body-medium)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M3 3l18 18"/></svg>You're offline. Showing what we saved at 9:41 AM.</div>
+<main style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<sc-for list="{{ offlineLines }}" as="l" hint-placeholder-count="2">
+<div style="display: flex; gap: 12px; padding: 12px; border-radius: 12px; background: var(--color-surface-container-low)"><div style="flex: 0 0 56px"><dc-import name="KitPhoto" kind="{{ l.kind }}" label="" height="{{ h56 }}" radius="{{ r8 }}" hint-size="56px,56px"></dc-import></div><div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px"><span style="font: var(--title-small)">{{ l.name }}</span><span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ l.options }}</span></div><span style="font: var(--title-small)">{{ l.price }}</span></div>
+</sc-for>
+<div style="flex: 1 1 auto"></div>
+<div style="display: flex; font: var(--title-medium)"><span style="flex: 1 1 auto">Estimated total</span><span>$22.82</span></div>
+<span data-automation-id="Cart.CheckoutBlockedReason" style="font: var(--body-small); color: var(--color-on-surface-variant)">Checkout needs a connection. Your changes are saved and will sync when you're back online.</span>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" disabled="{{ yes }}" full-width="{{ yes }}">Go to checkout</x-import>
+</main>
+<dc-import name="KitTabBar" active="none" hint-size="390px,80px"></dc-import>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">Cart · Cleared after 7 days</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; border: 1px solid var(--color-outline-variant); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Your cart" back="{{ yes }}" back-href="Menu-Compact.dc.html" show-store="{{ no }}" cart-count="{{ zero }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<div data-automation-id="Cart.Notice.Expired" role="status" style="display: flex; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--color-secondary-container); color: var(--color-on-secondary-container); font: var(--body-medium)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>We cleared your cart because it wasn't changed for 7 days. Prices and availability may have changed since.</div>
+<div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center">
+<span style="font: var(--headline-small)">Start a fresh order</span>
+<a href="Menu-Compact.dc.html" style="display: flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Browse menu</a>
+</div>
+</main>
+<dc-import name="KitTabBar" active="none" hint-size="390px,80px"></dc-import>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1680,"height":1810}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = (key, name, kind, price) => ({ id: 'Home.Featured.Item.' + key, name, kind, price, label: 'Photo: ' + name.toLowerCase() });
+    return {
+      yes: true, no: false, zero: 0, h100: 100, h56: 56, r8: 8,
+      stale: [t('almond-croissant', 'Almond croissant', 'pastry', '$4.75'), t('cinnamon-roll', 'Cinnamon roll', 'pastry', '$4.25')],
+      chain: [t('almond-croissant', 'Almond croissant', 'pastry'), t('sourdough-loaf', 'Sourdough loaf', 'bread'), t('latte', 'Latte', 'coffee'), t('flourless-chocolate-cake', 'Flourless chocolate cake', 'cake')],
+      offlineLines: [
+        { name: 'Latte', options: 'Large · Oat milk · Qty 2', price: '$11.20', kind: 'coffee' },
+        { name: 'Almond croissant', options: 'Qty 2', price: '$9.50', kind: 'pastry' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auth and Account · States</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="width: 1680px; height: 1880px; box-sizing: border-box; padding: 40px 0; display: flex; flex-direction: column; gap: 48px; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="display: flex; gap: 40px; align-items: flex-start">
+<div>
+<p style="margin: 0 0 8px; font: var(--label-large); color: var(--color-on-background)">SignIn · Invalid credentials</p>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Sign in" back="{{ yes }}" back-href="Account-Compact.dc.html" show-store="{{ no }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<div data-automation-id="SignIn.Error" role="alert" style="display: flex; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--color-error-container); color: var(--color-on-error-container); font: var(--body-medium)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Email or password is incorrect. Check them and try again, or reset your password.</span></div>
+<div data-automation-id="SignIn.Email"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Email" value="maya.chen@example.com" style="width: 100%"></x-import></div>
+<div data-automation-id="SignIn.Password"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Password" type="password" value="" error="{{ yes }}" supporting-text="Enter your password again" style="width: 100%"></x-import></div>
+<a href="ResetPassword-Compact.dc.html" data-automation-id="SignIn.ForgotPassword" style="display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: 999px; font: var(--label-large); color: var(--color-primary); text-decoration: none">Forgot password?</a>
+<a href="Account-Compact.dc.html" data-automation-id="SignIn.Submit" style="display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Sign in</a>
+</main>
+</div>
+</div>
+<div>
+<p style="margin: 0 0 8px; font: var(--label-large); color: var(--color-on-background)">SignIn · Too many attempts (5 in 15 min)</p>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Sign in" back="{{ yes }}" back-href="Account-Compact.dc.html" show-store="{{ no }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<div data-automation-id="SignIn.Throttled" role="alert" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: var(--color-error-container); color: var(--color-on-error-container)">
+<span style="display: flex; align-items: center; gap: 8px; font: var(--title-medium)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sign-in paused</span>
+<span style="font: var(--body-medium)">Too many attempts. For your security, try again in 14:32, or reset your password now.</span>
+</div>
+<div data-automation-id="SignIn.Email"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Email" value="maya.chen@example.com" disabled="{{ yes }}" style="width: 100%"></x-import></div>
+<div data-automation-id="SignIn.Password"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Password" type="password" value="" disabled="{{ yes }}" style="width: 100%"></x-import></div>
+<div data-automation-id="SignIn.Submit"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" size="medium" disabled="{{ yes }}" full-width="{{ yes }}">Try again in 14:32</x-import></div>
+<a href="ResetPassword-Compact.dc.html" data-automation-id="SignIn.Throttled.Reset" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; background: var(--color-secondary-container); color: var(--color-on-secondary-container); font: var(--label-large); text-decoration: none">Reset password</a>
+</main>
+</div>
+</div>
+<div>
+<p style="margin: 0 0 8px; font: var(--label-large); color: var(--color-on-background)">ResetPassword · Reset email sent</p>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Reset password" back="{{ yes }}" back-href="SignIn-Compact.dc.html" show-store="{{ no }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<div data-automation-id="ResetPassword.Sent" role="status" style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 48px; text-align: center">
+<svg width="120" height="96" viewBox="0 0 120 96" aria-hidden="true"><rect x="10" y="18" width="100" height="68" rx="10" fill="var(--color-primary-container)"/><path d="M14 26l46 32 46-32" fill="none" stroke="var(--color-primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="22" r="14" fill="var(--color-tertiary-container)"/><path d="m89 22 5 5 9-10" fill="none" stroke="var(--color-on-tertiary-container)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1 style="margin: 0; font: var(--headline-small)">Check your email</h1>
+<p style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">If maya.chen@example.com belongs to an account, a reset link is on its way. It works once and expires in 1 hour.</p>
+<p style="margin: 0; font: var(--body-small); color: var(--color-on-surface-variant)">Nothing yet? Check your spam folder. You can send another link in 60 seconds.</p>
+</div>
+<div style="flex: 1 1 auto"></div>
+<a href="SignIn-Compact.dc.html" data-automation-id="ResetPassword.BackToSignIn" style="display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Back to sign in</a>
+</main>
+</div>
+</div>
+<div>
+<p style="margin: 0 0 8px; font: var(--label-large); color: var(--color-on-background)">SignIn · Offline</p>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Sign in" back="{{ yes }}" back-href="Account-Compact.dc.html" show-store="{{ no }}" hint-size="390px,64px"></dc-import>
+<div role="status" style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--color-surface-inverse); color: var(--color-on-surface-inverse); font: var(--body-medium)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg>You're offline. Sign in when you're back online.</div>
+<main style="flex: 1 1 auto; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<div data-automation-id="SignIn.Email"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Email" value="maya.chen@example.com" style="width: 100%"></x-import></div>
+<div data-automation-id="SignIn.Password"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Password" type="password" value="warm-rye-loaf-26" style="width: 100%"></x-import></div>
+<div data-automation-id="SignIn.Submit"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" size="medium" disabled="{{ yes }}" full-width="{{ yes }}">Sign in</x-import></div>
+<p style="margin: 0; font: var(--body-small); color: var(--color-on-surface-variant)">Signing in needs a connection. What you typed stays here, and your 2 Cart items are saved on this device.</p>
+</main>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 40px; align-items: flex-start">
+<div>
+<p style="margin: 0 0 8px; font: var(--label-large); color: var(--color-on-background)">Account · Signed out (Guest)</p>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 12px; background: var(--color-primary-container); color: var(--color-on-primary-container)">
+<h1 style="margin: 0; font: var(--headline-small)">Your bakery, on every device</h1>
+<p style="margin: 0; font: var(--body-medium)">Sign in to keep your orders, Favorites and preferred Pickup Store. Guest checkout still works.</p>
+<a href="SignIn-Compact.dc.html" data-automation-id="Account.SignIn" style="display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Sign in</a>
+<a href="SignUp-Compact.dc.html" data-automation-id="Account.SignUp" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; border: 1px solid var(--color-outline); color: var(--color-on-primary-container); font: var(--label-large); text-decoration: none">Create account</a>
+</section>
+<a href="Settings-Compact.dc.html" data-automation-id="Account.Section.Settings" style="display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 8px 16px; border-bottom: 1px solid var(--color-outline-variant); color: var(--color-on-surface); text-decoration: none"><span style="flex: 1 1 auto; display: flex; flex-direction: column"><span style="font: var(--body-large)">Notifications and privacy</span><span style="font: var(--body-small); color: var(--color-on-surface-variant)">Saved on this device</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<div style="flex: 1 1 auto"></div>
+<div data-automation-id="Account.Version" role="button" aria-label="App version 1.0.0, build 142, Debug" style="display: flex; align-items: center; justify-content: center; min-height: 48px; font: var(--label-medium); color: var(--color-on-surface-variant)">Version 1.0.0 (142) · Debug</div>
+</main>
+<dc-import name="KitTabBar" active="account" hint-size="390px,80px"></dc-import>
+</div>
+</div>
+<div>
+<p style="margin: 0 0 8px; font: var(--label-large); color: var(--color-on-background)">SignUp · Email already registered</p>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Create account" back="{{ yes }}" back-href="Account-Compact.dc.html" show-store="{{ no }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<div data-automation-id="SignUp.Email"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Email" value="maya.chen@example.com" style="width: 100%"></x-import></div>
+<div data-automation-id="SignUp.EmailUnavailable" role="alert" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: var(--color-surface-container-high); color: var(--color-on-surface)">
+<span style="font: var(--title-medium)">This email can't be used for a new account</span>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">If it's yours, sign in or reset your password.</span>
+<a href="SignIn-Compact.dc.html" data-automation-id="SignUp.EmailUnavailable.SignIn" style="display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Sign in</a>
+<a href="ResetPassword-Compact.dc.html" data-automation-id="SignUp.EmailUnavailable.Reset" style="display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: 999px; font: var(--label-large); color: var(--color-primary); text-decoration: none">Reset password</a>
+</div>
+</main>
+</div>
+</div>
+<div>
+<p style="margin: 0 0 8px; font: var(--label-large); color: var(--color-on-background)">SignUp · Check your email</p>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Create account" show-store="{{ no }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<div data-automation-id="SignUp.CheckEmail" role="status" style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 48px; text-align: center">
+<svg width="120" height="96" viewBox="0 0 120 96" aria-hidden="true"><rect x="10" y="18" width="100" height="68" rx="10" fill="var(--color-tertiary-container)"/><path d="M14 26l46 32 46-32" fill="none" stroke="var(--color-tertiary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1 style="margin: 0; font: var(--headline-small)">Welcome, Maya</h1>
+<p style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">We sent a verification link to maya.chen@example.com. You can order right away. Verify to change your email or redeem rewards.</p>
+</div>
+<div style="flex: 1 1 auto"></div>
+<a href="Account-Compact.dc.html" data-automation-id="SignUp.CheckEmail.Done" style="display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Done</a>
+</main>
+</div>
+</div>
+<div>
+<p style="margin: 0 0 8px; font: var(--label-large); color: var(--color-on-background)">PrivacyData · Deletion waiting for active order</p>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Privacy and data" back="{{ yes }}" back-href="Account-Compact.dc.html" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<div data-automation-id="PrivacyData.Delete.Waiting" role="status" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: var(--hc-low-stock-container); color: var(--hc-on-low-stock-container)">
+<span style="display: flex; align-items: center; gap: 8px; font: var(--title-medium)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Deletion scheduled</span>
+<span style="font: var(--body-medium)">Order #A123 is being prepared for pickup at Elm Street at 9:45 AM. We'll finish deleting your account after it's picked up or cancelled.</span>
+</div>
+<p style="margin: 0; font: var(--body-small); color: var(--color-on-surface-variant)">After that you're signed out everywhere. Personal data is deleted within 30 days. Order records are kept for 7 years for tax purposes, anonymized.</p>
+<a href="OrderStatus-Compact.dc.html" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; border: 1px solid var(--color-outline); color: var(--color-primary); font: var(--label-large); text-decoration: none">View order #A123</a>
+</main>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1680,"height":1880}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true, no: false }; }
+}
+</script>
+</body>
+</html>

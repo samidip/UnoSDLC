@@ -1,0 +1,509 @@
+<Page x:Class="HearthCrumb.Presentation.Menu.ItemDetailPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      xmlns:ut="using:Uno.Themes"
+      xmlns:controls="using:HearthCrumb.Presentation.Controls"
+      xmlns:local="using:HearthCrumb.Presentation.Menu"
+      Background="{ThemeResource BackgroundBrush}"
+      AutomationProperties.AutomationId="ItemDetail.Page">
+  <!--
+    US-MENU-02 (002 ui-contract "ItemDetail", sdlc/03-design/screens/menu.md). Pushed page: NavigationBar back, no store
+    chip (RC-1). Reading/focus order: Photo → Name → Price → Availability → Allergens → May contain → Disclaimer →
+    Dietary Tags → Description → Ingredients → Calories → Option Groups → Quantity → Total → Add to cart (US-MENU-03).
+    Option Groups: RadioButtons (single) / CheckBoxes (multi), 1 column at Compact, 2 at ≥ 720 content width (Expanded board).
+    A Sold Out item shows a same-category alternative (US-MENU-04 S2). Edit mode (from a Cart Line) swaps Add for Update.
+    Content is centered at max 720 on Medium/Expanded; the bottom bar stays outside the scroller.
+  -->
+  <Page.Resources>
+    <local:BoolToVisibilityConverter x:Key="TrueToVisible" />
+    <local:BoolToVisibilityConverter x:Key="FalseToVisible" Invert="True" />
+    <local:NotEmptyToVisibilityConverter x:Key="NotEmptyToVisible" />
+    <local:AutomationKeyConverter x:Key="AutomationKey" />
+
+    <!-- US-MENU-03 options: ItemDetail.Option.<optionId>, label + modifier ("+$0.75" / "Included"), never color alone -->
+    <DataTemplate x:Key="SingleOptionTemplate">
+      <RadioButton GroupName="{Binding GroupId}"
+                   IsChecked="{Binding IsSelected, Mode=OneWay}"
+                   IsEnabled="{Binding IsEnabled}"
+                   Command="{utu:AncestorBinding AncestorType=local:ItemDetailPage, Path=DataContext.ToggleOption}"
+                   CommandParameter="{Binding}"
+                   HorizontalAlignment="Stretch"
+                   HorizontalContentAlignment="Stretch"
+                   MinHeight="{StaticResource MinTouchTarget}"
+                   AutomationProperties.AutomationId="{Binding Id, Converter={StaticResource AutomationKey}, ConverterParameter='ItemDetail.Option.'}"
+                   AutomationProperties.Name="{Binding AccessibleName}">
+        <Grid ColumnSpacing="12">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="{Binding Name}" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1"
+                     Text="{Binding Modifier}"
+                     Style="{StaticResource BodyLarge}"
+                     Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                     TextWrapping="NoWrap"
+                     VerticalAlignment="Center" />
+        </Grid>
+      </RadioButton>
+    </DataTemplate>
+    <DataTemplate x:Key="MultiOptionTemplate">
+      <CheckBox IsChecked="{Binding IsSelected, Mode=OneWay}"
+                IsEnabled="{Binding IsEnabled}"
+                Command="{utu:AncestorBinding AncestorType=local:ItemDetailPage, Path=DataContext.ToggleOption}"
+                CommandParameter="{Binding}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                MinHeight="{StaticResource MinTouchTarget}"
+                AutomationProperties.AutomationId="{Binding Id, Converter={StaticResource AutomationKey}, ConverterParameter='ItemDetail.Option.'}"
+                AutomationProperties.Name="{Binding AccessibleName}">
+        <Grid ColumnSpacing="12">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="{Binding Name}" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1"
+                     Text="{Binding Modifier}"
+                     Style="{StaticResource BodyLarge}"
+                     Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                     TextWrapping="NoWrap"
+                     VerticalAlignment="Center" />
+        </Grid>
+      </CheckBox>
+    </DataTemplate>
+    <local:OptionTemplateSelector x:Key="OptionTemplate"
+                                  Single="{StaticResource SingleOptionTemplate}"
+                                  Multi="{StaticResource MultiOptionTemplate}" />
+  </Page.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <utu:NavigationBar AutomationProperties.AutomationId="ItemDetail.NavigationBar">
+      <utu:NavigationBar.MainCommand>
+        <AppBarButton x:Uid="ItemDetail.Close"
+                      AutomationProperties.AutomationId="ItemDetail.Close">
+          <AppBarButton.Icon>
+            <FontIcon Glyph="&#xE72B;" />
+          </AppBarButton.Icon>
+        </AppBarButton>
+      </utu:NavigationBar.MainCommand>
+    </utu:NavigationBar>
+
+    <mvux:FeedView Grid.Row="1"
+                   Source="{Binding Detail}"
+                   AutomationProperties.AutomationId="ItemDetail.Feed">
+      <mvux:FeedView.ValueTemplate>
+        <DataTemplate>
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel MaxWidth="720"
+                          Spacing="16"
+                          Padding="{utu:Responsive Narrow={StaticResource PageGutterCompact}, Normal={StaticResource PageGutterMedium}, Wide={StaticResource PageGutterExpanded}}">
+                <!-- Photo (decorative alt = name), fixed box with the branded placeholder underneath -->
+                <Grid Height="{utu:Responsive Narrow=200, Normal=240, Wide=280}"
+                      CornerRadius="16"
+                      Background="{ThemeResource HCPhotoPlaceholderBrush}"
+                      AutomationProperties.AutomationId="ItemDetail.Photo"
+                      AutomationProperties.Name="{Binding Data.Item.Name}">
+                  <FontIcon Glyph="&#xE719;"
+                            FontSize="48"
+                            Foreground="{ThemeResource HCOnPhotoPlaceholderBrush}"
+                            AutomationProperties.AccessibilityView="Raw" />
+                  <Image Source="{Binding Data.PhotoUrl}" Stretch="UniformToFill" AutomationProperties.AccessibilityView="Raw" />
+                </Grid>
+
+                <TextBlock Text="{Binding Data.Item.Name}"
+                           Style="{StaticResource HeadlineMedium}"
+                           TextWrapping="WrapWholeWords"
+                           AutomationProperties.AutomationId="ItemDetail.Name"
+                           AutomationProperties.HeadingLevel="Level1" />
+
+                <controls:TagWrapPanel Spacing="12">
+                  <controls:PriceText Price="{Binding Data.Price}"
+                                      IsFrom="{Binding Data.IsFromPrice}"
+                                      TextAutomationId="ItemDetail.Price"
+                                      VerticalAlignment="Center" />
+                  <controls:AvailabilityTag Status="{Binding Data.Status}"
+                                            AvailableFrom="{Binding Data.AvailableFrom}"
+                                            StoreName="{Binding Data.StoreName}"
+                                            TextAutomationId="ItemDetail.Availability" />
+                </controls:TagWrapPanel>
+
+                <!-- Sold out (MENU-FR-011) and still baking (PD-12, MENU-FR-012) explanations -->
+                <Border CornerRadius="12"
+                        Padding="16,12"
+                        Background="{ThemeResource ErrorContainerBrush}"
+                        Visibility="{Binding Data.SoldOutNotice, Converter={StaticResource NotEmptyToVisible}}">
+                  <TextBlock Text="{Binding Data.SoldOutNotice}"
+                             Style="{StaticResource BodyMedium}"
+                             Foreground="{ThemeResource OnErrorContainerBrush}"
+                             TextWrapping="WrapWholeWords"
+                             AutomationProperties.AutomationId="ItemDetail.SoldOutNotice"
+                             AutomationProperties.LiveSetting="Polite" />
+                </Border>
+                <!-- US-MENU-04 S2: same-category alternative for a Sold Out item (MENU-FR-011) -->
+                <Border CornerRadius="12"
+                        Padding="16,12"
+                        BorderThickness="1"
+                        BorderBrush="{ThemeResource OutlineVariantBrush}"
+                        Background="{ThemeResource HCSurfaceContainerLowBrush}"
+                        Visibility="{Binding Data.HasAlternative, Converter={StaticResource TrueToVisible}}"
+                        AutomationProperties.AutomationId="ItemDetail.Alternative">
+                  <StackPanel Spacing="8">
+                    <TextBlock x:Uid="ItemDetail.AlternativeTitle"
+                               Text="Try this instead"
+                               Style="{StaticResource TitleSmall}"
+                               AutomationProperties.HeadingLevel="Level2" />
+                    <Button Style="{StaticResource OutlinedButtonStyle}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch"
+                            MinHeight="{StaticResource MinTouchTarget}"
+                            Command="{Binding Parent.OpenAlternative}"
+                            AutomationProperties.AutomationId="{Binding Data.AlternativeId}"
+                            AutomationProperties.Name="{Binding Data.AlternativeLabel}">
+                      <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Data.AlternativeName}" TextWrapping="WrapWholeWords" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding Data.AlternativePrice}" TextWrapping="NoWrap" VerticalAlignment="Center" />
+                      </Grid>
+                    </Button>
+                  </StackPanel>
+                </Border>
+                <Border CornerRadius="12"
+                        Padding="16,12"
+                        Background="{ThemeResource SecondaryContainerBrush}"
+                        Visibility="{Binding Data.AvailableFromNotice, Converter={StaticResource NotEmptyToVisible}}">
+                  <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE946;"
+                              FontSize="20"
+                              VerticalAlignment="Top"
+                              Foreground="{ThemeResource OnSecondaryContainerBrush}"
+                              AutomationProperties.AccessibilityView="Raw" />
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding Data.AvailableFromNotice}"
+                               Style="{StaticResource BodyMedium}"
+                               Foreground="{ThemeResource OnSecondaryContainerBrush}"
+                               TextWrapping="WrapWholeWords"
+                               AutomationProperties.AutomationId="ItemDetail.AvailableFromNotice"
+                               AutomationProperties.LiveSetting="Polite" />
+                  </Grid>
+                </Border>
+
+                <!-- No Pickup Store: choose one before ordering (US-MENU-01 S4) -->
+                <Border CornerRadius="12"
+                        Padding="16,12"
+                        Background="{ThemeResource SecondaryContainerBrush}"
+                        Visibility="{Binding Data.HasStore, Converter={StaticResource FalseToVisible}}">
+                  <Grid ColumnSpacing="12" RowSpacing="8">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Uid="ItemDetail.StorePrompt"
+                               Text="Choose a store before ordering"
+                               Style="{StaticResource BodyMedium}"
+                               Foreground="{ThemeResource OnSecondaryContainerBrush}"
+                               TextWrapping="WrapWholeWords"
+                               VerticalAlignment="Center"
+                               AutomationProperties.AutomationId="ItemDetail.StorePrompt" />
+                    <Button x:Uid="ItemDetail.StorePromptChoose"
+                            Grid.Column="1"
+                            Content="Choose a store"
+                            Style="{StaticResource FilledTonalButtonStyle}"
+                            MinHeight="{StaticResource MinTouchTarget}"
+                            Command="{Binding Parent.ChooseStore}"
+                            AutomationProperties.AutomationId="ItemDetail.StorePromptChoose" />
+                  </Grid>
+                </Border>
+
+                <!-- Allergens + disclaimer, right after price/availability so they are in the first viewport (SC-MENU-001) -->
+                <controls:AllergenList Allergens="{Binding Data.Item.Allergens}"
+                                       MayContain="{Binding Data.Item.MayContain}"
+                                       IdPrefix="ItemDetail" />
+
+                <ItemsControl ItemsSource="{Binding Data.Item.DietaryTags}"
+                              AutomationProperties.AutomationId="ItemDetail.DietaryTags"
+                              x:Uid="ItemDetail.DietaryTags">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <controls:TagWrapPanel />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <controls:DietaryTag TagValue="{Binding}" IdPrefix="ItemDetail" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="{Binding Data.Item.Description}"
+                           Style="{StaticResource BodyLarge}"
+                           TextWrapping="WrapWholeWords"
+                           AutomationProperties.AutomationId="ItemDetail.Description" />
+                <TextBlock Text="{Binding Data.Ingredients}"
+                           Style="{StaticResource BodyMedium}"
+                           TextWrapping="WrapWholeWords"
+                           AutomationProperties.AutomationId="ItemDetail.Ingredients" />
+                <TextBlock Text="{Binding Data.Calories}"
+                           Style="{StaticResource BodyMedium}"
+                           Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                           TextWrapping="WrapWholeWords"
+                           AutomationProperties.AutomationId="ItemDetail.Calories" />
+
+                <!-- US-MENU-03 Option Groups (MENU-FR-005..007): header + Required/Optional/"Up to 3" badge, hint, options, limit -->
+                <ItemsControl ItemsSource="{Binding Parent.OptionGroups}"
+                              IsTabStop="False"
+                              Visibility="{Binding Data.HasOptions, Converter={StaticResource TrueToVisible}}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <StackPanel Spacing="4"
+                                  Padding="0,12,0,8"
+                                  BorderThickness="0,1,0,0"
+                                  BorderBrush="{ThemeResource OutlineVariantBrush}"
+                                  AutomationProperties.AutomationId="{Binding Id, Converter={StaticResource AutomationKey}, ConverterParameter='ItemDetail.OptionGroup.'}"
+                                  AutomationProperties.Name="{Binding Name}">
+                        <Grid ColumnSpacing="12">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Text="{Binding Name}"
+                                     Style="{StaticResource TitleMedium}"
+                                     TextWrapping="WrapWholeWords"
+                                     VerticalAlignment="Center"
+                                     AutomationProperties.HeadingLevel="Level2" />
+                          <Border Grid.Column="1"
+                                  CornerRadius="8"
+                                  Padding="10,2"
+                                  VerticalAlignment="Center"
+                                  Background="{ThemeResource PrimaryContainerBrush}"
+                                  Visibility="{Binding IsRequired, Converter={StaticResource TrueToVisible}}">
+                            <TextBlock Text="{Binding Badge}"
+                                       Style="{StaticResource LabelMedium}"
+                                       Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                                       TextWrapping="NoWrap"
+                                       AutomationProperties.AutomationId="{Binding Id, Converter={StaticResource AutomationKey}, ConverterParameter='ItemDetail.OptionGroupRequired.'}" />
+                          </Border>
+                          <Border Grid.Column="1"
+                                  CornerRadius="8"
+                                  Padding="10,2"
+                                  VerticalAlignment="Center"
+                                  Background="{ThemeResource HCSurfaceContainerHighBrush}"
+                                  Visibility="{Binding IsRequired, Converter={StaticResource FalseToVisible}}">
+                            <TextBlock Text="{Binding Badge}"
+                                       Style="{StaticResource LabelMedium}"
+                                       Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                                       TextWrapping="NoWrap" />
+                          </Border>
+                        </Grid>
+                        <TextBlock x:Uid="ItemDetail.OptionRequiredHint"
+                                   Text="Choose one to continue"
+                                   Style="{StaticResource BodySmall}"
+                                   Foreground="{ThemeResource ErrorBrush}"
+                                   TextWrapping="WrapWholeWords"
+                                   Visibility="{Binding ShowRequiredHint, Converter={StaticResource TrueToVisible}}" />
+                        <ItemsRepeater ItemsSource="{Binding Options}" ItemTemplate="{StaticResource OptionTemplate}">
+                          <ItemsRepeater.Layout>
+                            <local:ProductGridLayout MinItemWidth="300" ColumnSpacing="24" RowSpacing="0" />
+                          </ItemsRepeater.Layout>
+                        </ItemsRepeater>
+                        <TextBlock Text="{Binding LimitMessage}"
+                                   Style="{StaticResource BodySmall}"
+                                   Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                                   TextWrapping="WrapWholeWords"
+                                   Visibility="{Binding LimitMessage, Converter={StaticResource NotEmptyToVisible}}"
+                                   AutomationProperties.AutomationId="{Binding Id, Converter={StaticResource AutomationKey}, ConverterParameter='ItemDetail.OptionGroupLimit.'}"
+                                   AutomationProperties.LiveSetting="Polite" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </ScrollViewer>
+
+            <!-- Sticky bottom bar: quantity stepper, total, Add to cart -->
+            <Border Grid.Row="1"
+                    BorderThickness="0,1,0,0"
+                    BorderBrush="{ThemeResource OutlineVariantBrush}"
+                    Background="{ThemeResource HCSurfaceContainerLowBrush}">
+              <StackPanel MaxWidth="720" Padding="16,12" Spacing="6">
+                <!-- Live total on its own line: between the stepper and the button it had ~38 px at 390 and clipped to "$1…" (I2).
+                     The Add button label also carries the total (screens/menu.md). -->
+                <TextBlock HorizontalAlignment="Right"
+                           Style="{StaticResource TitleMedium}"
+                           TextWrapping="WrapWholeWords"
+                           AutomationProperties.AutomationId="ItemDetail.Total"
+                           AutomationProperties.LiveSetting="Polite">
+                  <Run x:Uid="ItemDetail.TotalLabel" Text="Total" />
+                  <Run Text="{Binding Parent.Total}" />
+                </TextBlock>
+                <Grid ColumnSpacing="12" RowSpacing="8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <Border CornerRadius="24" Background="{ThemeResource SecondaryContainerBrush}">
+                    <StackPanel Orientation="Horizontal">
+                      <Button x:Uid="ItemDetail.QuantityDecrease"
+                              Style="{StaticResource IconButtonStyle}"
+                              Width="{StaticResource MinTouchTarget}"
+                              Height="{StaticResource MinTouchTarget}"
+                              Command="{Binding Parent.Decrease}"
+                              AutomationProperties.AutomationId="ItemDetail.QuantityDecrease">
+                        <FontIcon Glyph="&#xE738;" />
+                      </Button>
+                      <TextBlock Text="{Binding Parent.Quantity}"
+                                 Style="{StaticResource TitleMedium}"
+                                 MinWidth="28"
+                                 TextAlignment="Center"
+                                 VerticalAlignment="Center"
+                                 AutomationProperties.AutomationId="ItemDetail.Quantity"
+                                 AutomationProperties.LiveSetting="Polite" />
+                      <Button x:Uid="ItemDetail.QuantityIncrease"
+                              Style="{StaticResource IconButtonStyle}"
+                              Width="{StaticResource MinTouchTarget}"
+                              Height="{StaticResource MinTouchTarget}"
+                              Command="{Binding Parent.Increase}"
+                              AutomationProperties.AutomationId="ItemDetail.QuantityIncrease">
+                        <FontIcon Glyph="&#xE710;" />
+                      </Button>
+                    </StackPanel>
+                  </Border>
+                  <Button Grid.Column="2"
+                          Content="{Binding Parent.AddLabel}"
+                          IsEnabled="{Binding Parent.CanAdd}"
+                          Command="{Binding Parent.AddToCart}"
+                          Style="{StaticResource FilledButtonStyle}"
+                          MinHeight="{StaticResource MinTouchTarget}"
+                          Visibility="{Binding Parent.IsEditMode, Converter={StaticResource FalseToVisible}}"
+                          AutomationProperties.AutomationId="ItemDetail.AddToCart" />
+                  <!-- Edit mode (Cart Line → ItemDetail): returns the edited CartLine to 004 -->
+                  <Button Grid.Column="2"
+                          Content="{Binding Parent.UpdateLabel}"
+                          IsEnabled="{Binding Parent.CanUpdate}"
+                          Command="{Binding Parent.UpdateCartLine}"
+                          Style="{StaticResource FilledButtonStyle}"
+                          MinHeight="{StaticResource MinTouchTarget}"
+                          Visibility="{Binding Parent.IsEditMode, Converter={StaticResource TrueToVisible}}"
+                          AutomationProperties.AutomationId="ItemDetail.UpdateCartLine" />
+                </Grid>
+                <TextBlock x:Uid="ItemDetail.QuantityLimit"
+                           Text="Maximum 24 per item."
+                           Style="{StaticResource BodySmall}"
+                           Foreground="{ThemeResource ErrorBrush}"
+                           Visibility="{Binding Parent.QuantityLimited, Converter={StaticResource TrueToVisible}}"
+                           AutomationProperties.AutomationId="ItemDetail.QuantityLimit"
+                           AutomationProperties.LiveSetting="Assertive" />
+              </StackPanel>
+            </Border>
+          </Grid>
+        </DataTemplate>
+      </mvux:FeedView.ValueTemplate>
+      <mvux:FeedView.ProgressTemplate>
+        <DataTemplate>
+          <ProgressRing IsActive="True"
+                        Width="48"
+                        Height="48"
+                        Margin="0,48"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        x:Uid="ItemDetail.Loading"
+                        AutomationProperties.AutomationId="ItemDetail.Loading" />
+        </DataTemplate>
+      </mvux:FeedView.ProgressTemplate>
+      <mvux:FeedView.ErrorTemplate>
+        <DataTemplate>
+          <utu:AutoLayout Spacing="12"
+                          Padding="24,32"
+                          PrimaryAxisAlignment="Center"
+                          HorizontalAlignment="Center"
+                          MaxWidth="420"
+                          AutomationProperties.AutomationId="ItemDetail.Error">
+            <FontIcon Glyph="&#xE783;"
+                      FontSize="40"
+                      Foreground="{ThemeResource ErrorBrush}"
+                      utu:AutoLayout.CounterAlignment="Center"
+                      AutomationProperties.AccessibilityView="Raw" />
+            <TextBlock x:Uid="ItemDetail.ErrorTitle"
+                       Text="Couldn't load this item"
+                       Style="{StaticResource TitleMedium}"
+                       TextAlignment="Center"
+                       TextWrapping="WrapWholeWords"
+                       AutomationProperties.HeadingLevel="Level2" />
+            <TextBlock x:Uid="ErrorState.Message"
+                       Text="Check your connection and try again."
+                       Style="{StaticResource BodyMedium}"
+                       Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                       TextAlignment="Center"
+                       TextWrapping="WrapWholeWords" />
+            <Button x:Uid="ErrorState.Retry"
+                    Content="Try again"
+                    Style="{StaticResource FilledTonalButtonStyle}"
+                    Command="{Binding Refresh}"
+                    utu:AutoLayout.CounterAlignment="Center"
+                    AutomationProperties.AutomationId="ItemDetail.ErrorRetry">
+              <ut:ControlExtensions.Icon>
+                <FontIcon Glyph="&#xE72C;" />
+              </ut:ControlExtensions.Icon>
+            </Button>
+          </utu:AutoLayout>
+        </DataTemplate>
+      </mvux:FeedView.ErrorTemplate>
+      <mvux:FeedView.NoneTemplate>
+        <DataTemplate>
+          <!-- Edge case: item removed from the menu while open -->
+          <utu:AutoLayout Spacing="12"
+                          Padding="24,32"
+                          PrimaryAxisAlignment="Center"
+                          HorizontalAlignment="Center"
+                          MaxWidth="420"
+                          AutomationProperties.AutomationId="ItemDetail.Removed">
+            <FontIcon Glyph="&#xE719;"
+                      FontSize="40"
+                      Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                      utu:AutoLayout.CounterAlignment="Center"
+                      AutomationProperties.AccessibilityView="Raw" />
+            <TextBlock x:Uid="ItemDetail.RemovedTitle"
+                       Text="This item is no longer on the menu"
+                       Style="{StaticResource TitleMedium}"
+                       TextAlignment="Center"
+                       TextWrapping="WrapWholeWords"
+                       AutomationProperties.HeadingLevel="Level2" />
+            <Button x:Uid="ItemDetail.BackToMenu"
+                    Content="Back to menu"
+                    Style="{StaticResource FilledButtonStyle}"
+                    Command="{Binding Parent.BackToMenu}"
+                    utu:AutoLayout.CounterAlignment="Center"
+                    AutomationProperties.AutomationId="ItemDetail.BackToMenu" />
+          </utu:AutoLayout>
+        </DataTemplate>
+      </mvux:FeedView.NoneTemplate>
+    </mvux:FeedView>
+
+    <!-- US-CART-01 S1: "Added … · View cart" above the sticky add bar (header CartBadge is not on this pushed page) -->
+    <controls:CartAddedConfirmation Grid.Row="1"
+                                    VerticalAlignment="Bottom"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="16,0,16,96" />
+  </Grid>
+</Page>

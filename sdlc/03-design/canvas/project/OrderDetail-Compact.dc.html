@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order detail · Compact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="width: 390px; height: 1240px; display: flex; flex-direction: column; overflow: hidden; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<dc-import name="KitTopBar" title="Order #A128" back="{{ yes }}" back-href="Orders-Compact.dc.html" cart-count="{{ cartCount }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; overflow: hidden; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<header style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<h1 data-automation-id="OrderDetail.OrderNumber" style="margin: 0; font: var(--headline-small)">Order #A128</h1>
+<span data-automation-id="OrderDetail.Status" style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 8px; background: var(--color-surface-container-high); color: var(--color-on-surface-variant); font: var(--label-medium)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Picked up</span>
+</div>
+<span data-automation-id="OrderDetail.Date" style="font: var(--body-medium); color: var(--color-on-surface-variant)">Placed Fri, Dec 4 at 7:41 AM · Picked up 7:58 AM</span>
+</header>
+<div data-automation-id="OrderDetail.Pickup" style="display: flex; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--color-surface-container-low)">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--color-primary)"><path d="M4 9h16l-1-4H5z"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/></svg>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font: var(--title-small)">Pickup at Elm Street</span>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">1420 Elm Street, Seattle, WA 98101</span>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">ASAP · ready 7:52 AM</span>
+</div>
+</div>
+<section aria-label="Items" style="display: flex; flex-direction: column">
+<h2 style="margin: 0 0 4px; font: var(--title-medium)">Items</h2>
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="3">
+<div data-automation-id="{{ l.aid }}" style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--color-outline-variant)">
+<span style="flex: none; min-width: 28px; font: var(--title-small); color: var(--color-on-surface-variant)">{{ l.qty }}×</span>
+<div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+<span style="font: var(--body-large)">{{ l.name }}</span>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ l.opts }}</span>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant); font-style: italic">{{ l.note }}</span>
+</div>
+<span style="flex: none; font: var(--body-large)">{{ l.price }}</span>
+</div>
+</sc-for>
+</section>
+<section aria-label="Price summary" style="display: flex; flex-direction: column; gap: 8px; font: var(--body-medium)">
+<div data-automation-id="OrderDetail.Subtotal" style="display: flex; justify-content: space-between"><span>Subtotal</span><span>$23.00</span></div>
+<div data-automation-id="OrderDetail.Tax" style="display: flex; justify-content: space-between"><span>Tax</span><span>$2.38</span></div>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import>
+<div data-automation-id="OrderDetail.Total" style="display: flex; justify-content: space-between; font: var(--title-medium)"><span>Total</span><span>$25.38</span></div>
+<div data-automation-id="OrderDetail.PaymentMethod" style="display: flex; justify-content: space-between; color: var(--color-on-surface-variant)"><span>Paid with</span><span>Visa •••• 4242</span></div>
+</section>
+<div style="display: flex; gap: 8px">
+<button data-automation-id="OrderDetail.OrderAgain" onClick="{{ orderAgain }}" style="flex: 1 1 0; height: 48px; border: 0; border-radius: 999px; background: var(--color-secondary-container); color: var(--color-on-secondary-container); font: var(--label-large); cursor: pointer">Order again</button>
+<a href="Receipt-Compact.dc.html" data-automation-id="OrderDetail.Receipt" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; border: 1px solid var(--color-outline); color: var(--color-primary); font: var(--label-large); text-decoration: none">View receipt</a>
+</div>
+<sc-if value="{{ merging }}" hint-placeholder-val="{{ true }}">
+<div data-automation-id="OrderDetail.ReorderMerge" role="dialog" aria-label="Your Cart already has items" style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 28px; background: var(--color-surface-container-high); color: var(--color-on-surface)">
+<span style="font: var(--headline-small)">Your Cart has 2 items</span>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">Replace them with this order, or add this order to what is already in your Cart? Items are priced for Elm Street today.</span>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
+<button data-automation-id="OrderDetail.ReorderMerge.Cancel" onClick="{{ cancel }}" style="height: 48px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--color-primary); font: var(--label-large); cursor: pointer">Cancel</button>
+<button data-automation-id="OrderDetail.ReorderMerge.Replace" onClick="{{ choose }}" style="height: 48px; padding: 0 16px; border: 1px solid var(--color-outline); border-radius: 999px; background: transparent; color: var(--color-primary); font: var(--label-large); cursor: pointer">Replace cart</button>
+<button data-automation-id="OrderDetail.ReorderMerge.Add" onClick="{{ choose }}" style="height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); cursor: pointer">Add to cart</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<div data-automation-id="OrderDetail.ReorderSummary" role="status" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: var(--hc-available-container); color: var(--hc-on-available-container)">
+<span style="display: flex; align-items: center; gap: 8px; font: var(--title-small)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>2 of 3 items added to your Cart</span>
+<div data-automation-id="OrderDetail.ReorderSummary.Unavailable.butter-croissant" style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: var(--hc-sold-out-container); color: var(--hc-on-sold-out-container); font: var(--body-medium)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M6 18 18 6"/></svg>Not added: 2× Butter croissant · Sold out today at Elm Street</div>
+<a href="Cart-Compact.dc.html" data-automation-id="OrderDetail.ReorderSummary.OpenCart" style="align-self: flex-start; display: flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Open cart</a>
+</div>
+</sc-if>
+<a href="tel:+12065550142" data-automation-id="OrderDetail.CallStore" style="align-self: flex-start; display: flex; align-items: center; gap: 8px; min-height: 48px; color: var(--color-primary); font: var(--label-large); text-decoration: none">Questions about this order? Call Elm Street, (206) 555-0142</a>
+</main>
+<dc-import name="KitTabBar" active="orders" hint-size="390px,80px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = Object.assign({ step: 'idle' }, this.state || {});
+    const go = (step) => this.setState(Object.assign({}, s, { step }));
+    return {
+      yes: true, no: false, cartCount: 2,
+      merging: s.step === 'merge', done: s.step === 'done',
+      orderAgain: () => go('merge'), choose: () => go('done'), cancel: () => go('idle'),
+      lines: [
+        { aid: 'OrderDetail.Line.l1', qty: 2, name: 'Butter croissant', opts: '$3.95 each', note: '', price: '$7.90' },
+        { aid: 'OrderDetail.Line.l2', qty: 1, name: 'Latte', opts: 'Large · Oat milk · Extra shot', note: 'Note: extra hot, please', price: '$6.60' },
+        { aid: 'OrderDetail.Line.l3', qty: 1, name: 'Sourdough loaf', opts: 'Sliced', note: '', price: '$8.50' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

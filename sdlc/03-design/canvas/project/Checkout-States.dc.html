@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checkout · States</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="width: 1680px; height: 924px; box-sizing: border-box; display: flex; gap: 40px; align-items: flex-start; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+
+<div style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large)">Checkout · Payment declined</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Checkout" back="{{ yes }}" back-href="Cart-Compact.dc.html" show-store="{{ no }}" cart-count="{{ cartCount }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<div data-automation-id="Checkout.Error" role="alert" style="display: flex; gap: 12px; padding: 16px; border-radius: 12px; background: var(--color-error-container); color: var(--color-on-error-container)">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16v.5"/></svg>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font: var(--title-small)">Your card was declined</span><span style="font: var(--body-medium)">Your bank didn't approve this payment. You haven't been charged and your cart is saved. Try again or use a different payment method.</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; border: 2px solid var(--color-error); background: var(--color-surface)">
+<span style="font: var(--title-small)">Credit or debit card</span>
+<div data-automation-id="Checkout.CardHost" style="display: flex; align-items: center; height: 48px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--color-error); font: var(--body-large)">Visa ending in 0002</div>
+<span style="font: var(--body-small); color: var(--color-error)">Declined by your bank</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div data-automation-id="Checkout.ChooseOtherMethod" style="display: flex; flex-direction: column; gap: 8px">
+<a href="Checkout-Compact.dc.html" data-automation-id="Checkout.PaymentMethod.ApplePay" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; background: var(--color-surface-inverse); color: var(--color-on-surface-inverse); font: var(--label-large); text-decoration: none">Pay with Apple Pay</a>
+<a href="Checkout-Compact.dc.html" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; border: 1px solid var(--color-outline); color: var(--color-primary); font: var(--label-large); text-decoration: none">Use a different card</a>
+</div>
+</div>
+<div style="flex: 1"></div>
+<div data-automation-id="Checkout.Total" style="display: flex; justify-content: space-between; font: var(--title-medium)"><span>Total</span><span>$11.42</span></div>
+<div data-automation-id="Checkout.Retry"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" size="medium" full-width="{{ yes }}">Try again · $11.42</x-import></div>
+</main>
+</div>
+</div>
+
+<div style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large)">Checkout · Pickup Slot filled while paying</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Checkout" back="{{ yes }}" back-href="Cart-Compact.dc.html" show-store="{{ no }}" cart-count="{{ cartCount }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<x-import component-from-global-scope="DesignSystem_0f59e7.SegmentedButton" segments="{{ segs }}" selected="{{ sel }}" style="width: 100%"></x-import>
+<div data-automation-id="Checkout.SlotConflict" role="alert" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: var(--hc-low-stock-container); color: var(--hc-on-low-stock-container)">
+<span style="display: flex; align-items: center; gap: 8px; font: var(--title-small)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>8:15 AM just filled up</span>
+<span style="font: var(--body-medium)">Another order took the last spot while you were paying. You haven't been charged. Pick another time on Fri, Dec 11.</span>
+</div>
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">Pickup Slot · Fri, Dec 11</span>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="9">
+<div data-automation-id="{{ s.id }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; border-radius: 8px; border: 1px solid {{ s.border }}; background: {{ s.bg }}; color: {{ s.fg }}">
+<span style="font: var(--label-large); text-decoration: {{ s.strike }}">{{ s.time }}</span>
+<span style="font: var(--label-small)">{{ s.reason }}</span>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<div data-automation-id="Checkout.SlotConflict.ChooseAnother"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" size="medium" full-width="{{ yes }}">Use 8:30 AM and place order</x-import></div>
+</main>
+</div>
+</div>
+
+<div style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large)">Checkout · Submitting</span>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Checkout" back="{{ yes }}" back-href="Cart-Compact.dc.html" show-store="{{ no }}" cart-count="{{ cartCount }}" hint-size="390px,64px"></dc-import>
+<main aria-busy="true" style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; padding: 16px; opacity: 0.6">
+<div style="height: 88px; border-radius: 12px; background: var(--color-surface-container-high)"></div>
+<div style="height: 64px; border-radius: 12px; background: var(--color-primary-container)"></div>
+<div style="height: 56px; border-radius: 8px; border: 1px solid var(--color-outline)"></div>
+<div style="height: 56px; border-radius: 8px; border: 1px solid var(--color-outline)"></div>
+<div style="height: 56px; border-radius: 8px; border: 1px solid var(--color-outline)"></div>
+<div style="height: 140px; border-radius: 12px; background: var(--color-surface-container-high)"></div>
+</main>
+<footer style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 16px 24px; background: var(--color-surface); border-top: 1px solid var(--color-outline-variant)">
+<div data-automation-id="Checkout.Progress" role="status" aria-live="polite" style="display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 56px; border-radius: 999px; background: var(--color-surface-container-highest); color: var(--color-on-surface); font: var(--label-large)">
+<x-import component-from-global-scope="DesignSystem_0f59e7.ProgressIndicator" type="circular" size="{{ ring }}"></x-import>Placing your order</div>
+<span style="text-align: center; font: var(--body-small); color: var(--color-on-surface-variant)">Please keep this screen open. Even if you tap again or lose connection, you'll only be charged once.</span>
+</footer>
+</div>
+</div>
+
+<div style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large)">Checkout · Offline</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Checkout" back="{{ yes }}" back-href="Cart-Compact.dc.html" show-store="{{ no }}" cart-count="{{ cartCount }}" hint-size="390px,64px"></dc-import>
+<div role="status" style="display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--color-surface-inverse); color: var(--color-on-surface-inverse); font: var(--body-small)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 15.5a6 6 0 0 1 7 0"/><path d="M3 3l18 18"/></svg>You're offline. Showing what we saved at 9:41 AM.</div>
+<main style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<div data-automation-id="Checkout.OfflineNotice" style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; background: var(--color-surface-container-high); color: var(--color-on-surface)">
+<span style="font: var(--title-small)">Checkout needs a connection</span>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">We need to confirm your order with Elm Street and take payment. Your cart and details are saved. Placing your order will work again as soon as you're back online.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; border: 1px solid var(--color-outline-variant); background: var(--color-surface)"><span style="font: var(--title-small)">Elm Street</span><span style="font: var(--body-small); color: var(--color-on-surface-variant)">Pickup ASAP · estimate shown when back online</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: var(--color-surface-container-low)">
+<div style="display: flex; justify-content: space-between; font: var(--body-medium)"><span>1× Oat milk latte</span><span>$5.60</span></div>
+<div style="display: flex; justify-content: space-between; font: var(--body-medium)"><span>1× Almond croissant</span><span>$4.75</span></div>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import>
+<div style="display: flex; justify-content: space-between; font: var(--title-medium)"><span>Total</span><span>$11.42</span></div>
+</div>
+<div style="flex: 1"></div>
+<div data-automation-id="Checkout.PlaceOrder"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" size="medium" disabled="{{ yes }}" full-width="{{ yes }}">Place order · $11.42</x-import></div>
+<span style="text-align: center; font: var(--body-small); color: var(--color-on-surface-variant)">Unavailable while you're offline</span>
+</main>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1680,"height":924}}'>
+class Component extends DCLogic {
+renderVals() {
+    const t = [['0745', '7:45 AM', ''], ['0800', '8:00 AM', 'Full'], ['0815', '8:15 AM', 'Full'], ['0830', '8:30 AM', 'Selected'], ['0845', '8:45 AM', ''], ['0900', '9:00 AM', ''], ['0915', '9:15 AM', 'Full'], ['0930', '9:30 AM', ''], ['0945', '9:45 AM', '']];
+    return {
+      yes: true, no: false, cartCount: 2, ring: 24,
+      segs: [{ label: 'ASAP', icon: 'Schedule' }, { label: 'Scheduled', icon: 'Today' }],
+      sel: [1],
+      slots: t.map(([k, time, r]) => {
+        const full = r === 'Full', on = r === 'Selected';
+        return {
+          id: 'Checkout.Slot.' + k, time, reason: full ? 'Full' : (on ? 'Selected' : 'Open'), strike: full ? 'line-through' : 'none',
+          bg: on ? 'var(--color-primary)' : (full ? 'var(--hc-sold-out-container)' : 'var(--color-surface)'),
+          fg: on ? 'var(--color-on-primary)' : (full ? 'var(--hc-on-sold-out-container)' : 'var(--color-on-surface)'),
+          border: on ? 'var(--color-primary)' : 'var(--color-outline-variant)',
+        };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

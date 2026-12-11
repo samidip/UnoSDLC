@@ -1,0 +1,169 @@
+<Page x:Class="HearthCrumb.Presentation.Orders.OrderStatusPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:controls="using:HearthCrumb.Presentation.Controls"
+      xmlns:local="using:HearthCrumb.Presentation.Orders"
+      xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      Background="{ThemeResource BackgroundBrush}"
+      AutomationProperties.AutomationId="OrderStatus.Page">
+  <!--
+    US-ORDER-02 (screens/checkout.md "OrderStatus"): status banner (live region) with "Updated …" and Refresh,
+    OrderProgress (vertical at Compact, horizontal at Expanded), pickup instructions at Ready, details and store.
+    Cancel / Call store (US-ORDER-06, I7) are not in this work item.
+  -->
+  <Page.Resources>
+    <local:VisibleWhenConverter x:Key="VisibleWhen" />
+    <local:VisibleWhenConverter x:Key="CollapsedWhen" Invert="True" />
+  </Page.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <utu:NavigationBar Content="{Binding Title}" AutomationProperties.AutomationId="OrderStatus.NavigationBar" />
+
+    <mvux:FeedView Grid.Row="1"
+                   Source="{Binding Order}"
+                   ProgressTemplate="{StaticResource FeedProgressTemplate}"
+                   NoneTemplate="{StaticResource FeedNoneTemplate}">
+      <!-- Error (unknown or expired guest link): "This link is no longer valid" + Retry -->
+      <mvux:FeedView.ErrorTemplate>
+        <DataTemplate>
+          <controls:ErrorState x:Uid="OrderStatus.ErrorState" RetryCommand="{Binding Refresh}" />
+        </DataTemplate>
+      </mvux:FeedView.ErrorTemplate>
+      <mvux:FeedView.ValueTemplate>
+        <DataTemplate>
+          <ScrollViewer>
+            <StackPanel MaxWidth="{StaticResource MaxContentWidth}"
+                        Padding="{utu:Responsive Narrow={StaticResource PageGutterCompact}, Normal={StaticResource PageGutterMedium}, Wide={StaticResource PageGutterExpanded}}"
+                        Spacing="24">
+
+              <!-- Status banner + progress -->
+              <Border Background="{ThemeResource PrimaryContainerBrush}" CornerRadius="24" Padding="24">
+                <StackPanel Spacing="16">
+                  <!-- Row 1: label + freshness/refresh. The headline gets the full width below (Compact clipped it, I1). -->
+                  <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Uid="OrderStatus.StatusLabel" Text="Order Status" Style="{StaticResource LabelLarge}" Foreground="{ThemeResource OnPrimaryContainerBrush}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                      <TextBlock Text="{Binding Data.LastUpdatedText}"
+                                 Style="{StaticResource BodySmall}"
+                                 Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                                 VerticalAlignment="Center"
+                                 TextWrapping="WrapWholeWords"
+                                 MaxWidth="200"
+                                 AutomationProperties.AutomationId="OrderStatus.LastUpdated" />
+                      <Button x:Uid="OrderStatus.Refresh"
+                              Style="{StaticResource IconButtonStyle}"
+                              Command="{Binding Refresh}"
+                              AutomationProperties.AutomationId="OrderStatus.Refresh">
+                        <FontIcon Glyph="&#xE72C;" Foreground="{ThemeResource OnPrimaryContainerBrush}" />
+                      </Button>
+                    </StackPanel>
+                  </Grid>
+                  <StackPanel Spacing="4">
+                    <Grid ColumnSpacing="12">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <FontIcon Glyph="{Binding Data.StatusGlyph}" Foreground="{ThemeResource OnPrimaryContainerBrush}" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                      <TextBlock Grid.Column="1"
+                                 Text="{Binding Data.StatusText}"
+                                 Style="{utu:Responsive Narrow={StaticResource HeadlineMedium}, Wide={StaticResource HeadlineLarge}}"
+                                 Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                                 TextWrapping="WrapWholeWords"
+                                 AutomationProperties.HeadingLevel="Level1"
+                                 AutomationProperties.LiveSetting="Assertive"
+                                 AutomationProperties.AutomationId="OrderStatus.Status" />
+                    </Grid>
+                    <TextBlock Text="{Binding Data.EstimateText}"
+                               Style="{StaticResource TitleMedium}"
+                               Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                               TextWrapping="WrapWholeWords"
+                               AutomationProperties.AutomationId="OrderStatus.PickupTime" />
+                    <TextBlock x:Uid="OrderStatus.Cancelled"
+                               Text="This order was cancelled."
+                               Style="{StaticResource BodyMedium}"
+                               Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                               Visibility="{Binding Data.IsCancelled, Converter={StaticResource VisibleWhen}}"
+                               AutomationProperties.AutomationId="OrderStatus.Cancelled" />
+                  </StackPanel>
+                  <controls:OrderProgress Order="{Binding Data.Order}"
+                                          Orientation="{utu:Responsive Narrow=Vertical, Wide=Horizontal}" />
+                </StackPanel>
+              </Border>
+
+              <!-- Details: one column at Compact, main + store column at Expanded. ResponsiveExtension cannot produce a star
+                   GridLength (the column collapsed to 0 at Wide, I1), so column 2 is Auto and the store card sizes it. -->
+              <Grid ColumnSpacing="{utu:Responsive Narrow=0, Wide=24}" RowSpacing="24">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Spacing="24">
+                  <!-- US-ORDER-02 S3: pickup instructions at Ready for pickup -->
+                  <Border Background="{ThemeResource TertiaryContainerBrush}"
+                          CornerRadius="16"
+                          Padding="20"
+                          Visibility="{Binding Data.IsReady, Converter={StaticResource VisibleWhen}}"
+                          AutomationProperties.AutomationId="OrderStatus.PickupInstructions">
+                    <StackPanel Spacing="8">
+                      <TextBlock x:Uid="OrderStatus.HowToPickUp" Text="How to pick up" Style="{StaticResource TitleLarge}" Foreground="{ThemeResource OnTertiaryContainerBrush}" AutomationProperties.HeadingLevel="Level2" />
+                      <TextBlock Text="{Binding Data.PickupInstructions}" Style="{StaticResource BodyLarge}" Foreground="{ThemeResource OnTertiaryContainerBrush}" TextWrapping="WrapWholeWords" />
+                    </StackPanel>
+                  </Border>
+
+                  <utu:CardContentControl HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Style="{StaticResource OutlinedCardContentControlStyle}">
+                    <StackPanel Padding="20" Spacing="12">
+                      <Grid>
+                        <TextBlock x:Uid="OrderStatus.NumberLabel" Text="Order Number" Style="{StaticResource BodyLarge}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+                        <TextBlock Text="{Binding Data.OrderNumberText}" Style="{StaticResource TitleLarge}" HorizontalAlignment="Right" TextWrapping="NoWrap" AutomationProperties.AutomationId="OrderStatus.OrderNumber" />
+                      </Grid>
+                      <utu:Divider />
+                      <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Data.ItemSummary}" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
+                        <TextBlock Grid.Column="1" Text="{Binding Data.TotalText}" Style="{StaticResource BodyLarge}" TextWrapping="NoWrap" />
+                      </Grid>
+                      <TextBlock Text="{Binding Data.PaidWithText}" Style="{StaticResource BodySmall}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+                    </StackPanel>
+                  </utu:CardContentControl>
+                </StackPanel>
+
+                <!-- Pickup Store: below at Compact, right column at Expanded -->
+                <utu:CardContentControl HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Grid.Row="{utu:Responsive Narrow=1, Wide=0}"
+                                        Grid.Column="{utu:Responsive Narrow=0, Wide=1}"
+                                        MinWidth="{utu:Responsive Narrow=0, Wide=360}"
+                                        VerticalAlignment="Top"
+                                        Style="{StaticResource OutlinedCardContentControlStyle}">
+                  <StackPanel Padding="20" Spacing="8" AutomationProperties.AutomationId="OrderStatus.Store">
+                    <TextBlock x:Uid="OrderStatus.StoreLabel" Text="Pickup Store" Style="{StaticResource LabelLarge}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+                    <TextBlock Text="{Binding Data.StoreName}" Style="{StaticResource TitleLarge}" TextWrapping="WrapWholeWords" />
+                    <TextBlock Text="{Binding Data.StoreAddress}" Style="{StaticResource BodyMedium}" TextWrapping="WrapWholeWords" />
+                    <TextBlock Text="{Binding Data.StorePhoneText}" Style="{StaticResource BodyMedium}" TextWrapping="NoWrap" />
+                  </StackPanel>
+                </utu:CardContentControl>
+              </Grid>
+            </StackPanel>
+          </ScrollViewer>
+        </DataTemplate>
+      </mvux:FeedView.ValueTemplate>
+    </mvux:FeedView>
+  </Grid>
+</Page>

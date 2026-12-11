@@ -1,0 +1,8 @@
+<hd:Preview x:Class="HearthCrumb.HotDesignPreviews.CartErrorPreview"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:carts="using:HearthCrumb.Presentation.Carts"
+            xmlns:hd="using:Uno.UI.HotDesign">
+  <!-- Cart that failed to load: FeedView ErrorTemplate, Cart.Error + Cart.Retry (HomeCart-States row 1 frame 4). -->
+  <carts:CartPage />
+</hd:Preview>

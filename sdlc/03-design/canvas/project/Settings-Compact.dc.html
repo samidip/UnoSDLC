@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings · Compact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="width: 390px; height: 1060px; display: flex; flex-direction: column; overflow: hidden; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<dc-import name="KitTopBar" title="Notifications &amp; privacy" back="{{ yes }}" back-href="Account-Compact.dc.html" show-store="{{ no }}" cart-count="{{ cartCount }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; overflow: hidden; display: flex; flex-direction: column; gap: 20px; padding: 16px var(--page-gutter-compact) 24px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<section style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font: var(--title-medium)">{{ g.title }}</h2>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant); padding-bottom: 4px">{{ g.note }}</span>
+<div style="display: flex; flex-direction: column; border-radius: 12px; background: var(--color-surface-container-low)">
+<sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
+<div data-automation-id="{{ r.id }}" role="switch" aria-checked="{{ r.aria }}" tabindex="0" onClick="{{ r.toggle }}" style="display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 8px 16px; cursor: pointer; border-bottom: 1px solid var(--color-outline-variant)">
+<span style="flex: 1 1 auto; display: flex; flex-direction: column"><span style="font: var(--body-large)">{{ r.label }}</span><span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ r.state }}</span></span>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Switch" checked="{{ r.on }}"></x-import>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+<section style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font: var(--title-medium)">Privacy</h2>
+<div style="display: flex; flex-direction: column; border-radius: 12px; background: var(--color-surface-container-low)">
+<div data-automation-id="Settings.Analytics" role="switch" aria-checked="{{ an.aria }}" tabindex="0" onClick="{{ an.toggle }}" style="display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 16px; cursor: pointer; border-bottom: 1px solid var(--color-outline-variant)">
+<span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px"><span style="font: var(--body-large)">Share usage analytics</span><span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ an.state }}. Helps us fix problems. No name, email or card data is sent. Turning it off stops it right away on this device.</span></span>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Switch" checked="{{ an.on }}"></x-import>
+</div>
+<a href="#privacy-policy" data-automation-id="Settings.PrivacyPolicy" style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 16px; color: var(--color-primary); text-decoration: none; font: var(--label-large)">Privacy policy<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font: var(--title-medium)">Appearance</h2>
+<div data-automation-id="Settings.Theme"><x-import component-from-global-scope="DesignSystem_0f59e7.SegmentedButton" segments="{{ themeSegs }}" selected="{{ themeSel }}" style="width: 100%"></x-import></div>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">System follows your device setting.</span>
+</section>
+<span data-automation-id="Settings.Synced" style="font: var(--body-small); color: var(--color-on-surface-variant)">Synced to your account on all your devices.</span>
+</main>
+<dc-import name="KitTabBar" active="account" hint-size="390px,80px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const row = (key, label, def) => {
+      const on = s[key] ?? def;
+      return { id: 'Settings.' + key, label, on, aria: on ? 'true' : 'false', state: on ? 'On' : 'Off', toggle: () => this.setState({ [key]: !on }) };
+    };
+    const an = row('Analytics', 'Share usage analytics', true);
+    return {
+      yes: true, no: false, cartCount: 2, an,
+      groups: [
+        { title: 'Order updates', note: 'Received, ready for pickup, and any change to your Order. On by default.', rows: [row('OrderUpdates.Push', 'Push notifications', true), row('OrderUpdates.Email', 'Email', true), row('OrderUpdates.Sms', 'Text message (SMS)', true)] },
+        { title: 'Offers and news', note: 'Off unless you turn them on.', rows: [row('Marketing.Push', 'Push notifications', false), row('Marketing.Email', 'Email', false)] },
+      ],
+      themeSegs: [{ label: 'Light', icon: 'LightMode' }, { label: 'Dark', icon: 'DarkMode' }, { label: 'System' }],
+      themeSel: [2],
+    };
+  }
+}
+</script>
+</body>
+</html>

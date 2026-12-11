@@ -1,0 +1,11 @@
+{
+  "group": "menu",
+  "page": "menu",
+  "boards": [
+    { "file": "Menu-Compact.dc.html", "screen": "Menu", "breakpoint": "compact", "w": 390, "h": 900, "title": "Menu · Compact (category chips, 2-up grid, filter sheet)", "interactive": true, "stories": ["US-MENU-01", "US-MENU-04", "US-MENU-05", "US-MENU-06", "US-MENU-07"] },
+    { "file": "Menu-Expanded.dc.html", "screen": "Menu", "breakpoint": "expanded", "w": 1280, "h": 1000, "title": "Menu · Expanded (categories, grid, cart side panel)", "fill": true, "stories": ["US-MENU-01", "US-MENU-04", "US-MENU-05", "US-MENU-06", "US-MENU-07"] },
+    { "file": "ItemDetail-Compact.dc.html", "screen": "ItemDetail", "breakpoint": "compact", "w": 390, "h": 1600, "title": "Item detail · Compact (Latte: options, quantity, allergens)", "interactive": true, "stories": ["US-MENU-02", "US-MENU-03", "US-MENU-04", "US-MENU-07"] },
+    { "file": "ItemDetail-Expanded.dc.html", "screen": "ItemDetail", "breakpoint": "expanded", "w": 1280, "h": 1000, "title": "Item detail · Expanded (dialog over Menu, Sourdough available from 11:00 AM)", "fill": true, "stories": ["US-MENU-02", "US-MENU-03", "US-MENU-04", "US-MENU-07"] },
+    { "file": "Menu-States.dc.html", "screen": "States", "breakpoint": "compact", "w": 1680, "h": 900, "title": "Menu · States (loading, no search results, error, offline)", "stories": ["US-MENU-04", "US-MENU-05"] }
+  ]
+}

@@ -1,0 +1,34 @@
+<UserControl x:Class="HearthCrumb.Presentation.Controls.CartAddedConfirmation"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    004 ui-contract §2 add confirmation for pushed pages (US-CART-01 S1, S4). ItemDetail is a sibling of Main (RC-1), so
+    the header CartBadge is not on screen when the customer adds from item detail; this hosts the same CartBadgeModel
+    confirmation in-page with the contract's AutomationIds. Snackbar-like: bottom of the content, non-blocking.
+  -->
+  <InfoBar x:Name="Confirmation"
+           MaxWidth="560"
+           Background="{ThemeResource HCSurfaceContainerHighestBrush}"
+           BorderBrush="{ThemeResource OutlineVariantBrush}"
+           BorderThickness="1"
+           IsOpen="{Binding Confirmation.IsOpen}"
+           IsClosable="True"
+           Message="{Binding Confirmation.Message}"
+           CloseButtonCommand="{Binding Dismiss}"
+           AutomationProperties.AutomationId="CartBadge.AddedConfirmation"
+           AutomationProperties.LiveSetting="Polite">
+    <InfoBar.ActionButton>
+      <Button x:Uid="CartBadge.ViewCart"
+              Content="View cart"
+              Style="{StaticResource TextButtonStyle}"
+              Command="{Binding ViewCart}"
+              AutomationProperties.AutomationId="CartBadge.ViewCart" />
+    </InfoBar.ActionButton>
+    <TextBlock Text="{Binding Confirmation.LimitText}"
+               Visibility="{Binding Confirmation.LimitVisibility}"
+               Style="{StaticResource BodyMedium}"
+               TextWrapping="WrapWholeWords"
+               Margin="0,0,0,12"
+               AutomationProperties.AutomationId="CartBadge.LimitMessage" />
+  </InfoBar>
+</UserControl>

@@ -1,0 +1,48 @@
+{
+  "id": "storepicker-location-prompt",
+  "title": "The app explains location before asking, then sorts by distance",
+  "screen": "StorePicker",
+  "area": "STORE",
+  "stories": [
+    "US-STORE-01"
+  ],
+  "refs": [
+    "STORE-FR-001",
+    "STORE-FR-003"
+  ],
+  "mockup": "sdlc/03-design/mockups/stores/Stores-States.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "store-location-not-asked"
+  },
+  "steps": [
+    {
+      "invoke": "Main.StoreChip"
+    },
+    {
+      "expect": "StorePicker.LocationPrompt",
+      "visible": true
+    },
+    {
+      "expect": "StorePicker.LocationPrompt.SearchInstead",
+      "visible": true
+    },
+    {
+      "screenshot": "Location pre-prompt"
+    },
+    {
+      "invoke": "StorePicker.LocationPrompt.UseLocation"
+    },
+    {
+      "expect": "StorePicker.LocationPrompt",
+      "absent": true
+    },
+    {
+      "expect": "StorePicker.ResultsNote",
+      "contains": "nearest first"
+    },
+    {
+      "back": true
+    }
+  ]
+}

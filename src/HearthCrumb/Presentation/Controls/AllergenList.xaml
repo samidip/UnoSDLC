@@ -1,0 +1,52 @@
+<UserControl x:Class="HearthCrumb.Presentation.Controls.AllergenList"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:HearthCrumb.Presentation.Controls">
+  <!--
+    Design system AllergenList (MENU-FR-004, NFR-A11Y-04): "Contains" and "May contain" as text labels, then the
+    cross-contact disclaimer right after them, so it is never below the allergen section. Order matches US-MENU-02 S4.
+  -->
+  <Border CornerRadius="12"
+          Padding="16"
+          Background="{ThemeResource HCSurfaceContainerLowBrush}">
+    <StackPanel Spacing="10">
+      <TextBlock x:Uid="AllergenList.Title"
+                 Text="Allergens"
+                 Style="{StaticResource TitleMedium}"
+                 AutomationProperties.HeadingLevel="Level2" />
+      <Grid x:Name="ContainsRow" ColumnSpacing="8">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock x:Uid="AllergenList.Contains"
+                   Text="Contains:"
+                   Style="{StaticResource BodyMedium}"
+                   VerticalAlignment="Center" />
+        <controls:TagWrapPanel x:Name="ContainsPanel" Grid.Column="1" />
+      </Grid>
+      <Grid x:Name="MayContainRow" ColumnSpacing="8">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock x:Uid="AllergenList.MayContain"
+                   Text="May contain:"
+                   Style="{StaticResource BodyMedium}"
+                   VerticalAlignment="Center" />
+        <controls:TagWrapPanel x:Name="MayContainPanel" Grid.Column="1" />
+      </Grid>
+      <TextBlock x:Name="NoAllergens"
+                 x:Uid="AllergenList.NoAllergens"
+                 Text="No major allergens declared"
+                 Style="{StaticResource BodyLarge}"
+                 TextWrapping="WrapWholeWords" />
+      <TextBlock x:Name="Disclaimer"
+                 x:Uid="AllergenList.Disclaimer"
+                 Text="Our kitchen handles milk, eggs, wheat, tree nuts, peanuts, soy and sesame. We can't guarantee any item is free of allergens. Ask our staff if you have a severe allergy."
+                 Style="{StaticResource BodySmall}"
+                 Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                 TextWrapping="WrapWholeWords" />
+    </StackPanel>
+  </Border>
+</UserControl>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Receipt · Expanded</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="flex: 0 0 240px; background: var(--color-surface-container-low)"><dc-import name="KitSideNav" active="orders" hint-size="240px,360px"></dc-import></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="KitTopBar" title="Receipt · Order #A128" back="{{ yes }}" back-href="Orders-Expanded.dc.html" cart-count="{{ cartCount }}" cart-href="Cart-Expanded.dc.html" store-href="StorePicker-Expanded.dc.html" hint-size="100%,64px"></dc-import>
+<div style="box-sizing: border-box; width: 100%; max-width: 1200px; padding: 32px var(--page-gutter-expanded); display: flex; flex-direction: column; align-items: center; gap: 16px">
+<div style="box-sizing: border-box; width: 100%; max-width: 560px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
+<div data-automation-id="Receipt.Print"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined" size="medium">Print</x-import></div>
+<div data-automation-id="Receipt.Save"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined" size="medium" icon="Download">Save PDF</x-import></div>
+<div data-automation-id="Receipt.Share"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" size="medium" icon="Share">Share</x-import></div>
+</div>
+<article data-automation-id="Receipt.Document" aria-label="Receipt for order A128" style="box-sizing: border-box; width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 12px; background: var(--color-surface-container-lowest); color: var(--color-on-surface); border: 1px solid var(--color-outline-variant)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: var(--font-family-display); font-size: 22px; line-height: 28px; font-weight: 600; color: var(--color-primary)">Hearth &amp; Crumb</span>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">Elm Street · 1420 Elm Street, Seattle, WA 98101 · (206) 555-0142</span>
+</div>
+<span style="font: var(--label-large); color: var(--color-on-surface-variant); letter-spacing: 0.08em; text-transform: uppercase">Receipt</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font: var(--body-medium)">
+<div style="display: flex; flex-direction: column"><span style="font: var(--label-small); color: var(--color-on-surface-variant)">Order Number</span><span style="font: var(--title-small)">#A128</span></div>
+<div style="display: flex; flex-direction: column"><span style="font: var(--label-small); color: var(--color-on-surface-variant)">Date</span><span>Fri, Dec 4, 2026 · 7:41 AM</span></div>
+<div style="display: flex; flex-direction: column"><span style="font: var(--label-small); color: var(--color-on-surface-variant)">Member</span><span>Maya Chen</span></div>
+<div style="display: flex; flex-direction: column"><span style="font: var(--label-small); color: var(--color-on-surface-variant)">Pickup Time</span><span>ASAP · ready 7:52 AM</span></div>
+</div>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import>
+<div style="display: flex; flex-direction: column; gap: 10px; font: var(--body-medium)">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>2× Butter croissant<br><span style="font: var(--body-small); color: var(--color-on-surface-variant)">$3.95 each</span></span><span>$7.90</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>1× Latte<br><span style="font: var(--body-small); color: var(--color-on-surface-variant)">Large +$0.75 · Oat milk +$0.60 · Extra shot +$1.00</span></span><span>$6.60</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>1× Sourdough loaf<br><span style="font: var(--body-small); color: var(--color-on-surface-variant)">Sliced</span></span><span>$8.50</span></div>
+</div>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import>
+<div style="display: flex; flex-direction: column; gap: 6px; font: var(--body-medium)">
+<div style="display: flex; justify-content: space-between"><span>Subtotal</span><span>$23.00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Tax (10.35%)</span><span>$2.38</span></div>
+<div style="display: flex; justify-content: space-between; font: var(--title-medium)"><span>Total</span><span>$25.38</span></div>
+<div style="display: flex; justify-content: space-between; color: var(--color-on-surface-variant)"><span>Paid with Visa •••• 4242</span><span>$25.38</span></div>
+</div>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant); text-align: center">Thank you for ordering ahead. Questions? Call Elm Street at (206) 555-0142.</span>
+</article>
+<div data-automation-id="Receipt.Saved" role="status" style="box-sizing: border-box; width: 100%; max-width: 560px"><x-import component-from-global-scope="DesignSystem_0f59e7.Snackbar" message="Receipt saved to Downloads as HearthCrumb-A128.pdf" closable="{{ yes }}" style="width: 100%"></x-import></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true, no: false, cartCount: 2 }; }
+}
+</script>
+</body>
+</html>

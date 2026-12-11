@@ -1,0 +1,290 @@
+<Page x:Class="HearthCrumb.Presentation.Menu.MenuPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+      xmlns:uen="using:Uno.Extensions.Navigation.UI"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      xmlns:carts="using:HearthCrumb.Presentation.Carts"
+      xmlns:ut="using:Uno.Themes"
+      xmlns:controls="using:HearthCrumb.Presentation.Controls"
+      xmlns:local="using:HearthCrumb.Presentation.Menu"
+      Background="{ThemeResource BackgroundBrush}"
+      AutomationProperties.AutomationId="Menu.Page">
+  <!--
+    US-MENU-01 (specs/002-menu/contracts/ui-contract.md, sdlc/03-design/screens/menu.md):
+      Compact/Medium: category ChipGroup above a 2-up product grid (DD-01).
+      Expanded: category list (left) · product grid · Menu.CartPanel hosting the 004 CartPanel control (right).
+    One visual tree at every width (AutomationIds stay stable); only Visibility/width change via {utu:Responsive}.
+    Search and Filters (I6) are not built yet.
+  -->
+  <Page.Resources>
+    <local:BoolToVisibilityConverter x:Key="TrueToVisible" />
+    <local:NotEmptyToVisibilityConverter x:Key="NotEmptyToVisible" />
+    <local:AutomationKeyConverter x:Key="AutomationKey" />
+  </Page.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto" />
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+
+    <!-- Expanded: vertical category list (US-MENU-01 S3) -->
+    <StackPanel Width="240"
+                Padding="16,32,8,16"
+                Spacing="8"
+                Visibility="{utu:Responsive Narrow=Collapsed, Normal=Collapsed, Wide=Visible}">
+      <TextBlock x:Uid="Menu.CategoriesHeader"
+                 Text="Categories"
+                 Style="{StaticResource TitleSmall}"
+                 Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                 Margin="16,0,0,0"
+                 AutomationProperties.HeadingLevel="Level2" />
+      <ListView ItemsSource="{Binding Categories}"
+                SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                SelectionMode="Single"
+                AutomationProperties.AutomationId="Menu.CategoryList"
+                x:Uid="Menu.CategoryList">
+        <ListView.ItemTemplate>
+          <DataTemplate>
+            <!-- Menu.Category.<id> goes on the ListViewItem (SelectionItem pattern), not on this TextBlock (O-3) -->
+            <TextBlock Text="{Binding Name}"
+                       Style="{StaticResource LabelLarge}"
+                       TextWrapping="WrapWholeWords"
+                       VerticalAlignment="Center"
+                       MinHeight="{StaticResource MinTouchTarget}"
+                       Padding="0,14"
+                       local:ContainerAutomation.Id="{Binding Id, Converter={StaticResource AutomationKey}, ConverterParameter='Menu.Category.'}" />
+          </DataTemplate>
+        </ListView.ItemTemplate>
+      </ListView>
+    </StackPanel>
+
+    <!-- Item column -->
+    <Grid Grid.Column="1"
+          Padding="{utu:Responsive Narrow={StaticResource PageGutterCompact}, Normal={StaticResource PageGutterMedium}, Wide={StaticResource PageGutterExpanded}}"
+          RowSpacing="12">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <!-- Expanded header: category title + "Availability at Elm Street" -->
+      <StackPanel Spacing="4" Visibility="{utu:Responsive Narrow=Collapsed, Normal=Collapsed, Wide=Visible}">
+        <TextBlock Text="{Binding CategoryTitle}"
+                   Style="{StaticResource HeadlineMedium}"
+                   TextWrapping="WrapWholeWords"
+                   AutomationProperties.AutomationId="Menu.Title"
+                   AutomationProperties.HeadingLevel="Level1" />
+        <TextBlock Style="{StaticResource BodyMedium}"
+                   Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                   TextWrapping="WrapWholeWords"
+                   Visibility="{Binding StoreName, Converter={StaticResource NotEmptyToVisible}}"
+                   AutomationProperties.AutomationId="Menu.AvailabilityHeader">
+          <Run x:Uid="Menu.AvailabilityAt" Text="Availability at" />
+          <Run Text="{Binding StoreName}" />
+        </TextBlock>
+      </StackPanel>
+
+      <StackPanel Grid.Row="1" Spacing="8">
+      <!-- No Pickup Store: prompt before ordering (US-MENU-01 S4) -->
+      <Border CornerRadius="12"
+              Padding="16,12"
+              Background="{ThemeResource SecondaryContainerBrush}"
+              Visibility="{Binding NeedsStore, Converter={StaticResource TrueToVisible}}"
+              AutomationProperties.AutomationId="Menu.StorePrompt">
+        <Grid ColumnSpacing="12" RowSpacing="8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock x:Uid="Menu.StorePromptText"
+                     Text="Choose a store to see availability"
+                     Style="{StaticResource BodyMedium}"
+                     Foreground="{ThemeResource OnSecondaryContainerBrush}"
+                     TextWrapping="WrapWholeWords"
+                     VerticalAlignment="Center" />
+          <Button x:Uid="Menu.StorePromptChoose"
+                  Grid.Column="1"
+                  Content="Choose a store"
+                  Style="{StaticResource FilledTonalButtonStyle}"
+                  MinHeight="{StaticResource MinTouchTarget}"
+                  Command="{Binding ChooseStore}"
+                  AutomationProperties.AutomationId="Menu.StorePromptChoose" />
+        </Grid>
+      </Border>
+
+      <!-- Offline with a Pickup Store: cached availability (spec edge case Offline, MENU-FR-017, US-MENU-04) -->
+      <Border CornerRadius="12"
+              Padding="16,10"
+              Background="{ThemeResource HCLowStockContainerBrush}"
+              Visibility="{Binding IsAvailabilityStale, Converter={StaticResource TrueToVisible}}">
+        <Grid ColumnSpacing="12">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <FontIcon Glyph="&#xE7BA;"
+                    FontSize="18"
+                    VerticalAlignment="Center"
+                    Foreground="{ThemeResource HCOnLowStockContainerBrush}"
+                    AutomationProperties.AccessibilityView="Raw" />
+          <TextBlock Grid.Column="1"
+                     x:Uid="Menu.AvailabilityStaleNotice"
+                     Text="Availability may be out of date"
+                     Style="{StaticResource BodyMedium}"
+                     Foreground="{ThemeResource HCOnLowStockContainerBrush}"
+                     TextWrapping="WrapWholeWords"
+                     VerticalAlignment="Center"
+                     AutomationProperties.AutomationId="Menu.AvailabilityStaleNotice"
+                     AutomationProperties.LiveSetting="Polite" />
+        </Grid>
+      </Border>
+      </StackPanel>
+
+      <!-- Compact/Medium: horizontal category chips, scrollbar hidden (DI-11) -->
+      <ScrollViewer Grid.Row="2"
+                    HorizontalScrollMode="Enabled"
+                    HorizontalScrollBarVisibility="Hidden"
+                    VerticalScrollMode="Disabled"
+                    VerticalScrollBarVisibility="Disabled"
+                    Visibility="{utu:Responsive Narrow=Visible, Normal=Visible, Wide=Collapsed}">
+        <utu:ChipGroup ItemsSource="{Binding Categories}"
+                       SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                       SelectionMode="SingleOrNone"
+                       local:CategoryChips.KeepSelection="True"
+                       Style="{StaticResource FilterChipGroupStyle}"
+                       x:Uid="Menu.CategorySelector"
+                       AutomationProperties.AutomationId="Menu.CategorySelector">
+          <utu:ChipGroup.ItemTemplate>
+            <DataTemplate>
+              <!-- Menu.Category.<id> goes on the Chip (Toggle pattern), not on this TextBlock (O-3) -->
+              <TextBlock Text="{Binding Name}"
+                         local:ContainerAutomation.Id="{Binding Id, Converter={StaticResource AutomationKey}, ConverterParameter='Menu.Category.'}" />
+            </DataTemplate>
+          </utu:ChipGroup.ItemTemplate>
+        </utu:ChipGroup>
+      </ScrollViewer>
+
+      <!-- Items (Menu.ItemsFeed): Progress / Error + Retry / None / Value -->
+      <mvux:FeedView Grid.Row="3"
+                     Source="{Binding Items}"
+                     AutomationProperties.AutomationId="Menu.ItemsFeed">
+        <mvux:FeedView.ValueTemplate>
+          <DataTemplate>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <ItemsRepeater ItemsSource="{Binding Data}"
+                             Margin="0,4,0,16"
+                             AutomationProperties.AutomationId="Menu.ItemList"
+                             x:Uid="Menu.ItemList">
+                <ItemsRepeater.Layout>
+                  <local:ProductGridLayout MinItemWidth="160" ColumnSpacing="12" RowSpacing="12" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                  <DataTemplate>
+                    <controls:ProductCard ItemId="{Binding Id}"
+                                          Command="{utu:AncestorBinding AncestorType=ItemsRepeater, Path=DataContext.Parent.OpenItem}"
+                                          CommandParameter="{Binding}"
+                                          ItemName="{Binding MenuItem.Name}"
+                                          Description="{Binding MenuItem.ShortDescription}"
+                                          PhotoUrl="{Binding PhotoUrl}"
+                                          Price="{Binding DisplayPrice}"
+                                          IsFromPrice="{Binding IsFromPrice}"
+                                          Status="{Binding Status}"
+                                          AvailableFrom="{Binding AvailableFrom}" />
+                  </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+              </ItemsRepeater>
+            </ScrollViewer>
+          </DataTemplate>
+        </mvux:FeedView.ValueTemplate>
+        <mvux:FeedView.ProgressTemplate>
+          <DataTemplate>
+            <ProgressRing IsActive="True"
+                          Width="48"
+                          Height="48"
+                          Margin="0,48"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Top"
+                          x:Uid="Menu.Loading"
+                          AutomationProperties.AutomationId="Menu.Loading" />
+          </DataTemplate>
+        </mvux:FeedView.ProgressTemplate>
+        <!-- Before the first message (FeedView's default Undefined template is empty): show loading, never a blank area -->
+        <mvux:FeedView.UndefinedTemplate>
+          <DataTemplate>
+            <ProgressRing IsActive="True"
+                          Width="48"
+                          Height="48"
+                          Margin="0,48"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Top"
+                          AutomationProperties.AutomationId="Menu.Loading" />
+          </DataTemplate>
+        </mvux:FeedView.UndefinedTemplate>
+        <mvux:FeedView.ErrorTemplate>
+          <DataTemplate>
+            <!-- ErrorState pattern (F027) with the contract's ids: "Couldn't load the menu" + Retry (NFR-REL-02) -->
+            <utu:AutoLayout Spacing="12"
+                            Padding="24,32"
+                            PrimaryAxisAlignment="Center"
+                            HorizontalAlignment="Center"
+                            MaxWidth="420"
+                            AutomationProperties.AutomationId="Menu.Error">
+              <FontIcon Glyph="&#xE783;"
+                        FontSize="40"
+                        Foreground="{ThemeResource ErrorBrush}"
+                        utu:AutoLayout.CounterAlignment="Center"
+                        AutomationProperties.AccessibilityView="Raw" />
+              <TextBlock x:Uid="Menu.ErrorTitle"
+                         Text="Couldn't load the menu"
+                         Style="{StaticResource TitleMedium}"
+                         TextAlignment="Center"
+                         TextWrapping="WrapWholeWords"
+                         AutomationProperties.HeadingLevel="Level2" />
+              <TextBlock x:Uid="ErrorState.Message"
+                         Text="Check your connection and try again."
+                         Style="{StaticResource BodyMedium}"
+                         Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                         TextAlignment="Center"
+                         TextWrapping="WrapWholeWords" />
+              <Button x:Uid="ErrorState.Retry"
+                      Content="Try again"
+                      Style="{StaticResource FilledTonalButtonStyle}"
+                      Command="{Binding Refresh}"
+                      utu:AutoLayout.CounterAlignment="Center"
+                      AutomationProperties.AutomationId="Menu.ErrorRetry">
+                <ut:ControlExtensions.Icon>
+                  <FontIcon Glyph="&#xE72C;" />
+                </ut:ControlExtensions.Icon>
+              </Button>
+            </utu:AutoLayout>
+          </DataTemplate>
+        </mvux:FeedView.ErrorTemplate>
+        <mvux:FeedView.NoneTemplate>
+          <DataTemplate>
+            <controls:EmptyState Glyph="&#xE719;"
+                                 x:Uid="Menu.Empty"
+                                 Title="Nothing on the menu here today"
+                                 AutomationProperties.AutomationId="Menu.Empty" />
+          </DataTemplate>
+        </mvux:FeedView.NoneTemplate>
+      </mvux:FeedView>
+    </Grid>
+
+    <!-- Expanded: cart side panel. Region "Cart" (004 ui-contract); the Cart agent supplies the content. -->
+    <Border Grid.Column="2"
+            Width="360"
+            Margin="0,32,32,32"
+            CornerRadius="16"
+            Background="{ThemeResource HCSurfaceContainerLowBrush}"
+            Visibility="{utu:Responsive Narrow=Collapsed, Normal=Collapsed, Wide=Visible}"
+            AutomationProperties.AutomationId="Menu.CartPanel">
+      <!-- 004 T040 (I2, O-5): the Cart panel hosts itself (not a nested route: that broke tab switching after a pushed page). -->
+      <carts:CartPanel />
+    </Border>
+  </Grid>
+</Page>

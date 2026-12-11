@@ -1,0 +1,72 @@
+<UserControl x:Class="HearthCrumb.Presentation.Carts.CartFooterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:HearthCrumb.Presentation.Controls"
+             xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+             x:Name="Root">
+  <!--
+    PriceSummary + why checkout is blocked + "Go to checkout" (CART-FR-005, CART-FR-011, D-09). Shared by CartPage and CartPanel,
+    DataContext = CartModel. Nothing is shown while the Cart is empty (None). US-CART-02 S1, US-CART-04 S1.
+  -->
+  <!-- The footer derives from the same Cart as the lines: blank while it loads or fails (CartBody's lines FeedView shows the
+       spinner and the error card with Retry), so the page never shows three error blocks. -->
+  <mvux:FeedView Source="{Binding Footer}">
+    <mvux:FeedView.ProgressTemplate>
+      <DataTemplate>
+        <Grid />
+      </DataTemplate>
+    </mvux:FeedView.ProgressTemplate>
+    <mvux:FeedView.ErrorTemplate>
+      <DataTemplate>
+        <Grid />
+      </DataTemplate>
+    </mvux:FeedView.ErrorTemplate>
+    <mvux:FeedView.NoneTemplate>
+      <DataTemplate>
+        <Grid />
+      </DataTemplate>
+    </mvux:FeedView.NoneTemplate>
+    <mvux:FeedView.ValueTemplate>
+      <DataTemplate>
+        <StackPanel Spacing="12" Padding="{Binding ContentPadding, ElementName=Root}">
+          <controls:PriceSummary Summary="{Binding Data.Summary}"
+                                 TaxRate="{Binding Data.TaxRate}"
+                                 AutomationIdPrefix="Cart" />
+          <TextBlock Text="{Binding Data.ExcludedText}"
+                     Visibility="{Binding Data.ExcludedVisibility}"
+                     Style="{StaticResource BodyMedium}"
+                     Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                     TextWrapping="WrapWholeWords"
+                     AutomationProperties.AutomationId="Cart.ExcludedLines" />
+          <Grid ColumnSpacing="8" Visibility="{Binding Data.BlockedVisibility}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <FontIcon Glyph="&#xE7BA;"
+                      FontSize="16"
+                      VerticalAlignment="Top"
+                      Margin="0,2,0,0"
+                      Foreground="{ThemeResource ErrorBrush}"
+                      AutomationProperties.AccessibilityView="Raw" />
+            <TextBlock Grid.Column="1"
+                       Text="{Binding Data.BlockedReason}"
+                       Style="{StaticResource BodyMedium}"
+                       Foreground="{ThemeResource ErrorBrush}"
+                       TextWrapping="WrapWholeWords"
+                       AutomationProperties.AutomationId="Cart.CheckoutBlockedReason"
+                       AutomationProperties.LiveSetting="Polite" />
+          </Grid>
+          <Button x:Uid="Cart.Checkout"
+                  Content="Go to checkout"
+                  Style="{StaticResource FilledButtonStyle}"
+                  HorizontalAlignment="Stretch"
+                  MinHeight="{StaticResource MinTouchTarget}"
+                  IsEnabled="{Binding Data.CanCheckout}"
+                  Command="{Binding Parent.Checkout}"
+                  AutomationProperties.AutomationId="Cart.Checkout" />
+        </StackPanel>
+      </DataTemplate>
+    </mvux:FeedView.ValueTemplate>
+  </mvux:FeedView>
+</UserControl>

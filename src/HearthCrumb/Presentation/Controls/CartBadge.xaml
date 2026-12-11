@@ -1,0 +1,91 @@
+<UserControl x:Class="HearthCrumb.Presentation.Controls.CartBadge"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:uen="using:Uno.Extensions.Navigation.UI"
+             x:Name="Root">
+  <!--
+    004 ui-contract §2 "Control CartBadge" (US-CART-01 S1, S3, S4).
+    Count: the header binds Count to MainModel.CartCount; the accessible name "Cart, {n} items" is announced politely.
+    Confirmation: a non-blocking InfoBar in a Popup under the badge (the header row cannot grow), bound to CartBadgeModel.
+    O-4 (I2): the limit-message row collapses when there is no limit message, so the confirmation has no extra padding.
+    Notice: the app-wide Cart notice (CartNoticeHost.*) in a second Popup, same model (US-CART-03).
+  -->
+  <Grid x:Name="LayoutRoot">
+    <Button x:Name="BadgeButton"
+            Style="{StaticResource IconButtonStyle}"
+            MinWidth="{StaticResource MinTouchTarget}"
+            MinHeight="{StaticResource MinTouchTarget}"
+            uen:Navigation.Request="Cart"
+            AutomationProperties.AutomationId="CartBadge.Button"
+            AutomationProperties.LiveSetting="Polite">
+      <FontIcon Glyph="&#xE7BF;" />
+    </Button>
+    <InfoBadge x:Name="CountBadge"
+               HorizontalAlignment="Right"
+               VerticalAlignment="Top"
+               Margin="0,4,4,0"
+               IsHitTestVisible="False"
+               Value="{Binding Count, ElementName=Root}"
+               AutomationProperties.AutomationId="CartBadge.Count" />
+
+    <Popup x:Name="ConfirmationPopup"
+           IsLightDismissEnabled="False"
+           IsOpen="{Binding Confirmation.IsOpen}"
+           VerticalOffset="52"
+           HorizontalOffset="-292">
+      <InfoBar x:Name="Confirmation"
+               Width="340"
+               Background="{ThemeResource HCSurfaceContainerHighestBrush}"
+               BorderBrush="{ThemeResource OutlineVariantBrush}"
+               BorderThickness="1"
+               IsOpen="{Binding Confirmation.IsOpen}"
+               IsClosable="True"
+               Message="{Binding Confirmation.Message}"
+               CloseButtonCommand="{Binding Dismiss}"
+               AutomationProperties.AutomationId="CartBadge.AddedConfirmation"
+               AutomationProperties.LiveSetting="Polite">
+        <InfoBar.ActionButton>
+          <Button x:Name="ViewCartButton"
+                  x:Uid="CartBadge.ViewCart"
+                  Content="View cart"
+                  Style="{StaticResource TextButtonStyle}"
+                  Command="{Binding ViewCart}"
+                  AutomationProperties.AutomationId="CartBadge.ViewCart" />
+        </InfoBar.ActionButton>
+        <TextBlock Text="{Binding Confirmation.LimitText}"
+                   Visibility="{Binding Confirmation.LimitVisibility}"
+                   Style="{StaticResource BodyMedium}"
+                   TextWrapping="WrapWholeWords"
+                   Margin="0,0,0,12"
+                   AutomationProperties.AutomationId="CartBadge.LimitMessage" />
+      </InfoBar>
+    </Popup>
+
+    <!-- App-wide Cart notice (ui-contract §2 CartNoticeHost, US-CART-03 S3/S4): same model as the confirmation. -->
+    <Popup x:Name="NoticePopup"
+           IsLightDismissEnabled="False"
+           IsOpen="{Binding Notice.IsOpen}"
+           VerticalOffset="52"
+           HorizontalOffset="-292">
+      <InfoBar Width="340"
+               Background="{ThemeResource HCSurfaceContainerHighestBrush}"
+               BorderBrush="{ThemeResource OutlineVariantBrush}"
+               BorderThickness="1"
+               IsOpen="{Binding Notice.IsOpen}"
+               IsClosable="True"
+               Title="{Binding Notice.Title}"
+               Message="{Binding Notice.Message}"
+               CloseButtonCommand="{Binding DismissNotice}"
+               AutomationProperties.AutomationId="CartNoticeHost.Notice"
+               AutomationProperties.LiveSetting="Polite">
+        <InfoBar.ActionButton>
+          <Button x:Uid="CartNoticeHost.ViewCart"
+                  Content="View cart"
+                  Style="{StaticResource TextButtonStyle}"
+                  Command="{Binding ViewCartFromNotice}"
+                  AutomationProperties.AutomationId="CartNoticeHost.ViewCart" />
+        </InfoBar.ActionButton>
+      </InfoBar>
+    </Popup>
+  </Grid>
+</UserControl>

@@ -1,0 +1,13 @@
+<Page x:Class="HearthCrumb.Presentation.Home.HomePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:controls="using:HearthCrumb.Presentation.Controls"
+      Background="{ThemeResource BackgroundBrush}"
+      AutomationProperties.AutomationId="Home.Page">
+  <!-- I0 placeholder (F022/F024). Replaced by specs/001-home. -->
+  <controls:EmptyState
+                       Glyph="&#xE80F;"
+                       Title="Home"
+                       Message="Coming soon"
+                       VerticalAlignment="Center" />
+</Page>

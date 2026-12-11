@@ -1,0 +1,34 @@
+{
+  "id": "orderstatus-expanded",
+  "title": "At desktop width order status shows details beside the store card",
+  "screen": "OrderStatus",
+  "area": "ORDER",
+  "stories": [
+    "US-ORDER-02"
+  ],
+  "refs": [
+    "ORDER-FR-006"
+  ],
+  "mockup": "sdlc/03-design/mockups/checkout/OrderStatus-Expanded.png",
+  "setup": {
+    "size": "expanded",
+    "scenario": "active-order",
+    "tab": "Orders"
+  },
+  "steps": [
+    {
+      "invoke": "ActiveOrderBanner.Open"
+    },
+    {
+      "expect": "OrderStatus.Status",
+      "equals": "Received"
+    },
+    {
+      "expect": "OrderStatus.Store",
+      "visible": true
+    },
+    {
+      "screenshot": "Expanded order status"
+    }
+  ]
+}

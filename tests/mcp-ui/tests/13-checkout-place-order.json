@@ -1,0 +1,60 @@
+{
+  "id": "checkout-place-order",
+  "title": "A guest places an order and can track it",
+  "screen": "Checkout",
+  "area": "ORDER",
+  "stories": [
+    "US-ORDER-01",
+    "US-ORDER-02"
+  ],
+  "refs": [
+    "ORDER-FR-001",
+    "ORDER-FR-004"
+  ],
+  "mockup": "sdlc/03-design/mockups/checkout/OrderConfirmation-Compact.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "cart-with-items"
+  },
+  "steps": [
+    {
+      "invoke": "CartBadge.Button"
+    },
+    {
+      "invoke": "Cart.Checkout"
+    },
+    {
+      "type": "Checkout.Contact.Name",
+      "text": "Test Guest"
+    },
+    {
+      "type": "Checkout.Contact.Email",
+      "text": "guest@example.com"
+    },
+    {
+      "type": "Checkout.Contact.Phone",
+      "text": "2065550100"
+    },
+    {
+      "invoke": "Checkout.PlaceOrder"
+    },
+    {
+      "expect": "OrderConfirmation.OrderNumber",
+      "matches": "^#A\\d+$",
+      "timeout": 15000
+    },
+    {
+      "screenshot": "Order confirmation"
+    },
+    {
+      "invoke": "OrderConfirmation.TrackOrder"
+    },
+    {
+      "expect": "OrderStatus.Status",
+      "equals": "Received"
+    },
+    {
+      "screenshot": "Order status"
+    }
+  ]
+}

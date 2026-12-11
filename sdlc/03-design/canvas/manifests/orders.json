@@ -1,0 +1,13 @@
+{
+  "group": "orders",
+  "page": "orders",
+  "boards": [
+    { "file": "Orders-Compact.dc.html", "screen": "Orders", "breakpoint": "compact", "w": 390, "h": 920, "title": "Orders · Compact (Active / Past tabs)", "interactive": true, "stories": ["US-ORDER-04"] },
+    { "file": "Orders-Expanded.dc.html", "screen": "Orders", "breakpoint": "expanded", "w": 1280, "h": 1040, "title": "Orders · Expanded (list + detail, reorder result with sold-out line)", "fill": true, "stories": ["US-ORDER-04", "US-ORDER-05"] },
+    { "file": "OrderDetail-Compact.dc.html", "screen": "OrderDetail", "breakpoint": "compact", "w": 390, "h": 1240, "title": "OrderDetail · Compact (Order again → replace or add → summary)", "interactive": true, "stories": ["US-ORDER-04", "US-ORDER-05"] },
+    { "file": "OrderDetail-Expanded.dc.html", "screen": "OrderDetail", "breakpoint": "expanded", "w": 1280, "h": 1080, "title": "OrderDetail · Expanded (reorder from a different store)", "fill": true, "stories": ["US-ORDER-04", "US-ORDER-05"] },
+    { "file": "Receipt-Compact.dc.html", "screen": "Receipt", "breakpoint": "compact", "w": 390, "h": 900, "title": "Receipt · Compact (save and share)", "stories": ["US-ORDER-04"] },
+    { "file": "Receipt-Expanded.dc.html", "screen": "Receipt", "breakpoint": "expanded", "w": 1280, "h": 900, "title": "Receipt · Expanded (printable, print / save / share)", "fill": true, "stories": ["US-ORDER-04"] },
+    { "file": "Orders-States.dc.html", "screen": "States", "breakpoint": "compact", "w": 1680, "h": 940, "title": "Order History · States (empty, guest, loading, offline)", "stories": [] }
+  ]
+}

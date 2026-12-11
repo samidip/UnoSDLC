@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Menu · Compact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 900px; display: flex; flex-direction: column; overflow: hidden; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<dc-import name="KitTopBar" cart-count="{{ cartCount }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 16px 0 16px">
+<div style="display: flex; gap: 8px; align-items: center; padding: 0 16px">
+<div data-automation-id="Menu.SearchBox" style="flex: 1 1 auto; min-width: 0">
+<x-import component-from-global-scope="DesignSystem_0f59e7.SearchBar" placeholder="Search by name or ingredient" style="width: 100%"></x-import>
+</div>
+<button type="button" onClick="{{ openSheet }}" data-automation-id="Menu.FilterButton" aria-label="{{ filterLabel }}" style="position: relative; flex: none; display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--color-outline); background: var(--color-surface); color: var(--color-on-surface); font: var(--label-large); cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+Filters
+<sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ false }}">
+<span data-automation-id="Menu.FilterCount" style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-small); line-height: 20px; text-align: center">{{ filterCount }}</span>
+</sc-if>
+</button>
+</div>
+<div data-automation-id="Menu.CategorySelector" role="tablist" aria-label="Categories" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 16px; flex: none">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="7">
+<div onClick="{{ c.pick }}" data-automation-id="{{ c.aid }}" role="tab" aria-selected="{{ c.on }}" style="flex: none; cursor: pointer">
+<x-import component-from-global-scope="DesignSystem_0f59e7.Chip" type="filter" selected="{{ c.on }}">{{ c.name }}</x-import>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ false }}">
+<div data-automation-id="Menu.FilterSummary" aria-live="polite" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 16px; padding: 4px 4px 4px 12px; border-radius: 8px; background: var(--color-secondary-container); color: var(--color-on-secondary-container); font: var(--label-large)">
+<span>{{ filterSummary }}</span>
+<button type="button" onClick="{{ clearFilters }}" data-automation-id="Menu.FilterClear" style="height: 40px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--color-on-secondary-container); font: var(--label-large); cursor: pointer">Clear</button>
+</div>
+</sc-if>
+<sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+<div data-automation-id="Menu.ItemList" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 16px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="4">
+<div style="position: relative; display: flex; flex-direction: column; border-radius: 12px; background: var(--color-surface-container-low); overflow: hidden">
+<a href="ItemDetail-Compact.dc.html" data-automation-id="{{ it.aid }}" aria-label="{{ it.a11y }}" style="display: flex; flex-direction: column; flex: 1 1 auto; color: var(--color-on-surface); text-decoration: none; opacity: {{ it.op }}">
+<dc-import name="KitPhoto" kind="{{ it.kind }}" label="{{ it.photo }}" height="{{ h112 }}" radius="{{ r0 }}" hint-size="100%,112px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 12px">
+<span style="font: var(--title-small)">{{ it.name }}</span>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ it.desc }}</span>
+<span style="font: var(--label-large); color: var(--color-on-surface)">{{ it.price }}</span>
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 2px 8px; border-radius: 8px; background: {{ it.tagBg }}; color: {{ it.tagFg }}; font: var(--label-medium)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{ it.icon }}"/></svg>{{ it.tag }}</span>
+</div>
+</a>
+<sc-if value="{{ it.out }}" hint-placeholder-val="{{ false }}">
+<a href="ItemDetail-Compact.dc.html" data-automation-id="{{ it.altAid }}" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-top: 1px solid var(--color-outline-variant); font: var(--label-medium); color: var(--color-primary); text-decoration: none">{{ it.alt }}</a>
+</sc-if>
+<div onClick="{{ it.fave }}" data-automation-id="{{ it.favAid }}" style="position: absolute; top: 4px; right: 4px; border-radius: 999px; background: var(--color-surface)">
+<x-import component-from-global-scope="DesignSystem_0f59e7.IconButton" icon="Favorite" toggle="{{ yes }}" selected="{{ it.fav }}" label="{{ it.favLabel }}"></x-import>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}">
+<div data-automation-id="Menu.FilterEmpty" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 32px; text-align: center">
+<svg width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="var(--color-outline)" stroke-width="2" aria-hidden="true"><path d="M12 22h48l-6 34H18z"/><path d="M24 22c0-8 5-12 12-12s12 4 12 12"/><path d="M28 38h16"/></svg>
+<span style="font: var(--headline-small)">No items match your filters</span>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">Try removing a filter or pick another category.</span>
+<button type="button" onClick="{{ clearFilters }}" data-automation-id="Menu.FilterEmptyClear" style="height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); cursor: pointer">Clear filters</button>
+</div>
+</sc-if>
+</main>
+<dc-import name="KitTabBar" active="menu" hint-size="390px,80px"></dc-import>
+<sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeSheet }}" style="position: absolute; inset: 0; background: var(--color-surface-inverse); opacity: 0.4"></div>
+<div data-automation-id="Menu.FilterPanel" role="dialog" aria-label="Filters" style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 16px; padding: 12px 16px 24px; border-radius: 28px 28px 0 0; background: var(--color-surface-container-low); color: var(--color-on-surface)">
+<span style="align-self: center; width: 32px; height: 4px; border-radius: 2px; background: var(--color-outline)"></span>
+<span style="font: var(--headline-small)">Filters</span>
+<span style="font: var(--title-small)">Dietary needs · show items that are all of these</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tagChips }}" as="t" hint-placeholder-count="5">
+<div onClick="{{ t.toggle }}" data-automation-id="{{ t.aid }}" style="cursor: pointer"><x-import component-from-global-scope="DesignSystem_0f59e7.Chip" type="filter" selected="{{ t.on }}">{{ t.name }}</x-import></div>
+</sc-for>
+</div>
+<span style="font: var(--title-small)">Leave out allergens · also hides "may contain"</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ alChips }}" as="t" hint-placeholder-count="7">
+<div onClick="{{ t.toggle }}" data-automation-id="{{ t.aid }}" style="cursor: pointer"><x-import component-from-global-scope="DesignSystem_0f59e7.Chip" type="filter" selected="{{ t.on }}">{{ t.name }}</x-import></div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 12px; justify-content: flex-end; align-items: center">
+<button type="button" onClick="{{ clearFilters }}" data-automation-id="Menu.FilterClear" style="height: 48px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--color-primary); font: var(--label-large); cursor: pointer">Clear all</button>
+<button type="button" onClick="{{ closeSheet }}" data-automation-id="Menu.FilterApply" aria-live="polite" style="height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); cursor: pointer">{{ applyLabel }}</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = Object.assign({ cat: 'breads', favs: ['cinnamon-roll', 'latte'], tags: [], ex: [], sheet: false }, this.state || {});
+    const set = (patch) => this.setState(Object.assign({}, s, patch));
+    const flip = (arr, v) => arr.indexOf(v) >= 0 ? arr.filter((x) => x !== v) : arr.concat([v]);
+    const cats = [['breads', 'Breads'], ['pastries', 'Pastries'], ['cakes-tarts', 'Cakes & Tarts'], ['cookies-bars', 'Cookies & Bars'], ['savory', 'Savory'], ['drinks', 'Drinks'], ['seasonal', 'Seasonal']];
+    // id, cat, name, desc, price, kind, status, n|time, tags, allergens(+may contain), alt
+    const raw = [
+      ['sourdough-loaf', 'breads', 'Sourdough loaf', '48-hour ferment, blistered crust, open crumb.', '$9.00', 'bread', 'from', '11:00 AM', 'vegan dairy-free nut-free', 'wheat'],
+      ['cinnamon-raisin-bread', 'breads', 'Cinnamon raisin bread', 'Swirled with cinnamon sugar and plump raisins.', '$8.75', 'bread', 'ok', '', 'vegetarian nut-free', 'wheat milk eggs'],
+      ['seeded-rye', 'breads', 'Seeded rye', 'Caraway, sunflower and flax on a tangy rye.', '$8.50', 'bread', 'low', '2', 'vegan dairy-free', 'wheat sesame'],
+      ['baguette', 'breads', 'Classic baguette', 'Crackly crust, baked every two hours.', '$4.00', 'bread', 'out', '', 'vegan dairy-free nut-free', 'wheat', ['seeded-rye', 'Seeded rye']],
+      ['butter-croissant', 'pastries', 'Butter croissant', 'Flaky, golden, 81 layers of cultured butter.', '$3.75', 'pastry', 'out', '', 'vegetarian nut-free', 'milk eggs wheat', ['almond-croissant', 'Almond croissant']],
+      ['almond-croissant', 'pastries', 'Almond croissant', 'Twice-baked with frangipane and toasted almonds.', '$4.75', 'pastry', 'ok', '', 'vegetarian', 'milk eggs wheat tree-nuts'],
+      ['pain-au-chocolat', 'pastries', 'Pain au chocolat', 'Two bars of dark chocolate in laminated dough.', '$4.50', 'pastry', 'low', '3', 'vegetarian nut-free', 'milk eggs wheat soybeans'],
+      ['cinnamon-roll', 'pastries', 'Cinnamon roll', 'Brown-butter cinnamon swirl, cream cheese glaze.', '$4.25', 'pastry', 'ok', '', 'vegetarian nut-free', 'milk eggs wheat'],
+      ['flourless-chocolate-cake', 'cakes-tarts', 'Flourless chocolate cake', 'Dense, dark and naturally gluten-free.', '$6.25', 'cake', 'ok', '', 'gluten-free vegetarian nut-free', 'eggs milk'],
+      ['lemon-olive-oil-cake', 'cakes-tarts', 'Lemon olive-oil cake', 'Bright lemon zest, glazed, dairy-free.', '$5.50', 'cake', 'ok', '', 'vegetarian dairy-free nut-free', 'eggs wheat'],
+      ['seasonal-fruit-tart', 'cakes-tarts', 'Pear frangipane tart', 'Poached pears on almond cream.', '$6.75', 'cake', 'low', '4', 'vegetarian', 'milk eggs wheat tree-nuts'],
+      ['carrot-cake', 'cakes-tarts', 'Carrot cake slice', 'Spiced layers, walnuts, cream cheese frosting.', '$5.75', 'cake', 'from', '2:00 PM', 'vegetarian', 'milk eggs wheat tree-nuts'],
+      ['vegan-gf-brownie', 'cookies-bars', 'Vegan gluten-free brownie', 'Fudgy cocoa brownie, no eggs, dairy or gluten.', '$3.95', 'pastry', 'ok', '', 'vegan gluten-free dairy-free', 'tree-nuts'],
+      ['snickerdoodle', 'cookies-bars', 'Snickerdoodle', 'Chewy, rolled in cinnamon sugar.', '$2.75', 'pastry', 'ok', '', 'vegetarian nut-free', 'milk eggs wheat'],
+      ['chocolate-chip-cookie', 'cookies-bars', 'Chocolate chip cookie', 'Brown butter, sea salt, dark chocolate.', '$2.95', 'pastry', 'low', '5', 'vegetarian', 'milk eggs wheat soybeans tree-nuts'],
+      ['oat-date-bar', 'cookies-bars', 'Oat date bar', 'Toasted oats over a jammy date filling.', '$3.50', 'pastry', 'ok', '', 'vegan dairy-free nut-free', 'wheat'],
+      ['ham-gruyere-croissant', 'savory', 'Ham and Gruyere croissant', 'Smoked ham, aged Gruyere, Dijon.', '$6.95', 'pastry', 'ok', '', 'nut-free', 'milk eggs wheat'],
+      ['spinach-feta-hand-pie', 'savory', 'Spinach feta hand pie', 'Flaky crust, spinach, feta, dill.', '$6.50', 'pastry', 'low', '3', 'vegetarian nut-free', 'milk eggs wheat'],
+      ['tomato-focaccia', 'savory', 'Tomato focaccia', 'Olive oil, roasted tomatoes, sea salt.', '$5.25', 'bread', 'ok', '', 'vegan dairy-free nut-free', 'wheat'],
+      ['quiche-lorraine', 'savory', 'Quiche Lorraine', 'Bacon, Gruyere and custard in butter pastry.', '$7.25', 'pastry', 'out', '', 'nut-free', 'milk eggs wheat', ['ham-gruyere-croissant', 'Ham and Gruyere croissant']],
+      ['latte', 'drinks', 'Latte', 'Double espresso and steamed milk.', 'from $4.25', 'coffee', 'ok', '', 'vegetarian gluten-free', 'milk tree-nuts'],
+      ['drip-coffee', 'drinks', 'House drip coffee', 'Medium roast, brewed every 30 minutes.', '$2.95', 'coffee', 'ok', '', 'vegan gluten-free dairy-free nut-free', ''],
+      ['chai-latte', 'drinks', 'Chai latte', 'House-spiced black tea with steamed milk.', 'from $4.75', 'coffee', 'ok', '', 'vegetarian gluten-free nut-free', 'milk'],
+      ['sparkling-water', 'drinks', 'Sparkling water', 'Chilled, 12 oz can.', '$2.50', 'coffee', 'ok', '', 'vegan gluten-free dairy-free nut-free', ''],
+      ['gingerbread-loaf', 'seasonal', 'Gingerbread loaf slice', 'Molasses, ginger and clove, lightly glazed.', '$5.25', 'cake', 'ok', '', 'vegetarian nut-free', 'milk eggs wheat'],
+      ['cranberry-orange-scone', 'seasonal', 'Cranberry orange scone', 'Tart cranberries, orange zest, turbinado top.', '$4.25', 'pastry', 'low', '4', 'vegetarian nut-free', 'milk eggs wheat'],
+      ['eggnog-latte', 'seasonal', 'Eggnog latte', 'Espresso, steamed eggnog, nutmeg.', 'from $5.25', 'coffee', 'ok', '', 'vegetarian gluten-free nut-free', 'milk eggs'],
+      ['peppermint-brownie', 'seasonal', 'Peppermint bark brownie', 'Dark chocolate, crushed candy cane.', '$4.25', 'pastry', 'out', '', 'vegetarian nut-free', 'milk eggs wheat', ['gingerbread-loaf', 'Gingerbread loaf slice']],
+    ];
+    const tagNames = [['vegan', 'Vegan'], ['vegetarian', 'Vegetarian'], ['gluten-free', 'Gluten-Free'], ['dairy-free', 'Dairy-Free'], ['nut-free', 'Nut-Free']];
+    const alNames = [['tree-nuts', 'Tree nuts'], ['peanuts', 'Peanuts'], ['milk', 'Milk'], ['eggs', 'Eggs'], ['wheat', 'Wheat'], ['soybeans', 'Soybeans'], ['sesame', 'Sesame']];
+    const look = {
+      ok: ['var(--hc-available-container)', 'var(--hc-on-available-container)', 'm5 12 5 5 9-10'],
+      low: ['var(--hc-low-stock-container)', 'var(--hc-on-low-stock-container)', 'M12 3 2 20h20zM12 10v4M12 17v.5'],
+      out: ['var(--hc-sold-out-container)', 'var(--hc-on-sold-out-container)', 'M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M6 18 18 6'],
+      from: ['var(--color-surface-container-high)', 'var(--color-on-surface-variant)', 'M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 7v5l3 2'],
+    };
+    const match = (r) => s.tags.every((t) => r[8].split(' ').indexOf(t) >= 0) && s.ex.every((a) => r[9].split(' ').indexOf(a) < 0);
+    const items = raw.filter((r) => r[1] === s.cat && match(r)).map((r) => {
+      const [id, , name, desc, price, kind, st, n] = r;
+      const tag = st === 'ok' ? 'Available' : st === 'low' ? 'Only ' + n + ' left' : st === 'out' ? 'Sold out' : 'Available from ' + n;
+      const fav = s.favs.indexOf(id) >= 0;
+      return {
+        aid: 'Menu.Item.' + id, favAid: 'Menu.ItemFavorite.' + id, altAid: 'ItemDetail.AlternativeItem.' + (r[10] ? r[10][0] : ''),
+        name, desc, price, kind, photo: 'Photo: ' + name.toLowerCase(), tag, tagBg: look[st][0], tagFg: look[st][1], icon: look[st][2],
+        out: st === 'out', op: st === 'out' ? 0.6 : 1, alt: r[10] ? 'Try ' + r[10][1] + ' instead' : '',
+        a11y: name + ', ' + price + ', ' + tag, fav, favLabel: fav ? 'Remove ' + name + ' from favorites' : 'Add ' + name + ' to favorites',
+        fave: () => set({ favs: flip(s.favs, id) }),
+      };
+    });
+    const count = s.tags.length + s.ex.length;
+    const inCat = raw.filter((r) => r[1] === s.cat && match(r)).length;
+    const label = (k, list) => list.filter((x) => k.indexOf(x[0]) >= 0).map((x) => x[1]);
+    const summaryParts = label(s.tags, tagNames).concat(label(s.ex, alNames).map((x) => 'no ' + x.toLowerCase()));
+    return {
+      yes: true, h112: 112, r0: 0, cartCount: 2,
+      cats: cats.map(([id, name]) => ({ name, aid: 'Menu.Category.' + id, on: s.cat === id, pick: () => set({ cat: id }) })),
+      items, hasItems: items.length > 0, noItems: items.length === 0,
+      sheet: s.sheet, openSheet: () => set({ sheet: true }), closeSheet: () => set({ sheet: false }),
+      clearFilters: () => set({ tags: [], ex: [] }),
+      hasFilters: count > 0, filterCount: count,
+      filterLabel: count > 0 ? 'Filters, ' + count + ' active' : 'Filters',
+      filterSummary: count + (count === 1 ? ' filter: ' : ' filters: ') + summaryParts.join(', '),
+      applyLabel: 'Show ' + inCat + (inCat === 1 ? ' item' : ' items'),
+      tagChips: tagNames.map(([id, name]) => ({ name, aid: 'Menu.FilterTag.' + id, on: s.tags.indexOf(id) >= 0, toggle: () => set({ tags: flip(s.tags, id) }) })),
+      alChips: alNames.map(([id, name]) => ({ name: 'No ' + name.toLowerCase(), aid: 'Menu.FilterAllergen.' + id, on: s.ex.indexOf(id) >= 0, toggle: () => set({ ex: flip(s.ex, id) }) })),
+    };
+  }
+}
+</script>
+</body>
+</html>

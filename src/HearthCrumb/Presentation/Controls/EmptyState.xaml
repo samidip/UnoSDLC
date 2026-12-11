@@ -1,0 +1,38 @@
+<UserControl x:Class="HearthCrumb.Presentation.Controls.EmptyState"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:utu="using:Uno.Toolkit.UI"
+             x:Name="Root">
+  <!-- F027 / design-system §3: an empty state always says what to do next. -->
+  <utu:AutoLayout Spacing="12"
+                  Padding="24,32"
+                  PrimaryAxisAlignment="Center"
+                  HorizontalAlignment="Center"
+                  MaxWidth="420"
+                  AutomationProperties.AutomationId="EmptyState">
+    <FontIcon Glyph="{Binding Glyph, ElementName=Root}"
+              FontSize="40"
+              Foreground="{ThemeResource OnSurfaceVariantBrush}"
+              utu:AutoLayout.CounterAlignment="Center"
+              AutomationProperties.AccessibilityView="Raw" />
+    <TextBlock x:Name="TitleText"
+               x:Uid="EmptyState.Title"
+               Text="Nothing here yet"
+               Style="{StaticResource TitleMedium}"
+               TextAlignment="Center"
+               TextWrapping="WrapWholeWords"
+               AutomationProperties.HeadingLevel="Level2" />
+    <TextBlock x:Name="MessageText"
+               Style="{StaticResource BodyMedium}"
+               Foreground="{ThemeResource OnSurfaceVariantBrush}"
+               TextAlignment="Center"
+               TextWrapping="WrapWholeWords"
+               Visibility="Collapsed" />
+    <Button x:Name="ActionButton"
+            Style="{StaticResource FilledButtonStyle}"
+            Command="{Binding ActionCommand, ElementName=Root}"
+            utu:AutoLayout.CounterAlignment="Center"
+            Visibility="Collapsed"
+            AutomationProperties.AutomationId="EmptyState.Action" />
+  </utu:AutoLayout>
+</UserControl>

@@ -1,0 +1,52 @@
+{
+  "id": "cart-sold-out",
+  "title": "A sold-out line blocks checkout until it is replaced",
+  "screen": "Cart",
+  "area": "CART",
+  "stories": [
+    "US-CART-04"
+  ],
+  "refs": [
+    "CART-FR-011"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/HomeCart-States.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "cart-sold-out"
+  },
+  "steps": [
+    {
+      "invoke": "CartBadge.Button"
+    },
+    {
+      "expect": "Cart.Line.butter-croissant.Flag",
+      "contains": "Sold out"
+    },
+    {
+      "expect": "Cart.CheckoutBlockedReason",
+      "contains": "Butter croissant"
+    },
+    {
+      "screenshot": "Sold-out line"
+    },
+    {
+      "invoke": "Cart.Line.butter-croissant.Substitute"
+    },
+    {
+      "expect": "Cart.Line.pain-au-chocolat.Name",
+      "visible": true
+    },
+    {
+      "expect": "Cart.Line.butter-croissant.Name",
+      "absent": true,
+      "say": "Expect the substitute to replace the sold-out line"
+    },
+    {
+      "expect": "Cart.CheckoutBlockedReason",
+      "absent": true
+    },
+    {
+      "screenshot": "Substituted"
+    }
+  ]
+}

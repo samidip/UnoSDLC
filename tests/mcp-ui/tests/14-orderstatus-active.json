@@ -1,0 +1,42 @@
+{
+  "id": "orderstatus-active",
+  "title": "The Orders tab links the active order to its status",
+  "screen": "OrderStatus",
+  "area": "ORDER",
+  "stories": [
+    "US-ORDER-02"
+  ],
+  "refs": [
+    "ORDER-FR-006"
+  ],
+  "mockup": "sdlc/03-design/mockups/checkout/OrderStatus-Compact.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "active-order",
+    "tab": "Orders"
+  },
+  "steps": [
+    {
+      "expect": "ActiveOrderBanner.Status",
+      "contains": "Received"
+    },
+    {
+      "invoke": "ActiveOrderBanner.Open"
+    },
+    {
+      "expect": "OrderStatus.OrderNumber",
+      "contains": "A142"
+    },
+    {
+      "expect": "OrderStatus.Status",
+      "equals": "Received"
+    },
+    {
+      "expect": "OrderStatus.Store",
+      "visible": true
+    },
+    {
+      "screenshot": "Order #A142 received"
+    }
+  ]
+}

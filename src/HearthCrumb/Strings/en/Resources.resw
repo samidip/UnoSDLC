@@ -1,0 +1,873 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationName" xml:space="preserve">
+    <value>Hearth &amp; Crumb</value>
+  </data>
+  <data name="Main.Wordmark.Text" xml:space="preserve">
+    <value>Hearth &amp; Crumb</value>
+  </data>
+  <data name="Main.HeaderWordmark.Text" xml:space="preserve">
+    <value>Hearth &amp; Crumb</value>
+  </data>
+  <data name="Main.Tab.Home.Content" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Main.Tab.Menu.Content" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Main.Tab.Orders.Content" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="Main.Tab.Account.Content" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Main.Nav.Home.Content" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Main.Nav.Menu.Content" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Main.Nav.Orders.Content" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="Main.Nav.Account.Content" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="StoreChip.NoStore" xml:space="preserve">
+    <value>Choose store</value>
+  </data>
+  <data name="StoreChip.AutomationName.Format" xml:space="preserve">
+    <value>Pickup store: {0}. Change store</value>
+  </data>
+  <data name="CartBadge.AutomationName.Format" xml:space="preserve">
+    <value>Cart, {0} items</value>
+  </data>
+  <data name="ErrorState.Title.Text" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="ErrorState.Message.Text" xml:space="preserve">
+    <value>Check your connection and try again.</value>
+  </data>
+  <data name="ErrorState.Retry.Content" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="EmptyState.Title.Text" xml:space="preserve">
+    <value>Nothing here yet</value>
+  </data>
+  <data name="OfflineBanner.Title.Text" xml:space="preserve">
+    <value>You're offline</value>
+  </data>
+  <data name="OfflineBanner.LastUpdated.Format" xml:space="preserve">
+    <value>Showing what we saved. Last updated {0}</value>
+  </data>
+  <data name="OfflineBanner.NoData" xml:space="preserve">
+    <value>Reconnect to see the latest.</value>
+  </data>
+  <data name="ActiveOrderBanner.Track.Text" xml:space="preserve">
+    <value>Track</value>
+  </data>
+  <data name="Account.Version.Label.Text" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <!-- ==== Areas: each area adds its entries in its own block below, inserted just before </root> ==== -->
+  <!-- ==== Stores ==== -->
+  <data name="StorePicker.Title.Content" xml:space="preserve">
+    <value>Choose a Pickup Store</value>
+  </data>
+  <data name="StorePicker.SearchBox.PlaceholderText" xml:space="preserve">
+    <value>City, ZIP, or store name</value>
+  </data>
+  <data name="StorePicker.SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search stores by city, ZIP, or store name</value>
+  </data>
+  <data name="StorePicker.SearchButton.Content" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="StorePicker.SeeAll.Content" xml:space="preserve">
+    <value>See all stores</value>
+  </data>
+  <data name="StorePicker.OrderFromHere.Content" xml:space="preserve">
+    <value>Order from here</value>
+  </data>
+  <data name="StorePicker.YourStoreBadge.Text" xml:space="preserve">
+    <value>Your store</value>
+  </data>
+  <data name="StorePicker.YourStore" xml:space="preserve">
+    <value>your store</value>
+  </data>
+  <data name="StorePicker.Error.Title" xml:space="preserve">
+    <value>We couldn't load stores</value>
+  </data>
+  <data name="StorePicker.Error.Message" xml:space="preserve">
+    <value>Something went wrong on our side. Your search is kept. Try again in a moment.</value>
+  </data>
+  <data name="StorePicker.Empty.Title" xml:space="preserve">
+    <value>No stores available right now</value>
+  </data>
+  <data name="StorePicker.Distance.Format" xml:space="preserve">
+    <value>{0} mi</value>
+  </data>
+  <data name="StorePicker.Ready.Format" xml:space="preserve">
+    <value>Ready in about {0} min</value>
+  </data>
+  <data name="StorePicker.NotAccepting.Format" xml:space="preserve">
+    <value>Not taking app orders. {0}</value>
+  </data>
+  <data name="StorePicker.ResultsNote.PlaceMatches.Format" xml:space="preserve">
+    <value>Showing stores near {0}</value>
+  </data>
+  <data name="StorePicker.ResultsNote.NameMatches.Format" xml:space="preserve">
+    <value>Stores matching "{0}"</value>
+  </data>
+  <data name="StorePicker.ResultsNote.NoMatches.Format" xml:space="preserve">
+    <value>No stores near {0}. Here are all our stores, A to Z.</value>
+  </data>
+  <data name="StorePicker.ResultsNote.All.Format" xml:space="preserve">
+    <value>All {0} stores, A to Z</value>
+  </data>
+  <data name="StorePicker.SwitchWarning.Title.Format" xml:space="preserve">
+    <value>Switch to {0}?</value>
+  </data>
+  <data name="StorePicker.SwitchWarning.Message.Format" xml:space="preserve">
+    <value>You have {0} items in your cart. Items and prices in your cart may change, and we will check it again for {1}.</value>
+  </data>
+  <data name="StorePicker.SwitchWarning.Cancel.Format" xml:space="preserve">
+    <value>Keep {0}</value>
+  </data>
+  <data name="StorePicker.SwitchWarning.Confirm.Content" xml:space="preserve">
+    <value>Switch store</value>
+  </data>
+  <data name="StoreStatus.OpenUntil.Format" xml:space="preserve">
+    <value>Open until {0}</value>
+  </data>
+  <data name="StoreStatus.ClosingSoon.Format" xml:space="preserve">
+    <value>Closing soon · {0}</value>
+  </data>
+  <data name="StoreStatus.OpensToday.Format" xml:space="preserve">
+    <value>Closed · Opens {0}</value>
+  </data>
+  <data name="StoreStatus.OpensDay.Format" xml:space="preserve">
+    <value>Closed · Opens {0} {1}</value>
+  </data>
+  <data name="StoreStatus.ClosedUntilFurtherNotice" xml:space="preserve">
+    <value>Closed until further notice</value>
+  </data>
+  <data name="StoreChip.NeedsAttention" xml:space="preserve">
+    <value>Your store is unavailable: choose again</value>
+  </data>
+  <data name="StoreChip.AutomationNameWithStatus.Format" xml:space="preserve">
+    <value>Pickup store: {0}, {1}. Change store</value>
+  </data>
+  <data name="StorePicker.LocationPrompt.Title.Text" xml:space="preserve">
+    <value>Find your nearest bakery</value>
+  </data>
+  <data name="StorePicker.LocationPrompt.Message.Text" xml:space="preserve">
+    <value>We use your location only to sort stores by distance. It stays on this device.</value>
+  </data>
+  <data name="StorePicker.LocationPrompt.UseLocation.Content" xml:space="preserve">
+    <value>Use my location</value>
+  </data>
+  <data name="StorePicker.LocationPrompt.SearchInstead.Content" xml:space="preserve">
+    <value>Search by city or ZIP instead</value>
+  </data>
+  <data name="StorePicker.LocationHelp.Title.Text" xml:space="preserve">
+    <value>Location services are off</value>
+  </data>
+  <data name="StorePicker.LocationHelp.Message.Text" xml:space="preserve">
+    <value>Turn on Location in your device settings, or search by city, ZIP, or store name.</value>
+  </data>
+  <data name="StorePicker.LocationHelp.OpenSettings.Content" xml:space="preserve">
+    <value>Open settings</value>
+  </data>
+  <data name="StorePicker.UseLocationLink.Content" xml:space="preserve">
+    <value>Use my location</value>
+  </data>
+  <data name="StorePicker.ResultsNote.Nearby" xml:space="preserve">
+    <value>Showing stores near you, nearest first</value>
+  </data>
+  <data name="StorePicker.ResultsNote.NearbyLastKnown" xml:space="preserve">
+    <value>Distances from your last known location. Hours may have changed.</value>
+  </data>
+  <data name="StorePicker.ResultsNote.NoneNearby" xml:space="preserve">
+    <value>No stores nearby. Here are all our stores, A to Z.</value>
+  </data>
+  <data name="StorePicker.ResultsNote.NoPosition.Format" xml:space="preserve">
+    <value>We couldn't find your location. All {0} stores, A to Z.</value>
+  </data>
+  <!-- ==== Menu ==== -->
+  <data name="Menu.CategoriesHeader.Text" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="Menu.CategoryList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="Menu.CategorySelector.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="Menu.ItemList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Menu items</value>
+  </data>
+  <data name="Menu.AvailabilityAt.Text" xml:space="preserve">
+    <value>Availability at</value>
+  </data>
+  <data name="Menu.StorePromptText.Text" xml:space="preserve">
+    <value>Choose a store to see availability</value>
+  </data>
+  <data name="Menu.StorePromptChoose.Content" xml:space="preserve">
+    <value>Choose a store</value>
+  </data>
+  <data name="Menu.Loading.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Loading the menu</value>
+  </data>
+  <data name="Menu.ErrorTitle.Text" xml:space="preserve">
+    <value>Couldn't load the menu</value>
+  </data>
+  <data name="Menu.Empty.Title" xml:space="preserve">
+    <value>Nothing on the menu here today</value>
+  </data>
+  <data name="PriceText.From" xml:space="preserve">
+    <value>from {0}</value>
+  </data>
+  <data name="AvailabilityTag.Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="AvailabilityTag.AvailableAt" xml:space="preserve">
+    <value>Available at {0}</value>
+  </data>
+  <data name="AvailabilityTag.LowStock" xml:space="preserve">
+    <value>Only a few left</value>
+  </data>
+  <data name="AvailabilityTag.SoldOut" xml:space="preserve">
+    <value>Sold out</value>
+  </data>
+  <data name="AvailabilityTag.AvailableFrom" xml:space="preserve">
+    <value>Available from {0}</value>
+  </data>
+  <data name="Allergen.Milk" xml:space="preserve">
+    <value>Milk</value>
+  </data>
+  <data name="Allergen.Eggs" xml:space="preserve">
+    <value>Eggs</value>
+  </data>
+  <data name="Allergen.Fish" xml:space="preserve">
+    <value>Fish</value>
+  </data>
+  <data name="Allergen.Shellfish" xml:space="preserve">
+    <value>Shellfish</value>
+  </data>
+  <data name="Allergen.TreeNuts" xml:space="preserve">
+    <value>Tree nuts</value>
+  </data>
+  <data name="Allergen.Peanuts" xml:space="preserve">
+    <value>Peanuts</value>
+  </data>
+  <data name="Allergen.Wheat" xml:space="preserve">
+    <value>Wheat</value>
+  </data>
+  <data name="Allergen.Soybeans" xml:space="preserve">
+    <value>Soy</value>
+  </data>
+  <data name="Allergen.Sesame" xml:space="preserve">
+    <value>Sesame</value>
+  </data>
+  <data name="DietaryTag.Vegan" xml:space="preserve">
+    <value>Vegan</value>
+  </data>
+  <data name="DietaryTag.Vegetarian" xml:space="preserve">
+    <value>Vegetarian</value>
+  </data>
+  <data name="DietaryTag.GlutenFree" xml:space="preserve">
+    <value>Gluten-free</value>
+  </data>
+  <data name="DietaryTag.DairyFree" xml:space="preserve">
+    <value>Dairy-free</value>
+  </data>
+  <data name="DietaryTag.NutFree" xml:space="preserve">
+    <value>Nut-free</value>
+  </data>
+  <data name="AllergenList.Title.Text" xml:space="preserve">
+    <value>Allergens</value>
+  </data>
+  <data name="AllergenList.Contains.Text" xml:space="preserve">
+    <value>Contains:</value>
+  </data>
+  <data name="AllergenList.MayContain.Text" xml:space="preserve">
+    <value>May contain:</value>
+  </data>
+  <data name="AllergenList.NoAllergens.Text" xml:space="preserve">
+    <value>No major allergens declared</value>
+  </data>
+  <data name="AllergenList.Disclaimer.Text" xml:space="preserve">
+    <value>Our kitchen handles milk, eggs, wheat, tree nuts, peanuts, soy and sesame. We can't guarantee any item is free of allergens. Ask our staff if you have a severe allergy.</value>
+  </data>
+  <data name="ItemDetail.Close.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="ItemDetail.StorePrompt.Text" xml:space="preserve">
+    <value>Choose a store before ordering</value>
+  </data>
+  <data name="ItemDetail.StorePromptChoose.Content" xml:space="preserve">
+    <value>Choose a store</value>
+  </data>
+  <data name="ItemDetail.DietaryTags.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Dietary tags</value>
+  </data>
+  <data name="ItemDetail.QuantityDecrease.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Decrease quantity</value>
+  </data>
+  <data name="ItemDetail.QuantityIncrease.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Increase quantity</value>
+  </data>
+  <data name="ItemDetail.QuantityLimit.Text" xml:space="preserve">
+    <value>Maximum 24 per item.</value>
+  </data>
+  <data name="ItemDetail.TotalLabel.Text" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="ItemDetail.Loading.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Loading the item</value>
+  </data>
+  <data name="ItemDetail.ErrorTitle.Text" xml:space="preserve">
+    <value>Couldn't load this item</value>
+  </data>
+  <data name="ItemDetail.RemovedTitle.Text" xml:space="preserve">
+    <value>This item is no longer on the menu</value>
+  </data>
+  <data name="ItemDetail.BackToMenu.Content" xml:space="preserve">
+    <value>Back to menu</value>
+  </data>
+  <data name="ItemDetail.IngredientsFormat" xml:space="preserve">
+    <value>Ingredients: {0}</value>
+  </data>
+  <data name="ItemDetail.CaloriesFormat" xml:space="preserve">
+    <value>{0} calories per serving</value>
+  </data>
+  <data name="ItemDetail.SoldOutNoticeFormat" xml:space="preserve">
+    <value>Sold out at {0} today.</value>
+  </data>
+  <data name="ItemDetail.AvailableFromNoticeFormat" xml:space="preserve">
+    <value>Still baking at {0}. Fresh ones come out of the oven at {1}, and you can add one to your cart from then. Ordering ahead for a later pickup is coming soon.</value>
+  </data>
+  <data name="ItemDetail.AddToCartFormat" xml:space="preserve">
+    <value>Add to cart · {0}</value>
+  </data>
+  <data name="ItemDetail.AddNeedsStore" xml:space="preserve">
+    <value>Choose a store to order</value>
+  </data>
+  <data name="ItemDetail.AddSoldOut" xml:space="preserve">
+    <value>Sold out</value>
+  </data>
+  <data name="ItemDetail.AddFromFormat" xml:space="preserve">
+    <value>Add to cart from {0}</value>
+  </data>
+  <!-- Menu I2: US-MENU-03 options, US-MENU-04 availability -->
+  <data name="ItemDetail.AddChooseFormat" xml:space="preserve">
+    <value>Choose a {0} · {1}</value>
+    <comment>Disabled Add label: {0} = Option Group name in lower case (milk), {1} = total.</comment>
+  </data>
+  <data name="ItemDetail.UpdateCartLineFormat" xml:space="preserve">
+    <value>Update cart line · {0}</value>
+  </data>
+  <data name="ItemDetail.OptionRequired" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="ItemDetail.OptionOptional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="ItemDetail.OptionUpToFormat" xml:space="preserve">
+    <value>Up to {0}</value>
+  </data>
+  <data name="ItemDetail.OptionGroupLimitFormat" xml:space="preserve">
+    <value>Up to {0} {1}. Maximum reached.</value>
+    <comment>{0} = maximum, {1} = Option Group name in lower case (add-ons).</comment>
+  </data>
+  <data name="ItemDetail.OptionRequiredHint.Text" xml:space="preserve">
+    <value>Choose one to continue</value>
+  </data>
+  <data name="ItemDetail.OptionIncluded" xml:space="preserve">
+    <value>Included</value>
+  </data>
+  <data name="ItemDetail.OptionPriceFormat" xml:space="preserve">
+    <value>+{0}</value>
+  </data>
+  <data name="ItemDetail.OptionUnavailable" xml:space="preserve">
+    <value>Unavailable</value>
+  </data>
+  <data name="ItemDetail.AlternativeTitle.Text" xml:space="preserve">
+    <value>Try this instead</value>
+  </data>
+  <data name="ItemDetail.AlternativeFormat" xml:space="preserve">
+    <value>Try {0} instead</value>
+  </data>
+  <data name="Menu.AvailabilityStaleNotice.Text" xml:space="preserve">
+    <value>Availability may be out of date</value>
+  </data>
+  <!-- ==== Cart ==== -->
+  <data name="CartBadge.Added.Format" xml:space="preserve">
+    <value>Added {0} × {1} to your cart</value>
+  </data>
+  <data name="CartBadge.NotAdded.Format" xml:space="preserve">
+    <value>{0} wasn't added to your cart</value>
+  </data>
+  <data name="CartBadge.LineLimit.Format" xml:space="preserve">
+    <value>You can have up to {0} of the same item in your cart.</value>
+  </data>
+  <data name="CartBadge.CartLimit.Format" xml:space="preserve">
+    <value>Your cart can hold up to {0} items. Remove some to add more.</value>
+  </data>
+  <data name="CartBadge.StoreMismatch" xml:space="preserve">
+    <value>This item is from a different store than your cart.</value>
+  </data>
+  <data name="CartBadge.ViewCart.Content" xml:space="preserve">
+    <value>View cart</value>
+  </data>
+  <data name="Cart.NavigationBar.Content" xml:space="preserve">
+    <value>Your cart</value>
+  </data>
+  <data name="Cart.Title.One" xml:space="preserve">
+    <value>1 item</value>
+  </data>
+  <data name="Cart.Title.Format" xml:space="preserve">
+    <value>{0} items</value>
+  </data>
+  <data name="Cart.Lines.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cart items</value>
+  </data>
+  <data name="Cart.Line.Each.Format" xml:space="preserve">
+    <value>{0} each</value>
+  </data>
+  <data name="Cart.Line.AutomationName.Format" xml:space="preserve">
+    <value>{0}, {1}, quantity {2}, {3}</value>
+  </data>
+  <data name="Cart.Progress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Loading your cart</value>
+  </data>
+  <data name="Cart.Error.Title.Text" xml:space="preserve">
+    <value>We couldn't load your cart</value>
+  </data>
+  <data name="Cart.Error.Message.Text" xml:space="preserve">
+    <value>Something went wrong on our side. Your items are safe. Try again in a moment.</value>
+  </data>
+  <data name="Cart.Retry.Content" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="Cart.Empty.Title.Text" xml:space="preserve">
+    <value>Your cart is empty</value>
+  </data>
+  <data name="Cart.Empty.Message.Text" xml:space="preserve">
+    <value>Browse the menu to add fresh bakes for pickup.</value>
+  </data>
+  <data name="Cart.BrowseMenu.Content" xml:space="preserve">
+    <value>Browse menu</value>
+  </data>
+  <data name="Cart.Checkout.Content" xml:space="preserve">
+    <value>Go to checkout</value>
+  </data>
+  <data name="Cart.Blocked.Offline" xml:space="preserve">
+    <value>Checkout needs a connection. Your changes are saved and will sync when you're back online.</value>
+  </data>
+  <data name="Cart.Blocked.InvalidLines" xml:space="preserve">
+    <value>Remove or replace unavailable items to check out.</value>
+  </data>
+  <!-- Cart I2: US-CART-02/03/04 -->
+  <data name="Cart.Blocked.Unavailable.Format" xml:space="preserve">
+    <value>Remove or replace {0} to check out.</value>
+  </data>
+  <data name="Cart.Blocked.OptionUnavailable.Format" xml:space="preserve">
+    <value>Choose another option for {0} to check out.</value>
+  </data>
+  <data name="Cart.Excluded.One" xml:space="preserve">
+    <value>1 item isn't included in the total.</value>
+  </data>
+  <data name="Cart.Excluded.Format" xml:space="preserve">
+    <value>{0} items aren't included in the total.</value>
+  </data>
+  <data name="Cart.SyncStatus.Format" xml:space="preserve">
+    <value>Synced across your devices · {0}</value>
+  </data>
+  <data name="Cart.Line.NotInTotal" xml:space="preserve">
+    <value>Not in total</value>
+  </data>
+  <data name="Cart.Line.Flag.SoldOut.Format" xml:space="preserve">
+    <value>Sold out at {0} today</value>
+  </data>
+  <data name="Cart.Line.Flag.NotOffered.Format" xml:space="preserve">
+    <value>No longer available at {0}</value>
+  </data>
+  <data name="Cart.Line.Flag.OptionUnavailable.Format" xml:space="preserve">
+    <value>An option isn't available at {0}</value>
+  </data>
+  <data name="Cart.Line.PriceChanged.Format" xml:space="preserve">
+    <value>Price changed from {0} to {1}</value>
+  </data>
+  <data name="Cart.Line.AvailableFrom.Format" xml:space="preserve">
+    <value>Available from {0} · schedule pickup</value>
+  </data>
+  <data name="Cart.Line.Substitute.Format" xml:space="preserve">
+    <value>Try {0}</value>
+  </data>
+  <data name="Cart.Line.Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Cart.Line.ChooseOption" xml:space="preserve">
+    <value>Choose option</value>
+  </data>
+  <data name="Cart.Line.Edit.AutomationName.Format" xml:space="preserve">
+    <value>Edit {0}</value>
+  </data>
+  <data name="Cart.Line.Remove.AutomationName.Format" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="Cart.Notices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cart notices</value>
+  </data>
+  <data name="Cart.Notice.Merged.Title" xml:space="preserve">
+    <value>We merged your carts</value>
+  </data>
+  <data name="Cart.Notice.Merged.Format" xml:space="preserve">
+    <value>{0} matching items combined, {1} added from your other cart.</value>
+  </data>
+  <data name="Cart.Notice.Merged.Capped.Format" xml:space="preserve">
+    <value>Reduced to the limit: {0}.</value>
+  </data>
+  <data name="Cart.Notice.Merged.Dropped.Format" xml:space="preserve">
+    <value>Left out to stay under 100 items: {0}.</value>
+  </data>
+  <data name="Cart.Notice.Expired.Title" xml:space="preserve">
+    <value>Your cart was cleared</value>
+  </data>
+  <data name="Cart.Notice.Expired.Message" xml:space="preserve">
+    <value>We cleared your cart because it wasn't changed for 7 days. Prices and availability may have changed since.</value>
+  </data>
+  <data name="Cart.Notice.PriceChanged.Title" xml:space="preserve">
+    <value>Prices changed</value>
+  </data>
+  <data name="Cart.Notice.PriceChanged.Format" xml:space="preserve">
+    <value>New prices for {0}. Your total is updated.</value>
+  </data>
+  <data name="Cart.Notice.StoreChanged.Title.Format" xml:space="preserve">
+    <value>We rechecked your cart for {0}</value>
+  </data>
+  <data name="Cart.Notice.StoreChanged.Format" xml:space="preserve">
+    <value>{0} repriced, {1} unavailable, {2} unchanged.</value>
+  </data>
+  <data name="Cart.Notice.SyncConflict.Title" xml:space="preserve">
+    <value>Your cart was updated on another device</value>
+  </data>
+  <data name="Cart.Notice.SyncConflict.Message" xml:space="preserve">
+    <value>We kept the most recent change for each item.</value>
+  </data>
+  <data name="Cart.Notice.PromoRemoved.Title" xml:space="preserve">
+    <value>Promo removed</value>
+  </data>
+  <data name="Cart.Notice.Limit.Title" xml:space="preserve">
+    <value>Cart limit reached</value>
+  </data>
+  <data name="Cart.Notice.Dismiss.AutomationName.Format" xml:space="preserve">
+    <value>Dismiss: {0}</value>
+  </data>
+  <data name="Cart.RemoveConfirm.Message.Format" xml:space="preserve">
+    <value>Remove {0} from your cart?</value>
+  </data>
+  <data name="Cart.RemoveConfirm.Remove.Content" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Cart.RemoveConfirm.Cancel.Content" xml:space="preserve">
+    <value>Keep</value>
+  </data>
+  <data name="Cart.UndoBar.Message.Format" xml:space="preserve">
+    <value>Removed {0}</value>
+  </data>
+  <data name="Cart.Undo.Content" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="CartNoticeHost.ViewCart.Content" xml:space="preserve">
+    <value>View cart</value>
+  </data>
+  <data name="QuantityStepper.Decrease.Format" xml:space="preserve">
+    <value>Decrease quantity of {0}</value>
+  </data>
+  <data name="QuantityStepper.Increase.Format" xml:space="preserve">
+    <value>Increase quantity of {0}</value>
+  </data>
+  <data name="QuantityStepper.Value.Format" xml:space="preserve">
+    <value>Quantity {0}</value>
+  </data>
+  <data name="PriceSummary.Subtotal.Text" xml:space="preserve">
+    <value>Subtotal</value>
+  </data>
+  <data name="PriceSummary.Discount.Text" xml:space="preserve">
+    <value>Discount</value>
+  </data>
+  <data name="PriceSummary.EstimatedTax" xml:space="preserve">
+    <value>Estimated tax</value>
+  </data>
+  <data name="PriceSummary.EstimatedTaxRate.Format" xml:space="preserve">
+    <value>Estimated tax ({0})</value>
+  </data>
+  <data name="PriceSummary.EstimatedTotal.Text" xml:space="preserve">
+    <value>Estimated total</value>
+  </data>
+  <data name="PriceSummary.Row.Format" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <!-- ==== Order ==== -->
+  <data name="Order.Status.Received" xml:space="preserve"><value>Received</value></data>
+  <data name="Order.Status.Preparing" xml:space="preserve"><value>Preparing</value></data>
+  <data name="Order.Status.ReadyForPickup" xml:space="preserve"><value>Ready for pickup</value></data>
+  <data name="Order.Status.PickedUp" xml:space="preserve"><value>Picked up</value></data>
+  <data name="Order.Status.Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Order.Status.OutForDelivery" xml:space="preserve"><value>Out for delivery</value></data>
+  <data name="Order.Status.Delivered" xml:space="preserve"><value>Delivered</value></data>
+  <data name="Order.Line.Quantity.Format" xml:space="preserve"><value>{0}×</value></data>
+  <data name="Order.ReadyAbout.Format" xml:space="preserve"><value>Ready about {0}</value></data>
+  <data name="Order.PaidWith.Format" xml:space="preserve"><value>Paid with {0} ending in {1}</value></data>
+  <data name="Order.PaidWith.Card" xml:space="preserve"><value>card</value></data>
+  <data name="Checkout.NavigationBar.Content" xml:space="preserve"><value>Checkout</value></data>
+  <data name="Checkout.BackToCart.Content" xml:space="preserve"><value>Review cart</value></data>
+  <data name="Checkout.StoreHeader.Text" xml:space="preserve"><value>Pickup Store</value></data>
+  <data name="Checkout.PickupTimeHeader.Text" xml:space="preserve"><value>Pickup Time</value></data>
+  <data name="Checkout.PickupTime.Asap.Content" xml:space="preserve"><value>ASAP</value></data>
+  <data name="Checkout.PickupTime.Schedule.Content" xml:space="preserve"><value>Scheduled</value></data>
+  <data name="Checkout.ScheduleComingSoon.Text" xml:space="preserve"><value>Ordering for a later time is coming soon. For now we'll have your order ready as soon as possible.</value></data>
+  <data name="Checkout.ContactHeader.Text" xml:space="preserve"><value>Contact details</value></data>
+  <data name="Checkout.GuestNote.Text" xml:space="preserve"><value>Checking out as a guest. We use these only for this order.</value></data>
+  <data name="Checkout.Contact.Name.Header" xml:space="preserve"><value>Full name</value></data>
+  <data name="Checkout.Contact.Email.Header" xml:space="preserve"><value>Email</value></data>
+  <data name="Checkout.Contact.Phone.Header" xml:space="preserve"><value>Mobile number</value></data>
+  <data name="Checkout.Contact.EmailHint.Text" xml:space="preserve"><value>We send your confirmation here</value></data>
+  <data name="Checkout.Contact.PhoneHint.Text" xml:space="preserve"><value>Only used if there is a problem with your order</value></data>
+  <data name="Checkout.PaymentHeader.Text" xml:space="preserve"><value>Payment</value></data>
+  <data name="Checkout.PaymentMethod.Card.Content" xml:space="preserve"><value>Credit or debit card</value></data>
+  <data name="Checkout.CardSecure.Text" xml:space="preserve"><value>Entered in our payment partner's secure form. We never see your full card number.</value></data>
+  <data name="Checkout.SummaryHeader.Text" xml:space="preserve"><value>Order summary</value></data>
+  <data name="Checkout.SubtotalLabel.Text" xml:space="preserve"><value>Subtotal</value></data>
+  <data name="Checkout.DiscountLabel.Text" xml:space="preserve"><value>Discount</value></data>
+  <data name="Checkout.TotalLabel.Text" xml:space="preserve"><value>Total</value></data>
+  <data name="Checkout.ChooseOtherMethod.Content" xml:space="preserve"><value>Use a different card</value></data>
+  <data name="Checkout.Retry.Content" xml:space="preserve"><value>Try again</value></data>
+  <data name="Checkout.OfflineNotice.Text" xml:space="preserve"><value>Checkout needs a connection. Reconnect to place your order.</value></data>
+  <data name="Checkout.Placing.Text" xml:space="preserve"><value>Placing your order</value></data>
+  <data name="Checkout.ChargedOnce.Text" xml:space="preserve"><value>You'll be charged once, when you place your order.</value></data>
+  <data name="Checkout.AsapEstimate.Format" xml:space="preserve"><value>Ready about {0}</value></data>
+  <data name="Checkout.AsapDetail.Format" xml:space="preserve"><value>About {0} minutes after you place your order</value></data>
+  <data name="Checkout.StoreNotAccepting.Format" xml:space="preserve"><value>{0} isn't taking orders right now: {1}</value></data>
+  <data name="Checkout.StoreNotAccepting.NoReason" xml:space="preserve"><value>please try again later</value></data>
+  <data name="Checkout.StoreClosed.Format" xml:space="preserve"><value>{0} is closed now, so it can't take an order for pickup as soon as possible.</value></data>
+  <data name="Checkout.Blocked.Message" xml:space="preserve"><value>Some items in your cart need attention before you can check out.</value></data>
+  <data name="Checkout.TaxLabel.Format" xml:space="preserve"><value>Tax ({0}%)</value></data>
+  <data name="Checkout.PlaceOrder.Format" xml:space="preserve"><value>Place order · {0}</value></data>
+  <data name="Checkout.CardHost.Mock" xml:space="preserve"><value>Test mode: the payment partner's card form is not loaded. Your order uses the test Visa ending in 4242.</value></data>
+  <data name="Checkout.CardHost.Live" xml:space="preserve"><value>Card details are entered in the payment partner's secure form.</value></data>
+  <data name="Checkout.PaymentLabel.Format" xml:space="preserve"><value>Hearth &amp; Crumb {0}</value></data>
+  <data name="Checkout.Decline.CardDeclined" xml:space="preserve"><value>Your card was declined. Your cart is saved: try again or use a different card.</value></data>
+  <data name="Checkout.Decline.InsufficientFunds" xml:space="preserve"><value>Your card was declined for insufficient funds. Your cart is saved: use a different card.</value></data>
+  <data name="Checkout.Decline.ExpiredCard" xml:space="preserve"><value>This card has expired. Your cart is saved: use a different card.</value></data>
+  <data name="Checkout.Decline.IncorrectCvc" xml:space="preserve"><value>The security code didn't match. Check it and try again.</value></data>
+  <data name="Checkout.Decline.Generic" xml:space="preserve"><value>We couldn't take this payment. Your cart is saved: try again or use a different card.</value></data>
+  <data name="Checkout.Error.Network" xml:space="preserve"><value>We couldn't confirm your order. Check your connection and try again: you won't be charged twice.</value></data>
+  <data name="Checkout.Error.StoreNotAccepting" xml:space="preserve"><value>The store just stopped taking orders. You haven't been charged.</value></data>
+  <data name="Checkout.Error.QuoteChanged" xml:space="preserve"><value>Prices or the pickup estimate changed. Check the new total, then place your order. You haven't been charged.</value></data>
+  <data name="Checkout.Error.CartChanged" xml:space="preserve"><value>Your cart changed. Review it, then place your order. You haven't been charged.</value></data>
+  <data name="Checkout.Error.InProgress" xml:space="preserve"><value>Your order is still being processed. Please wait a moment.</value></data>
+  <data name="Checkout.Contact.Name.Error.Required" xml:space="preserve"><value>Enter your name</value></data>
+  <data name="Checkout.Contact.Name.Error.TooLong" xml:space="preserve"><value>Use 80 characters or fewer</value></data>
+  <data name="Checkout.Contact.Email.Error.Required" xml:space="preserve"><value>Enter your email</value></data>
+  <data name="Checkout.Contact.Email.Error.Invalid" xml:space="preserve"><value>Enter an email like name@example.com</value></data>
+  <data name="Checkout.Contact.Phone.Error.Required" xml:space="preserve"><value>Enter your mobile number</value></data>
+  <data name="Checkout.Contact.Phone.Error.Invalid" xml:space="preserve"><value>Enter a 10-digit US mobile number</value></data>
+  <data name="OrderConfirmation.NavigationBar.Content" xml:space="preserve"><value>Order placed</value></data>
+  <data name="OrderConfirmation.NumberLabel.Text" xml:space="preserve"><value>Order Number</value></data>
+  <data name="OrderConfirmation.ShowNumber.Text" xml:space="preserve"><value>Show this number at the pickup shelf.</value></data>
+  <data name="OrderConfirmation.PickupTimeLabel.Text" xml:space="preserve"><value>Pickup Time</value></data>
+  <data name="OrderConfirmation.StoreLabel.Text" xml:space="preserve"><value>Pickup Store</value></data>
+  <data name="OrderConfirmation.TrackOrder.Content" xml:space="preserve"><value>Track order</value></data>
+  <data name="OrderConfirmation.YourOrder.Text" xml:space="preserve"><value>Your order</value></data>
+  <data name="OrderConfirmation.TaxLabel.Text" xml:space="preserve"><value>Tax</value></data>
+  <data name="OrderConfirmation.TotalLabel.Text" xml:space="preserve"><value>Total paid</value></data>
+  <data name="OrderConfirmation.SentTo.Text" xml:space="preserve"><value>Confirmation sent to</value></data>
+  <data name="OrderConfirmation.ResendEmail.Content" xml:space="preserve"><value>Resend</value></data>
+  <data name="OrderConfirmation.BackToHome.Content" xml:space="preserve"><value>Back to Home</value></data>
+  <data name="OrderConfirmation.Thanks.Format" xml:space="preserve"><value>Thanks, {0}. Your order is in.</value></data>
+  <data name="OrderConfirmation.ThanksNoName" xml:space="preserve"><value>Thanks. Your order is in.</value></data>
+  <data name="OrderConfirmation.PickupTime.Format" xml:space="preserve"><value>Ready about {0} today</value></data>
+  <data name="OrderConfirmation.PickupTimeTomorrow.Format" xml:space="preserve"><value>Ready about {0} tomorrow</value></data>
+  <data name="OrderConfirmation.PickupTimeOn.Format" xml:space="preserve"><value>Ready about {0} on {1}</value></data>
+  <data name="OrderConfirmation.PickupTimeOn.DatePattern" xml:space="preserve"><value>ddd, MMM d</value></data>
+  <data name="OrderConfirmation.Resent.Format" xml:space="preserve"><value>Sent again to {0}</value></data>
+  <data name="OrderConfirmation.ResendFailed" xml:space="preserve"><value>We couldn't resend it. Try again in a moment.</value></data>
+  <data name="OrderStatus.StatusLabel.Text" xml:space="preserve"><value>Order Status</value></data>
+  <data name="OrderStatus.Cancelled.Text" xml:space="preserve"><value>This order was cancelled.</value></data>
+  <data name="OrderStatus.Refresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Refresh status</value></data>
+  <data name="OrderStatus.HowToPickUp.Text" xml:space="preserve"><value>How to pick up</value></data>
+  <data name="OrderStatus.NumberLabel.Text" xml:space="preserve"><value>Order Number</value></data>
+  <data name="OrderStatus.StoreLabel.Text" xml:space="preserve"><value>Pickup Store</value></data>
+  <data name="OrderStatus.ErrorState.Title" xml:space="preserve"><value>We couldn't load this order</value></data>
+  <data name="OrderStatus.ErrorState.Message" xml:space="preserve"><value>This link may no longer be valid, or you're offline. Try again.</value></data>
+  <data name="OrderStatus.Title.Format" xml:space="preserve"><value>Order #{0}</value></data>
+  <data name="OrderStatus.ReadySince.Format" xml:space="preserve"><value>Ready since {0}</value></data>
+  <data name="OrderStatus.PickedUpAt.Format" xml:space="preserve"><value>Picked up at {0}</value></data>
+  <data name="OrderStatus.PickupInstructions.Default" xml:space="preserve"><value>Pickup shelf by the door. Show order #{0}.</value></data>
+  <data name="OrderStatus.LastUpdated.Format" xml:space="preserve"><value>Updates automatically · Updated {0}</value></data>
+  <data name="OrderStatus.InvalidLink" xml:space="preserve"><value>This link is no longer valid</value></data>
+  <data name="OrderProgress.Done" xml:space="preserve"><value>Done</value></data>
+  <data name="OrderProgress.DoneAt.Format" xml:space="preserve"><value>Done · {0}</value></data>
+  <data name="OrderProgress.Now" xml:space="preserve"><value>Now</value></data>
+  <data name="OrderProgress.NowSince.Format" xml:space="preserve"><value>Now · since {0}</value></data>
+  <data name="OrderProgress.NotYet" xml:space="preserve"><value>Not yet</value></data>
+  <data name="OrderProgress.AutomationName.Format" xml:space="preserve"><value>Step {0} of {1}: {2}, {3}</value></data>
+  <data name="ActiveOrderBanner.Title.Format" xml:space="preserve"><value>Order #{0} · {1}</value></data>
+  <data name="ActiveOrderBanner.ReadyNow" xml:space="preserve"><value>Ready now</value></data>
+  <data name="ActiveOrderBanner.Subtitle.Format" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ActiveOrderBanner.AutomationName.Format" xml:space="preserve"><value>{0}. {1}. Track order</value></data>
+  <data name="Orders.ActiveHeader.Text" xml:space="preserve"><value>Active order</value></data>
+  <data name="Orders.Empty.Title" xml:space="preserve"><value>No active orders</value></data>
+  <data name="Orders.Empty.Message" xml:space="preserve"><value>When you place an order, you can follow it here.</value></data>
+  <!-- ==== Account: Settings (006, US-ACCT-06) ==== -->
+  <data name="Account.Section.Settings.Label.Text" xml:space="preserve"><value>Notifications &amp; privacy</value></data>
+  <data name="Settings.NavigationBar.Content" xml:space="preserve"><value>Notifications &amp; privacy</value></data>
+  <data name="Settings.State.On" xml:space="preserve"><value>On</value></data>
+  <data name="Settings.State.Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Settings.OrderUpdates.Header.Text" xml:space="preserve"><value>Order updates</value></data>
+  <data name="Settings.OrderUpdates.Description.Text" xml:space="preserve"><value>Received, ready for pickup, and any change to your Order. On by default.</value></data>
+  <data name="Settings.Marketing.Header.Text" xml:space="preserve"><value>Offers and news</value></data>
+  <data name="Settings.Marketing.Description.Text" xml:space="preserve"><value>Off unless you turn them on.</value></data>
+  <data name="Settings.Channel.Push.Text" xml:space="preserve"><value>Push notifications</value></data>
+  <data name="Settings.Channel.Email.Text" xml:space="preserve"><value>Email</value></data>
+  <data name="Settings.Channel.Sms.Text" xml:space="preserve"><value>Text message (SMS)</value></data>
+  <data name="Settings.OrderUpdates.Push.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Order updates by push notification</value></data>
+  <data name="Settings.OrderUpdates.Email.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Order updates by email</value></data>
+  <data name="Settings.OrderUpdates.Sms.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Order updates by text message</value></data>
+  <data name="Settings.Marketing.Push.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Offers and news by push notification</value></data>
+  <data name="Settings.Marketing.Email.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Offers and news by email</value></data>
+  <data name="Settings.Privacy.Header.Text" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Settings.Analytics.Title.Text" xml:space="preserve"><value>Share usage analytics</value></data>
+  <data name="Settings.Analytics.Description.Text" xml:space="preserve"><value>Helps us fix problems. No name, email or card data is sent. Turning it off stops it right away on this device.</value></data>
+  <data name="Settings.Analytics.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Share usage analytics</value></data>
+  <data name="Settings.PrivacyPolicy.Label.Text" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="Settings.PrivacyPolicy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Privacy policy, opens in your browser</value></data>
+  <data name="Settings.Appearance.Header.Text" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings.Theme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings.Theme.Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Settings.Theme.Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Settings.Theme.System" xml:space="preserve"><value>System</value></data>
+  <data name="Settings.Theme.Help.Text" xml:space="preserve"><value>System follows your device setting.</value></data>
+  <data name="Settings.GuestNote.Text" xml:space="preserve"><value>Saved on this device</value></data>
+</root>

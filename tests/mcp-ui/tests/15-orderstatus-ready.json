@@ -1,0 +1,34 @@
+{
+  "id": "orderstatus-ready",
+  "title": "A ready order shows pickup instructions",
+  "screen": "OrderStatus",
+  "area": "ORDER",
+  "stories": [
+    "US-ORDER-02"
+  ],
+  "refs": [
+    "ORDER-FR-006"
+  ],
+  "mockup": "sdlc/03-design/mockups/checkout/OrderStatus-Compact.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "order-ready",
+    "tab": "Orders"
+  },
+  "steps": [
+    {
+      "invoke": "ActiveOrderBanner.Open"
+    },
+    {
+      "expect": "OrderStatus.Status",
+      "equals": "Ready for pickup"
+    },
+    {
+      "expect": "OrderStatus.PickupInstructions",
+      "visible": true
+    },
+    {
+      "screenshot": "Ready for pickup"
+    }
+  ]
+}

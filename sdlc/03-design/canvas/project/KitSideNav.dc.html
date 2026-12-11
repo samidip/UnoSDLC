@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kit: side navigation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<nav aria-label="Main" style="box-sizing: border-box; width: 240px; display: flex; flex-direction: column; gap: 4px; padding: 20px 12px; font-family: var(--font-family); color: var(--color-on-surface)">
+<span style="padding: 8px 16px 20px; font-family: var(--font-family-display); font-size: 24px; line-height: 32px; font-weight: 600; color: var(--color-primary)">Hearth &amp; Crumb</span>
+<a href="Home-Expanded.dc.html" aria-current="{{ homeCurrent }}" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border-radius: 28px; text-decoration: none; background: {{ homeBg }}; color: {{ homeFg }}; font: var(--label-large)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="Menu-Expanded.dc.html" aria-current="{{ menuCurrent }}" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border-radius: 28px; text-decoration: none; background: {{ menuBg }}; color: {{ menuFg }}; font: var(--label-large)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 5.5 0 0 1 16 0v7H4z"/><path d="M9 9v3M12 8v4M15 9v3"/></svg>Menu</a>
+<a href="Orders-Expanded.dc.html" aria-current="{{ ordersCurrent }}" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border-radius: 28px; text-decoration: none; background: {{ ordersBg }}; color: {{ ordersFg }}; font: var(--label-large)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Orders</a>
+<a href="Account-Expanded.dc.html" aria-current="{{ accountCurrent }}" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border-radius: 28px; text-decoration: none; background: {{ accountBg }}; color: {{ accountFg }}; font: var(--label-large)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</a>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","menu","orders","account","none"],"default":"home"},"$preview":{"width":240,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'home';
+    const v = {};
+    for (const k of ['home', 'menu', 'orders', 'account']) {
+      const on = a === k;
+      v[k + 'Bg'] = on ? 'var(--color-secondary-container)' : 'transparent';
+      v[k + 'Fg'] = on ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface-variant)';
+      v[k + 'Current'] = on ? 'page' : 'false';
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>

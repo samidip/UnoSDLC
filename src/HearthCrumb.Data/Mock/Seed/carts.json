@@ -1,0 +1,28 @@
+{
+  "//": "Member Carts on the mock server (004 MockCartServer, task T005). Shared scenario: Maya at Elm Street. Signing in as Maya with the cart-with-items Guest Cart merges Latte (Large, Oat) and Almond croissant and adds Sourdough loaf (US-CART-03 S3).",
+  "carts": [
+    {
+      "memberId": "maya",
+      "storeId": "elm-street",
+      "lines": [
+        {
+          "menuItemId": "latte",
+          "itemName": "Latte",
+          "quantity": 1,
+          "unitPrice": { "amount": 5.60, "currency": "USD" },
+          "options": [
+            { "optionGroupId": "latte-size", "optionId": "latte-size-large", "name": "Large", "priceDelta": { "amount": 0.75, "currency": "USD" } },
+            { "optionGroupId": "latte-milk", "optionId": "latte-milk-oat", "name": "Oat", "priceDelta": { "amount": 0.60, "currency": "USD" } }
+          ]
+        },
+        {
+          "menuItemId": "almond-croissant",
+          "itemName": "Almond croissant",
+          "quantity": 1,
+          "unitPrice": { "amount": 4.75, "currency": "USD" },
+          "options": []
+        }
+      ]
+    }
+  ]
+}

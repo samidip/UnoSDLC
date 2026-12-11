@@ -1,0 +1,69 @@
+{
+  "id": "itemdetail-options",
+  "title": "Choosing options updates the price, and a required choice blocks Add",
+  "screen": "ItemDetail",
+  "area": "MENU",
+  "stories": [
+    "US-MENU-03"
+  ],
+  "refs": [
+    "MENU-FR-006",
+    "MENU-FR-007"
+  ],
+  "mockup": "sdlc/03-design/mockups/menu/ItemDetail-Compact.png",
+  "setup": {
+    "size": "compact",
+    "store": "elm-street",
+    "tab": "Menu"
+  },
+  "steps": [
+    {
+      "chip": "Drinks"
+    },
+    {
+      "invoke": "Menu.Item.latte"
+    },
+    {
+      "expect": "ItemDetail.AddToCart",
+      "contains": "Choose a milk",
+      "say": "Expect Add to ask for the required milk first"
+    },
+    {
+      "select": "ItemDetail.Option.latte-size-large"
+    },
+    {
+      "select": "ItemDetail.Option.latte-milk-oat"
+    },
+    {
+      "expect": "ItemDetail.AddToCart",
+      "equals": "Add to cart · $5.60"
+    },
+    {
+      "invoke": "ItemDetail.QuantityIncrease"
+    },
+    {
+      "expect": "ItemDetail.AddToCart",
+      "equals": "Add to cart · $11.20"
+    },
+    {
+      "screenshot": "Large oat latte ×2"
+    },
+    {
+      "invoke": "ItemDetail.AddToCart"
+    },
+    {
+      "expect": "CartBadge.AddedConfirmation",
+      "visible": true
+    },
+    {
+      "invoke": "CartBadge.ViewCart"
+    },
+    {
+      "expect": "Cart.Line.latte.Options",
+      "contains": "Large · Oat"
+    },
+    {
+      "screenshot": "Latte in the cart"
+    }
+  ]
+}

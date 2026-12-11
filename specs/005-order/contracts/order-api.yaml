@@ -1,0 +1,655 @@
+# OpenAPI 3.1 fragment owned by specs/005-order (ICheckoutService, IOrderService).
+# Merged into src/HearthCrumb.Data/Api/openapi.yaml (foundation F017). Schemas from other specs are
+# referenced by name only (Cart* from 004-cart). Payment data: tokens only (NFR-SEC-01).
+openapi: 3.1.0
+info:
+  title: Hearth & Crumb Checkout & Orders API (005-order)
+  version: 0.1.0
+tags:
+  - name: checkout
+  - name: orders
+  - name: pickup-slots
+paths:
+  /checkout/quote:
+    post:
+      tags: [checkout]
+      operationId: createCheckoutQuote
+      summary: Final itemized quote incl. tax and ASAP estimate (ORDER-FR-001, ORDER-FR-002)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/QuoteRequest' }
+      responses:
+        '200':
+          description: Quote
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CheckoutQuote' }
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /checkout/orders:
+    post:
+      tags: [checkout]
+      operationId: submitOrder
+      summary: Submit and charge once per Idempotency-Key (ORDER-FR-005, ORDER-FR-011, NFR-REL-03)
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OrderSubmission' }
+      responses:
+        '201':
+          description: Order created and payment captured
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '200':
+          description: Replay of a previously completed request with the same key
+          headers:
+            Idempotent-Replayed:
+              schema: { type: boolean }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '402':
+          description: Payment declined; no Order created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PaymentDeclined' }
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /checkout/attempts/{idempotencyKey}:
+    get:
+      tags: [checkout]
+      operationId: getCheckoutAttempt
+      summary: Reconcile an attempt with unknown outcome (app killed, connection lost)
+      parameters:
+        - name: idempotencyKey
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Attempt state
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CheckoutAttempt' }
+        '404':
+          description: Never received; safe to resubmit with the same key
+  /checkout/delivery-quote:
+    post:
+      tags: [checkout]
+      operationId: createDeliveryQuote
+      summary: Delivery eligibility, fee and window (ORDER-FR-018, R3, gated PD-08)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DeliveryQuoteRequest' }
+      responses:
+        '200':
+          description: Delivery quote
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DeliveryQuote' }
+  /stores/{storeId}/pickup-slots:
+    get:
+      tags: [pickup-slots]
+      operationId: listPickupSlots
+      summary: 15-minute Pickup Slots with capacity for one date (ORDER-FR-010, D-04)
+      parameters:
+        - $ref: '#/components/parameters/StoreId'
+        - name: date
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: Slots for the date, including full ones
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/PickupSlot' }
+  /orders:
+    get:
+      tags: [orders]
+      operationId: listOrders
+      summary: Member order history, newest first, cursor-paginated (ORDER-FR-012)
+      security:
+        - bearer: []
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema: { type: [string, 'null'] }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+      responses:
+        '200':
+          description: One page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderPage' }
+        '401':
+          description: Not signed in
+  /orders/active:
+    get:
+      tags: [orders]
+      operationId: getActiveOrder
+      summary: Most recent active order for this Member or device (ORDER-FR-008)
+      responses:
+        '200':
+          description: Active order
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '204':
+          description: No active order
+  /orders/claim:
+    post:
+      tags: [orders]
+      operationId: claimGuestOrders
+      summary: Link prior Guest orders with the Member's verified email (ORDER-FR-014)
+      security:
+        - bearer: []
+      responses:
+        '200':
+          description: Count of linked orders
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [linked]
+                properties:
+                  linked: { type: integer, minimum: 0 }
+  /orders/by-link/{statusToken}:
+    get:
+      tags: [orders]
+      operationId: getOrderByLink
+      summary: Sign-in-free Guest status (ORDER-FR-009)
+      security: []
+      parameters:
+        - name: statusToken
+          in: path
+          required: true
+          schema: { type: string, minLength: 22 }
+      responses:
+        '200':
+          description: Order (read-only view)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '404':
+          description: Unknown or expired token
+  /orders/{orderId}:
+    get:
+      tags: [orders]
+      operationId: getOrder
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: Order detail
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '404':
+          description: Not found
+  /orders/{orderId}/status:
+    get:
+      tags: [orders]
+      operationId: getOrderStatus
+      summary: Polled every 15 s while visible (ORDER-FR-007)
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+        - name: If-None-Match
+          in: header
+          required: false
+          schema: { type: string }
+      responses:
+        '200':
+          description: Current status
+          headers:
+            ETag:
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderStatusSnapshot' }
+        '304':
+          description: Unchanged
+  /orders/{orderId}/cancel:
+    post:
+      tags: [orders]
+      operationId: cancelOrder
+      summary: Cancel with full refund only while Received (ORDER-FR-016, D-07)
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: Cancelled; refund initiated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CancelResult' }
+        '409':
+          description: Refused; status no longer Received
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CancelResult' }
+  /orders/{orderId}/reorder:
+    post:
+      tags: [orders]
+      operationId: planReorder
+      summary: Lines revalidated for the current Pickup Store (ORDER-FR-015)
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [storeId]
+              properties:
+                storeId: { type: string }
+      responses:
+        '200':
+          description: Reorder plan; the app writes availableLines into the Cart (004)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReorderPlan' }
+  /orders/{orderId}/receipt:
+    get:
+      tags: [orders]
+      operationId: getReceipt
+      summary: Itemized Receipt as JSON or PDF (ORDER-FR-013)
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: Receipt
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Receipt' }
+            application/pdf:
+              schema: { type: string, contentMediaType: application/pdf }
+  /orders/{orderId}/calendar.ics:
+    get:
+      tags: [orders]
+      operationId: getCalendarEntry
+      summary: RFC 5545 event for a scheduled pickup (US-ORDER-03 S4)
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: iCalendar file
+          content:
+            text/calendar:
+              schema: { type: string }
+  /orders/{orderId}/confirmation-email:
+    post:
+      tags: [orders]
+      operationId: resendConfirmation
+      summary: Resend confirmation to a corrected email (edge case "email typo")
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+      responses:
+        '202':
+          description: Queued
+  /orders/push-devices/{deviceId}:
+    put:
+      tags: [orders]
+      operationId: registerPushDevice
+      summary: Register a device for "Ready" push (ORDER-FR-017, PD-10)
+      parameters:
+        - name: deviceId
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PushRegistration' }
+      responses:
+        '204':
+          description: Registered
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Client-generated UUID v4 per checkout attempt (R-02)
+      schema: { type: string, format: uuid }
+    OrderId:
+      name: orderId
+      in: path
+      required: true
+      schema: { type: string }
+    StoreId:
+      name: storeId
+      in: path
+      required: true
+      schema: { type: string }
+  responses:
+    Conflict:
+      description: Nothing charged; customer must resolve (slot full, quote changed, store not accepting)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/CheckoutConflict' }
+    ValidationError:
+      description: Invalid input
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    Money:
+      type: object
+      required: [amount, currency]
+      properties:
+        amount: { type: number, multipleOf: 0.01 }
+        currency: { type: string, const: USD }
+    OrderStatus:
+      type: string
+      enum: [Received, Preparing, ReadyForPickup, PickedUp, Cancelled, OutForDelivery, Delivered]
+    FulfillmentMethod:
+      type: string
+      enum: [Pickup, Delivery]
+    PaymentMethodType:
+      type: string
+      enum: [Card, ApplePay, GooglePay]
+    PickupTime:
+      type: object
+      required: [kind, estimatedAt]
+      properties:
+        kind: { type: string, enum: [Asap, Scheduled] }
+        slotStart: { type: [string, 'null'], format: date-time }
+        estimatedAt: { type: string, format: date-time }
+    PickupSlot:
+      type: object
+      required: [storeId, start, end, capacity, remaining]
+      properties:
+        storeId: { type: string }
+        start: { type: string, format: date-time }
+        end: { type: string, format: date-time }
+        capacity: { type: integer, minimum: 0 }
+        remaining: { type: integer, minimum: 0 }
+    CustomerContact:
+      type: object
+      required: [name, email, mobileNumber]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+        email: { type: string, format: email, maxLength: 254 }
+        mobileNumber: { type: string, pattern: '^\+1[0-9]{10}$' }
+    DeliveryDetails:
+      type: object
+      required: [addressLine1, city, postalCode]
+      properties:
+        addressLine1: { type: string }
+        addressLine2: { type: [string, 'null'] }
+        city: { type: string }
+        postalCode: { type: string, pattern: '^[0-9]{5}$' }
+    QuoteRequest:
+      type: object
+      required: [storeId, cartId, fulfillment, pickupTime]
+      properties:
+        storeId: { type: string }
+        cartId: { type: string }
+        fulfillment: { $ref: '#/components/schemas/FulfillmentMethod' }
+        pickupTime: { $ref: '#/components/schemas/PickupTime' }
+        delivery: { $ref: '#/components/schemas/DeliveryDetails' }
+    OrderLineOption:
+      type: object
+      required: [name, priceDelta]
+      properties:
+        name: { type: string }
+        priceDelta: { $ref: '#/components/schemas/Money' }
+    OrderLine:
+      type: object
+      required: [lineId, menuItemId, itemName, quantity, unitPrice, lineTotal]
+      properties:
+        lineId: { type: string }
+        menuItemId: { type: string }
+        itemName: { type: string }
+        selectedOptions:
+          type: array
+          items: { $ref: '#/components/schemas/OrderLineOption' }
+        quantity: { type: integer, minimum: 1, maximum: 24 }
+        note: { type: [string, 'null'], maxLength: 100 }
+        unitPrice: { $ref: '#/components/schemas/Money' }
+        lineTotal: { $ref: '#/components/schemas/Money' }
+    CheckoutQuote:
+      type: object
+      description: No tip field by design (ORDER-FR-019, D-12)
+      required: [quoteId, storeId, storeTimeZoneId, lines, subtotal, tax, total, asapEstimate, expiresAt]
+      properties:
+        quoteId: { type: string }
+        storeId: { type: string }
+        storeTimeZoneId: { type: string, description: 'IANA time zone of the store; clients show asapEstimate in this zone (PCR-01)', example: America/Los_Angeles }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/OrderLine' }
+        subtotal: { $ref: '#/components/schemas/Money' }
+        discount: { $ref: '#/components/schemas/Money' }
+        tax: { $ref: '#/components/schemas/Money' }
+        deliveryFee: { $ref: '#/components/schemas/Money' }
+        total: { $ref: '#/components/schemas/Money' }
+        asapEstimate: { type: string, format: date-time }
+        expiresAt: { type: string, format: date-time }
+    OrderSubmission:
+      type: object
+      required: [quoteId, customer, fulfillment, pickupTime, paymentToken, paymentMethod]
+      properties:
+        quoteId: { type: string }
+        customer: { $ref: '#/components/schemas/CustomerContact' }
+        fulfillment: { $ref: '#/components/schemas/FulfillmentMethod' }
+        pickupTime: { $ref: '#/components/schemas/PickupTime' }
+        delivery: { $ref: '#/components/schemas/DeliveryDetails' }
+        paymentToken: { type: string, description: Single-use processor token; never a card number }
+        paymentMethod: { $ref: '#/components/schemas/PaymentMethodType' }
+    Payment:
+      type: object
+      required: [paymentId, method, amount, outcome]
+      properties:
+        paymentId: { type: string }
+        method: { $ref: '#/components/schemas/PaymentMethodType' }
+        brand: { type: [string, 'null'] }
+        last4: { type: [string, 'null'], pattern: '^[0-9]{4}$' }
+        amount: { $ref: '#/components/schemas/Money' }
+        outcome: { type: string, enum: [Authorized, Captured, Declined, Refunded, RefundPending] }
+    OrderStatusEvent:
+      type: object
+      required: [status, at, source]
+      properties:
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        at: { type: string, format: date-time }
+        source: { type: string, enum: [System, Store] }
+    Order:
+      type: object
+      required: [orderId, orderNumber, storeId, storeName, storeAddress, storePhone, storeTimeZoneId, customer, fulfillment, pickupTime, lines, subtotal, tax, total, payment, status, history, estimatedReadyAt, createdAt]
+      properties:
+        orderId: { type: string }
+        orderNumber: { type: string }
+        storeId: { type: string }
+        storeName: { type: string }
+        storeAddress: { type: string }
+        storePhone: { type: string }
+        storeTimeZoneId: { type: string, description: 'IANA time zone of the store, snapshot at submit; clients show every order time in this zone (PCR-01)', example: America/Los_Angeles }
+        customer: { $ref: '#/components/schemas/CustomerContact' }
+        memberId: { type: [string, 'null'] }
+        fulfillment: { $ref: '#/components/schemas/FulfillmentMethod' }
+        pickupTime: { $ref: '#/components/schemas/PickupTime' }
+        delivery: { $ref: '#/components/schemas/DeliveryDetails' }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/OrderLine' }
+        subtotal: { $ref: '#/components/schemas/Money' }
+        discount: { $ref: '#/components/schemas/Money' }
+        tax: { $ref: '#/components/schemas/Money' }
+        deliveryFee: { $ref: '#/components/schemas/Money' }
+        total: { $ref: '#/components/schemas/Money' }
+        payment: { $ref: '#/components/schemas/Payment' }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        history:
+          type: array
+          items: { $ref: '#/components/schemas/OrderStatusEvent' }
+        estimatedReadyAt: { type: string, format: date-time }
+        pickupInstructions: { type: [string, 'null'] }
+        statusToken: { type: [string, 'null'] }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    OrderStatusSnapshot:
+      type: object
+      required: [orderId, status, estimatedReadyAt, updatedAt]
+      properties:
+        orderId: { type: string }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        estimatedReadyAt: { type: string, format: date-time }
+        pickupInstructions: { type: [string, 'null'] }
+        updatedAt: { type: string, format: date-time }
+    OrderSummary:
+      type: object
+      required: [orderId, orderNumber, createdAt, storeName, storeTimeZoneId, itemSummary, total, status]
+      properties:
+        orderId: { type: string }
+        orderNumber: { type: string }
+        createdAt: { type: string, format: date-time }
+        storeName: { type: string }
+        storeTimeZoneId: { type: string, description: 'IANA time zone of the store (PCR-01)' }
+        itemSummary: { type: string }
+        total: { $ref: '#/components/schemas/Money' }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+    OrderPage:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/OrderSummary' }
+        nextCursor: { type: [string, 'null'] }
+    CheckoutAttempt:
+      type: object
+      required: [idempotencyKey, state]
+      properties:
+        idempotencyKey: { type: string, format: uuid }
+        state: { type: string, enum: [Succeeded, Declined, Conflict, InProgress] }
+        order: { $ref: '#/components/schemas/Order' }
+        declineReason: { type: [string, 'null'] }
+    PaymentDeclined:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string, enum: [card_declined, insufficient_funds, expired_card, processing_error, wallet_cancelled] }
+        message: { type: string, description: Localizable customer-facing reason }
+    CheckoutConflict:
+      type: object
+      required: [conflict]
+      properties:
+        conflict: { type: string, enum: [SlotFull, QuoteChanged, StoreNotAccepting, CartInvalid] }
+        newQuote: { $ref: '#/components/schemas/CheckoutQuote' }
+        message: { type: string }
+    CancelResult:
+      type: object
+      required: [cancelled, status, storePhone]
+      properties:
+        cancelled: { type: boolean }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        refundOutcome: { type: [string, 'null'], enum: [Refunded, RefundPending, null] }
+        refusalReason: { type: [string, 'null'] }
+        storePhone: { type: string }
+    UnavailableLine:
+      type: object
+      required: [itemName, reason]
+      properties:
+        itemName: { type: string }
+        reason: { type: string, enum: [SoldOut, NotOffered, OptionRemoved, AvailableFromLater] }
+    ReorderPlan:
+      type: object
+      required: [storeId, availableLines, unavailableLines]
+      properties:
+        storeId: { type: string }
+        availableLines:
+          type: array
+          description: CartLine shape defined in specs/004-cart/contracts
+          items: { type: object }
+        unavailableLines:
+          type: array
+          items: { $ref: '#/components/schemas/UnavailableLine' }
+    Receipt:
+      type: object
+      required: [orderId, orderNumber, issuedAt, lines, subtotal, tax, total, paymentMethod, documentUrl, shareUrl]
+      properties:
+        orderId: { type: string }
+        orderNumber: { type: string }
+        issuedAt: { type: string, format: date-time }
+        storeName: { type: string }
+        storeAddress: { type: string }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/OrderLine' }
+        subtotal: { $ref: '#/components/schemas/Money' }
+        discount: { $ref: '#/components/schemas/Money' }
+        tax: { $ref: '#/components/schemas/Money' }
+        total: { $ref: '#/components/schemas/Money' }
+        paymentMethod: { $ref: '#/components/schemas/PaymentMethodType' }
+        last4: { type: [string, 'null'], pattern: '^[0-9]{4}$' }
+        pickupTime: { $ref: '#/components/schemas/PickupTime' }
+        documentUrl: { type: string, format: uri }
+        shareUrl: { type: string, format: uri }
+    PushRegistration:
+      type: object
+      required: [platform, token, enabled]
+      properties:
+        platform: { type: string, enum: [Fcm, Apns, WebPush] }
+        token: { type: string }
+        enabled: { type: boolean }
+    DeliveryQuoteRequest:
+      type: object
+      required: [storeId, address]
+      properties:
+        storeId: { type: string }
+        address: { $ref: '#/components/schemas/DeliveryDetails' }
+    DeliveryQuote:
+      type: object
+      required: [isEligible, suggestPickup]
+      properties:
+        isEligible: { type: boolean }
+        zoneId: { type: [string, 'null'] }
+        fee: { $ref: '#/components/schemas/Money' }
+        windowStart: { type: [string, 'null'], format: date-time }
+        windowEnd: { type: [string, 'null'], format: date-time }
+        suggestPickup: { type: boolean }
+    Problem:
+      type: object
+      properties:
+        type: { type: string }
+        title: { type: string }
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items: { type: string }

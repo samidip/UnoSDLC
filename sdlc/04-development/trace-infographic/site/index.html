@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Crumb Traceability</title>
+<meta name="claude:search" content="A traceability infographic for a bakery ordering app built with Uno Platform. A quilt shows every user story against the seven SDLC layers; picking a story shows its acceptance scenarios, functional requirements, plan, design mockups beside screenshots of the running app, and the code that implements it. Also a screen atlas of all mockup boards. Similar to a requirements traceability matrix or a design-to-build audit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design-to-build audit for the team, dense and exact
+   IDEA the bakery's order docket: each story is a ticket stamped at every station of the line
+   PICTURE the trace quilt, 39 stories across x 7 layers down, stamped cells; then mockup beside running app
+   COLOUR the app's own tokens: crust brown primary, sage for built, warm paper ground; night = app dark theme
+   TYPE Fraunces (the app's display face) + Roboto (its body face)
+   LAYOUT laptop: title and figures across the top, quilt full width, docket below in two columns; phone: stacked, quilt scrolls */
+:root{color-scheme:light dark;--bg:light-dark(#FFF8F4,#1A120E);--paper:light-dark(#FFFFFF,#2A201B);--ink:light-dark(#221A15,#F0DFD7);--mute:light-dark(#5E4E45,#C9B6AC);--line:light-dark(#E4D3C8,#4A3B33);--pri:light-dark(#8F4C1F,#FFB68E);--onpri:light-dark(#FFFFFF,#4E2100);--pri-soft:light-dark(#FFDBC9,#5A2E12);--built:light-dark(#4F6440,#B5CEA1);--built-soft:light-dark(#D1EABC,#2E3F24);--todo:light-dark(#F3E7DF,#332822)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px)}
+h2{font-size:clamp(24px,2.6vw,32px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:var(--pri)}
+button{font:inherit;color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--pri);color:var(--onpri)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.top p{max-width:60ch;margin-top:14px;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:16px}
+.fig-n{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,3.4vw,44px);font-weight:650;line-height:1}
+.fig-l{font-size:14px;opacity:.9}
+.quiltband{background:var(--paper);border-bottom:1px solid var(--line)}
+.qhead{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.scroll{overflow-x:auto;padding-bottom:6px}
+.quilt{display:grid;grid-template-columns:7.5em repeat(39,minmax(20px,1fr));gap:3px;min-width:900px;font-size:13px}
+.qa{grid-row:1;text-align:center;font-weight:700;color:var(--mute);border-bottom:2px solid var(--line);padding-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ql{color:var(--mute);align-self:center;white-space:nowrap}
+.qc{height:26px;border-radius:4px;background:var(--todo);border:0;padding:0;cursor:pointer}
+.qc.done{background:var(--pri)}
+.qc.built{background:var(--built)}
+.qc.part{background:repeating-linear-gradient(135deg,var(--built) 0 4px,var(--built-soft) 4px 8px)}
+.qc.sel{outline:3px solid var(--ink);outline-offset:1px}
+.qn{text-align:center;color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px;cursor:pointer;background:none;border:0;padding:4px 0;border-radius:4px}
+.qn.sel{background:var(--ink);color:var(--bg)}
+.qc:focus-visible,.qn:focus-visible,.chip:focus-visible,.tile:focus-visible,.seg button:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.picker{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+select{font:16px Roboto,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;max-width:100%}
+.docket{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--pri-soft);white-space:nowrap}
+.tag.b{background:var(--built-soft)}
+.stmt{font-size:18px;margin:8px 0 16px}
+ol{padding-left:1.3em;margin:8px 0 0}
+ol li{margin-bottom:8px}
+.stations{list-style:none;padding:0;margin:20px 0 0;border-left:2px solid var(--line)}
+.stations li{position:relative;padding:0 0 16px 20px}
+.stations li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--todo);border:2px solid var(--bg)}
+.stations li.done::before{background:var(--pri)}
+.stations li.built::before{background:var(--built)}
+.stations b{display:block}
+.stations span{color:var(--mute);font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 16px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.pair figure{margin:0}
+.pair figcaption{font-size:14px;color:var(--mute);margin-bottom:6px}
+.shot{display:block;width:100%;border-radius:12px;border:1px solid var(--line);background:var(--todo);cursor:zoom-in;padding:0}
+.shot img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;border-radius:11px}
+.empty{display:grid;place-items:center;min-height:220px;border:2px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center;padding:16px;font-size:15px}
+.scr+.scr{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.scrh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.reqs{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;margin-top:32px}
+.req{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;font-size:15px;padding:7px 0;border-top:1px solid var(--line)}
+.req code{font-weight:700;color:var(--pri);white-space:nowrap;font-family:inherit}
+.code{font-size:15px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.atlas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.tile{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.tile .th{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:190px}
+.tile img{width:100%;height:190px;object-fit:cover;object-position:top;border-radius:8px;background:var(--todo)}
+.tile .one{grid-column:1/-1}
+.tile b{font-size:16px}
+.tile span{font-size:13px;color:var(--mute)}
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.boards figure{margin:0}
+.boards figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.boards .shot img{height:200px;object-fit:cover;object-position:top}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgb(20 12 8/.82)}
+dialog img{display:block;max-width:96vw;max-height:88vh;border-radius:10px}
+dialog p{color:#fff;text-align:center;margin-top:8px;font-size:15px}
+.x{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#221A15;font-size:22px;cursor:pointer}
+@media(max-width:900px){.top .wrap,.docket,.reqs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.req{grid-template-columns:minmax(0,1fr)}.tile .th,.tile img{height:150px}}
+@media(prefers-reduced-motion:no-preference){.qc{transition:transform .12s}.qc:hover{transform:scaleY(1.15)}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div>
+    <h1>Hearth &amp; Crumb, from story to running app</h1>
+    <p>Every user story traced through the agentic SDLC: requirement, plan, design mockup, code, and the Uno Platform app it became. The walking skeleton (I1) is built and verified in the running app; the rest is designed and waiting its iteration.</p>
+  </div>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<section class="band quiltband" aria-labelledby="qt"><div class="wrap">
+  <div class="qhead">
+    <h2 id="qt">39 stories, 7 layers</h2>
+    <div class="legend"><span><i style="background:var(--pri)"></i>Done in this layer</span><span><i style="background:var(--built)"></i>Built and running</span><span><i style="background:repeating-linear-gradient(135deg,var(--built) 0 4px,var(--built-soft) 4px 8px)"></i>Code in progress</span><span><i style="background:var(--todo)"></i>Not yet</span></div>
+  </div>
+  <div class="scroll"><div class="quilt" id="quilt" role="grid" aria-label="Stories by layer"></div></div>
+  <div class="picker"><label for="story">Story</label><select id="story"></select><span class="note" style="margin:0">Pick a column in the quilt or a story here.</span></div>
+</div></section>
+
+<main class="band"><div class="wrap">
+  <div class="docket">
+    <article class="card" id="ticket" aria-live="polite"></article>
+    <section id="screens" aria-label="Design and running app"></section>
+  </div>
+  <div class="reqs">
+    <section><h3 id="frh">Functional requirements</h3><div id="frs"></div></section>
+    <section><h3>Success criteria</h3><div id="scs"></div><h3 style="margin-top:28px">Code (Layer 4)</h3><p class="code" id="code"></p></section>
+  </div>
+</div></main>
+
+<section class="band quiltband" aria-labelledby="at"><div class="wrap">
+  <h2 id="at">Screen atlas</h2>
+  <p class="note">21 screens from the Layer 3 handoff, each mockup board (left) beside the running app (right) where built. Select one to open its first story.</p>
+  <div class="chips" id="areas" role="toolbar" aria-label="Filter by area"></div>
+  <div class="atlas" id="atlas"></div>
+</div></section>
+
+<section class="band" aria-labelledby="bt"><div class="wrap">
+  <h2 id="bt">States and foundations</h2>
+  <p class="note">Loading, empty, error and offline boards per area, the design-system kit, and the responsive shell of the running app at three breakpoints.</p>
+  <div class="boards" id="boards" style="margin-top:16px"></div>
+  <p class="note" id="built"></p>
+</div></section>
+
+<dialog id="lb"><button class="x" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAYERS=['Requirements','Planning','Design','Code','Tests','Ship','Operate'];
+const AREA_NAME={HOME:'Home',MENU:'Menu',STORE:'Stores',CART:'Cart',ORDER:'Order',ACCT:'Account'};
+let D,sel,size='c',areaFilter='ALL';
+
+function cells(s){
+  const design=s.screens.length&&s.status!=='Planned';
+  const code=s.status==='Built'?'built':s.status==='In progress'?'part':'';
+  return ['done',s.feature?'done':'',design?'done':'',code,s.tests?'built':'','',''];
+}
+function figures(){
+  const built=D.stories.filter(s=>s.status==='Built').length;
+  const frs=D.areas.reduce((n,a)=>n+a.frs.length,0);
+  const boards=D.screens.reduce((n,s)=>n+Object.keys(s.mock).length,0)+D.states.length+D.kit.length;
+  const running=D.screens.filter(s=>s.app).length;
+  $('#figs').innerHTML=[[D.stories.length,'user stories'],[frs,'functional requirements'],[boards,'mockup boards'],[`${built}/${D.stories.length}`,'stories built'],[`${running}/${D.screens.length}`,'screens running']]
+    .map(([n,l])=>`<div><div class="fig-n">${esc(n)}</div><div class="fig-l">${esc(l)}</div></div>`).join('');
+}
+function quilt(){
+  const groups=[];D.stories.forEach((s,i)=>{const g=groups.at(-1);if(g&&g.a===s.area)g.n++;else groups.push({a:s.area,start:i,n:1})});
+  let h=`<div></div>`+groups.map(g=>`<div class="qa" style="grid-column:${g.start+2}/span ${g.n}" title="${esc(AREA_NAME[g.a])}">${esc(AREA_NAME[g.a])}</div>`).join('');
+  LAYERS.forEach((L,r)=>{
+    h+=`<div class="ql" style="grid-row:${r+2}">${esc(L)}</div>`;
+    D.stories.forEach((s,i)=>{const c=cells(s)[r];h+=`<button class="qc ${c}" data-i="${i}" style="grid-row:${r+2};grid-column:${i+2}" aria-label="${esc(s.id)} ${esc(L)}: ${c==='built'?'built':c==='part'?'in progress':c?'done':'not yet'}" title="${esc(s.id)} · ${esc(s.title)}"></button>`});
+  });
+  h+=`<div class="ql" style="grid-row:9">Story</div>`+D.stories.map((s,i)=>`<button class="qn" data-i="${i}" style="grid-row:9;grid-column:${i+2}" title="${esc(s.id)} · ${esc(s.title)}">${esc(s.id.split('-').pop())}</button>`).join('');
+  $('#quilt').innerHTML=h;
+  $('#quilt').onclick=e=>{const b=e.target.closest('[data-i]');if(b)go(D.stories[+b.dataset.i].id)};
+}
+function img(src,cap){return `<button class="shot" data-src="${esc(src)}" data-cap="${esc(cap)}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"></button>`}
+function screenBlock(sc,s){
+  const k=size,lab=k==='c'?'Compact':'Expanded';
+  const mock=sc.mock[k]?img(sc.mock[k],`${sc.name} ${lab} · Layer 3 mockup`):`<div class="empty">No ${lab} board</div>`;
+  const app=sc.app?.[k]?img(sc.app[k],`${sc.name} ${lab} · running app`):`<div class="empty">${sc.app?`Verified at ${k==='c'?'Expanded':'Compact'} only`:`Not built yet. Planned for ${esc(s.iteration||'a later iteration')}`}</div>`;
+  return `<div class="scr"><div class="scrh"><h3>${esc(sc.name)}</h3><span class="tag ${sc.app?'b':''}">${sc.app?'Running in I1':'Designed'}</span></div>
+  <div class="pair"><figure><figcaption>Design · Layer 3 mockup (${lab})</figcaption>${mock}</figure><figure><figcaption>Running app · Layer 4, Uno App MCP (${lab})</figcaption>${app}</figure></div></div>`;
+}
+function render(){
+  const s=D.stories.find(x=>x.id===sel)||D.stories[0];sel=s.id;
+  const area=D.areas.find(a=>a.code===s.area);const c=cells(s);
+  document.querySelectorAll('.qc,.qn').forEach(b=>b.classList.toggle('sel',D.stories[+b.dataset.i].id===sel));
+  $('#story').value=sel;
+  const st=[
+    ['Requirements',`${area.dir} spec · ${s.scenarioCount} acceptance scenarios`],
+    ['Planning',s.feature?`Feature ${s.feature} · iteration ${s.iteration} · release ${s.release}`:'Not scheduled'],
+    ['Design',s.screens.length?`${s.screens.join(', ')} · Compact + Expanded boards`:'No screen of its own'],
+    ['Code',s.status==='Built'?'Built, unit-tested, verified in the running app':s.status==='In progress'?'Partly in code (referenced by I1 classes)':'Not started'],
+    ['Tests','Layer 5: UI tests compiled, not run yet'],['Ship','Layer 6'],['Operate','Layer 7']];
+  $('#ticket').innerHTML=`<div class="meta" style="margin-top:0"><span class="tag">${esc(s.id)}</span><span class="tag">${esc(s.pri)} · ${esc(s.release)}</span><span class="tag ${s.status==='Built'?'b':''}">${esc(s.status)}</span></div>
+  <h2>${esc(s.title)}</h2><p class="stmt">${esc(s.statement)}</p>
+  <h3>Acceptance scenarios</h3><ol>${(s.scenarios||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <ul class="stations">${st.map(([n,t],i)=>`<li class="${c[i]==='built'||c[i]==='part'?'built':c[i]}"><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('')}</ul>`;
+  const scs=s.screens.map(n=>D.screens.find(x=>x.name===n)).filter(Boolean);
+  $('#screens').innerHTML=`<div class="scrh"><h2>Mockup vs running app</h2><div class="seg" role="group" aria-label="Breakpoint"><button data-k="c" aria-pressed="${size==='c'}">Compact</button><button data-k="e" aria-pressed="${size==='e'}">Expanded</button></div></div>`+
+    (scs.length?scs.map(x=>screenBlock(x,s)).join(''):`<div class="empty" style="margin-top:14px">This story has no screen of its own; it changes behaviour on other screens.</div>`);
+  $('#frh').textContent=`${area.title}: functional requirements`;
+  $('#frs').innerHTML=area.frs.map(f=>`<div class="req"><code>${esc(f.id)}</code><span>${esc(f.text)}</span></div>`).join('');
+  $('#scs').innerHTML=area.scs.map(f=>`<div class="req"><code>${esc(f.id)}</code><span>${esc(f.text)}</span></div>`).join('');
+  $('#code').textContent=s.code||'No code yet.';
+}
+function atlas(){
+  const codes=['ALL',...D.areas.map(a=>a.code)];
+  $('#areas').innerHTML=codes.map(c=>`<button class="chip" data-a="${c}" aria-pressed="${areaFilter===c}">${c==='ALL'?'All areas':esc(AREA_NAME[c])}</button>`).join('');
+  const list=D.screens.filter(sc=>areaFilter==='ALL'||sc.stories.some(id=>id.split('-')[1]===areaFilter));
+  $('#atlas').innerHTML=list.map(sc=>`<button class="tile" data-s="${esc(sc.stories[0])}"><div class="th">${sc.mock.c?`<img class="${sc.app?'':'one'}" src="${esc(sc.mock.c)}" alt="" loading="lazy">`:''}${sc.app?.c?`<img src="${esc(sc.app.c)}" alt="" loading="lazy">`:''}</div><b>${esc(sc.name)}</b><span>${esc(sc.stories.join(' · '))}${sc.app?' · running':''}</span></button>`).join('');
+}
+function boards(){
+  const sh=D.shell;
+  const items=[...D.states.map(b=>[b.src,b.name.replace('-States',' states')]),...D.kit.map(b=>[b.src,b.name]),[sh.c,'Running shell · Compact 390'],[sh.m,'Running shell · Medium 800'],[sh.e,'Running shell · Expanded 1280']];
+  $('#boards').innerHTML=items.map(([src,cap])=>`<figure>${img(src,cap)}<figcaption>${esc(cap)}</figcaption></figure>`).join('');
+  $('#built').textContent=`Data built ${D.built} from specs/, the traceability matrix, sdlc/03-design/mockups and sdlc/04-development/screenshots.`;
+}
+function go(id){if(location.hash!=='#'+id.toLowerCase())location.hash=id.toLowerCase();else{sel=id;render()}}
+function fromHash(){const h=location.hash.slice(1).toUpperCase();if(D.stories.some(s=>s.id===h)){sel=h;render();return true}return false}
+
+document.addEventListener('click',e=>{
+  const sh=e.target.closest('.shot');if(sh){$('#lbi').src=sh.dataset.src;$('#lbi').alt=sh.dataset.cap;$('#lbc').textContent=sh.dataset.cap;$('#lb').showModal();return}
+  const k=e.target.closest('.seg button');if(k){size=k.dataset.k;render();return}
+  const a=e.target.closest('#areas .chip');if(a){areaFilter=a.dataset.a;atlas();return}
+  const t=e.target.closest('.tile');if(t){go(t.dataset.s);$('#ticket').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+});
+$('#lbx').onclick=()=>$('#lb').close();
+$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').close()};
+$('#story').onchange=e=>go(e.target.value);
+document.addEventListener('keydown',e=>{
+  if(!e.target.closest('#quilt')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const i=D.stories.findIndex(s=>s.id===sel)+(e.key==='ArrowRight'?1:-1);
+  if(i>=0&&i<D.stories.length){go(D.stories[i].id);e.preventDefault()}
+});
+addEventListener('hashchange',fromHash);
+
+fetch('data.json').then(r=>r.json()).then(d=>{
+  D=d;
+  $('#story').innerHTML=D.stories.map(s=>`<option value="${esc(s.id)}">${esc(s.id)} · ${esc(s.title)} (${esc(s.status)})</option>`).join('');
+  figures();quilt();atlas();boards();
+  if(!fromHash()){sel='US-CART-01';render()}
+}).catch(()=>{$('#ticket').textContent='The trace data could not load.'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Service implementations: Mock (seeded, deterministic) and Api (Kiota). Foundation plan, F004. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>HearthCrumb.Data</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HearthCrumb.Core\HearthCrumb.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Versions match the Uno.Sdk 7.0.22 implicit packages used by the app project. -->
+    <PackageReference Include="CommunityToolkit.Mvvm" VersionOverride="8.4.2" />
+    <PackageReference Include="Uno.Extensions.Reactive.Messaging" VersionOverride="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" VersionOverride="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" VersionOverride="10.0.12" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Mock\Seed\*.json" LogicalName="HearthCrumb.Data.Mock.Seed.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

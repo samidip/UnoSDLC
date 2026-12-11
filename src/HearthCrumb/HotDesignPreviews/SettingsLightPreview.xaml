@@ -1,0 +1,8 @@
+<hd:Preview x:Class="HearthCrumb.HotDesignPreviews.SettingsLightPreview"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:account="using:HearthCrumb.Presentation.Account"
+            xmlns:hd="using:Uno.UI.HotDesign">
+  <!-- Settings (US-ACCT-06) in the light theme, Appearance = Light (Settings-Compact.png). -->
+  <account:SettingsPage RequestedTheme="Light" />
+</hd:Preview>

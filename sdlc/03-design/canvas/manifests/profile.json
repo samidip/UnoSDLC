@@ -1,0 +1,15 @@
+{
+  "group": "profile",
+  "page": "profile",
+  "boards": [
+    { "file": "Profile-Compact.dc.html", "screen": "Profile", "breakpoint": "compact", "w": 390, "h": 1040, "title": "Profile · Compact", "interactive": true, "stories": ["US-ACCT-04"] },
+    { "file": "Profile-Expanded.dc.html", "screen": "Profile", "breakpoint": "expanded", "w": 1280, "h": 900, "title": "Profile · Expanded (Account detail pane)", "fill": true, "stories": ["US-ACCT-04"] },
+    { "file": "Settings-Compact.dc.html", "screen": "Settings", "breakpoint": "compact", "w": 390, "h": 1060, "title": "Settings · Compact", "interactive": true, "stories": ["US-ACCT-06"] },
+    { "file": "Settings-Expanded.dc.html", "screen": "Settings", "breakpoint": "expanded", "w": 1280, "h": 940, "title": "Settings · Expanded (Account detail pane)", "fill": true, "stories": ["US-ACCT-06"] },
+    { "file": "PaymentMethods-Compact.dc.html", "screen": "PaymentMethods", "breakpoint": "compact", "w": 390, "h": 1100, "title": "PaymentMethods · Compact", "stories": ["US-ACCT-07"] },
+    { "file": "PaymentMethods-Expanded.dc.html", "screen": "PaymentMethods", "breakpoint": "expanded", "w": 1280, "h": 940, "title": "PaymentMethods · Expanded (Account detail pane)", "fill": true, "stories": ["US-ACCT-07"] },
+    { "file": "Favorites-Compact.dc.html", "screen": "Favorites", "breakpoint": "compact", "w": 390, "h": 1040, "title": "Favorites · Compact", "interactive": true, "stories": ["US-ACCT-05", "US-MENU-07"] },
+    { "file": "Favorites-Expanded.dc.html", "screen": "Favorites", "breakpoint": "expanded", "w": 1280, "h": 900, "title": "Favorites · Expanded (grid)", "fill": true, "stories": ["US-ACCT-05", "US-MENU-07"] },
+    { "file": "Profile-States.dc.html", "screen": "States", "breakpoint": "compact", "w": 1680, "h": 920, "title": "Profile & Settings · States", "stories": [] }
+  ]
+}

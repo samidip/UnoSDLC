@@ -1,0 +1,38 @@
+{
+  "id": "cart-sign-in-merge",
+  "title": "Signing in merges the guest cart with the account's cart",
+  "screen": "Cart",
+  "area": "CART",
+  "stories": [
+    "US-CART-03"
+  ],
+  "refs": [
+    "CART-FR-008",
+    "CART-FR-009"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/HomeCart-States.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "cart-sign-in-merge"
+  },
+  "steps": [
+    {
+      "invoke": "CartBadge.Button"
+    },
+    {
+      "expect": "Cart.Line.latte.Quantity",
+      "equals": "3"
+    },
+    {
+      "expect": "Cart.Line.almond-croissant.Quantity",
+      "equals": "3"
+    },
+    {
+      "expect": "Cart.SyncStatus",
+      "contains": "Synced across your devices"
+    },
+    {
+      "screenshot": "Merged cart"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<Application x:Class="HearthCrumb.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:utu="using:Uno.Toolkit.UI"
+             xmlns:utum="using:Uno.Toolkit.UI.Material">
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+        <!-- F026: Layer 3 brand. Generated from sdlc/03-design/tokens/hearth-crumb.tokens.json; never hand-edit Themes/*Override.xaml or HearthCrumbBrushes.xaml -->
+        <utum:MaterialToolkitTheme ColorOverrideSource="ms-appx:///Themes/ColorPaletteOverride.xaml"
+                                   FontOverrideSource="ms-appx:///Themes/MaterialFontsOverride.xaml" />
+        <ResourceDictionary Source="ms-appx:///Themes/HearthCrumbBrushes.xaml" />
+        <ResourceDictionary Source="ms-appx:///Themes/HearthCrumbStyles.xaml" />
+        <ResourceDictionary Source="ms-appx:///Themes/FeedViewTemplates.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+
+      <!--
+        F025: breakpoints (foundation plan, design-system §1).
+        Use Narrow = Compact (< 600), Normal = Medium (600–1023), Wide = Expanded (≥ 1024).
+        Narrowest and Widest stay unused, so {utu:Responsive Narrow=…, Normal=…, Wide=…} is the whole vocabulary.
+      -->
+      <utu:ResponsiveLayout x:Key="DefaultResponsiveLayout"
+                            Narrowest="150"
+                            Narrow="300"
+                            Normal="600"
+                            Wide="1024"
+                            Widest="1440" />
+    </ResourceDictionary>
+  </Application.Resources>
+
+</Application>

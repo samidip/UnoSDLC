@@ -1,0 +1,1043 @@
+[
+  {
+    "id": "elm-street",
+    "name": "Elm Street",
+    "address": {
+      "line1": "1420 Elm Street",
+      "line2": null,
+      "city": "Seattle",
+      "region": "WA",
+      "postalCode": "98101",
+      "country": "US"
+    },
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.337
+    },
+    "phone": "+12065550100",
+    "timeZoneId": "America/Los_Angeles",
+    "photoUrl": null,
+    "amenities": "Seating, WiFi, AccessibleEntrance",
+    "weeklyHours": [
+      {
+        "day": "Sunday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Monday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Tuesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Wednesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Thursday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Friday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Saturday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      }
+    ],
+    "specialHours": [
+      {
+        "date": "2026-12-24",
+        "isClosed": false,
+        "opens": "07:00:00",
+        "closes": "14:00:00",
+        "reason": "Christmas Eve"
+      },
+      {
+        "date": "2026-12-25",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Christmas Day"
+      },
+      {
+        "date": "2027-01-01",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "New Year's Day"
+      }
+    ],
+    "isAcceptingOrders": true,
+    "notAcceptingOrdersReason": null,
+    "asapEstimateMinutes": 15,
+    "taxRate": 0.1025,
+    "isActive": true
+  },
+  {
+    "id": "pike-place",
+    "name": "Pike Place",
+    "address": {
+      "line1": "85 Pike Street",
+      "line2": null,
+      "city": "Seattle",
+      "region": "WA",
+      "postalCode": "98101",
+      "country": "US"
+    },
+    "location": {
+      "latitude": 47.6094,
+      "longitude": -122.3417
+    },
+    "phone": "+12065550101",
+    "timeZoneId": "America/Los_Angeles",
+    "photoUrl": null,
+    "amenities": "Seating, AccessibleEntrance",
+    "weeklyHours": [
+      {
+        "day": "Sunday",
+        "opens": "07:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "Monday",
+        "opens": "07:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "Tuesday",
+        "opens": "07:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "Wednesday",
+        "opens": "07:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "Thursday",
+        "opens": "07:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "Friday",
+        "opens": "07:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "Saturday",
+        "opens": "07:00:00",
+        "closes": "18:00:00"
+      }
+    ],
+    "specialHours": [
+      {
+        "date": "2026-12-24",
+        "isClosed": false,
+        "opens": "07:00:00",
+        "closes": "14:00:00",
+        "reason": "Christmas Eve"
+      },
+      {
+        "date": "2026-12-25",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Christmas Day"
+      },
+      {
+        "date": "2027-01-01",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "New Year's Day"
+      }
+    ],
+    "isAcceptingOrders": true,
+    "notAcceptingOrdersReason": null,
+    "asapEstimateMinutes": 15,
+    "taxRate": 0.1025,
+    "isActive": true
+  },
+  {
+    "id": "capitol-hill",
+    "name": "Capitol Hill",
+    "address": {
+      "line1": "512 Broadway East",
+      "line2": null,
+      "city": "Seattle",
+      "region": "WA",
+      "postalCode": "98102",
+      "country": "US"
+    },
+    "location": {
+      "latitude": 47.6253,
+      "longitude": -122.321
+    },
+    "phone": "+12065550102",
+    "timeZoneId": "America/Los_Angeles",
+    "photoUrl": null,
+    "amenities": "Seating, WiFi",
+    "weeklyHours": [
+      {
+        "day": "Sunday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Monday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Tuesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Wednesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Thursday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Friday",
+        "opens": "07:00:00",
+        "closes": "01:00:00"
+      },
+      {
+        "day": "Saturday",
+        "opens": "07:00:00",
+        "closes": "01:00:00"
+      }
+    ],
+    "specialHours": [
+      {
+        "date": "2026-12-24",
+        "isClosed": false,
+        "opens": "07:00:00",
+        "closes": "14:00:00",
+        "reason": "Christmas Eve"
+      },
+      {
+        "date": "2026-12-25",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Christmas Day"
+      },
+      {
+        "date": "2027-01-01",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "New Year's Day"
+      }
+    ],
+    "isAcceptingOrders": true,
+    "notAcceptingOrdersReason": null,
+    "asapEstimateMinutes": 15,
+    "taxRate": 0.1025,
+    "isActive": true
+  },
+  {
+    "id": "ballard",
+    "name": "Ballard",
+    "address": {
+      "line1": "5300 Ballard Avenue NW",
+      "line2": null,
+      "city": "Seattle",
+      "region": "WA",
+      "postalCode": "98107",
+      "country": "US"
+    },
+    "location": {
+      "latitude": 47.667,
+      "longitude": -122.384
+    },
+    "phone": "+12065550103",
+    "timeZoneId": "America/Los_Angeles",
+    "photoUrl": null,
+    "amenities": "Seating, Parking, AccessibleEntrance",
+    "weeklyHours": [
+      {
+        "day": "Sunday",
+        "opens": null,
+        "closes": null
+      },
+      {
+        "day": "Monday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Tuesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Wednesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Thursday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Friday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Saturday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      }
+    ],
+    "specialHours": [
+      {
+        "date": "2026-12-24",
+        "isClosed": false,
+        "opens": "07:00:00",
+        "closes": "14:00:00",
+        "reason": "Christmas Eve"
+      },
+      {
+        "date": "2026-12-25",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Christmas Day"
+      },
+      {
+        "date": "2027-01-01",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "New Year's Day"
+      }
+    ],
+    "isAcceptingOrders": true,
+    "notAcceptingOrdersReason": null,
+    "asapEstimateMinutes": 15,
+    "taxRate": 0.1025,
+    "isActive": true
+  },
+  {
+    "id": "fremont",
+    "name": "Fremont",
+    "address": {
+      "line1": "3500 Fremont Avenue N",
+      "line2": null,
+      "city": "Seattle",
+      "region": "WA",
+      "postalCode": "98103",
+      "country": "US"
+    },
+    "location": {
+      "latitude": 47.651,
+      "longitude": -122.35
+    },
+    "phone": "+12065550104",
+    "timeZoneId": "America/Los_Angeles",
+    "photoUrl": null,
+    "amenities": "Seating, WiFi",
+    "weeklyHours": [
+      {
+        "day": "Sunday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Monday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Tuesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Wednesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Thursday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Friday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Saturday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      }
+    ],
+    "specialHours": [
+      {
+        "date": "2026-12-21",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Renovation"
+      },
+      {
+        "date": "2026-12-22",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Renovation"
+      },
+      {
+        "date": "2026-12-23",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Renovation"
+      },
+      {
+        "date": "2026-12-24",
+        "isClosed": false,
+        "opens": "07:00:00",
+        "closes": "14:00:00",
+        "reason": "Christmas Eve"
+      },
+      {
+        "date": "2026-12-25",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Christmas Day"
+      },
+      {
+        "date": "2027-01-01",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "New Year's Day"
+      }
+    ],
+    "isAcceptingOrders": true,
+    "notAcceptingOrdersReason": null,
+    "asapEstimateMinutes": 15,
+    "taxRate": 0.1025,
+    "isActive": true
+  },
+  {
+    "id": "queen-anne",
+    "name": "Queen Anne",
+    "address": {
+      "line1": "1800 Queen Anne Avenue N",
+      "line2": null,
+      "city": "Seattle",
+      "region": "WA",
+      "postalCode": "98109",
+      "country": "US"
+    },
+    "location": {
+      "latitude": 47.637,
+      "longitude": -122.357
+    },
+    "phone": "+12065550105",
+    "timeZoneId": "America/Los_Angeles",
+    "photoUrl": null,
+    "amenities": "Seating",
+    "weeklyHours": [
+      {
+        "day": "Sunday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Monday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Tuesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Wednesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Thursday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Friday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Saturday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      }
+    ],
+    "specialHours": [
+      {
+        "date": "2026-12-24",
+        "isClosed": false,
+        "opens": "07:00:00",
+        "closes": "14:00:00",
+        "reason": "Christmas Eve"
+      },
+      {
+        "date": "2026-12-25",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Christmas Day"
+      },
+      {
+        "date": "2027-01-01",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "New Year's Day"
+      }
+    ],
+    "isAcceptingOrders": false,
+    "notAcceptingOrdersReason": "Oven maintenance: back tomorrow",
+    "asapEstimateMinutes": 15,
+    "taxRate": 0.1025,
+    "isActive": true
+  },
+  {
+    "id": "university-district",
+    "name": "University District",
+    "address": {
+      "line1": "4300 University Way NE",
+      "line2": null,
+      "city": "Seattle",
+      "region": "WA",
+      "postalCode": "98105",
+      "country": "US"
+    },
+    "location": {
+      "latitude": 47.66,
+      "longitude": -122.313
+    },
+    "phone": "+12065550106",
+    "timeZoneId": "America/Los_Angeles",
+    "photoUrl": null,
+    "amenities": "Seating, WiFi, AccessibleEntrance",
+    "weeklyHours": [
+      {
+        "day": "Sunday",
+        "opens": "07:00:00",
+        "closes": "15:00:00"
+      },
+      {
+        "day": "Monday",
+        "opens": "07:00:00",
+        "closes": "15:00:00"
+      },
+      {
+        "day": "Tuesday",
+        "opens": "07:00:00",
+        "closes": "15:00:00"
+      },
+      {
+        "day": "Wednesday",
+        "opens": "07:00:00",
+        "closes": "15:00:00"
+      },
+      {
+        "day": "Thursday",
+        "opens": "07:00:00",
+        "closes": "15:00:00"
+      },
+      {
+        "day": "Friday",
+        "opens": "07:00:00",
+        "closes": "15:00:00"
+      },
+      {
+        "day": "Saturday",
+        "opens": "07:00:00",
+        "closes": "15:00:00"
+      }
+    ],
+    "specialHours": [
+      {
+        "date": "2026-12-24",
+        "isClosed": false,
+        "opens": "07:00:00",
+        "closes": "14:00:00",
+        "reason": "Christmas Eve"
+      },
+      {
+        "date": "2026-12-25",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Christmas Day"
+      },
+      {
+        "date": "2027-01-01",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "New Year's Day"
+      }
+    ],
+    "isAcceptingOrders": true,
+    "notAcceptingOrdersReason": null,
+    "asapEstimateMinutes": 15,
+    "taxRate": 0.1025,
+    "isActive": true
+  },
+  {
+    "id": "west-seattle",
+    "name": "West Seattle",
+    "address": {
+      "line1": "4500 California Avenue SW",
+      "line2": null,
+      "city": "Seattle",
+      "region": "WA",
+      "postalCode": "98116",
+      "country": "US"
+    },
+    "location": {
+      "latitude": 47.561,
+      "longitude": -122.387
+    },
+    "phone": "+12065550107",
+    "timeZoneId": "America/Los_Angeles",
+    "photoUrl": null,
+    "amenities": "Seating, Parking",
+    "weeklyHours": [
+      {
+        "day": "Sunday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Monday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Tuesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Wednesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Thursday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Friday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Saturday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      }
+    ],
+    "specialHours": [
+      {
+        "date": "2026-12-24",
+        "isClosed": false,
+        "opens": "07:00:00",
+        "closes": "14:00:00",
+        "reason": "Christmas Eve"
+      },
+      {
+        "date": "2026-12-25",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Christmas Day"
+      },
+      {
+        "date": "2027-01-01",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "New Year's Day"
+      }
+    ],
+    "isAcceptingOrders": true,
+    "notAcceptingOrdersReason": null,
+    "asapEstimateMinutes": 15,
+    "taxRate": 0.1025,
+    "isActive": true
+  },
+  {
+    "id": "bellevue",
+    "name": "Bellevue",
+    "address": {
+      "line1": "10500 NE 8th Street",
+      "line2": null,
+      "city": "Bellevue",
+      "region": "WA",
+      "postalCode": "98004",
+      "country": "US"
+    },
+    "location": {
+      "latitude": 47.617,
+      "longitude": -122.201
+    },
+    "phone": "+14255550108",
+    "timeZoneId": "America/Los_Angeles",
+    "photoUrl": null,
+    "amenities": "Seating, WiFi, Parking, AccessibleEntrance",
+    "weeklyHours": [
+      {
+        "day": "Sunday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Monday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Tuesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Wednesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Thursday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Friday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Saturday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      }
+    ],
+    "specialHours": [
+      {
+        "date": "2026-12-24",
+        "isClosed": false,
+        "opens": "07:00:00",
+        "closes": "14:00:00",
+        "reason": "Christmas Eve"
+      },
+      {
+        "date": "2026-12-25",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Christmas Day"
+      },
+      {
+        "date": "2027-01-01",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "New Year's Day"
+      }
+    ],
+    "isAcceptingOrders": true,
+    "notAcceptingOrdersReason": null,
+    "asapEstimateMinutes": 15,
+    "taxRate": 0.102,
+    "isActive": true
+  },
+  {
+    "id": "kirkland",
+    "name": "Kirkland",
+    "address": {
+      "line1": "120 Park Lane",
+      "line2": null,
+      "city": "Kirkland",
+      "region": "WA",
+      "postalCode": "98033",
+      "country": "US"
+    },
+    "location": {
+      "latitude": 47.676,
+      "longitude": -122.206
+    },
+    "phone": "+14255550109",
+    "timeZoneId": "America/Los_Angeles",
+    "photoUrl": null,
+    "amenities": "Seating, Parking",
+    "weeklyHours": [
+      {
+        "day": "Sunday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Monday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Tuesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Wednesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Thursday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Friday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Saturday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      }
+    ],
+    "specialHours": [
+      {
+        "date": "2026-12-24",
+        "isClosed": false,
+        "opens": "07:00:00",
+        "closes": "14:00:00",
+        "reason": "Christmas Eve"
+      },
+      {
+        "date": "2026-12-25",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Christmas Day"
+      },
+      {
+        "date": "2027-01-01",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "New Year's Day"
+      }
+    ],
+    "isAcceptingOrders": true,
+    "notAcceptingOrdersReason": null,
+    "asapEstimateMinutes": 15,
+    "taxRate": 0.102,
+    "isActive": true
+  },
+  {
+    "id": "redmond",
+    "name": "Redmond",
+    "address": {
+      "line1": "16000 Redmond Way",
+      "line2": null,
+      "city": "Redmond",
+      "region": "WA",
+      "postalCode": "98052",
+      "country": "US"
+    },
+    "location": {
+      "latitude": 47.674,
+      "longitude": -122.122
+    },
+    "phone": "+14255550110",
+    "timeZoneId": "America/Los_Angeles",
+    "photoUrl": null,
+    "amenities": "Parking, AccessibleEntrance",
+    "weeklyHours": [
+      {
+        "day": "Sunday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Monday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Tuesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Wednesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Thursday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Friday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Saturday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      }
+    ],
+    "specialHours": [
+      {
+        "date": "2026-12-24",
+        "isClosed": false,
+        "opens": "07:00:00",
+        "closes": "14:00:00",
+        "reason": "Christmas Eve"
+      },
+      {
+        "date": "2026-12-25",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Christmas Day"
+      },
+      {
+        "date": "2027-01-01",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "New Year's Day"
+      }
+    ],
+    "isAcceptingOrders": true,
+    "notAcceptingOrdersReason": null,
+    "asapEstimateMinutes": 15,
+    "taxRate": 0.102,
+    "isActive": true
+  },
+  {
+    "id": "tacoma-proctor",
+    "name": "Tacoma Proctor",
+    "address": {
+      "line1": "2700 N Proctor Street",
+      "line2": null,
+      "city": "Tacoma",
+      "region": "WA",
+      "postalCode": "98407",
+      "country": "US"
+    },
+    "location": {
+      "latitude": 47.146,
+      "longitude": -122.475
+    },
+    "phone": "+12535550111",
+    "timeZoneId": "America/Los_Angeles",
+    "photoUrl": null,
+    "amenities": "Seating, Parking",
+    "weeklyHours": [
+      {
+        "day": "Sunday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Monday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Tuesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Wednesday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Thursday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Friday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      },
+      {
+        "day": "Saturday",
+        "opens": "07:00:00",
+        "closes": "19:00:00"
+      }
+    ],
+    "specialHours": [
+      {
+        "date": "2026-12-24",
+        "isClosed": false,
+        "opens": "07:00:00",
+        "closes": "14:00:00",
+        "reason": "Christmas Eve"
+      },
+      {
+        "date": "2026-12-25",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "Christmas Day"
+      },
+      {
+        "date": "2027-01-01",
+        "isClosed": true,
+        "opens": null,
+        "closes": null,
+        "reason": "New Year's Day"
+      }
+    ],
+    "isAcceptingOrders": true,
+    "notAcceptingOrdersReason": null,
+    "asapEstimateMinutes": 15,
+    "taxRate": 0.103,
+    "isActive": true
+  }
+]

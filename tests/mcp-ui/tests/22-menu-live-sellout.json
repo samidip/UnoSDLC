@@ -1,0 +1,42 @@
+{
+  "id": "menu-live-sellout",
+  "title": "An item that sells out while the menu is open updates without a refresh",
+  "screen": "Menu",
+  "area": "MENU",
+  "stories": [
+    "US-MENU-04"
+  ],
+  "refs": [
+    "MENU-FR-010"
+  ],
+  "mockup": "sdlc/03-design/mockups/menu/Menu-States.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "menu-us04-sellout-live",
+    "store": "elm-street",
+    "tab": "Menu"
+  },
+  "steps": [
+    {
+      "chip": "Pastries"
+    },
+    {
+      "expect": "Menu.ItemAvailability.cinnamon-roll",
+      "contains": "Only a few left"
+    },
+    {
+      "expect": "Menu.ItemAvailability.cinnamon-roll",
+      "contains": "Sold out",
+      "timeout": 45000,
+      "say": "Expect Cinnamon roll to turn Sold out on its own (scenario fires after 15 s; refresh ≤ 30 s)"
+    },
+    {
+      "expect": "Menu.Category.pastries",
+      "checked": true,
+      "say": "Expect the Pastries chip to still be selected after the live update"
+    },
+    {
+      "screenshot": "Sold out live"
+    }
+  ]
+}

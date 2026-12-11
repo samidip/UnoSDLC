@@ -1,0 +1,313 @@
+<UserControl x:Class="HearthCrumb.Presentation.Carts.CartBody"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:HearthCrumb.Presentation.Controls"
+             xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+             xmlns:uen="using:Uno.Extensions.Navigation.UI"
+             xmlns:utu="using:Uno.Toolkit.UI"
+             xmlns:ut="using:Uno.Themes"
+             xmlns:local="using:HearthCrumb.Presentation.Carts"
+             x:Name="Root">
+  <!--
+    004 ui-contract §1, sdlc/03-design/screens/home-cart.md "Cart". Shared by CartPage (Compact/Medium/Expanded full page) and
+    CartPanel (Expanded side panel in Menu, T040), DataContext = CartModel. US-CART-01..04.
+    Scrolling column: notices → header (count, sync line, store) → lines → limit message. The remove confirmation and the Undo bar
+    overlay the bottom of the column (opaque, outlined: lesson "Overlays on content").
+    Padding is set by the host (ContentPadding) so the panel and the page use their own gutters.
+  -->
+  <Grid>
+    <ScrollViewer x:Name="Scroller">
+      <utu:AutoLayout Spacing="12" Padding="{Binding ContentPadding, ElementName=Root}">
+
+        <!-- Notices (US-CART-03 S3/S4, US-CART-04 S2/S3) -->
+        <!-- Notices derive from the same Cart as the lines, so they stay blank while it loads or fails: the lines FeedView below
+             shows the one spinner and the one error card (HomeCart-States "Cart · Error"). -->
+        <mvux:FeedView Source="{Binding Notices}">
+          <mvux:FeedView.ProgressTemplate>
+            <DataTemplate>
+              <Grid />
+            </DataTemplate>
+          </mvux:FeedView.ProgressTemplate>
+          <mvux:FeedView.ErrorTemplate>
+            <DataTemplate>
+              <Grid />
+            </DataTemplate>
+          </mvux:FeedView.ErrorTemplate>
+          <mvux:FeedView.NoneTemplate>
+            <DataTemplate>
+              <Grid />
+            </DataTemplate>
+          </mvux:FeedView.NoneTemplate>
+          <mvux:FeedView.ValueTemplate>
+            <DataTemplate>
+              <ItemsRepeater ItemsSource="{Binding Data}"
+                             x:Uid="Cart.Notices"
+                             AutomationProperties.AutomationId="Cart.Notices">
+                <ItemsRepeater.Layout>
+                  <StackLayout Spacing="12" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                  <DataTemplate>
+                    <utu:CardContentControl HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Stretch"
+                                            Style="{StaticResource FilledCardContentControlStyle}"
+                                            Background="{ThemeResource SecondaryContainerBrush}"
+                                            AutomationProperties.AutomationId="{Binding Id}"
+                                            AutomationProperties.Name="{Binding AccessibleName}"
+                                            AutomationProperties.LiveSetting="Polite">
+                      <Grid Padding="16,12,4,12" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="{Binding Glyph}"
+                                  VerticalAlignment="Top"
+                                  Margin="0,2,0,0"
+                                  Foreground="{ThemeResource OnSecondaryContainerBrush}"
+                                  AutomationProperties.AccessibilityView="Raw" />
+                        <StackPanel Grid.Column="1" Spacing="4">
+                          <TextBlock Text="{Binding Title}"
+                                     Style="{StaticResource TitleSmall}"
+                                     Foreground="{ThemeResource OnSecondaryContainerBrush}"
+                                     TextWrapping="WrapWholeWords"
+                                     AutomationProperties.HeadingLevel="Level3" />
+                          <TextBlock Text="{Binding Message}"
+                                     Style="{StaticResource BodyMedium}"
+                                     Foreground="{ThemeResource OnSecondaryContainerBrush}"
+                                     TextWrapping="WrapWholeWords" />
+                        </StackPanel>
+                        <Button Grid.Column="2"
+                                VerticalAlignment="Top"
+                                Style="{StaticResource IconButtonStyle}"
+                                MinWidth="{StaticResource MinTouchTarget}"
+                                MinHeight="{StaticResource MinTouchTarget}"
+                                Command="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=DataContext.DismissNotice}"
+                                CommandParameter="{Binding}"
+                                AutomationProperties.AutomationId="{Binding DismissId}"
+                                AutomationProperties.Name="{Binding DismissName}">
+                          <FontIcon Glyph="&#xE711;" Foreground="{ThemeResource OnSecondaryContainerBrush}" />
+                        </Button>
+                      </Grid>
+                    </utu:CardContentControl>
+                  </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+              </ItemsRepeater>
+            </DataTemplate>
+          </mvux:FeedView.ValueTemplate>
+        </mvux:FeedView>
+
+        <!-- Lines: Progress / Error / None (empty Cart) / Value -->
+        <mvux:FeedView Source="{Binding Lines}">
+          <mvux:FeedView.ProgressTemplate>
+            <DataTemplate>
+              <ProgressRing x:Uid="Cart.Progress"
+                            IsActive="True"
+                            Width="48"
+                            Height="48"
+                            Margin="0,48"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            AutomationProperties.AutomationId="Cart.Progress" />
+            </DataTemplate>
+          </mvux:FeedView.ProgressTemplate>
+          <mvux:FeedView.ErrorTemplate>
+            <!-- The error template's DataContext is the exception, not the FeedViewState: Retry reaches the model through the FeedView
+                 (a {Binding Refresh} here never bound, so Retry did nothing; MCP UI test cart-error). -->
+            <DataTemplate>
+              <utu:CardContentControl HorizontalAlignment="Stretch"
+                                      HorizontalContentAlignment="Stretch"
+                                      Style="{StaticResource FilledCardContentControlStyle}"
+                                      Background="{ThemeResource ErrorContainerBrush}"
+                                      AutomationProperties.AutomationId="Cart.Error">
+                <utu:AutoLayout Spacing="12" Padding="16">
+                  <TextBlock x:Uid="Cart.Error.Title"
+                             Text="We couldn't load your cart"
+                             Style="{StaticResource TitleMedium}"
+                             Foreground="{ThemeResource OnErrorContainerBrush}"
+                             TextWrapping="WrapWholeWords"
+                             AutomationProperties.HeadingLevel="Level2" />
+                  <TextBlock x:Uid="Cart.Error.Message"
+                             Text="Something went wrong on our side. Your items are safe. Try again in a moment."
+                             Style="{StaticResource BodyMedium}"
+                             Foreground="{ThemeResource OnErrorContainerBrush}"
+                             TextWrapping="WrapWholeWords" />
+                  <Button x:Uid="Cart.Retry"
+                          Content="Retry"
+                          Style="{StaticResource FilledButtonStyle}"
+                          MinHeight="{StaticResource MinTouchTarget}"
+                          Command="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=DataContext.Retry}"
+                          AutomationProperties.AutomationId="Cart.Retry">
+                    <ut:ControlExtensions.Icon>
+                      <FontIcon Glyph="&#xE72C;" />
+                    </ut:ControlExtensions.Icon>
+                  </Button>
+                </utu:AutoLayout>
+              </utu:CardContentControl>
+            </DataTemplate>
+          </mvux:FeedView.ErrorTemplate>
+          <mvux:FeedView.NoneTemplate>
+            <DataTemplate>
+              <utu:AutoLayout Spacing="12"
+                              Padding="0,48"
+                              MaxWidth="420"
+                              PrimaryAxisAlignment="Center"
+                              HorizontalAlignment="Center"
+                              AutomationProperties.AutomationId="Cart.Empty">
+                <Border Width="96"
+                        Height="96"
+                        CornerRadius="48"
+                        Background="{ThemeResource PrimaryContainerBrush}"
+                        utu:AutoLayout.CounterAlignment="Center">
+                  <FontIcon Glyph="&#xE7BF;"
+                            FontSize="40"
+                            Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                            AutomationProperties.AccessibilityView="Raw" />
+                </Border>
+                <TextBlock x:Uid="Cart.Empty.Title"
+                           Text="Your cart is empty"
+                           Style="{StaticResource HeadlineSmall}"
+                           TextAlignment="Center"
+                           TextWrapping="WrapWholeWords"
+                           AutomationProperties.HeadingLevel="Level2" />
+                <TextBlock x:Uid="Cart.Empty.Message"
+                           Text="Browse the menu to add fresh bakes for pickup."
+                           Style="{StaticResource BodyMedium}"
+                           Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                           TextAlignment="Center"
+                           TextWrapping="WrapWholeWords" />
+                <Button x:Uid="Cart.BrowseMenu"
+                        Content="Browse menu"
+                        Style="{StaticResource FilledButtonStyle}"
+                        MinHeight="{StaticResource MinTouchTarget}"
+                        utu:AutoLayout.CounterAlignment="Center"
+                        uen:Navigation.Request="-/Main/Menu"
+                        AutomationProperties.AutomationId="Cart.BrowseMenu" />
+              </utu:AutoLayout>
+            </DataTemplate>
+          </mvux:FeedView.NoneTemplate>
+          <mvux:FeedView.ValueTemplate>
+            <DataTemplate>
+              <utu:AutoLayout Spacing="12">
+                <!-- Header: count + sync line (left), store (right) -->
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding Parent.Title}"
+                               Style="{StaticResource HeadlineSmall}"
+                               TextWrapping="WrapWholeWords"
+                               AutomationProperties.AutomationId="Cart.Title"
+                               AutomationProperties.HeadingLevel="Level1"
+                               AutomationProperties.LiveSetting="Polite" />
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="6"
+                                Visibility="{Binding Parent.Header.SyncVisibility}">
+                      <FontIcon Glyph="&#xE895;"
+                                FontSize="14"
+                                Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                                AutomationProperties.AccessibilityView="Raw" />
+                      <TextBlock Text="{Binding Parent.Header.SyncText}"
+                                 Style="{StaticResource BodySmall}"
+                                 Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                                 TextWrapping="WrapWholeWords"
+                                 AutomationProperties.AutomationId="Cart.SyncStatus" />
+                    </StackPanel>
+                  </StackPanel>
+                  <Border Grid.Column="1"
+                          VerticalAlignment="Top"
+                          Padding="12,8"
+                          CornerRadius="8"
+                          BorderThickness="1"
+                          BorderBrush="{ThemeResource OutlineBrush}"
+                          Visibility="{Binding Parent.Header.StoreVisibility}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <FontIcon Glyph="&#xE707;"
+                                FontSize="16"
+                                Foreground="{ThemeResource PrimaryBrush}"
+                                AutomationProperties.AccessibilityView="Raw" />
+                      <TextBlock Text="{Binding Parent.Header.StoreName}"
+                                 Style="{StaticResource LabelLarge}"
+                                 TextWrapping="NoWrap"
+                                 AutomationProperties.AutomationId="Cart.Store" />
+                    </StackPanel>
+                  </Border>
+                </Grid>
+
+                <ItemsRepeater ItemsSource="{Binding Data}"
+                               x:Uid="Cart.Lines"
+                               AutomationProperties.AutomationId="Cart.Lines">
+                  <ItemsRepeater.Layout>
+                    <StackLayout Spacing="12" />
+                  </ItemsRepeater.Layout>
+                  <ItemsRepeater.ItemTemplate>
+                    <DataTemplate>
+                      <local:CartLineView />
+                    </DataTemplate>
+                  </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+
+                <TextBlock Text="{Binding Parent.LimitMessage}"
+                           Style="{StaticResource BodyMedium}"
+                           Foreground="{ThemeResource ErrorBrush}"
+                           TextWrapping="WrapWholeWords"
+                           AutomationProperties.AutomationId="Cart.LimitMessage"
+                           AutomationProperties.LiveSetting="Polite" />
+              </utu:AutoLayout>
+            </DataTemplate>
+          </mvux:FeedView.ValueTemplate>
+        </mvux:FeedView>
+      </utu:AutoLayout>
+    </ScrollViewer>
+
+    <!-- Bottom overlays: quantity-0 confirmation (US-CART-02 S2) and Undo (US-CART-02 S4) -->
+    <StackPanel VerticalAlignment="Bottom"
+                Spacing="8"
+                Padding="{Binding ContentPadding, ElementName=Root}">
+      <InfoBar IsOpen="{Binding PendingRemoval.IsOpen}"
+               IsClosable="False"
+               Severity="Warning"
+               Message="{Binding PendingRemoval.Message}"
+               Background="{ThemeResource HCSurfaceContainerHighestBrush}"
+               BorderBrush="{ThemeResource OutlineVariantBrush}"
+               BorderThickness="1"
+               AutomationProperties.AutomationId="Cart.RemoveConfirm"
+               AutomationProperties.LiveSetting="Assertive">
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+          <Button x:Uid="Cart.RemoveConfirm.Remove"
+                  Content="Remove"
+                  Style="{StaticResource FilledButtonStyle}"
+                  MinHeight="{StaticResource MinTouchTarget}"
+                  Command="{Binding ConfirmRemove}"
+                  AutomationProperties.AutomationId="Cart.RemoveConfirm.Remove" />
+          <Button x:Uid="Cart.RemoveConfirm.Cancel"
+                  Content="Cancel"
+                  Style="{StaticResource OutlinedButtonStyle}"
+                  MinHeight="{StaticResource MinTouchTarget}"
+                  Command="{Binding CancelRemove}"
+                  AutomationProperties.AutomationId="Cart.RemoveConfirm.Cancel" />
+        </StackPanel>
+      </InfoBar>
+      <InfoBar IsOpen="{Binding LastRemoved.IsOpen}"
+               IsClosable="True"
+               Message="{Binding LastRemoved.Message}"
+               CloseButtonCommand="{Binding DismissUndo}"
+               Background="{ThemeResource HCSurfaceContainerHighestBrush}"
+               BorderBrush="{ThemeResource OutlineVariantBrush}"
+               BorderThickness="1"
+               AutomationProperties.AutomationId="Cart.UndoBar"
+               AutomationProperties.LiveSetting="Polite">
+        <InfoBar.ActionButton>
+          <Button x:Uid="Cart.Undo"
+                  Content="Undo"
+                  Style="{StaticResource TextButtonStyle}"
+                  MinHeight="{StaticResource MinTouchTarget}"
+                  Command="{Binding Undo}"
+                  AutomationProperties.AutomationId="Cart.Undo" />
+        </InfoBar.ActionButton>
+      </InfoBar>
+    </StackPanel>
+  </Grid>
+</UserControl>

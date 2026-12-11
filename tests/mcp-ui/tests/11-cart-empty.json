@@ -1,0 +1,40 @@
+{
+  "id": "cart-empty",
+  "title": "An empty cart offers a way back to the menu",
+  "screen": "Cart",
+  "area": "CART",
+  "stories": [
+    "US-CART-01"
+  ],
+  "refs": [
+    "CART-FR-001"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/HomeCart-States.png",
+  "setup": {
+    "size": "compact",
+    "store": "elm-street"
+  },
+  "steps": [
+    {
+      "invoke": "CartBadge.Button"
+    },
+    {
+      "expect": "Cart.Empty",
+      "visible": true
+    },
+    {
+      "expect": "Cart.BrowseMenu",
+      "visible": true
+    },
+    {
+      "screenshot": "Empty cart"
+    },
+    {
+      "invoke": "Cart.BrowseMenu"
+    },
+    {
+      "expect": "Menu.Page",
+      "visible": true
+    }
+  ]
+}

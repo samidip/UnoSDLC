@@ -1,0 +1,66 @@
+{
+  "id": "order-time-store-zone",
+  "title": "Order times read on the store's clock, not the device's",
+  "screen": "OrderStatus",
+  "area": "ORDER",
+  "stories": [
+    "US-ORDER-02",
+    "US-ORDER-01"
+  ],
+  "refs": [
+    "STORE-FR-004",
+    "SC-STORE-004",
+    "PCR-01"
+  ],
+  "mockup": "sdlc/03-design/mockups/checkout/OrderConfirmation-Compact.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "cart-with-items"
+  },
+  "steps": [
+    {
+      "invoke": "CartBadge.Button"
+    },
+    {
+      "invoke": "Cart.Checkout"
+    },
+    {
+      "type": "Checkout.Contact.Name",
+      "text": "Test Guest"
+    },
+    {
+      "type": "Checkout.Contact.Email",
+      "text": "guest@example.com"
+    },
+    {
+      "type": "Checkout.Contact.Phone",
+      "text": "2065550100"
+    },
+    {
+      "invoke": "Checkout.PlaceOrder"
+    },
+    {
+      "expect": "OrderConfirmation.PickupTime",
+      "contains": "8:00 AM",
+      "timeout": 15000,
+      "say": "Expect pickup at 8:00 AM Seattle time (7:45 + 15 min), whatever the device's zone"
+    },
+    {
+      "screenshot": "Confirmation on the store clock"
+    },
+    {
+      "invoke": "OrderConfirmation.TrackOrder"
+    },
+    {
+      "expect": "OrderStatus.PickupTime",
+      "contains": "8:00 AM"
+    },
+    {
+      "expect": "OrderStatus.LastUpdated",
+      "contains": "7:45 AM"
+    },
+    {
+      "screenshot": "Status on the store clock"
+    }
+  ]
+}

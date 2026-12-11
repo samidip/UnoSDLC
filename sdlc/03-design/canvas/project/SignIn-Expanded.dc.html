@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in · Expanded</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="flex: 0 0 240px; background: var(--color-surface-container-low)"><dc-import name="KitSideNav" active="account" hint-size="240px,360px"></dc-import></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="KitTopBar" title="Sign in" back="{{ yes }}" back-href="Account-Expanded.dc.html" show-store="{{ no }}" cart-count="{{ cartCount }}" cart-href="Cart-Expanded.dc.html" store-href="StorePicker-Expanded.dc.html" hint-size="100%,64px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 48px var(--page-gutter-expanded); display: flex; justify-content: center; align-items: flex-start">
+<section aria-labelledby="signin-h" style="box-sizing: border-box; width: 100%; max-width: 440px; padding: 32px; border-radius: 12px; border: 1px solid var(--color-outline-variant); background: var(--color-surface); color: var(--color-on-surface); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 id="signin-h" style="margin: 0; font: var(--headline-medium)">Welcome back</h1>
+<p style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">Sign in to see your orders, Favorites and Loyalty Points on any device.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div data-automation-id="SignIn.Apple"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined" size="medium" full-width="{{ yes }}">Continue with Apple</x-import></div>
+<div data-automation-id="SignIn.Google"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined" size="medium" full-width="{{ yes }}">Continue with Google</x-import></div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: 1 1 auto"><x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import></div>
+<span style="font: var(--label-medium); color: var(--color-on-surface-variant)">or use email</span>
+<div style="flex: 1 1 auto"><x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import></div>
+</div>
+<div data-automation-id="SignIn.Email"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Email" type="email" value="maya.chen@example.com" supporting-text="Press Enter to go to Password" style="width: 100%"></x-import></div>
+<div data-automation-id="SignIn.Password"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Password" type="password" value="warm-rye-loaf-26" supporting-text="Press Enter to sign in. Password managers can fill this." style="width: 100%"></x-import></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+<div data-automation-id="SignIn.KeepSignedIn"><x-import component-from-global-scope="DesignSystem_0f59e7.Checkbox" label="Keep me signed in"></x-import></div>
+<a href="ResetPassword-Expanded.dc.html" data-automation-id="SignIn.ForgotPassword" style="display: flex; align-items: center; min-height: 48px; padding: 0 12px; border-radius: 999px; font: var(--label-large); color: var(--color-primary); text-decoration: none">Forgot password?</a>
+</div>
+<p style="margin: -8px 0 0; font: var(--body-small); color: var(--color-on-surface-variant)">Off by default on the web. Leave it off on a shared or public computer.</p>
+<a href="Account-Expanded.dc.html" data-automation-id="SignIn.Submit" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Sign in</a>
+<div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--color-surface-container-low); color: var(--color-on-surface-variant); font: var(--body-small)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+<span>Your 2 Cart items stay with you. We combine them with your saved Cart when you sign in.</span>
+</div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 4px; font: var(--body-medium); color: var(--color-on-surface-variant)">
+<span>New to Hearth &amp; Crumb?</span>
+<a href="SignUp-Expanded.dc.html" data-automation-id="SignIn.CreateAccount" style="display: flex; align-items: center; min-height: 48px; padding: 0 8px; font: var(--label-large); color: var(--color-primary); text-decoration: none">Create account</a>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true, no: false, cartCount: 2 }; }
+}
+</script>
+</body>
+</html>

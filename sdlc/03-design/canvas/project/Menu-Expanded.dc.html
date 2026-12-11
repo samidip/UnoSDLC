@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Menu · Expanded</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="flex: 0 0 240px; background: var(--color-surface-container-low)"><dc-import name="KitSideNav" active="menu" hint-size="240px,360px"></dc-import></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="KitTopBar" title="Menu" cart-count="{{ cartCount }}" cart-href="Cart-Expanded.dc.html" store-href="StorePicker-Expanded.dc.html" hint-size="100%,64px"></dc-import>
+<main style="box-sizing: border-box; width: 100%; max-width: 1200px; padding: 24px var(--page-gutter-expanded, 32px) 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<nav data-automation-id="Menu.CategoryList" aria-label="Categories" style="flex: 1 1 168px; display: flex; flex-direction: column; gap: 4px">
+<span style="padding: 0 16px 8px; font: var(--title-small); color: var(--color-on-surface-variant)">Categories</span>
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="7">
+<a href="Menu-Expanded.dc.html" data-automation-id="{{ c.aid }}" aria-current="{{ c.current }}" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; border-radius: 999px; background: {{ c.bg }}; color: {{ c.fg }}; font: var(--label-large); text-decoration: none"><span>{{ c.name }}</span><span style="font: var(--label-medium)">{{ c.count }}</span></a>
+</sc-for>
+</nav>
+<section data-automation-id="Menu.ItemList" style="flex: 4 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font: var(--headline-medium)">Pastries</h1>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">Availability at Elm Street · updated just now</span>
+</div>
+<div data-automation-id="Menu.SearchBox" style="flex: 1 1 260px; min-width: 0">
+<x-import component-from-global-scope="DesignSystem_0f59e7.SearchBar" placeholder="Search the menu (press /)" style="width: 100%"></x-import>
+</div>
+<a href="Menu-Expanded.dc.html" data-automation-id="Menu.FilterButton" aria-label="Filters, 1 active" style="display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--color-outline); color: var(--color-on-surface); font: var(--label-large); text-decoration: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Filters<span data-automation-id="Menu.FilterCount" style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-small); line-height: 20px; text-align: center">1</span></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<sc-for list="{{ tags }}" as="t" hint-placeholder-count="5">
+<div data-automation-id="{{ t.aid }}"><x-import component-from-global-scope="DesignSystem_0f59e7.Chip" type="filter" selected="{{ t.on }}">{{ t.name }}</x-import></div>
+</sc-for>
+<span data-automation-id="Menu.FilterSummary" style="font: var(--body-small); color: var(--color-on-surface-variant)">1 filter active (from your preferences)</span>
+<a href="Menu-Expanded.dc.html" data-automation-id="Menu.FilterClear" style="display: flex; align-items: center; min-height: 44px; padding: 0 8px; font: var(--label-large); color: var(--color-primary); text-decoration: none">Clear</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+<div style="position: relative; display: flex; flex-direction: column; border-radius: 12px; background: var(--color-surface-container-low); overflow: hidden">
+<a href="ItemDetail-Expanded.dc.html" data-automation-id="{{ it.aid }}" aria-label="{{ it.a11y }}" style="display: flex; flex-direction: column; flex: 1 1 auto; color: var(--color-on-surface); text-decoration: none; opacity: {{ it.op }}">
+<dc-import name="KitPhoto" kind="{{ it.kind }}" label="{{ it.photo }}" height="{{ h140 }}" radius="{{ r0 }}" hint-size="100%,140px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px 16px">
+<span style="font: var(--title-medium)">{{ it.name }}</span>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ it.desc }}</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px">
+<span style="font: var(--label-large)">{{ it.price }}</span>
+<span style="display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 2px 8px; border-radius: 8px; background: {{ it.tagBg }}; color: {{ it.tagFg }}; font: var(--label-medium)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{ it.icon }}"/></svg>{{ it.tag }}</span>
+</div>
+</div>
+</a>
+<sc-if value="{{ it.out }}" hint-placeholder-val="{{ false }}">
+<a href="ItemDetail-Expanded.dc.html" data-automation-id="ItemDetail.AlternativeItem.almond-croissant" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-top: 1px solid var(--color-outline-variant); font: var(--label-large); color: var(--color-primary); text-decoration: none">Try Almond croissant instead</a>
+</sc-if>
+<div data-automation-id="{{ it.favAid }}" style="position: absolute; top: 8px; right: 8px; border-radius: 999px; background: var(--color-surface)">
+<x-import component-from-global-scope="DesignSystem_0f59e7.IconButton" icon="Favorite" toggle="{{ yes }}" selected="{{ it.fav }}" label="{{ it.favLabel }}"></x-import>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+<aside data-automation-id="Menu.CartPanel" aria-label="Cart" style="flex: 1.5 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 12px; background: var(--color-surface-container-low); color: var(--color-on-surface)">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+<h2 data-automation-id="Cart.Title" style="margin: 0; font: var(--headline-small)">Your cart</h2>
+<span aria-live="polite" style="font: var(--label-large); color: var(--color-on-surface-variant)">2 items</span>
+</div>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">Pickup at Elm Street · ASAP, ready in about 15 min</span>
+<div data-automation-id="Cart.Lines" style="display: flex; flex-direction: column">
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+<div data-automation-id="{{ l.aid }}" style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--color-outline-variant)">
+<div style="flex: 0 0 56px"><dc-import name="KitPhoto" kind="{{ l.kind }}" label="{{ l.photo }}" height="{{ h56 }}" radius="{{ r8 }}" hint-size="56px,56px"></dc-import></div>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font: var(--title-small)">{{ l.name }}</span>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ l.opts }}</span>
+</div>
+<span style="font: var(--label-large)">{{ l.price }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: 1fr auto; gap: 6px; font: var(--body-medium)">
+<span style="color: var(--color-on-surface-variant)">Subtotal</span><span>$10.35</span>
+<span style="color: var(--color-on-surface-variant)">Estimated tax</span><span>$1.07</span>
+<span style="font: var(--title-medium)">Estimated total</span><span style="font: var(--title-medium)">$11.42</span>
+</div>
+<a href="Checkout-Expanded.dc.html" data-automation-id="Cart.Checkout" style="display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Go to checkout</a>
+<a href="Cart-Expanded.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 44px; font: var(--label-large); color: var(--color-primary); text-decoration: none">Edit cart</a>
+</aside>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const look = {
+      ok: ['var(--hc-available-container)', 'var(--hc-on-available-container)', 'm5 12 5 5 9-10'],
+      low: ['var(--hc-low-stock-container)', 'var(--hc-on-low-stock-container)', 'M12 3 2 20h20zM12 10v4M12 17v.5'],
+      out: ['var(--hc-sold-out-container)', 'var(--hc-on-sold-out-container)', 'M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M6 18 18 6'],
+      from: ['var(--color-surface-container-high)', 'var(--color-on-surface-variant)', 'M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 7v5l3 2'],
+    };
+    const item = (id, name, desc, price, st, tag, fav) => ({
+      aid: 'Menu.Item.' + id, favAid: 'Menu.ItemFavorite.' + id, name, desc, price, kind: 'pastry', photo: 'Photo: ' + name.toLowerCase(),
+      tag, tagBg: look[st][0], tagFg: look[st][1], icon: look[st][2], out: st === 'out', op: st === 'out' ? 0.6 : 1,
+      a11y: name + ', ' + price + ', ' + tag, fav, favLabel: (fav ? 'Remove ' : 'Add ') + name + (fav ? ' from favorites' : ' to favorites'),
+    });
+    const cats = [['breads', 'Breads', 9], ['pastries', 'Pastries', 10], ['cakes-tarts', 'Cakes & Tarts', 8], ['cookies-bars', 'Cookies & Bars', 9], ['savory', 'Savory', 8], ['drinks', 'Drinks', 12], ['seasonal', 'Seasonal', 5]];
+    return {
+      yes: true, cartCount: 2, h140: 140, h56: 56, r0: 0, r8: 8,
+      cats: cats.map(([id, name, count]) => {
+        const on = id === 'pastries';
+        return { aid: 'Menu.Category.' + id, name, count, current: on ? 'page' : 'false', bg: on ? 'var(--color-secondary-container)' : 'transparent', fg: on ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface)' };
+      }),
+      tags: [['vegan', 'Vegan', false], ['vegetarian', 'Vegetarian', true], ['gluten-free', 'Gluten-Free', false], ['dairy-free', 'Dairy-Free', false], ['nut-free', 'Nut-Free', false]].map(([id, name, on]) => ({ aid: 'Menu.FilterTag.' + id, name, on })),
+      items: [
+        item('butter-croissant', 'Butter croissant', 'Flaky, golden, 81 layers of cultured butter.', '$3.75', 'out', 'Sold out', false),
+        item('almond-croissant', 'Almond croissant', 'Twice-baked with frangipane and toasted almonds.', '$4.75', 'ok', 'Available', true),
+        item('pain-au-chocolat', 'Pain au chocolat', 'Two bars of dark chocolate in laminated dough.', '$4.50', 'low', 'Only 3 left', false),
+        item('cinnamon-roll', 'Cinnamon roll', 'Brown-butter cinnamon swirl, cream cheese glaze.', '$4.25', 'ok', 'Available', true),
+        item('morning-bun', 'Morning bun', 'Orange zest and cinnamon sugar, baked in a tin.', '$4.25', 'ok', 'Available', false),
+        item('kouign-amann', 'Kouign-amann', 'Caramelized Breton butter cake, crisp edges.', '$4.95', 'from', 'Available from 2:00 PM', false),
+      ],
+      lines: [
+        { aid: 'Cart.Line.latte', name: 'Latte', opts: 'Large · Oat milk · Qty 1', price: '$5.60', kind: 'coffee', photo: 'Photo: latte' },
+        { aid: 'Cart.Line.almond-croissant', name: 'Almond croissant', opts: 'Qty 1', price: '$4.75', kind: 'pastry', photo: 'Photo: almond croissant' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

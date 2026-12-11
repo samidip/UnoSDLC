@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile · Expanded</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="flex: 0 0 240px; background: var(--color-surface-container-low)"><dc-import name="KitSideNav" active="account" hint-size="240px,360px"></dc-import></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="KitTopBar" title="Account" cart-count="{{ cartCount }}" cart-href="Cart-Expanded.dc.html" store-href="StorePicker-Expanded.dc.html" hint-size="100%,64px"></dc-import>
+<main style="width: 100%; max-width: 1200px; box-sizing: border-box; padding: 24px var(--page-gutter-expanded) 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<nav aria-label="Account sections" data-automation-id="Account.Sections" style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; box-sizing: border-box; border-radius: 12px; background: var(--color-surface-container-low); align-self: flex-start">
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px 16px">
+<x-import component-from-global-scope="DesignSystem_0f59e7.Avatar" initials="MC"></x-import>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<span data-automation-id="Account.Header.Name" style="font: var(--title-medium)">Maya Chen</span>
+<span data-automation-id="Account.Header.Email" style="font: var(--body-medium); color: var(--color-on-surface-variant)">maya.chen@example.com</span>
+</div>
+</div>
+<sc-for list="{{ hub }}" as="h" hint-placeholder-count="6">
+<a href="{{ h.href }}" data-automation-id="{{ h.id }}" aria-current="{{ h.cur }}" style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 16px; border-radius: 999px; text-decoration: none; background: {{ h.bg }}; color: {{ h.fg }}; font: var(--label-large)"><span>{{ h.label }}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+</sc-for>
+<div style="height: 1px; margin: 8px 16px; background: var(--color-outline-variant)"></div>
+<div data-automation-id="Account.SignOut" style="padding: 0 4px"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text">Sign out</x-import></div>
+</nav>
+<section data-automation-id="Account.Detail" aria-labelledby="pe-h" style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 24px; box-sizing: border-box; border-radius: 12px; background: var(--color-surface); border: 1px solid var(--color-outline-variant)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 id="pe-h" style="margin: 0; font: var(--headline-medium)">Profile</h1>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">Used to pre-fill checkout on every device you sign in on.</span>
+</div>
+<div data-automation-id="Profile.Save"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" icon="Check">Save changes</x-import></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 24px">
+<div data-automation-id="Profile.Name"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Name" value="Maya Chen" style="width: 100%"></x-import></div>
+<div data-automation-id="Profile.Phone"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Phone" value="(206) 555-0148" type="tel" supporting-text="Used for pickup texts if you turn them on" style="width: 100%"></x-import></div>
+<div style="display: flex; align-items: flex-start; gap: 8px">
+<div data-automation-id="Profile.Email" style="flex: 1 1 auto; min-width: 0"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Email" value="maya.chen@example.com" disabled="{{ yes }}" style="width: 100%"></x-import></div>
+<div data-automation-id="Profile.Email.Change" style="padding-top: 8px"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text">Change</x-import></div>
+</div>
+<div data-automation-id="Profile.PendingEmail" role="status" style="display: flex; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--color-primary-container); color: var(--color-on-primary-container)">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+<span style="font: var(--body-medium)">Verify maya@chen.example to finish. Until then we keep using maya.chen@example.com.</span>
+</div>
+</div>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font: var(--title-medium)">Preferred Pickup Store</h2>
+<a href="StorePicker-Expanded.dc.html" data-automation-id="Profile.PreferredStore.Change" aria-label="Preferred Pickup Store: Elm Street. Change" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 12px 8px 16px; border-radius: 12px; border: 1px solid var(--color-outline-variant); color: var(--color-on-surface); text-decoration: none">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--color-primary)"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+<span data-automation-id="Profile.PreferredStore" style="flex: 1 1 auto; display: flex; flex-direction: column"><span style="font: var(--body-large)">Elm Street</span><span style="font: var(--body-small); color: var(--color-on-surface-variant)">Downtown · 98101 · default on new devices</span></span>
+<span style="font: var(--label-large); color: var(--color-primary)">Change</span>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font: var(--title-medium)">Dietary preferences</h2>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">The Menu starts with these filters on, on all your devices.</span>
+<div role="group" aria-label="Dietary preferences" style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+<sc-for list="{{ diet }}" as="d" hint-placeholder-count="5">
+<div data-automation-id="{{ d.id }}" onClick="{{ d.toggle }}" style="cursor: pointer"><x-import component-from-global-scope="DesignSystem_0f59e7.Chip" type="filter" selected="{{ d.on }}">{{ d.label }}</x-import></div>
+</sc-for>
+</div>
+</div>
+</div>
+<div data-automation-id="Profile.Saved" role="status" aria-live="polite" style="align-self: flex-start"><x-import component-from-global-scope="DesignSystem_0f59e7.Snackbar" message="Profile saved. Checkout uses your new phone number next time."></x-import></div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  hubFor(sel) {
+    const rows = [['Profile', 'Profile', 'Profile'], ['Favorites', 'Favorites', 'Favorites'], ['Rewards', 'Rewards', 'Rewards'], ['PaymentMethods', 'Payment methods', 'PaymentMethods'], ['Settings', 'Notifications & privacy', 'Settings'], ['PrivacyData', 'Privacy & data', 'PrivacyData']];
+    return rows.map(([key, label, route]) => {
+      const on = key === sel;
+      return { label, href: route + '-Expanded.dc.html', id: 'Account.Section.' + key, cur: on ? 'page' : 'false', bg: on ? 'var(--color-secondary-container)' : 'transparent', fg: on ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface)' };
+    });
+  }
+  renderVals() {
+    const s = this.state || {};
+    const tags = [['vegan', 'Vegan', false], ['vegetarian', 'Vegetarian', false], ['gluten-free', 'Gluten-Free', true], ['dairy-free', 'Dairy-Free', false], ['nut-free', 'Nut-Free', false]];
+    const diet = tags.map(([key, label, def]) => {
+      const on = s[key] ?? def;
+      return { id: 'Profile.Dietary.' + key, label, on, toggle: () => this.setState({ [key]: !on }) };
+    });
+    return { yes: true, no: false, cartCount: 2, diet, hub: this.hubFor('Profile') };
+  }
+}
+</script>
+</body>
+</html>

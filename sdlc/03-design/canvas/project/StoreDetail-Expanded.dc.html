@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store detail · Expanded</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="flex: 0 0 240px; background: var(--color-surface-container-low)"><dc-import name="KitSideNav" active="none" hint-size="240px,360px"></dc-import></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="KitTopBar" title="Choose a Pickup Store" back="{{ yes }}" back-href="StorePicker-Expanded.dc.html" show-store="{{ no }}" cart-count="{{ cartCount }}" cart-href="Cart-Expanded.dc.html" hint-size="100%,64px"></dc-import>
+<main style="box-sizing: border-box; width: 100%; max-width: 1200px; padding: 24px var(--page-gutter-expanded, 32px) 32px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
+<div role="list" aria-label="Stores" data-automation-id="StorePicker.List" style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ stores }}" as="it" hint-placeholder-count="8">
+<a href="StoreDetail-Expanded.dc.html" role="listitem" aria-current="{{ it.current }}" data-automation-id="StorePicker.Store.{{ it.id }}" style="display: flex; flex-direction: column; gap: 4px; min-height: 56px; padding: 12px 16px; border-radius: 12px; border: {{ it.border }}; background: {{ it.bg }}; color: {{ it.fg }}; text-decoration: none">
+<span style="display: flex; justify-content: space-between; gap: 8px"><span style="font: var(--title-small)">{{ it.name }}</span><span style="font: var(--label-medium)">{{ it.dist }}</span></span>
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 8px; background: {{ it.tagBg }}; color: {{ it.tagFg }}; font: var(--label-small)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ it.icon }}"></path></svg>{{ it.status }}</span>
+</a>
+</sc-for>
+</div>
+<section aria-label="Pike Place details" style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 24px; border-radius: 28px; background: var(--color-surface-container-low); color: var(--color-on-surface)">
+<div style="display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap">
+<div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px">
+<h1 data-automation-id="StoreDetail.Name" style="margin: 0; font: var(--headline-medium)">Pike Place</h1>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span data-automation-id="StoreDetail.Status" style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 8px; background: var(--hc-available-container); color: var(--hc-on-available-container); font: var(--label-medium)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Open until 6pm</span><span style="font: var(--body-medium); color: var(--color-on-surface-variant)">0.6 mi · Ready in about 20 min</span></span>
+</div>
+<a href="Home-Expanded.dc.html" data-automation-id="StoreDetail.OrderFromHere" style="display: flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Make this my pickup store</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 16px">
+<div data-automation-id="StoreDetail.Photo"><dc-import name="KitPhoto" kind="store" label="Photo: Pike Place storefront on Post Alley" height="{{ h200 }}" hint-size="100%,200px"></dc-import></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--color-primary)"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span data-automation-id="StoreDetail.Address" style="font: var(--body-large)">1530 Post Alley<br>Seattle, WA 98101</span></div>
+<div data-automation-id="StoreDetail.Directions"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="tonal" icon="DirectionsWalk">Directions</x-import></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--color-primary)"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg><span data-automation-id="StoreDetail.Phone" style="font: var(--body-large)">(206) 555-0187</span>
+<div data-automation-id="StoreDetail.CopyPhone"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text" icon="Link">Copy number</x-import></div>
+<span role="status" data-automation-id="StoreDetail.PhoneCopied" style="display: inline-flex; align-items: center; gap: 4px; font: var(--label-medium); color: var(--color-tertiary)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Copied</span></div>
+<h2 style="margin: 8px 0 0; font: var(--title-medium)">Amenities</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ amenities }}" as="m" hint-placeholder-count="3">
+<span data-automation-id="StoreDetail.Amenity.{{ m.key }}" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--color-outline-variant); font: var(--label-large)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ m.icon }}"></path></svg>{{ m.label }}</span>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px">
+<section data-automation-id="StoreDetail.SpecialHours" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: var(--color-primary-container); color: var(--color-on-primary-container)">
+<h2 style="margin: 0; display: flex; align-items: center; gap: 8px; font: var(--title-medium)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg>Holiday hours</h2>
+<sc-for list="{{ special }}" as="s" hint-placeholder-count="2">
+<div data-automation-id="StoreDetail.SpecialHours.{{ s.key }}" style="display: flex; justify-content: space-between; gap: 8px; font: var(--body-medium)"><span><strong>{{ s.date }}</strong> · {{ s.reason }}</span><span>{{ s.hours }}</span></div>
+</sc-for>
+</section>
+<section data-automation-id="StoreDetail.Hours" style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0 0 4px; font: var(--title-medium)">Hours this week</h2>
+<sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+<div data-automation-id="StoreDetail.Hours.{{ d.key }}" aria-label="{{ d.a11y }}" style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 8px; background: {{ d.bg }}; color: {{ d.fg }}; font: {{ d.font }}"><span style="width: 96px">{{ d.day }}</span><sc-if value="{{ d.isToday }}" hint-placeholder-val="{{ false }}"><span style="padding: 0 8px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-small); line-height: 20px">Today</span></sc-if><span style="margin-left: auto; text-align: right">{{ d.hours }}</span></div>
+</sc-for>
+<p style="margin: 4px 0 0; font: var(--body-small); color: var(--color-on-surface-variant)">All times are store local time (Pacific).</p>
+</section>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const OPEN = 'M5 12l5 5L20 7', SOON = 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', SHUT = 'M6 6l12 12M18 6 6 18';
+    const tag = {
+      open: ['var(--hc-available-container)', 'var(--hc-on-available-container)', OPEN],
+      soon: ['var(--hc-low-stock-container)', 'var(--hc-on-low-stock-container)', SOON],
+      closed: ['var(--hc-sold-out-container)', 'var(--hc-on-sold-out-container)', SHUT]
+    };
+    const raw = [
+      ['elm-street', 'Elm Street', '0.2 mi', 'open', 'Open until 7pm'], ['pike-place', 'Pike Place', '0.6 mi', 'open', 'Open until 6pm'],
+      ['capitol-hill', 'Capitol Hill', '1.3 mi', 'open', 'Open until 1am'], ['queen-anne', 'Queen Anne', '1.9 mi', 'closed', 'Not taking app orders'],
+      ['fremont', 'Fremont', '3.6 mi', 'open', 'Open until 6pm'], ['university-district', 'University District', '4.1 mi', 'soon', 'Closing soon · 3pm'],
+      ['ballard', 'Ballard', '4.8 mi', 'open', 'Open until 5pm'], ['west-seattle', 'West Seattle', '5.2 mi', 'closed', 'Closed · Opens 6am Sat']
+    ];
+    const days = [
+      ['friday', 'Fri, Dec 18', '7am – 6pm', true], ['saturday', 'Sat, Dec 19', '7am – 6pm'], ['sunday', 'Sun, Dec 20', '8am – 4pm'],
+      ['monday', 'Mon, Dec 21', '7am – 6pm'], ['tuesday', 'Tue, Dec 22', '7am – 6pm'], ['wednesday', 'Wed, Dec 23', '7am – 6pm'],
+      ['thursday', 'Thu, Dec 24', '7am – 2pm · Christmas Eve']
+    ];
+    return {
+      yes: true, cartCount: 2, h200: 200,
+      stores: raw.map(([id, name, dist, kind, status]) => {
+        const on = id === 'pike-place', t = tag[kind];
+        return { id, name, dist, status, current: on ? 'true' : 'false',
+          bg: on ? 'var(--color-secondary-container)' : 'var(--color-surface)', fg: on ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface)',
+          border: on ? '2px solid var(--color-primary)' : '1px solid var(--color-outline-variant)', tagBg: t[0], tagFg: t[1], icon: t[2] };
+      }),
+      special: [
+        { key: '2026-12-24', date: 'Thu, Dec 24', reason: 'Christmas Eve', hours: '7am – 2pm' },
+        { key: '2026-12-25', date: 'Fri, Dec 25', reason: 'Christmas Day', hours: 'Closed' }
+      ],
+      week: days.map(([key, day, hours, today]) => ({
+        key, day, hours, isToday: !!today, a11y: day + (today ? ', today, ' : ', ') + hours,
+        bg: today ? 'var(--color-secondary-container)' : 'transparent',
+        fg: today ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface)',
+        font: today ? 'var(--title-small)' : 'var(--body-medium)'
+      })),
+      amenities: [
+        { key: 'seating', label: 'Seating', icon: 'M6 20v-6h12v6M6 14V6h12v8M4 14h16' },
+        { key: 'wifi', label: 'Wi-Fi', icon: 'M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01' },
+        { key: 'accessible-entrance', label: 'Accessible entrance', icon: 'M12 4h.01M9 8h6M12 8v6l4 6M12 14H8a4 4 0 1 0 5 5' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

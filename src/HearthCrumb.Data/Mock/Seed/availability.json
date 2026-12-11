@@ -1,0 +1,37 @@
+[
+  {
+    "menuItemId": "butter-croissant",
+    "storeId": "elm-street",
+    "status": "sold-out",
+    "availableFrom": null,
+    "updatedAt": "2026-12-07T06:00:00-08:00"
+  },
+  {
+    "menuItemId": "sourdough-loaf",
+    "storeId": "elm-street",
+    "status": "available-from",
+    "availableFrom": "2026-12-07T11:00:00-08:00",
+    "updatedAt": "2026-12-07T06:00:00-08:00"
+  },
+  {
+    "menuItemId": "pistachio-macaron",
+    "storeId": "elm-street",
+    "status": "not-offered",
+    "availableFrom": null,
+    "updatedAt": "2026-12-07T06:00:00-08:00"
+  },
+  {
+    "menuItemId": "cinnamon-roll",
+    "storeId": "elm-street",
+    "status": "low-stock",
+    "availableFrom": null,
+    "updatedAt": "2026-12-07T06:00:00-08:00"
+  },
+  {
+    "menuItemId": "kouign-amann",
+    "storeId": "elm-street",
+    "status": "low-stock",
+    "availableFrom": null,
+    "updatedAt": "2026-12-07T06:00:00-08:00"
+  }
+]

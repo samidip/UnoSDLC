@@ -1,0 +1,619 @@
+openapi: 3.1.0
+info:
+  title: Hearth & Crumb Account API (006-customer-account fragment)
+  version: 0.1.0
+  description: >
+    Owned endpoints /auth/*, /account/*, /favorites/*, /loyalty/*. Merged into
+    src/HearthCrumb.Data/Api/openapi.yaml (foundation F017). Errors never reveal whether an
+    email is registered (ACCT-FR-007). Card data never appears (NFR-SEC-01).
+servers:
+  - url: https://api.hearthandcrumb.example/v1
+security:
+  - bearer: []
+tags:
+  - name: auth
+  - name: account
+  - name: favorites
+  - name: loyalty
+paths:
+  /auth/signup:
+    post:
+      tags: [auth]
+      operationId: signUp
+      summary: Create an email + password account; sends verification email (ACCT-FR-001, ACCT-FR-002, ACCT-FR-003, ACCT-FR-004)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SignUpRequest' }
+      responses:
+        '201':
+          description: Account created, signed in
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenResponse' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '409':
+          description: Email unavailable. Offer sign-in or reset; no further details (US-ACCT-01 S4)
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+  /auth/signin:
+    post:
+      tags: [auth]
+      operationId: signIn
+      summary: Email + password sign-in (ACCT-FR-005, ACCT-FR-007)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SignInRequest' }
+      responses:
+        '200':
+          description: Signed in
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenResponse' }
+        '401': { $ref: '#/components/responses/InvalidCredentials' }
+        '429': { $ref: '#/components/responses/Throttled' }
+  /auth/signin/{provider}:
+    post:
+      tags: [auth]
+      operationId: signInWithProvider
+      summary: Exchange an Apple/Google identity token; creates the account on first use (US-ACCT-01 S2, D-08)
+      security: []
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema: { type: string, enum: [apple, google] }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identityToken, acceptTerms]
+              properties:
+                identityToken: { type: string }
+                acceptTerms: { type: boolean }
+                marketingConsent: { type: boolean, default: false }
+                guestOrderLinkToken: { type: [string, 'null'] }
+      responses:
+        '200':
+          description: Signed in (existing or new account)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenResponse' }
+        '401': { $ref: '#/components/responses/InvalidCredentials' }
+  /auth/refresh:
+    post:
+      tags: [auth]
+      operationId: refreshSession
+      summary: Sliding refresh; refresh token lifetime 90 days of inactivity (ACCT-FR-006)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken: { type: string }
+      responses:
+        '200':
+          description: New tokens
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenResponse' }
+        '401': { description: Session expired or revoked; client returns to Guest }
+  /auth/signout:
+    post:
+      tags: [auth]
+      operationId: signOut
+      summary: Revoke this device's session (ACCT-FR-005)
+      responses:
+        '204': { description: Signed out }
+  /auth/password-reset:
+    post:
+      tags: [auth]
+      operationId: requestPasswordReset
+      summary: Send single-use reset link valid 1 hour; identical response whether or not the email exists (US-ACCT-02 S3)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+      responses:
+        '202': { description: Accepted (always) }
+  /auth/email-verification:
+    post:
+      tags: [auth]
+      operationId: resendVerification
+      summary: Resend the verification email (ACCT-FR-002)
+      responses:
+        '202': { description: Accepted }
+  /auth/reauthenticate:
+    post:
+      tags: [auth]
+      operationId: reauthenticate
+      summary: Short-lived token required to confirm deletion (US-ACCT-03 S2)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password: { type: string, format: password }
+                provider: { type: string, enum: [apple, google] }
+                identityToken: { type: string }
+      responses:
+        '200':
+          description: Re-auth token (5 minutes)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reauthToken, expiresAt]
+                properties:
+                  reauthToken: { type: string }
+                  expiresAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/InvalidCredentials' }
+  /account:
+    get:
+      tags: [account]
+      operationId: getAccount
+      summary: Current Member account summary
+      responses:
+        '200':
+          description: Account
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerAccount' }
+  /account/profile:
+    get:
+      tags: [account]
+      operationId: getProfile
+      responses:
+        '200':
+          description: Profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Profile' }
+    patch:
+      tags: [account]
+      operationId: updateProfile
+      summary: Edit name, phone, preferred store, dietary preferences; last-write-wins by updatedAt (ACCT-FR-011)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProfileUpdate' }
+      responses:
+        '200':
+          description: Updated profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Profile' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+  /account/email-change:
+    post:
+      tags: [account]
+      operationId: changeEmail
+      summary: Start an email change; verify new address, notify old (US-ACCT-04 S2)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [newEmail]
+              properties:
+                newEmail: { type: string, format: email }
+      responses:
+        '202': { description: Verification sent; profile.pendingEmail set }
+        '403': { description: Current email not verified }
+  /account/preferences:
+    get:
+      tags: [account]
+      operationId: getPreferences
+      responses:
+        '200':
+          description: Preferences
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Preferences' }
+    put:
+      tags: [account]
+      operationId: updatePreferences
+      summary: Notification channels and analytics consent (ACCT-FR-014)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Preferences' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Preferences' }
+  /account/payment-methods:
+    get:
+      tags: [account]
+      operationId: listPaymentMethods
+      responses:
+        '200':
+          description: Saved methods (brand, last 4, expiry only)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/SavedPaymentMethod' }
+    post:
+      tags: [account]
+      operationId: savePaymentMethod
+      summary: Save a processor token reference (ACCT-FR-015, NFR-SEC-01)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [processorTokenRef]
+              properties:
+                processorTokenRef: { type: string }
+                makeDefault: { type: boolean, default: false }
+      responses:
+        '201':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SavedPaymentMethod' }
+  /account/payment-methods/{paymentMethodId}:
+    parameters:
+      - $ref: '#/components/parameters/PaymentMethodId'
+    delete:
+      tags: [account]
+      operationId: removePaymentMethod
+      summary: Delete from processor and all devices (US-ACCT-07 S3)
+      responses:
+        '204': { description: Removed }
+  /account/payment-methods/{paymentMethodId}/default:
+    parameters:
+      - $ref: '#/components/parameters/PaymentMethodId'
+    put:
+      tags: [account]
+      operationId: setDefaultPaymentMethod
+      responses:
+        '204': { description: Default set }
+  /account/data-requests:
+    get:
+      tags: [account]
+      operationId: listDataRequests
+      responses:
+        '200':
+          description: Export and deletion requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/DataRequest' }
+    post:
+      tags: [account]
+      operationId: createDataRequest
+      summary: Request export, or confirm deletion with a re-auth token (ACCT-FR-009, ACCT-FR-010)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind]
+              properties:
+                kind: { type: string, enum: [export, deletion] }
+                reauthToken: { type: string, description: Required when kind = deletion }
+      responses:
+        '202':
+          description: Accepted. Deletion revokes all sessions.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DataRequest' }
+        '403': { description: Missing or expired re-auth token }
+  /favorites:
+    get:
+      tags: [favorites]
+      operationId: listFavorites
+      responses:
+        '200':
+          description: Favorites, newest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Favorite' }
+  /favorites/{menuItemId}:
+    parameters:
+      - name: menuItemId
+        in: path
+        required: true
+        schema: { type: string }
+    put:
+      tags: [favorites]
+      operationId: addFavorite
+      responses:
+        '200':
+          description: Favorited (idempotent)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Favorite' }
+    delete:
+      tags: [favorites]
+      operationId: removeFavorite
+      responses:
+        '204': { description: Removed (idempotent) }
+  /loyalty:
+    get:
+      tags: [loyalty]
+      operationId: getLoyaltyAccount
+      summary: Balance, tier progress, expiry, history (US-ACCT-08 S2)
+      responses:
+        '200':
+          description: Loyalty account
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LoyaltyAccount' }
+  /loyalty/rewards:
+    get:
+      tags: [loyalty]
+      operationId: listRewards
+      responses:
+        '200':
+          description: Reward catalog (configurable without app update)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Reward' }
+  /loyalty/redemptions:
+    post:
+      tags: [loyalty]
+      operationId: applyReward
+      summary: Reserve a reward for checkout; points deducted only when the order is placed (US-ACCT-08 S3)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rewardId]
+              properties:
+                rewardId: { type: string }
+      responses:
+        '201':
+          description: Reserved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AppliedReward' }
+        '409': { description: Insufficient points or email not verified }
+  /loyalty/redemptions/{redemptionId}:
+    delete:
+      tags: [loyalty]
+      operationId: releaseReward
+      parameters:
+        - name: redemptionId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '204': { description: Released }
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+  parameters:
+    PaymentMethodId:
+      name: paymentMethodId
+      in: path
+      required: true
+      schema: { type: string }
+  responses:
+    ValidationError:
+      description: Field errors
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    InvalidCredentials:
+      description: Generic failure; never states which field was wrong (ACCT-FR-007)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Throttled:
+      description: 5 failures in 15 minutes (US-ACCT-02 S4)
+      headers:
+        Retry-After:
+          schema: { type: integer, description: seconds }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    Problem:
+      type: object
+      required: [type, title]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items: { type: string }
+    SignUpRequest:
+      type: object
+      required: [name, email, password, acceptTerms]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+        email: { type: string, format: email }
+        password: { type: string, format: password, minLength: 10, maxLength: 128 }
+        acceptTerms: { type: boolean, const: true }
+        marketingConsent: { type: boolean, default: false }
+        guestOrderLinkToken: { type: [string, 'null'], description: Links the guest order (ORDER-FR-014) }
+    SignInRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, format: password }
+    TokenResponse:
+      type: object
+      required: [accessToken, refreshToken, expiresIn, member]
+      properties:
+        accessToken: { type: string }
+        refreshToken: { type: string }
+        expiresIn: { type: integer }
+        member: { $ref: '#/components/schemas/Member' }
+    Member:
+      type: object
+      required: [id, displayName, email, isEmailVerified, signInMethod]
+      properties:
+        id: { type: string }
+        displayName: { type: string }
+        email: { type: string, format: email }
+        isEmailVerified: { type: boolean }
+        preferredStoreId: { type: [string, 'null'] }
+        signInMethod: { type: string, enum: [email, apple, google] }
+    CustomerAccount:
+      type: object
+      required: [id, status, createdAt, isEmailVerified, identities]
+      properties:
+        id: { type: string }
+        status: { type: string, enum: [active, pendingDeletion, deleted] }
+        createdAt: { type: string, format: date-time }
+        isEmailVerified: { type: boolean }
+        identities:
+          type: array
+          items:
+            type: object
+            required: [provider, hasPassword]
+            properties:
+              provider: { type: string, enum: [email, apple, google] }
+              hasPassword: { type: boolean }
+    Profile:
+      type: object
+      required: [name, email, dietaryPreferences, updatedAt]
+      properties:
+        name: { type: string }
+        email: { type: string, format: email }
+        pendingEmail: { type: [string, 'null'], format: email }
+        phone: { type: [string, 'null'], description: E.164 }
+        preferredStoreId: { type: [string, 'null'] }
+        dietaryPreferences:
+          type: array
+          items: { type: string, enum: [vegan, vegetarian, glutenFree, dairyFree, nutFree] }
+        updatedAt: { type: string, format: date-time }
+    ProfileUpdate:
+      type: object
+      required: [updatedAt]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+        phone: { type: [string, 'null'] }
+        preferredStoreId: { type: [string, 'null'] }
+        dietaryPreferences:
+          type: array
+          items: { type: string, enum: [vegan, vegetarian, glutenFree, dairyFree, nutFree] }
+        updatedAt: { type: string, format: date-time, description: Client edit time for last-write-wins }
+    ChannelSet:
+      type: object
+      required: [push, email, sms]
+      properties:
+        push: { type: boolean }
+        email: { type: boolean }
+        sms: { type: boolean }
+    Preferences:
+      type: object
+      required: [orderUpdates, marketing, analyticsConsent]
+      properties:
+        orderUpdates: { $ref: '#/components/schemas/ChannelSet' }
+        marketing: { $ref: '#/components/schemas/ChannelSet' }
+        analyticsConsent: { type: boolean }
+        marketingConsentAt: { type: [string, 'null'], format: date-time }
+        updatedAt: { type: string, format: date-time }
+    SavedPaymentMethod:
+      type: object
+      required: [id, brand, last4, expiryMonth, expiryYear, isDefault]
+      properties:
+        id: { type: string }
+        brand: { type: string, enum: [visa, mastercard, amex, discover, other] }
+        last4: { type: string, pattern: '^[0-9]{4}$' }
+        expiryMonth: { type: integer, minimum: 1, maximum: 12 }
+        expiryYear: { type: integer }
+        isDefault: { type: boolean }
+    DataRequest:
+      type: object
+      required: [id, kind, status, requestedAt, dueBy]
+      properties:
+        id: { type: string }
+        kind: { type: string, enum: [export, deletion] }
+        status: { type: string, enum: [requested, processing, ready, expired, waitingForActiveOrder, scheduled, completed] }
+        requestedAt: { type: string, format: date-time }
+        dueBy: { type: string, format: date-time }
+        downloadUrl: { type: [string, 'null'], format: uri }
+        downloadExpiresAt: { type: [string, 'null'], format: date-time }
+        blockedByOrderId: { type: [string, 'null'] }
+    Favorite:
+      type: object
+      required: [menuItemId, addedAt]
+      properties:
+        menuItemId: { type: string }
+        addedAt: { type: string, format: date-time }
+    LoyaltyTransaction:
+      type: object
+      required: [id, kind, points, occurredAt]
+      properties:
+        id: { type: string }
+        kind: { type: string, enum: [earn, redeem, restore, expire, forfeit] }
+        points: { type: integer }
+        orderId: { type: [string, 'null'] }
+        occurredAt: { type: string, format: date-time }
+    LoyaltyAccount:
+      type: object
+      required: [balance, lastActivityAt, expiresOn, history]
+      properties:
+        balance: { type: integer, minimum: 0 }
+        lastActivityAt: { type: string, format: date-time }
+        expiresOn: { type: string, format: date }
+        pendingRedemption:
+          oneOf:
+            - $ref: '#/components/schemas/AppliedReward'
+            - type: 'null'
+        history:
+          type: array
+          items: { $ref: '#/components/schemas/LoyaltyTransaction' }
+    Reward:
+      type: object
+      required: [id, name, pointsCost, kind]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        pointsCost: { type: integer, enum: [50, 100, 200] }
+        kind: { type: string, enum: [freeItem, discount] }
+        menuItemId: { type: [string, 'null'] }
+        discountCents: { type: [integer, 'null'] }
+    AppliedReward:
+      type: object
+      required: [redemptionId, rewardId, pointsCost, valueCents]
+      properties:
+        redemptionId: { type: string }
+        rewardId: { type: string }
+        pointsCost: { type: integer }
+        valueCents: { type: integer }

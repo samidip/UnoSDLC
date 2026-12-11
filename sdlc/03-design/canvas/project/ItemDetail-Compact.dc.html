@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Item detail · Compact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="width: 390px; height: 1600px; display: flex; flex-direction: column; overflow: hidden; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<dc-import name="KitTopBar" back="{{ yes }}" back-href="Menu-Compact.dc.html" cart-count="{{ cartCount }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; overflow: hidden; display: flex; flex-direction: column; gap: 16px; padding: 0 0 16px">
+<div style="position: relative" data-automation-id="ItemDetail.Photo">
+<dc-import name="KitPhoto" kind="coffee" label="Photo: latte with oat milk" height="{{ h200 }}" radius="{{ r0 }}" hint-size="100%,200px"></dc-import>
+<div onClick="{{ toggleFav }}" data-automation-id="ItemDetail.Favorite" style="position: absolute; top: 8px; right: 8px; border-radius: 999px; background: var(--color-surface)">
+<x-import component-from-global-scope="DesignSystem_0f59e7.IconButton" icon="Favorite" toggle="{{ yes }}" selected="{{ fav }}" label="{{ favLabel }}"></x-import>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 16px">
+<h1 data-automation-id="ItemDetail.Name" style="margin: 0; font: var(--headline-medium)">Latte</h1>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+<span data-automation-id="ItemDetail.Price" style="font: var(--title-medium)">from $4.25</span>
+<span data-automation-id="ItemDetail.Availability" style="display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 2px 10px; border-radius: 8px; background: var(--hc-available-container); color: var(--hc-on-available-container); font: var(--label-large)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Available at Elm Street</span>
+</div>
+</div>
+<section aria-labelledby="allergens-h" style="display: flex; flex-direction: column; gap: 8px; margin: 0 16px; padding: 16px; border-radius: 12px; background: var(--color-surface-container-low)">
+<h2 id="allergens-h" style="margin: 0; font: var(--title-medium)">Allergens</h2>
+<div data-automation-id="ItemDetail.Allergens" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: var(--body-medium)">
+<span>Contains:</span>
+<span data-automation-id="ItemDetail.Allergen.milk" style="padding: 2px 10px; border-radius: 8px; border: 1px solid var(--color-outline); font: var(--label-large)">Milk</span>
+</div>
+<div data-automation-id="ItemDetail.MayContain" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: var(--body-medium)">
+<span>May contain:</span>
+<span data-automation-id="ItemDetail.MayContainAllergen.tree-nuts" style="padding: 2px 10px; border-radius: 8px; border: 1px dashed var(--color-outline); font: var(--label-large)">Tree nuts</span>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">(almond milk is made on the same bar)</span>
+</div>
+<p data-automation-id="ItemDetail.AllergenDisclaimer" style="margin: 0; font: var(--body-small); color: var(--color-on-surface-variant)">Our kitchen also handles wheat, eggs, peanuts, soy and sesame. We can't guarantee any item is free of allergens. Ask our staff if you have a severe allergy.</p>
+</section>
+<div data-automation-id="ItemDetail.DietaryTags" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px">
+<span data-automation-id="ItemDetail.DietaryTag.vegetarian" style="display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--color-tertiary-container); color: var(--color-on-tertiary-container); font: var(--label-large)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Vegetarian</span>
+<span data-automation-id="ItemDetail.DietaryTag.gluten-free" style="display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--color-tertiary-container); color: var(--color-on-tertiary-container); font: var(--label-large)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Gluten-Free</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 16px; font: var(--body-medium)">
+<p data-automation-id="ItemDetail.Description" style="margin: 0">A double shot of our house espresso with silky steamed milk and a thin layer of microfoam.</p>
+<p data-automation-id="ItemDetail.Ingredients" style="margin: 0; color: var(--color-on-surface-variant)"><strong>Ingredients:</strong> espresso, your choice of whole, oat or almond milk.</p>
+<p data-automation-id="ItemDetail.Calories" style="margin: 0; color: var(--color-on-surface-variant)">190 calories per serving (small, whole milk)</p>
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<section data-automation-id="{{ g.aid }}" style="display: flex; flex-direction: column; margin: 0 16px; padding: 12px 0 4px; border-top: 1px solid var(--color-outline-variant)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 4px">
+<h2 style="margin: 0; font: var(--title-medium)">{{ g.name }}</h2>
+<span data-automation-id="{{ g.reqAid }}" style="padding: 2px 8px; border-radius: 8px; background: {{ g.badgeBg }}; color: {{ g.badgeFg }}; font: var(--label-medium)">{{ g.badge }}</span>
+</div>
+<sc-if value="{{ g.hasMsg }}" hint-placeholder-val="{{ false }}">
+<span data-automation-id="{{ g.msgAid }}" aria-live="polite" style="font: var(--body-small); color: {{ g.msgFg }}">{{ g.msg }}</span>
+</sc-if>
+<sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="3">
+<div onClick="{{ o.pick }}" data-automation-id="{{ o.aid }}" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer">
+<sc-if value="{{ g.single }}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="DesignSystem_0f59e7.RadioButton" checked="{{ o.on }}" label="{{ o.name }}" name="{{ g.aid }}"></x-import>
+</sc-if>
+<sc-if value="{{ g.multi }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="DesignSystem_0f59e7.Checkbox" checked="{{ o.on }}" disabled="{{ o.off }}" label="{{ o.name }}"></x-import>
+</sc-if>
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">{{ o.mod }}</span>
+</div>
+</sc-for>
+</section>
+</sc-for>
+</main>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 16px; background: var(--color-surface-container); border-top: 1px solid var(--color-outline-variant)">
+<sc-if value="{{ limited }}" hint-placeholder-val="{{ false }}">
+<span data-automation-id="ItemDetail.QuantityLimit" role="status" style="font: var(--body-small); color: var(--color-error)">Maximum 24 per item. For larger orders, call Elm Street.</span>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="display: flex; align-items: center; border-radius: 999px; background: var(--color-secondary-container); color: var(--color-on-secondary-container)">
+<button type="button" onClick="{{ dec }}" data-automation-id="ItemDetail.QuantityDecrease" aria-label="Decrease quantity" style="width: 48px; height: 48px; border: 0; border-radius: 999px; background: transparent; color: inherit; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<span data-automation-id="ItemDetail.Quantity" aria-live="polite" aria-label="Quantity {{ qty }}" style="min-width: 28px; text-align: center; font: var(--title-medium)">{{ qty }}</span>
+<button type="button" onClick="{{ inc }}" data-automation-id="ItemDetail.QuantityIncrease" aria-label="Increase quantity" style="width: 48px; height: 48px; border: 0; border-radius: 999px; background: transparent; color: inherit; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<sc-if value="{{ canAdd }}" hint-placeholder-val="{{ false }}">
+<a href="Cart-Compact.dc.html" data-automation-id="ItemDetail.AddToCart" style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; padding: 0 16px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Add to cart · <span data-automation-id="ItemDetail.Total" aria-live="polite">{{ total }}</span></a>
+</sc-if>
+<sc-if value="{{ cannotAdd }}" hint-placeholder-val="{{ true }}">
+<span data-automation-id="ItemDetail.AddToCart" aria-disabled="true" style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; padding: 0 16px; border-radius: 999px; background: var(--color-surface-container-highest); color: var(--color-on-surface-variant); font: var(--label-large)">Choose a milk · <span data-automation-id="ItemDetail.Total">{{ total }}</span></span>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = Object.assign({ size: 'latte-size-small', milk: '', addons: [], qty: 1, fav: true, limited: false }, this.state || {});
+    const set = (patch) => this.setState(Object.assign({}, s, patch));
+    const money = (n) => '$' + n.toFixed(2);
+    const size = [['latte-size-small', 'Small · 12 oz', 0], ['latte-size-large', 'Large · 16 oz', 0.75]];
+    const milk = [['latte-milk-whole', 'Whole milk', 0], ['latte-milk-oat', 'Oat milk', 0.6], ['latte-milk-almond', 'Almond milk', 0.6]];
+    const adds = [['latte-addon-shot', 'Extra espresso shot', 1], ['latte-addon-vanilla', 'Vanilla syrup', 0.5], ['latte-addon-caramel', 'Caramel syrup', 0.5], ['latte-addon-hazelnut', 'Hazelnut syrup', 0.5]];
+    const mod = (list, ids) => list.filter((o) => ids.indexOf(o[0]) >= 0).reduce((a, o) => a + o[2], 0);
+    const unit = 4.25 + mod(size, [s.size]) + mod(milk, [s.milk]) + mod(adds, s.addons);
+    const full = s.addons.length >= 3;
+    const label = (o) => o[2] > 0 ? '+' + money(o[2]) : 'Included';
+    const req = ['Required', 'var(--color-primary-container)', 'var(--color-on-primary-container)'];
+    const opt = ['Optional', 'var(--color-surface-container-high)', 'var(--color-on-surface-variant)'];
+    const group = (id, name, b, single, list, isOn, pick, msg, msgFg, off) => ({
+      aid: 'ItemDetail.OptionGroup.' + id, reqAid: single ? 'ItemDetail.OptionGroupRequired.' + id : '',
+      name, badge: b[0], badgeBg: b[1], badgeFg: b[2], single, multi: !single,
+      hasMsg: !!msg, msg, msgFg, msgAid: single ? '' : 'ItemDetail.OptionGroupLimit.' + id,
+      opts: list.map((o) => ({ aid: 'ItemDetail.Option.' + o[0], name: o[1], mod: label(o), on: isOn(o[0]), off: off(o[0]), pick: () => pick(o[0]) })),
+    });
+    const never = () => false;
+    return {
+      yes: true, cartCount: 2, h200: 200, r0: 0,
+      fav: s.fav, favLabel: s.fav ? 'Remove Latte from favorites' : 'Add Latte to favorites', toggleFav: () => set({ fav: !s.fav }),
+      groups: [
+        group('latte-size', 'Size', req, true, size, (id) => s.size === id, (id) => set({ size: id }), '', '', never),
+        group('latte-milk', 'Milk', req, true, milk, (id) => s.milk === id, (id) => set({ milk: id }), s.milk ? '' : 'Choose one to continue', 'var(--color-error)', never),
+        group('latte-addons', 'Add-ons', ['Up to 3', opt[1], opt[2]], false, adds, (id) => s.addons.indexOf(id) >= 0,
+          (id) => { const on = s.addons.indexOf(id) >= 0; if (on) set({ addons: s.addons.filter((x) => x !== id) }); else if (!full) set({ addons: s.addons.concat([id]) }); },
+          full ? 'Up to 3 add-ons. Maximum reached, remove one to choose another.' : '', 'var(--color-on-surface-variant)', (id) => full && s.addons.indexOf(id) < 0),
+      ],
+      qty: s.qty, limited: s.limited,
+      inc: () => (s.qty >= 24 ? set({ limited: true }) : set({ qty: s.qty + 1, limited: s.qty + 1 >= 24 })),
+      dec: () => set({ qty: Math.max(1, s.qty - 1), limited: false }),
+      total: money(unit * s.qty), canAdd: !!s.milk, cannotAdd: !s.milk,
+    };
+  }
+}
+</script>
+</body>
+</html>

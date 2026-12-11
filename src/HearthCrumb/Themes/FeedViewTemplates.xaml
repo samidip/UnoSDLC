@@ -1,0 +1,32 @@
+<!--
+  F028: shared FeedView templates (design-system §3). Use on every data-bound screen:
+    <mvux:FeedView Source="{Binding Items}"
+                   ProgressTemplate="{StaticResource FeedProgressTemplate}"
+                   ErrorTemplate="{StaticResource FeedErrorTemplate}"
+                   NoneTemplate="{StaticResource FeedNoneTemplate}">
+  Screens that need a specific empty message set their own NoneTemplate with controls:EmptyState.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:HearthCrumb.Presentation.Controls">
+
+  <DataTemplate x:Key="FeedProgressTemplate">
+    <ProgressRing IsActive="True"
+                  Width="48"
+                  Height="48"
+                  Margin="0,48"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  AutomationProperties.AutomationId="FeedView.Progress"
+                  AutomationProperties.Name="Loading" />
+  </DataTemplate>
+
+  <!-- Error: ErrorState with Retry bound to the FeedView's Refresh command (NFR-REL-02) -->
+  <DataTemplate x:Key="FeedErrorTemplate">
+    <controls:ErrorState RetryCommand="{Binding Refresh}" />
+  </DataTemplate>
+
+  <DataTemplate x:Key="FeedNoneTemplate">
+    <controls:EmptyState />
+  </DataTemplate>
+</ResourceDictionary>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store picker · Compact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+
+<div style="width: 390px; height: 1400px; display: flex; flex-direction: column; overflow: hidden; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div data-automation-id="StorePicker.Title"><dc-import name="KitTopBar" title="Choose a Pickup Store" back="{{ yes }}" back-href="Home-Compact.dc.html" show-store="{{ no }}" cart-count="{{ cartCount }}" hint-size="390px,64px"></dc-import></div>
+<main style="flex: 1 1 auto; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<div data-automation-id="StorePicker.SearchBox"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="City, ZIP, or store name" leading-icon="Search" supporting-text="Press Enter to search" style="width: 100%"></x-import></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div data-automation-id="StorePicker.UseLocationLink"><x-import component-from-global-scope="DesignSystem_0f59e7.Chip" type="assist" icon="LocationOn" selected="{{ yes }}">Use my location</x-import></div>
+<div role="radiogroup" aria-label="View" data-automation-id="StorePicker.ViewToggle" style="display: flex; border: 1px solid var(--color-outline); border-radius: 999px; overflow: hidden">
+<button type="button" role="radio" aria-checked="{{ listChecked }}" onClick="{{ showList }}" data-automation-id="StorePicker.ViewToggle.List" style="height: 40px; min-width: 72px; padding: 0 14px; border: 0; background: {{ listBg }}; color: {{ listFg }}; font: var(--label-large); cursor: pointer">List</button>
+<button type="button" role="radio" aria-checked="{{ mapChecked }}" onClick="{{ showMap }}" data-automation-id="StorePicker.ViewToggle.Map" style="height: 40px; min-width: 72px; padding: 0 14px; border: 0; border-left: 1px solid var(--color-outline); background: {{ mapBg }}; color: {{ mapFg }}; font: var(--label-large); cursor: pointer">Map</button>
+</div>
+</div>
+<p data-automation-id="StorePicker.ResultsNote" style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">Showing stores near you · nearest first · Fri 2:35 PM</p>
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<div role="radiogroup" aria-label="Stores" data-automation-id="StorePicker.List" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ stores }}" as="it" hint-placeholder-count="8">
+<div data-automation-id="StorePicker.Store.{{ it.id }}" style="display: flex; align-items: stretch; min-height: 88px; border-radius: 12px; border: {{ it.border }}; background: {{ it.bg }}; color: {{ it.fg }}">
+<button type="button" role="radio" aria-checked="{{ it.checked }}" aria-disabled="{{ it.blocked }}" aria-label="{{ it.a11y }}" onClick="{{ it.onSelect }}" style="flex: 1 1 auto; min-width: 0; display: flex; gap: 12px; padding: 12px 4px 12px 12px; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9" style="fill: none; stroke: {{ it.ring }}; stroke-width: 2"></circle><circle cx="12" cy="12" r="5" style="fill: {{ it.dot }}"></circle></svg>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 8px"><span data-automation-id="StorePicker.Store.{{ it.id }}.Name" style="font: var(--title-medium)">{{ it.name }}</span>
+<sc-if value="{{ it.isCurrent }}" hint-placeholder-val="{{ false }}"><span data-automation-id="StorePicker.Store.{{ it.id }}.Selected" style="padding: 0 8px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-small); line-height: 20px">Your store</span></sc-if>
+<span data-automation-id="StorePicker.Store.{{ it.id }}.Distance" style="margin-left: auto; font: var(--label-medium); color: {{ it.sub }}">{{ it.dist }}</span></span>
+<span data-automation-id="StorePicker.Store.{{ it.id }}.Address" style="font: var(--body-small); color: {{ it.sub }}">{{ it.addr }}</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span data-automation-id="StorePicker.Store.{{ it.id }}.Status" style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 8px; background: {{ it.tagBg }}; color: {{ it.tagFg }}; font: var(--label-medium)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ it.icon }}"></path></svg>{{ it.status }}</span>
+<span style="font: var(--body-small); color: {{ it.sub }}">{{ it.eta }}</span></span>
+<sc-if value="{{ it.isBlocked }}" hint-placeholder-val="{{ false }}"><span data-automation-id="StorePicker.Store.{{ it.id }}.NotAccepting" style="font: var(--body-small); color: var(--color-error)">Not taking app orders. {{ it.reason }}</span></sc-if>
+</span>
+</button>
+<a href="StoreDetail-Compact.dc.html" aria-label="Details for {{ it.name }}" data-automation-id="StorePicker.Store.{{ it.id }}.Details" style="flex: none; width: 48px; display: flex; align-items: center; justify-content: center; border-radius: 0 12px 12px 0; color: inherit; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a>
+</div>
+</sc-for>
+</div>
+<div data-automation-id="StorePicker.SeeAll" style="align-self: center"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text" trailing-icon="KeyboardArrowDown">Show 4 more stores</x-import></div>
+</sc-if>
+<sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
+<div role="img" aria-label="Map of stores. The store list has the same information." data-automation-id="StorePicker.Map" style="position: relative; height: 560px; border-radius: 12px; overflow: hidden; border: 1px solid var(--color-outline-variant); background-color: var(--color-surface-container); background-image: linear-gradient(var(--color-outline-variant) 1px, transparent 1px), linear-gradient(90deg, var(--color-outline-variant) 1px, transparent 1px); background-size: 40px 40px">
+<svg width="100%" height="100%" viewBox="0 0 358 560" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0"><path d="M0 330 C60 300 110 340 140 300 S150 230 120 200 L0 210 Z" style="fill: var(--color-tertiary-container)"></path><path d="M180 0 L170 560 M0 280 L358 270 M90 0 C120 200 230 300 358 380" style="fill: none; stroke: var(--color-outline); stroke-width: 3"></path></svg>
+<span style="position: absolute; top: 8px; left: 8px; padding: 4px 8px; border-radius: 8px; background: var(--color-surface); color: var(--color-on-surface); font: var(--label-small)">Map area · placeholder (map spike PD-09)</span>
+<sc-for list="{{ pins }}" as="p" hint-placeholder-count="8">
+<span style="position: absolute; left: {{ p.x }}%; top: {{ p.y }}%; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center"><svg width="{{ p.size }}" height="{{ p.size }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" style="fill: {{ p.fill }}; stroke: var(--color-surface); stroke-width: 1.5"></path><circle cx="12" cy="11" r="2.5" style="fill: var(--color-surface)"></circle></svg><span style="padding: 0 4px; border-radius: 4px; background: var(--color-surface); color: var(--color-on-surface); font: var(--label-small)">{{ p.name }}</span></span>
+</sc-for>
+<div data-automation-id="StorePicker.MapSummary" style="position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 16px; border-radius: 12px; background: var(--color-surface); color: var(--color-on-surface); display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--color-outline-variant)">
+<span style="display: flex; justify-content: space-between"><span data-automation-id="StorePicker.MapSummary.Name" style="font: var(--title-medium)">{{ sel.name }}</span><span data-automation-id="StorePicker.MapSummary.Distance" style="font: var(--label-medium); color: var(--color-on-surface-variant)">{{ sel.dist }}</span></span>
+<span data-automation-id="StorePicker.MapSummary.Status" style="align-self: flex-start; padding: 2px 8px; border-radius: 8px; background: {{ sel.tagBg }}; color: {{ sel.tagFg }}; font: var(--label-medium)">{{ sel.status }}</span>
+<a href="StoreDetail-Compact.dc.html" data-automation-id="StorePicker.MapSummary.Details" style="font: var(--label-large)">Details</a>
+</div>
+</div>
+</sc-if>
+</main>
+<footer style="flex: none; padding: 12px 16px 24px; background: var(--color-surface-container); border-top: 1px solid var(--color-outline-variant)">
+<sc-if value="{{ same }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0 0 8px; font: var(--body-medium); color: var(--color-on-surface-variant)">{{ sel.name }} · {{ sel.eta }}</p>
+<a href="Home-Compact.dc.html" data-automation-id="StorePicker.Store.{{ sel.id }}.OrderFromHere" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Order from here</a>
+</sc-if>
+<sc-if value="{{ switching }}" hint-placeholder-val="{{ false }}">
+<div role="alert" data-automation-id="StorePicker.SwitchWarning" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: var(--hc-low-stock-container); color: var(--hc-on-low-stock-container)">
+<span style="display: flex; gap: 8px; font: var(--title-medium)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v5M12 18h.01"></path></svg>Switch to {{ sel.name }}?</span>
+<span style="font: var(--body-medium)">You have 2 items in your cart. Items and prices may change at {{ sel.name }}, and we will check your cart again.</span>
+<span style="display: flex; gap: 8px; justify-content: flex-end">
+<button type="button" onClick="{{ cancel }}" data-automation-id="StorePicker.SwitchWarning.Cancel" style="height: 48px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--hc-on-low-stock-container); background: none; color: var(--hc-on-low-stock-container); font: var(--label-large); cursor: pointer">Keep Elm Street</button>
+<a href="Home-Compact.dc.html" data-automation-id="StorePicker.SwitchWarning.Confirm" style="display: flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Switch store</a>
+</span>
+</div>
+</sc-if>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const selId = st.sel || 'elm-street';
+    const view = st.view || 'list';
+    const OPEN = 'M5 12l5 5L20 7', SOON = 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', SHUT = 'M6 6l12 12M18 6 6 18';
+    const tag = {
+      open: ['var(--hc-available-container)', 'var(--hc-on-available-container)', OPEN],
+      soon: ['var(--hc-low-stock-container)', 'var(--hc-on-low-stock-container)', SOON],
+      closed: ['var(--hc-sold-out-container)', 'var(--hc-on-sold-out-container)', SHUT]
+    };
+    const raw = [
+      ['elm-street', 'Elm Street', '412 Elm St, Seattle, WA 98101', '0.2 mi', 'open', 'Open until 7pm', 'Ready in about 15 min', '', 48, 52],
+      ['pike-place', 'Pike Place', '1530 Post Alley, Seattle, WA 98101', '0.6 mi', 'open', 'Open until 6pm', 'Ready in about 20 min', '', 40, 46],
+      ['capitol-hill', 'Capitol Hill', '1520 12th Ave, Seattle, WA 98122', '1.3 mi', 'open', 'Open until 1am', 'Ready in about 15 min', '', 66, 44],
+      ['queen-anne', 'Queen Anne', '2107 Queen Anne Ave N, Seattle, WA 98109', '1.9 mi', 'open', 'Open until 6pm', '', 'Oven maintenance: back tomorrow', 34, 30],
+      ['fremont', 'Fremont', '3509 Fremont Ave N, Seattle, WA 98103', '3.6 mi', 'open', 'Open until 6pm', 'Ready in about 15 min', '', 46, 18],
+      ['university-district', 'University District', '4518 University Way NE, Seattle, WA 98105', '4.1 mi', 'soon', 'Closing soon · 3pm', 'Ready in about 10 min', '', 70, 12],
+      ['ballard', 'Ballard', '5420 Ballard Ave NW, Seattle, WA 98107', '4.8 mi', 'open', 'Open until 5pm', 'Ready in about 20 min', '', 22, 14],
+      ['west-seattle', 'West Seattle', '4547 California Ave SW, Seattle, WA 98116', '5.2 mi', 'closed', 'Closed · Opens 6am Sat', 'Order ahead for Saturday', '', 22, 84]
+    ];
+    const stores = raw.map(([id, name, addr, dist, kind, status, eta, reason, x, y]) => {
+      const on = id === selId, t = tag[kind];
+      return {
+        id, name, addr, dist, status, eta, reason, x, y,
+        isCurrent: id === 'elm-street', isBlocked: !!reason, blocked: reason ? 'true' : 'false', checked: on ? 'true' : 'false',
+        a11y: name + ', ' + status + ', ' + dist + (reason ? ', not taking app orders' : ''),
+        bg: on ? 'var(--color-secondary-container)' : 'var(--color-surface)',
+        fg: on ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface)',
+        sub: on ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface-variant)',
+        border: on ? '2px solid var(--color-primary)' : '1px solid var(--color-outline-variant)',
+        ring: reason ? 'var(--color-outline-variant)' : 'var(--color-primary)', dot: on ? 'var(--color-primary)' : 'none',
+        tagBg: t[0], tagFg: t[1], icon: t[2],
+        onSelect: () => { if (!reason) this.setState({ sel: id }); }
+      };
+    });
+    const sel = stores.find(s => s.id === selId);
+    return {
+      yes: true, no: false, cartCount: 2, stores, sel,
+      pins: stores.map(s => ({ x: s.x, y: s.y, name: s.name, size: s.id === selId ? 36 : 28, fill: s.id === selId ? 'var(--color-primary)' : 'var(--color-secondary)' })),
+      same: selId === 'elm-street', switching: selId !== 'elm-street',
+      cancel: () => this.setState({ sel: 'elm-street' }),
+      isList: view === 'list', isMap: view === 'map',
+      showList: () => this.setState({ view: 'list' }), showMap: () => this.setState({ view: 'map' }),
+      listChecked: view === 'list' ? 'true' : 'false', mapChecked: view === 'map' ? 'true' : 'false',
+      listBg: view === 'list' ? 'var(--color-secondary-container)' : 'transparent', listFg: view === 'list' ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface)',
+      mapBg: view === 'map' ? 'var(--color-secondary-container)' : 'transparent', mapFg: view === 'map' ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface)'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store picker · Expanded</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="flex: 0 0 240px; background: var(--color-surface-container-low)"><dc-import name="KitSideNav" active="none" hint-size="240px,360px"></dc-import></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div data-automation-id="StorePicker.Title"><dc-import name="KitTopBar" title="Choose a Pickup Store" back="{{ yes }}" back-href="Home-Expanded.dc.html" show-store="{{ no }}" cart-count="{{ cartCount }}" cart-href="Cart-Expanded.dc.html" hint-size="100%,64px"></dc-import></div>
+<main style="box-sizing: border-box; width: 100%; max-width: 1200px; padding: 24px var(--page-gutter-expanded, 32px) 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px">
+<div data-automation-id="StorePicker.SearchBox" style="flex: 1 1 320px"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="City, ZIP, or store name" leading-icon="Search" style="width: 100%"></x-import></div>
+<div data-automation-id="StorePicker.SearchButton" style="padding-top: 8px"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" size="medium">Search</x-import></div>
+<div data-automation-id="StorePicker.UseLocationLink" style="padding-top: 12px"><x-import component-from-global-scope="DesignSystem_0f59e7.Chip" type="assist" icon="LocationOn" selected="{{ yes }}">Use my location</x-import></div>
+</div>
+<p data-automation-id="StorePicker.ResultsNote" style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">Showing all 12 stores near you, nearest first · Fri, Dec 18 · 2:35 PM store time</p>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px">
+<div role="radiogroup" aria-label="Stores" data-automation-id="StorePicker.List" style="flex: 1 1 340px; max-width: 440px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ stores }}" as="it" hint-placeholder-count="12">
+<div data-automation-id="StorePicker.Store.{{ it.id }}" role="radio" aria-checked="{{ it.checked }}" aria-label="{{ it.a11y }}" style="display: flex; gap: 12px; padding: 12px 4px 12px 12px; border-radius: 12px; border: {{ it.border }}; background: {{ it.bg }}; color: {{ it.fg }}; opacity: {{ it.op }}">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9" style="fill: none; stroke: var(--color-primary); stroke-width: 2"></circle><circle cx="12" cy="12" r="5" style="fill: {{ it.dot }}"></circle></svg>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 8px"><span data-automation-id="StorePicker.Store.{{ it.id }}.Name" style="font: var(--title-medium)">{{ it.name }}</span>
+<sc-if value="{{ it.isCurrent }}" hint-placeholder-val="{{ false }}"><span data-automation-id="StorePicker.Store.{{ it.id }}.Selected" style="padding: 0 8px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-small); line-height: 20px">Your store</span></sc-if>
+<span data-automation-id="StorePicker.Store.{{ it.id }}.Distance" style="margin-left: auto; font: var(--label-medium); color: {{ it.sub }}">{{ it.dist }}</span></span>
+<span data-automation-id="StorePicker.Store.{{ it.id }}.Address" style="font: var(--body-small); color: {{ it.sub }}">{{ it.addr }}</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span data-automation-id="StorePicker.Store.{{ it.id }}.Status" style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 8px; background: {{ it.tagBg }}; color: {{ it.tagFg }}; font: var(--label-medium)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ it.icon }}"></path></svg>{{ it.status }}</span><span style="font: var(--body-small); color: {{ it.sub }}">{{ it.eta }}</span></span>
+<sc-if value="{{ it.isBlocked }}" hint-placeholder-val="{{ false }}"><span data-automation-id="StorePicker.Store.{{ it.id }}.NotAccepting" style="font: var(--body-small); color: var(--color-error)">Not taking app orders. {{ it.reason }}</span></sc-if>
+<sc-if value="{{ it.isSel }}" hint-placeholder-val="{{ false }}">
+<div role="alert" data-automation-id="StorePicker.SwitchWarning" style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: var(--hc-low-stock-container); color: var(--hc-on-low-stock-container)">
+<span style="display: flex; gap: 8px; font: var(--title-small)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v5M12 18h.01"></path></svg>Switch to Pike Place?</span>
+<span style="font: var(--body-small)">You have 2 items in your cart. Items and prices in your cart may change, and we will check it again for Pike Place.</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end">
+<a href="StorePicker-Expanded.dc.html" data-automation-id="StorePicker.SwitchWarning.Cancel" style="display: flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--hc-on-low-stock-container); color: var(--hc-on-low-stock-container); font: var(--label-large); text-decoration: none">Keep Elm Street</a>
+<a href="Home-Expanded.dc.html" data-automation-id="StorePicker.SwitchWarning.Confirm" style="display: flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Switch store</a>
+</span>
+</div>
+</sc-if>
+</div>
+<div style="flex: none; display: flex; flex-direction: column">
+<a href="StoreDetail-Expanded.dc.html" aria-label="Details for {{ it.name }}" data-automation-id="StorePicker.Store.{{ it.id }}.Details" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px; color: inherit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a>
+<button type="button" aria-label="Show {{ it.name }} on map" data-automation-id="StorePicker.Store.{{ it.id }}.ShowOnMap" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: none; color: inherit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></button>
+</div>
+</div>
+</sc-for>
+</div>
+<div role="img" aria-label="Map of stores. The store list has the same information." data-automation-id="StorePicker.Map" style="flex: 2 1 480px; position: relative; min-height: 760px; border-radius: 12px; overflow: hidden; border: 1px solid var(--color-outline-variant); background-color: var(--color-surface-container); background-image: linear-gradient(var(--color-outline-variant) 1px, transparent 1px), linear-gradient(90deg, var(--color-outline-variant) 1px, transparent 1px); background-size: 48px 48px">
+<svg width="100%" height="100%" viewBox="0 0 700 1000" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0"><path d="M0 560 C80 520 160 580 210 520 S230 400 180 360 L0 370 Z" style="fill: var(--color-tertiary-container)"></path><path d="M430 120 C460 300 450 600 470 900 L520 900 C500 600 510 300 480 120 Z" style="fill: var(--color-tertiary-container)"></path><path d="M300 0 L290 1000 M0 470 L700 460 M150 0 C200 300 380 500 700 600" style="fill: none; stroke: var(--color-outline); stroke-width: 4"></path></svg>
+<span style="position: absolute; top: 12px; left: 12px; padding: 4px 8px; border-radius: 8px; background: var(--color-surface); color: var(--color-on-surface); font: var(--label-medium)">Map area · placeholder until the map spike (PD-09) lands</span>
+<span aria-hidden="true" style="position: absolute; left: 42%; top: 50%; width: 16px; height: 16px; border-radius: 999px; background: var(--color-primary); border: 3px solid var(--color-surface); outline: 6px solid var(--color-primary-container)"></span>
+<sc-for list="{{ pins }}" as="p" hint-placeholder-count="11">
+<span style="position: absolute; left: {{ p.x }}%; top: {{ p.y }}%; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center"><svg width="{{ p.size }}" height="{{ p.size }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" style="fill: {{ p.fill }}; stroke: var(--color-surface); stroke-width: 1.5"></path><circle cx="12" cy="11" r="2.5" style="fill: var(--color-surface)"></circle></svg><span style="padding: 0 4px; border-radius: 4px; background: var(--color-surface); color: var(--color-on-surface); font: var(--label-small)">{{ p.name }}</span></span>
+</sc-for>
+<span style="position: absolute; left: 30%; bottom: 12px; padding: 4px 8px; border-radius: 8px; background: var(--color-surface); color: var(--color-on-surface); font: var(--label-small)">Tacoma Proctor · 32.8 mi south</span>
+<div data-automation-id="StorePicker.MapSummary" style="position: absolute; left: 47%; top: 15%; width: 280px; padding: 16px; border-radius: 12px; background: var(--color-surface); color: var(--color-on-surface); border: 1px solid var(--color-outline-variant); display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; align-items: center; justify-content: space-between"><span data-automation-id="StorePicker.MapSummary.Name" style="font: var(--title-medium)">Pike Place</span><span data-automation-id="StorePicker.MapSummary.Close"><x-import component-from-global-scope="DesignSystem_0f59e7.IconButton" icon="Close" size="small" label="Close summary"></x-import></span></span>
+<span style="display: flex; align-items: center; gap: 8px"><span data-automation-id="StorePicker.MapSummary.Status" style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 8px; background: var(--hc-available-container); color: var(--hc-on-available-container); font: var(--label-medium)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Open until 6pm</span><span data-automation-id="StorePicker.MapSummary.Distance" style="font: var(--body-small); color: var(--color-on-surface-variant)">0.6 mi · about 20 min</span></span>
+<span style="display: flex; gap: 8px"><a href="StoreDetail-Expanded.dc.html" data-automation-id="StorePicker.MapSummary.Details" style="display: flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--color-outline); color: var(--color-primary); font: var(--label-large); text-decoration: none">Details</a><a href="Home-Expanded.dc.html" data-automation-id="StorePicker.MapSummary.OrderFromHere" style="display: flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Order from here</a></span>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1660}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const selId = 'pike-place';
+    const OPEN = 'M5 12l5 5L20 7', SOON = 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', SHUT = 'M6 6l12 12M18 6 6 18';
+    const tag = {
+      open: ['var(--hc-available-container)', 'var(--hc-on-available-container)', OPEN],
+      soon: ['var(--hc-low-stock-container)', 'var(--hc-on-low-stock-container)', SOON],
+      closed: ['var(--hc-sold-out-container)', 'var(--hc-on-sold-out-container)', SHUT]
+    };
+    const raw = [
+      ['elm-street', 'Elm Street', '412 Elm St, Seattle, WA 98101', '0.2 mi', 'open', 'Open until 7pm', 'Ready in about 15 min', '', 44, 50],
+      ['pike-place', 'Pike Place', '1530 Post Alley, Seattle, WA 98101', '0.6 mi', 'open', 'Open until 6pm', 'Ready in about 20 min', '', 38, 45],
+      ['capitol-hill', 'Capitol Hill', '1520 12th Ave, Seattle, WA 98122', '1.3 mi', 'open', 'Open until 1am', 'Ready in about 15 min', '', 54, 44],
+      ['queen-anne', 'Queen Anne', '2107 Queen Anne Ave N, Seattle, WA 98109', '1.9 mi', 'open', 'Open until 6pm', '', 'Oven maintenance: back tomorrow', 33, 32],
+      ['fremont', 'Fremont', '3509 Fremont Ave N, Seattle, WA 98103', '3.6 mi', 'open', 'Open until 6pm', 'Closed Dec 21 – 23 for renovation', '', 40, 22],
+      ['university-district', 'University District', '4518 University Way NE, Seattle, WA 98105', '4.1 mi', 'soon', 'Closing soon · 3pm', 'Ready in about 10 min', '', 58, 18],
+      ['ballard', 'Ballard', '5420 Ballard Ave NW, Seattle, WA 98107', '4.8 mi', 'open', 'Open until 5pm', 'Ready in about 20 min', '', 22, 20],
+      ['west-seattle', 'West Seattle', '4547 California Ave SW, Seattle, WA 98116', '5.2 mi', 'closed', 'Closed · Opens 6am Sat', 'Order ahead for Saturday', '', 18, 74],
+      ['bellevue', 'Bellevue', '10203 NE 8th St, Bellevue, WA 98004', '8.4 mi', 'open', 'Open until 7pm', 'Ready in about 20 min', '', 80, 46],
+      ['kirkland', 'Kirkland', '128 Park Ln, Kirkland, WA 98033', '10.6 mi', 'open', 'Open until 6pm', 'Ready in about 15 min', '', 82, 24],
+      ['redmond', 'Redmond', '16101 Redmond Way, Redmond, WA 98052', '14.9 mi', 'open', 'Open until 6pm', 'Ready in about 15 min', '', 93, 30],
+      ['tacoma-proctor', 'Tacoma Proctor', '2702 N Proctor St, Tacoma, WA 98407', '32.8 mi', 'open', 'Open until 6pm', 'Ready in about 15 min', '', -1, -1]
+    ];
+    const stores = raw.map(([id, name, addr, dist, kind, status, eta, reason, x, y]) => {
+      const on = id === selId, t = tag[kind];
+      return {
+        id, name, addr, dist, status, eta, reason, x, y,
+        isCurrent: id === 'elm-street', isSel: on, isBlocked: !!reason, checked: on ? 'true' : 'false',
+        a11y: name + ', ' + status + ', ' + dist + (reason ? ', not taking app orders' : ''),
+        bg: on ? 'var(--color-secondary-container)' : 'var(--color-surface)',
+        fg: on ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface)',
+        sub: on ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface-variant)',
+        border: on ? '2px solid var(--color-primary)' : '1px solid var(--color-outline-variant)',
+        dot: on ? 'var(--color-primary)' : 'none', op: 1,
+        tagBg: t[0], tagFg: t[1], icon: t[2]
+      };
+    });
+    return {
+      yes: true, no: false, cartCount: 2, stores,
+      pins: stores.filter(s => s.x >= 0).map(s => ({ x: s.x, y: s.y, name: s.name, size: s.id === selId ? 40 : 28, fill: s.id === selId ? 'var(--color-primary)' : 'var(--color-secondary)' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

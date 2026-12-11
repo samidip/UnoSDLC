@@ -1,0 +1,760 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-07T18:00:00Z"
+  },
+  "title": "Hearth & Crumb: App Mockups",
+  "launch": {
+    "view": "canvas",
+    "page": "foundations"
+  },
+  "pages": [
+    {
+      "id": "foundations",
+      "name": "Foundations"
+    },
+    {
+      "id": "home-cart",
+      "name": "Home & Cart"
+    },
+    {
+      "id": "menu",
+      "name": "Menu & Item"
+    },
+    {
+      "id": "stores",
+      "name": "Stores"
+    },
+    {
+      "id": "checkout",
+      "name": "Checkout & Tracking"
+    },
+    {
+      "id": "orders",
+      "name": "Order History"
+    },
+    {
+      "id": "auth",
+      "name": "Sign in & Account"
+    },
+    {
+      "id": "profile",
+      "name": "Profile & Settings"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1720,
+      "title": "Foundations · Hearth & Crumb on Uno Material",
+      "page": "foundations"
+    },
+    "KitTopBar.dc.html": {
+      "x": 0,
+      "y": 2100,
+      "w": 390,
+      "h": 64,
+      "title": "Kit · TopBar (StoreChip + CartBadge)",
+      "page": "foundations"
+    },
+    "KitTabBar.dc.html": {
+      "x": 470,
+      "y": 2100,
+      "w": 390,
+      "h": 80,
+      "title": "Kit · TabBar (compact)",
+      "page": "foundations"
+    },
+    "KitSideNav.dc.html": {
+      "x": 940,
+      "y": 2100,
+      "w": 240,
+      "h": 360,
+      "title": "Kit · SideNav (expanded)",
+      "page": "foundations"
+    },
+    "KitPhoto.dc.html": {
+      "x": 1260,
+      "y": 2100,
+      "w": 240,
+      "h": 160,
+      "title": "Kit · Photo placeholder",
+      "page": "foundations"
+    },
+    "SignIn-Compact.dc.html": {
+      "x": 0,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "Sign in · Compact",
+      "page": "auth",
+      "is_interactive": true
+    },
+    "SignUp-Compact.dc.html": {
+      "x": 470,
+      "y": 260,
+      "w": 390,
+      "h": 1180,
+      "title": "Create account · Compact",
+      "page": "auth"
+    },
+    "ResetPassword-Compact.dc.html": {
+      "x": 940,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "Reset password · Compact",
+      "page": "auth"
+    },
+    "Account-Compact.dc.html": {
+      "x": 1410,
+      "y": 260,
+      "w": 390,
+      "h": 960,
+      "title": "Account · Compact",
+      "page": "auth",
+      "is_interactive": true
+    },
+    "PrivacyData-Compact.dc.html": {
+      "x": 1880,
+      "y": 260,
+      "w": 390,
+      "h": 900,
+      "title": "Privacy and data · Compact",
+      "page": "auth"
+    },
+    "SignIn-Expanded.dc.html": {
+      "x": 0,
+      "y": 1820,
+      "w": 1280,
+      "h": 960,
+      "title": "Sign in · Expanded",
+      "page": "auth",
+      "expand": "fill"
+    },
+    "SignUp-Expanded.dc.html": {
+      "x": 1360,
+      "y": 1820,
+      "w": 1280,
+      "h": 1200,
+      "title": "Create account · Expanded",
+      "page": "auth",
+      "expand": "fill"
+    },
+    "ResetPassword-Expanded.dc.html": {
+      "x": 2720,
+      "y": 1820,
+      "w": 1280,
+      "h": 900,
+      "title": "Reset password · Expanded",
+      "page": "auth",
+      "expand": "fill"
+    },
+    "Account-Expanded.dc.html": {
+      "x": 4080,
+      "y": 1820,
+      "w": 1280,
+      "h": 900,
+      "title": "Account · Expanded",
+      "page": "auth",
+      "expand": "fill"
+    },
+    "PrivacyData-Expanded.dc.html": {
+      "x": 5440,
+      "y": 1820,
+      "w": 1280,
+      "h": 900,
+      "title": "Privacy and data · Expanded",
+      "page": "auth",
+      "expand": "fill"
+    },
+    "Auth-States.dc.html": {
+      "x": 0,
+      "y": 3400,
+      "w": 1680,
+      "h": 1880,
+      "title": "Auth and Account · States",
+      "page": "auth"
+    },
+    "Checkout-Compact.dc.html": {
+      "x": 0,
+      "y": 260,
+      "w": 390,
+      "h": 1600,
+      "title": "Checkout · Compact (Guest, ASAP, card)",
+      "page": "checkout",
+      "is_interactive": true
+    },
+    "OrderConfirmation-Compact.dc.html": {
+      "x": 470,
+      "y": 260,
+      "w": 390,
+      "h": 1400,
+      "title": "Order confirmation · Compact (Guest, Save your details)",
+      "page": "checkout",
+      "is_interactive": true
+    },
+    "OrderStatus-Compact.dc.html": {
+      "x": 940,
+      "y": 260,
+      "w": 390,
+      "h": 1060,
+      "title": "Order status · Compact (Received, cancel confirm)",
+      "page": "checkout",
+      "is_interactive": true
+    },
+    "Checkout-Expanded.dc.html": {
+      "x": 0,
+      "y": 2240,
+      "w": 1280,
+      "h": 1240,
+      "title": "Checkout · Expanded (Member, Scheduled: ScheduledPickup flag on, R2)",
+      "page": "checkout",
+      "expand": "fill"
+    },
+    "OrderConfirmation-Expanded.dc.html": {
+      "x": 1360,
+      "y": 2240,
+      "w": 1280,
+      "h": 1060,
+      "title": "Order confirmation · Expanded (Member, scheduled)",
+      "page": "checkout",
+      "expand": "fill"
+    },
+    "OrderStatus-Expanded.dc.html": {
+      "x": 2720,
+      "y": 2240,
+      "w": 1280,
+      "h": 960,
+      "title": "Order status · Expanded (Ready for pickup)",
+      "page": "checkout",
+      "expand": "fill"
+    },
+    "Checkout-States.dc.html": {
+      "x": 0,
+      "y": 3860,
+      "w": 1680,
+      "h": 924,
+      "title": "Checkout · States (declined, slot full, submitting, offline)",
+      "page": "checkout"
+    },
+    "Home-Compact.dc.html": {
+      "x": 0,
+      "y": 260,
+      "w": 390,
+      "h": 1480,
+      "title": "Home · Compact (open store, active order)",
+      "page": "home-cart",
+      "is_interactive": true
+    },
+    "Cart-Compact.dc.html": {
+      "x": 470,
+      "y": 260,
+      "w": 390,
+      "h": 1400,
+      "title": "Cart · Compact (merge, sold out, live stepper)",
+      "page": "home-cart",
+      "is_interactive": true
+    },
+    "Home-Expanded.dc.html": {
+      "x": 0,
+      "y": 2120,
+      "w": 1280,
+      "h": 1100,
+      "title": "Home · Expanded (2-column, store closed)",
+      "page": "home-cart",
+      "expand": "fill"
+    },
+    "Cart-Expanded.dc.html": {
+      "x": 1360,
+      "y": 2120,
+      "w": 1280,
+      "h": 1100,
+      "title": "Cart · Expanded (side panel on Menu, store change)",
+      "page": "home-cart",
+      "expand": "fill"
+    },
+    "HomeCart-States.dc.html": {
+      "x": 0,
+      "y": 3600,
+      "w": 1680,
+      "h": 1810,
+      "title": "Home & Cart · States",
+      "page": "home-cart"
+    },
+    "Menu-Compact.dc.html": {
+      "x": 0,
+      "y": 260,
+      "w": 390,
+      "h": 900,
+      "title": "Menu · Compact (category chips, 2-up grid, filter sheet)",
+      "page": "menu",
+      "is_interactive": true
+    },
+    "ItemDetail-Compact.dc.html": {
+      "x": 470,
+      "y": 260,
+      "w": 390,
+      "h": 1600,
+      "title": "Item detail · Compact (Latte: options, quantity, allergens)",
+      "page": "menu",
+      "is_interactive": true
+    },
+    "Menu-Expanded.dc.html": {
+      "x": 0,
+      "y": 2240,
+      "w": 1280,
+      "h": 1000,
+      "title": "Menu · Expanded (categories, grid, cart side panel)",
+      "page": "menu",
+      "expand": "fill"
+    },
+    "ItemDetail-Expanded.dc.html": {
+      "x": 1360,
+      "y": 2240,
+      "w": 1280,
+      "h": 1000,
+      "title": "Item detail · Expanded (dialog over Menu, Sourdough available from 11:00 AM)",
+      "page": "menu",
+      "expand": "fill"
+    },
+    "Menu-States.dc.html": {
+      "x": 0,
+      "y": 3620,
+      "w": 1680,
+      "h": 900,
+      "title": "Menu · States (loading, no search results, error, offline)",
+      "page": "menu"
+    },
+    "Orders-Compact.dc.html": {
+      "x": 0,
+      "y": 260,
+      "w": 390,
+      "h": 920,
+      "title": "Orders · Compact (Active / Past tabs)",
+      "page": "orders",
+      "is_interactive": true
+    },
+    "OrderDetail-Compact.dc.html": {
+      "x": 470,
+      "y": 260,
+      "w": 390,
+      "h": 1240,
+      "title": "OrderDetail · Compact (Order again → replace or add → summary)",
+      "page": "orders",
+      "is_interactive": true
+    },
+    "Receipt-Compact.dc.html": {
+      "x": 940,
+      "y": 260,
+      "w": 390,
+      "h": 900,
+      "title": "Receipt · Compact (save and share)",
+      "page": "orders"
+    },
+    "Orders-Expanded.dc.html": {
+      "x": 0,
+      "y": 1880,
+      "w": 1280,
+      "h": 1040,
+      "title": "Orders · Expanded (list + detail, reorder result with sold-out line)",
+      "page": "orders",
+      "expand": "fill"
+    },
+    "OrderDetail-Expanded.dc.html": {
+      "x": 1360,
+      "y": 1880,
+      "w": 1280,
+      "h": 1080,
+      "title": "OrderDetail · Expanded (reorder from a different store)",
+      "page": "orders",
+      "expand": "fill"
+    },
+    "Receipt-Expanded.dc.html": {
+      "x": 2720,
+      "y": 1880,
+      "w": 1280,
+      "h": 900,
+      "title": "Receipt · Expanded (printable, print / save / share)",
+      "page": "orders",
+      "expand": "fill"
+    },
+    "Orders-States.dc.html": {
+      "x": 0,
+      "y": 3340,
+      "w": 1680,
+      "h": 940,
+      "title": "Order History · States (empty, guest, loading, offline)",
+      "page": "orders"
+    },
+    "Profile-Compact.dc.html": {
+      "x": 0,
+      "y": 260,
+      "w": 390,
+      "h": 1040,
+      "title": "Profile · Compact",
+      "page": "profile",
+      "is_interactive": true
+    },
+    "Settings-Compact.dc.html": {
+      "x": 470,
+      "y": 260,
+      "w": 390,
+      "h": 1060,
+      "title": "Settings · Compact",
+      "page": "profile",
+      "is_interactive": true
+    },
+    "PaymentMethods-Compact.dc.html": {
+      "x": 940,
+      "y": 260,
+      "w": 390,
+      "h": 1100,
+      "title": "PaymentMethods · Compact",
+      "page": "profile"
+    },
+    "Favorites-Compact.dc.html": {
+      "x": 1410,
+      "y": 260,
+      "w": 390,
+      "h": 1040,
+      "title": "Favorites · Compact",
+      "page": "profile",
+      "is_interactive": true
+    },
+    "Profile-Expanded.dc.html": {
+      "x": 0,
+      "y": 1740,
+      "w": 1280,
+      "h": 900,
+      "title": "Profile · Expanded (Account detail pane)",
+      "page": "profile",
+      "expand": "fill"
+    },
+    "Settings-Expanded.dc.html": {
+      "x": 1360,
+      "y": 1740,
+      "w": 1280,
+      "h": 940,
+      "title": "Settings · Expanded (Account detail pane)",
+      "page": "profile",
+      "expand": "fill"
+    },
+    "PaymentMethods-Expanded.dc.html": {
+      "x": 2720,
+      "y": 1740,
+      "w": 1280,
+      "h": 940,
+      "title": "PaymentMethods · Expanded (Account detail pane)",
+      "page": "profile",
+      "expand": "fill"
+    },
+    "Favorites-Expanded.dc.html": {
+      "x": 4080,
+      "y": 1740,
+      "w": 1280,
+      "h": 900,
+      "title": "Favorites · Expanded (grid)",
+      "page": "profile",
+      "expand": "fill"
+    },
+    "Profile-States.dc.html": {
+      "x": 0,
+      "y": 3060,
+      "w": 1680,
+      "h": 920,
+      "title": "Profile & Settings · States",
+      "page": "profile"
+    },
+    "StorePicker-Compact.dc.html": {
+      "x": 0,
+      "y": 260,
+      "w": 390,
+      "h": 1400,
+      "title": "StorePicker · Compact",
+      "page": "stores",
+      "is_interactive": true
+    },
+    "StoreDetail-Compact.dc.html": {
+      "x": 470,
+      "y": 260,
+      "w": 390,
+      "h": 1340,
+      "title": "StoreDetail · Compact",
+      "page": "stores",
+      "is_interactive": true
+    },
+    "StorePicker-Expanded.dc.html": {
+      "x": 0,
+      "y": 2040,
+      "w": 1280,
+      "h": 1660,
+      "title": "StorePicker · Expanded (list + map, switch warning)",
+      "page": "stores",
+      "expand": "fill"
+    },
+    "StoreDetail-Expanded.dc.html": {
+      "x": 1360,
+      "y": 2040,
+      "w": 1280,
+      "h": 1000,
+      "title": "StoreDetail · Expanded (list + detail pane)",
+      "page": "stores",
+      "expand": "fill"
+    },
+    "Stores-States.dc.html": {
+      "x": 0,
+      "y": 4080,
+      "w": 2460,
+      "h": 900,
+      "title": "Stores · States",
+      "page": "stores"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "KitTopBar.dc.html",
+    "KitTabBar.dc.html",
+    "KitSideNav.dc.html",
+    "KitPhoto.dc.html",
+    "SignIn-Compact.dc.html",
+    "SignUp-Compact.dc.html",
+    "ResetPassword-Compact.dc.html",
+    "Account-Compact.dc.html",
+    "PrivacyData-Compact.dc.html",
+    "SignIn-Expanded.dc.html",
+    "SignUp-Expanded.dc.html",
+    "ResetPassword-Expanded.dc.html",
+    "Account-Expanded.dc.html",
+    "PrivacyData-Expanded.dc.html",
+    "Auth-States.dc.html",
+    "Checkout-Compact.dc.html",
+    "OrderConfirmation-Compact.dc.html",
+    "OrderStatus-Compact.dc.html",
+    "Checkout-Expanded.dc.html",
+    "OrderConfirmation-Expanded.dc.html",
+    "OrderStatus-Expanded.dc.html",
+    "Checkout-States.dc.html",
+    "Home-Compact.dc.html",
+    "Cart-Compact.dc.html",
+    "Home-Expanded.dc.html",
+    "Cart-Expanded.dc.html",
+    "HomeCart-States.dc.html",
+    "Menu-Compact.dc.html",
+    "ItemDetail-Compact.dc.html",
+    "Menu-Expanded.dc.html",
+    "ItemDetail-Expanded.dc.html",
+    "Menu-States.dc.html",
+    "Orders-Compact.dc.html",
+    "OrderDetail-Compact.dc.html",
+    "Receipt-Compact.dc.html",
+    "Orders-Expanded.dc.html",
+    "OrderDetail-Expanded.dc.html",
+    "Receipt-Expanded.dc.html",
+    "Orders-States.dc.html",
+    "Profile-Compact.dc.html",
+    "Settings-Compact.dc.html",
+    "PaymentMethods-Compact.dc.html",
+    "Favorites-Compact.dc.html",
+    "Profile-Expanded.dc.html",
+    "Settings-Expanded.dc.html",
+    "PaymentMethods-Expanded.dc.html",
+    "Favorites-Expanded.dc.html",
+    "Profile-States.dc.html",
+    "StorePicker-Compact.dc.html",
+    "StoreDetail-Compact.dc.html",
+    "StorePicker-Expanded.dc.html",
+    "StoreDetail-Expanded.dc.html",
+    "Stores-States.dc.html"
+  ],
+  "notes": {
+    "kitTitle": {
+      "x": 0,
+      "y": 1840,
+      "text": "Shell kit · imported by every screen",
+      "kind": "title1",
+      "maxW": 1500,
+      "page": "foundations"
+    },
+    "auth-row0": {
+      "x": 0,
+      "y": 20,
+      "text": "Compact · 390",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "auth"
+    },
+    "auth-row1": {
+      "x": 0,
+      "y": 1580,
+      "text": "Expanded · 1280",
+      "kind": "title1",
+      "maxW": 6720,
+      "page": "auth"
+    },
+    "auth-row2": {
+      "x": 0,
+      "y": 3160,
+      "text": "States · loading, empty, error, offline",
+      "kind": "title1",
+      "maxW": 1680,
+      "page": "auth"
+    },
+    "checkout-row0": {
+      "x": 0,
+      "y": 20,
+      "text": "Compact · 390",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "checkout"
+    },
+    "checkout-row1": {
+      "x": 0,
+      "y": 2000,
+      "text": "Expanded · 1280",
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "checkout"
+    },
+    "checkout-row2": {
+      "x": 0,
+      "y": 3620,
+      "text": "States · loading, empty, error, offline",
+      "kind": "title1",
+      "maxW": 1680,
+      "page": "checkout"
+    },
+    "home-cart-row0": {
+      "x": 0,
+      "y": 20,
+      "text": "Compact · 390",
+      "kind": "title1",
+      "maxW": 1200,
+      "page": "home-cart"
+    },
+    "home-cart-row1": {
+      "x": 0,
+      "y": 1880,
+      "text": "Expanded · 1280",
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "home-cart"
+    },
+    "home-cart-row2": {
+      "x": 0,
+      "y": 3360,
+      "text": "States · loading, empty, error, offline",
+      "kind": "title1",
+      "maxW": 1680,
+      "page": "home-cart"
+    },
+    "menu-row0": {
+      "x": 0,
+      "y": 20,
+      "text": "Compact · 390",
+      "kind": "title1",
+      "maxW": 1200,
+      "page": "menu"
+    },
+    "menu-row1": {
+      "x": 0,
+      "y": 2000,
+      "text": "Expanded · 1280",
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "menu"
+    },
+    "menu-row2": {
+      "x": 0,
+      "y": 3380,
+      "text": "States · loading, empty, error, offline",
+      "kind": "title1",
+      "maxW": 1680,
+      "page": "menu"
+    },
+    "orders-row0": {
+      "x": 0,
+      "y": 20,
+      "text": "Compact · 390",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "orders"
+    },
+    "orders-row1": {
+      "x": 0,
+      "y": 1640,
+      "text": "Expanded · 1280",
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "orders"
+    },
+    "orders-row2": {
+      "x": 0,
+      "y": 3100,
+      "text": "States · loading, empty, error, offline",
+      "kind": "title1",
+      "maxW": 1680,
+      "page": "orders"
+    },
+    "profile-row0": {
+      "x": 0,
+      "y": 20,
+      "text": "Compact · 390",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "profile"
+    },
+    "profile-row1": {
+      "x": 0,
+      "y": 1500,
+      "text": "Expanded · 1280",
+      "kind": "title1",
+      "maxW": 5360,
+      "page": "profile"
+    },
+    "profile-row2": {
+      "x": 0,
+      "y": 2820,
+      "text": "States · loading, empty, error, offline",
+      "kind": "title1",
+      "maxW": 1680,
+      "page": "profile"
+    },
+    "stores-row0": {
+      "x": 0,
+      "y": 20,
+      "text": "Compact · 390",
+      "kind": "title1",
+      "maxW": 1200,
+      "page": "stores"
+    },
+    "stores-row1": {
+      "x": 0,
+      "y": 1800,
+      "text": "Expanded · 1280",
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "stores"
+    },
+    "stores-row2": {
+      "x": 0,
+      "y": 3840,
+      "text": "States · loading, empty, error, offline",
+      "kind": "title1",
+      "maxW": 2460,
+      "page": "stores"
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Uno Material Design System",
+      "namespace": "designsystem-0f59e7",
+      "artifact": "https://claude.ai/artifact/9ypvacM13W4PpypEUknTQD",
+      "version": "1795566171-6e27",
+      "copiedAt": "2026-12-07T18:00:00Z"
+    }
+  ]
+}

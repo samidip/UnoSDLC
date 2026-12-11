@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain library: records, rules, service interfaces. No UI and no Uno dependency (foundation plan, F003). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>HearthCrumb</RootNamespace>
+  </PropertyGroup>
+</Project>

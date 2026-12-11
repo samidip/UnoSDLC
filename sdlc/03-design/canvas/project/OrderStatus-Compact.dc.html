@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order status · Compact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="width: 390px; height: 1060px; display: flex; flex-direction: column; overflow: hidden; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<dc-import name="KitTopBar" title="Order #A123" back="{{ yes }}" back-href="Orders-Compact.dc.html" show-store="{{ no }}" cart-count="{{ zero }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; overflow: hidden; display: flex; flex-direction: column; gap: 20px; padding: 16px">
+
+<section style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; background: var(--color-primary-container); color: var(--color-on-primary-container)">
+<span style="font: var(--label-large)">Order Status</span>
+<h1 data-automation-id="OrderStatus.Status" aria-live="polite" style="margin: 0; font: var(--headline-small)">Received</h1>
+<span data-automation-id="OrderStatus.PickupTime" style="font: var(--title-medium)">Ready about 7:45 AM</span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span data-automation-id="OrderStatus.LastUpdated" style="font: var(--body-small)">Updates automatically · Updated 7:34 AM</span>
+<div data-automation-id="OrderStatus.Refresh"><x-import component-from-global-scope="DesignSystem_0f59e7.IconButton" icon="Redo" label="Refresh order status"></x-import></div>
+</div>
+</section>
+
+<section aria-label="Order progress" style="display: flex; flex-direction: column; padding: 0 4px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+<div data-automation-id="{{ s.id }}" aria-label="{{ s.aria }}" style="display: flex; gap: 16px; min-height: 64px">
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; width: 32px">
+<div style="width: 32px; height: 32px; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{ s.bg }}; color: {{ s.fg }}; border: 2px solid {{ s.ring }}; font: var(--label-large)">{{ s.n }}</div>
+<div style="flex: 1 1 auto; width: 2px; background: {{ s.line }}"></div>
+</div>
+<div style="display: flex; flex-direction: column; padding-top: 4px">
+<span style="font: {{ s.font }}">{{ s.label }}</span>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ s.state }}</span>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-direction: column; border-radius: 12px; border: 1px solid var(--color-outline-variant); background: var(--color-surface)">
+<div data-automation-id="OrderStatus.OrderNumber" style="display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 16px"><span style="font: var(--body-medium); color: var(--color-on-surface-variant)">Order Number</span><span style="font: var(--title-medium)">#A123</span></div>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import>
+<div data-automation-id="OrderStatus.Store" style="display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 8px 16px"><span style="font: var(--title-small)">Elm Street</span><span style="font: var(--body-small); color: var(--color-on-surface-variant)">1420 Elm Street, Seattle, WA 98101</span></div>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 16px; font: var(--body-medium)"><span>Oat milk latte, Almond croissant</span><span style="font: var(--label-large)">$11.42</span></div>
+</section>
+
+<section data-automation-id="OrderStatus.CancelConfirm" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; border: 1px solid var(--color-outline); background: var(--color-surface-container-low)">
+<h2 style="margin: 0; font: var(--title-medium)">Cancel order #A123?</h2>
+<p style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">We haven't started preparing it yet. You'll get a full refund of $11.42 to Visa ending in 4242, usually within 5 to 10 business days.</p>
+<div style="display: flex; justify-content: flex-end; gap: 8px">
+<div data-automation-id="OrderStatus.CancelConfirm.No"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text">Keep order</x-import></div>
+<div data-automation-id="OrderStatus.CancelConfirm.Yes"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined">Yes, cancel order</x-import></div>
+</div>
+</section>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">You can cancel until we start preparing your order. After that, call the store at (206) 555-0142.</span>
+</main>
+<dc-import name="KitTabBar" active="orders" hint-size="390px,80px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1060}}'>
+class Component extends DCLogic {
+renderVals() {
+    const defs = [['Received', 'Received', 'Now · since 7:33 AM'], ['Preparing', 'Preparing', 'Next'], ['ReadyForPickup', 'Ready for pickup', 'Not yet'], ['PickedUp', 'Picked up', 'Not yet']];
+    return {
+      yes: true, no: false, zero: 0,
+      steps: defs.map(([k, label, state], i) => {
+        const cur = i === 0;
+        return {
+          id: 'OrderStatus.Step.' + k, label, state, n: String(i + 1), aria: label + ', ' + state,
+          bg: cur ? 'var(--color-primary)' : 'var(--color-surface)',
+          fg: cur ? 'var(--color-on-primary)' : 'var(--color-on-surface-variant)',
+          ring: cur ? 'var(--color-primary)' : 'var(--color-outline)',
+          line: i === 3 ? 'transparent' : 'var(--color-outline-variant)',
+          font: cur ? 'var(--title-medium)' : 'var(--body-large)',
+        };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

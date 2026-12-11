@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Favorites · Compact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="width: 390px; height: 1040px; display: flex; flex-direction: column; overflow: hidden; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<dc-import name="KitTopBar" title="Favorites" back="{{ yes }}" back-href="Account-Compact.dc.html" cart-count="{{ cartCount }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 16px var(--page-gutter-compact) 24px">
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">Availability at Elm Street, your Pickup Store. Newest first.</span>
+<sc-for list="{{ favs }}" as="f" hint-placeholder-count="6">
+<div data-automation-id="{{ f.id }}" style="display: flex; gap: 12px; padding: 12px; border-radius: 12px; background: var(--color-surface-container-low)">
+<a href="ItemDetail-Compact.dc.html" aria-label="{{ f.name }}, {{ f.price }}, {{ f.avail }}" style="flex: none; width: 88px; opacity: {{ f.op }}; text-decoration: none"><dc-import name="KitPhoto" kind="{{ f.kind }}" label="" height="{{ h88 }}" radius="{{ r8 }}" hint-size="88px,88px"></dc-import></a>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: flex-start; gap: 4px">
+<a href="ItemDetail-Compact.dc.html" style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; text-decoration: none; color: var(--color-on-surface); opacity: {{ f.op }}"><span style="font: var(--title-small)">{{ f.name }}</span><span style="font: var(--body-medium); color: var(--color-on-surface-variant)">{{ f.price }}</span></a>
+<div data-automation-id="{{ f.removeId }}" onClick="{{ f.remove }}" style="margin: -4px -4px 0 0"><x-import component-from-global-scope="DesignSystem_0f59e7.IconButton" icon="Favorite" toggle="{{ yes }}" selected="{{ yes }}" label="{{ f.removeLabel }}"></x-import></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span data-automation-id="{{ f.availId }}" style="display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; border-radius: 8px; background: {{ f.bg }}; color: {{ f.fg }}; font: var(--label-medium)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"/></svg>{{ f.avail }}</span>
+<sc-if value="{{ f.direct }}" hint-placeholder-val="{{ true }}">
+<div data-automation-id="{{ f.addId }}"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="tonal" icon="Add">Add</x-import></div>
+</sc-if>
+<sc-if value="{{ f.options }}" hint-placeholder-val="{{ false }}">
+<a href="ItemDetail-Compact.dc.html" data-automation-id="{{ f.addId }}" style="display: flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--color-secondary-container); color: var(--color-on-secondary-container); font: var(--label-large); text-decoration: none">Choose options</a>
+</sc-if>
+<sc-if value="{{ f.blocked }}" hint-placeholder-val="{{ false }}">
+<div data-automation-id="{{ f.addId }}"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="tonal" icon="Add" disabled="{{ yes }}">Add</x-import></div>
+</sc-if>
+<sc-if value="{{ f.gone }}" hint-placeholder-val="{{ false }}">
+<div data-automation-id="{{ f.removeId }}" onClick="{{ f.remove }}"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text" icon="Delete">Remove</x-import></div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ hasRemoved }}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" onClick="{{ undo }}" style="cursor: pointer"><x-import component-from-global-scope="DesignSystem_0f59e7.Snackbar" message="{{ removedMsg }}" action="Undo"></x-import></div>
+</sc-if>
+</main>
+<dc-import name="KitTabBar" active="account" hint-size="390px,80px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const removed = s.removed || [];
+    const A = {
+      ok: ['var(--hc-available-container)', 'var(--hc-on-available-container)', 'm5 12 5 5 9-10'],
+      low: ['var(--hc-low-stock-container)', 'var(--hc-on-low-stock-container)', 'M12 3 2 20h20zM12 10v4M12 17v.5'],
+      out: ['var(--hc-sold-out-container)', 'var(--hc-on-sold-out-container)', 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M6 18 18 6'],
+      later: ['var(--color-surface-container-high)', 'var(--color-on-surface-variant)', 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2'],
+      gone: ['var(--hc-sold-out-container)', 'var(--hc-on-sold-out-container)', 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12h8'],
+    };
+    const all = [
+      ['almond-croissant', 'Almond Croissant', '$4.75', 'pastry', 'ok', 'Available', 'direct'],
+      ['latte', 'Latte', 'from $4.25', 'coffee', 'ok', 'Available', 'options'],
+      ['vegan-gf-brownie', 'Vegan Gluten-Free Brownie', '$4.25', 'cake', 'low', 'Only 3 left', 'direct'],
+      ['butter-croissant', 'Butter Croissant', '$3.95', 'pastry', 'out', 'Sold out', 'blocked'],
+      ['sourdough-loaf', 'Sourdough Loaf', '$8.50', 'bread', 'later', 'Available from 11:00 AM', 'blocked'],
+      ['pumpkin-pecan-loaf', 'Pumpkin Pecan Loaf', 'Was $9.00', 'bread', 'gone', 'No longer available', 'gone'],
+    ];
+    const favs = all.filter(r => !removed.includes(r[0])).map(([key, name, price, kind, a, avail, act]) => {
+      const p = 'Favorites.Item.' + key;
+      return {
+        id: p, name, price, kind, avail, bg: A[a][0], fg: A[a][1], icon: A[a][2],
+        op: a === 'out' || a === 'gone' ? 0.6 : 1,
+        availId: act === 'gone' ? p + '.NoLongerAvailable' : p + '.Availability',
+        addId: p + '.Add', removeId: p + '.Remove', removeLabel: 'Remove ' + name + ' from Favorites',
+        direct: act === 'direct', options: act === 'options', blocked: act === 'blocked', gone: act === 'gone',
+        remove: () => this.setState({ removed: removed.concat([key]) }),
+      };
+    });
+    const last = removed.length ? all.find(r => r[0] === removed[removed.length - 1]) : null;
+    return {
+      yes: true, no: false, cartCount: 2, h88: 88, r8: 8, favs,
+      hasRemoved: removed.length > 0,
+      removedMsg: last ? last[1] + ' removed from Favorites' : '',
+      undo: () => this.setState({ removed: [] }),
+    };
+  }
+}
+</script>
+</body>
+</html>

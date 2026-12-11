@@ -1,0 +1,8 @@
+<hd:Preview x:Class="HearthCrumb.HotDesignPreviews.CartEmptyPreview"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:carts="using:HearthCrumb.Presentation.Carts"
+            xmlns:hd="using:Uno.UI.HotDesign">
+  <!-- Cart with no lines: FeedView NoneTemplate, Cart.Empty + Browse menu (US-CART-02 S5, HomeCart-States row 1 frame 3). -->
+  <carts:CartPage />
+</hd:Preview>

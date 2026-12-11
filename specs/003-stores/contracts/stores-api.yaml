@@ -1,0 +1,165 @@
+openapi: 3.1.0
+info:
+  title: Hearth & Crumb back-office — Stores (003-stores)
+  version: 1.0.0
+  description: >
+    Fragment owned by specs/003-stores. Merged into src/HearthCrumb.Data/Api/openapi.yaml (F017).
+    Device coordinates are never sent (NFR-SEC-05); distance is computed on the client.
+    Menu/availability under /stores/{storeId}/menu|availability are owned by 002; pickup slots by 005.
+paths:
+  /stores:
+    get:
+      operationId: listStores
+      summary: List active stores with weekly and special hours (STORE-FR-001, -003, -004, -011)
+      tags: [Stores]
+      parameters:
+        - name: specialHoursDays
+          in: query
+          description: Days ahead of Special Hours to include (default 30)
+          schema: { type: integer, minimum: 1, maximum: 60, default: 30 }
+      responses:
+        '200':
+          description: Store list
+          headers:
+            Last-Modified:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [stores, retrievedAt]
+                properties:
+                  stores:
+                    type: array
+                    items: { $ref: '#/components/schemas/Store' }
+                  retrievedAt: { type: string, format: date-time }
+        default: { $ref: '#/components/responses/Error' }
+  /stores/{storeId}:
+    get:
+      operationId: getStore
+      summary: Get one store, including inactive ones (deactivated-store edge case, STORE-FR-008)
+      tags: [Stores]
+      parameters:
+        - $ref: '#/components/parameters/StoreId'
+      responses:
+        '200':
+          description: Store
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Store' }
+        '404': { $ref: '#/components/responses/Error' }
+        default: { $ref: '#/components/responses/Error' }
+  /stores/search:
+    get:
+      operationId: searchStores
+      summary: Resolve city/ZIP text to a place and match store names (STORE-FR-003)
+      tags: [Stores]
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string, minLength: 2, maxLength: 80 }
+      responses:
+        '200':
+          description: Geocoded origin (if the text is a known place) and name matches
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StoreSearchResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        default: { $ref: '#/components/responses/Error' }
+components:
+  parameters:
+    StoreId:
+      name: storeId
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[a-z0-9-]{3,40}$' }
+  responses:
+    Error:
+      description: Problem details
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    GeoPoint:
+      type: object
+      required: [latitude, longitude]
+      properties:
+        latitude: { type: number, minimum: -90, maximum: 90 }
+        longitude: { type: number, minimum: -180, maximum: 180 }
+    StoreAddress:
+      type: object
+      required: [line1, city, region, postalCode, country]
+      properties:
+        line1: { type: string }
+        line2: { type: [string, 'null'] }
+        city: { type: string }
+        region: { type: string, pattern: '^[A-Z]{2}$' }
+        postalCode: { type: string, pattern: '^\d{5}$' }
+        country: { type: string, const: US }
+    OpeningHours:
+      type: object
+      required: [day]
+      description: opens/closes null = closed all day; closes <= opens = spans midnight
+      properties:
+        day: { type: string, enum: [Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday] }
+        opens: { type: [string, 'null'], pattern: '^\d{2}:\d{2}$' }
+        closes: { type: [string, 'null'], pattern: '^\d{2}:\d{2}$' }
+    SpecialHours:
+      type: object
+      required: [date, isClosed, reason]
+      properties:
+        date: { type: string, format: date, description: Store-local date }
+        isClosed: { type: boolean }
+        opens: { type: [string, 'null'], pattern: '^\d{2}:\d{2}$' }
+        closes: { type: [string, 'null'], pattern: '^\d{2}:\d{2}$' }
+        reason: { type: string, maxLength: 60 }
+    Store:
+      type: object
+      required: [id, name, address, location, phone, timeZoneId, amenities, weeklyHours, specialHours, isAcceptingOrders, asapEstimateMinutes, taxRate, isActive]
+      properties:
+        id: { type: string, pattern: '^[a-z0-9-]{3,40}$' }
+        name: { type: string, maxLength: 60 }
+        address: { $ref: '#/components/schemas/StoreAddress' }
+        location: { $ref: '#/components/schemas/GeoPoint' }
+        phone: { type: string, pattern: '^\+1\d{10}$' }
+        timeZoneId: { type: string, description: IANA time zone id, examples: [America/Los_Angeles] }
+        photoUrl: { type: [string, 'null'], format: uri }
+        amenities:
+          type: array
+          items: { type: string, enum: [Seating, WiFi, Parking, AccessibleEntrance] }
+        weeklyHours:
+          type: array
+          minItems: 7
+          maxItems: 7
+          items: { $ref: '#/components/schemas/OpeningHours' }
+        specialHours:
+          type: array
+          items: { $ref: '#/components/schemas/SpecialHours' }
+        isAcceptingOrders: { type: boolean }
+        notAcceptingOrdersReason: { type: [string, 'null'], maxLength: 120 }
+        asapEstimateMinutes: { type: integer, minimum: 5, maximum: 120 }
+        taxRate: { type: number, minimum: 0, maximum: 0.15, description: "Combined sales-tax rate, used for the Cart estimate (004)" }
+        isActive: { type: boolean }
+    StoreSearchResponse:
+      type: object
+      required: [query, nameMatches]
+      properties:
+        query: { type: string }
+        origin:
+          oneOf:
+            - $ref: '#/components/schemas/GeoPoint'
+            - type: 'null'
+        originLabel: { type: [string, 'null'], examples: ['Seattle, WA 98101'] }
+        nameMatches:
+          type: array
+          description: Ids of active stores whose name matches q, best match first
+          items: { type: string }
+    Problem:
+      type: object
+      required: [title, status]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }

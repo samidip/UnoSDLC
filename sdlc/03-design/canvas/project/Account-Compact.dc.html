@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Account · Compact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="width: 390px; height: 960px; display: flex; flex-direction: column; overflow: hidden; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<dc-import name="KitTopBar" cart-count="{{ cartCount }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; overflow: hidden; box-sizing: border-box; padding: 16px 0 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 16px; padding: 8px 16px 16px">
+<x-import component-from-global-scope="DesignSystem_0f59e7.Avatar" initials="MC" size="{{ avatarSize }}"></x-import>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span data-automation-id="Account.Header.Name" style="font: var(--headline-small); color: var(--color-on-background)">Maya Chen</span>
+<span data-automation-id="Account.Header.Email" style="font: var(--body-medium); color: var(--color-on-surface-variant)">maya.chen@example.com</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font: var(--label-medium); color: var(--color-on-surface-variant)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-tertiary)"><path d="m5 12 5 5 9-10"/></svg>Email verified · Member since Mar 2026</span>
+</div>
+</div>
+<nav aria-label="Account sections" style="display: flex; flex-direction: column; border-top: 1px solid var(--color-outline-variant); border-bottom: 1px solid var(--color-outline-variant)">
+<sc-for list="{{ sections }}" as="s" hint-placeholder-count="6">
+<a href="{{ s.href }}" data-automation-id="{{ s.id }}" style="display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 8px 16px; text-decoration: none; color: var(--color-on-surface); border-bottom: 1px solid var(--color-outline-variant)">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--color-on-surface-variant)"><path d="{{ s.d }}"/></svg>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font: var(--body-large)">{{ s.label }}</span>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ s.sub }}</span>
+</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--color-on-surface-variant)"><path d="m9 6 6 6-6 6"/></svg>
+</a>
+</sc-for>
+</nav>
+<div data-automation-id="Account.SignOut" style="padding: 16px 16px 0"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined" size="medium" full-width="{{ yes }}">Sign out</x-import></div>
+<p style="margin: 0; padding: 0 16px; font: var(--body-small); color: var(--color-on-surface-variant); text-align: center">Signing out removes your personal data from this device.</p>
+<div data-automation-id="Account.Version" role="button" aria-label="App version 1.0.0, build 142, Debug" style="display: flex; align-items: center; justify-content: center; min-height: 48px; font: var(--label-medium); color: var(--color-on-surface-variant)">Version 1.0.0 (142) · Debug</div>
+<div style="flex: 1 1 auto"></div>
+<div data-automation-id="Cart.Notice.Merged" role="status" style="padding: 0 8px 8px"><x-import component-from-global-scope="DesignSystem_0f59e7.Snackbar" message="Signed in. Carts combined: Almond Croissant added, Latte now 2." action="View cart"></x-import></div>
+</main>
+<dc-import name="KitTabBar" active="account" hint-size="390px,80px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      yes: true, no: false, cartCount: 3, avatarSize: 56,
+      sections: [
+        { id: 'Account.Section.Profile', href: 'Profile-Compact.dc.html', label: 'Profile', sub: 'Name, phone, preferred Pickup Store, dietary needs', d: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0' },
+        { id: 'Account.Section.Favorites', href: 'Favorites-Compact.dc.html', label: 'Favorites', sub: '4 items at Elm Street', d: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z' },
+        { id: 'Account.Section.Orders', href: 'Orders-Compact.dc.html', label: 'Order history', sub: 'Last order Tue, Dec 1', d: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6' },
+        { id: 'Account.Section.PaymentMethods', href: 'PaymentMethods-Compact.dc.html', label: 'Payment methods', sub: 'Visa ending 4242 (default)', d: 'M3 6h18v12H3zM3 10h18M7 15h3' },
+        { id: 'Account.Section.Settings', href: 'Settings-Compact.dc.html', label: 'Notifications and privacy', sub: 'Order updates on, marketing off', d: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4' },
+        { id: 'Account.Section.PrivacyData', href: 'PrivacyData-Compact.dc.html', label: 'Privacy and data', sub: 'Download your data, delete account', d: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

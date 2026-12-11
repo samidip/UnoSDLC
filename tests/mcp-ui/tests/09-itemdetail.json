@@ -1,0 +1,57 @@
+{
+  "id": "itemdetail-quantity",
+  "title": "Item detail shows price and the total follows the quantity",
+  "screen": "ItemDetail",
+  "area": "MENU",
+  "stories": [
+    "US-MENU-03"
+  ],
+  "refs": [
+    "MENU-FR-005"
+  ],
+  "mockup": "sdlc/03-design/mockups/menu/ItemDetail-Compact.png",
+  "setup": {
+    "size": "compact",
+    "store": "elm-street",
+    "tab": "Menu"
+  },
+  "steps": [
+    {
+      "chip": "Pastries"
+    },
+    {
+      "invoke": "Menu.Item.almond-croissant"
+    },
+    {
+      "expect": "ItemDetail.Name",
+      "equals": "Almond croissant"
+    },
+    {
+      "expect": "ItemDetail.AddToCart",
+      "equals": "Add to cart · $4.75"
+    },
+    {
+      "invoke": "ItemDetail.QuantityDecrease",
+      "say": "Tap − at quantity 1"
+    },
+    {
+      "expect": "ItemDetail.Quantity",
+      "equals": "1",
+      "say": "Expect the quantity to stay at 1 (clamps)"
+    },
+    {
+      "invoke": "ItemDetail.QuantityIncrease"
+    },
+    {
+      "expect": "ItemDetail.AddToCart",
+      "equals": "Add to cart · $9.50",
+      "say": "Expect the button total to double"
+    },
+    {
+      "screenshot": "Quantity 2"
+    },
+    {
+      "back": true
+    }
+  ]
+}

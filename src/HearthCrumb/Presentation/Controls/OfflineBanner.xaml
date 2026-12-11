@@ -1,0 +1,30 @@
+<UserControl x:Class="HearthCrumb.Presentation.Controls.OfflineBanner"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:utu="using:Uno.Toolkit.UI"
+             x:Name="Root">
+  <!-- F027 / NFR-REL-01: shown while offline, with the cached data's "last updated" time. Polite live region. -->
+  <Border Background="{ThemeResource SurfaceVariantBrush}"
+          CornerRadius="12"
+          Padding="16,12"
+          AutomationProperties.AutomationId="OfflineBanner"
+          AutomationProperties.LiveSetting="Polite">
+    <utu:AutoLayout Orientation="Horizontal" Spacing="12" CounterAxisAlignment="Center">
+      <FontIcon Glyph="&#xF384;"
+                FontSize="20"
+                Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                AutomationProperties.AccessibilityView="Raw" />
+      <utu:AutoLayout Spacing="2" utu:AutoLayout.PrimaryAlignment="Stretch">
+        <TextBlock x:Uid="OfflineBanner.Title"
+                   Text="You're offline"
+                   Style="{StaticResource TitleSmall}"
+                   Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+        <TextBlock x:Name="LastUpdatedText"
+                   Style="{StaticResource BodySmall}"
+                   Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                   TextWrapping="WrapWholeWords"
+                   AutomationProperties.AutomationId="OfflineBanner.LastUpdated" />
+      </utu:AutoLayout>
+    </utu:AutoLayout>
+  </Border>
+</UserControl>

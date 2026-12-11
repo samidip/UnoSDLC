@@ -1,0 +1,8 @@
+<hd:Preview x:Class="HearthCrumb.HotDesignPreviews.CartValuePreview"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:carts="using:HearthCrumb.Presentation.Carts"
+            xmlns:hd="using:Uno.UI.HotDesign">
+  <!-- Cart on the app's current (Mock-mode) Cart: FeedView ValueTemplate. Add items in the app first to see lines. -->
+  <carts:CartPage />
+</hd:Preview>

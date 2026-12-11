@@ -1,0 +1,48 @@
+<UserControl x:Class="HearthCrumb.Presentation.Controls.OrderProgress"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:HearthCrumb.Presentation.Controls">
+  <!-- OrderProgress (design-system composite, US-ORDER-02 S1): numbered step + label + state text ("Done · 7:33 AM", "Now", "Not yet").
+       Each step's state is in its text and AutomationProperties.Name (NFR-A11Y-04), never color alone.
+       Orientation: Vertical at Compact, Horizontal at Expanded (the host sets it with utu:Responsive). -->
+  <ItemsRepeater x:Name="Steps">
+    <ItemsRepeater.Layout>
+      <StackLayout x:Name="StepsLayout" Orientation="Vertical" Spacing="16" />
+    </ItemsRepeater.Layout>
+    <ItemsRepeater.ItemTemplate>
+      <DataTemplate x:DataType="local:OrderProgressStep">
+        <Grid ColumnSpacing="16"
+              MinWidth="{x:Bind MinWidth}"
+              AutomationProperties.AutomationId="{x:Bind AutomationId}"
+              AutomationProperties.Name="{x:Bind AutomationName}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid Width="40" Height="40" VerticalAlignment="Top">
+            <Ellipse Fill="{ThemeResource PrimaryBrush}" Visibility="{x:Bind FilledVisibility}" />
+            <Ellipse Stroke="{ThemeResource OutlineBrush}" StrokeThickness="2" Visibility="{x:Bind OutlineVisibility}" />
+            <TextBlock Text="{x:Bind Number}"
+                       Style="{StaticResource LabelLarge}"
+                       Foreground="{ThemeResource OnPrimaryBrush}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Visibility="{x:Bind FilledVisibility}"
+                       AutomationProperties.AccessibilityView="Raw" />
+            <TextBlock Text="{x:Bind Number}"
+                       Style="{StaticResource LabelLarge}"
+                       Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Visibility="{x:Bind OutlineVisibility}"
+                       AutomationProperties.AccessibilityView="Raw" />
+          </Grid>
+          <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+            <TextBlock Text="{x:Bind Label}" Style="{x:Bind LabelStyle}" Foreground="{ThemeResource OnSurfaceBrush}" TextWrapping="WrapWholeWords" />
+            <TextBlock Text="{x:Bind StateText}" Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" TextWrapping="WrapWholeWords" />
+          </StackPanel>
+        </Grid>
+      </DataTemplate>
+    </ItemsRepeater.ItemTemplate>
+  </ItemsRepeater>
+</UserControl>

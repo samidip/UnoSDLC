@@ -1,0 +1,173 @@
+<Page x:Class="HearthCrumb.Presentation.Orders.OrderConfirmationPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:HearthCrumb.Presentation.Orders"
+      xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+      xmlns:uen="using:Uno.Extensions.Navigation.UI"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      Background="{ThemeResource BackgroundBrush}"
+      AutomationProperties.AutomationId="OrderConfirmation.Page">
+  <!--
+    US-ORDER-01 S5 (screens/checkout.md "OrderConfirmation"). Back stack cleared (-/), so no back button.
+    One centered column (MaxWidth 720). The headline wraps normally above the Order Number label (DI-08 fix: no fixed height).
+    Not in WI-ORDER-01a: notification pre-prompt (US-ORDER-07), Save your details (S8, needs 006 SignUp), Fix email, Add to calendar (US-ORDER-03).
+  -->
+  <Page.Resources>
+    <local:VisibleWhenConverter x:Key="VisibleWhen" />
+  </Page.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <utu:NavigationBar x:Uid="OrderConfirmation.NavigationBar" Content="Order placed" AutomationProperties.AutomationId="OrderConfirmation.NavigationBar" />
+
+    <ScrollViewer Grid.Row="1">
+      <StackPanel MaxWidth="720"
+                  Padding="{utu:Responsive Narrow={StaticResource PageGutterCompact}, Normal={StaticResource PageGutterMedium}, Wide={StaticResource PageGutterExpanded}}"
+                  Spacing="24">
+        <!-- Hero: always shows the Order Number from the submit response -->
+        <StackPanel Spacing="8" HorizontalAlignment="Center">
+          <Border Width="72" Height="72" CornerRadius="36" Background="{ThemeResource HCAvailableContainerBrush}" HorizontalAlignment="Center">
+            <FontIcon Glyph="&#xE73E;" Foreground="{ThemeResource HCOnAvailableContainerBrush}" AutomationProperties.AccessibilityView="Raw" />
+          </Border>
+          <TextBlock x:Uid="OrderConfirmation.NumberLabel" Text="Order Number" Style="{StaticResource LabelLarge}" Foreground="{ThemeResource OnSurfaceVariantBrush}" HorizontalAlignment="Center" />
+          <TextBlock Text="{Binding OrderNumberText}"
+                     Style="{StaticResource DisplaySmall}"
+                     Foreground="{ThemeResource PrimaryBrush}"
+                     HorizontalAlignment="Center"
+                     TextWrapping="NoWrap"
+                     AutomationProperties.HeadingLevel="Level1"
+                     AutomationProperties.AutomationId="OrderConfirmation.OrderNumber" />
+          <TextBlock x:Uid="OrderConfirmation.ShowNumber" Text="Show this number at the pickup shelf." Style="{StaticResource BodyMedium}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="WrapWholeWords" />
+        </StackPanel>
+
+        <mvux:FeedView Source="{Binding Order}"
+                       ProgressTemplate="{StaticResource FeedProgressTemplate}"
+                       ErrorTemplate="{StaticResource FeedErrorTemplate}"
+                       NoneTemplate="{StaticResource FeedNoneTemplate}">
+          <mvux:FeedView.ValueTemplate>
+            <DataTemplate>
+              <StackPanel Spacing="24">
+                <TextBlock Text="{Binding Data.ThanksText}" Style="{StaticResource HeadlineSmall}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="WrapWholeWords" />
+
+                <!-- Pickup Time + Pickup Store -->
+                <utu:CardContentControl HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Style="{StaticResource OutlinedCardContentControlStyle}">
+                  <StackPanel Padding="16" Spacing="16">
+                    <Grid ColumnSpacing="16">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <FontIcon Glyph="&#xE823;" Foreground="{ThemeResource PrimaryBrush}" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                      <StackPanel Grid.Column="1" Spacing="2">
+                        <TextBlock x:Uid="OrderConfirmation.PickupTimeLabel" Text="Pickup Time" Style="{StaticResource LabelLarge}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+                        <TextBlock Text="{Binding Data.PickupTimeText}" Style="{StaticResource TitleMedium}" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="OrderConfirmation.PickupTime" />
+                      </StackPanel>
+                    </Grid>
+                    <utu:Divider />
+                    <Grid ColumnSpacing="16">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <FontIcon Glyph="&#xE719;" Foreground="{ThemeResource PrimaryBrush}" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                      <StackPanel Grid.Column="1" Spacing="2" AutomationProperties.AutomationId="OrderConfirmation.StoreAddress">
+                        <TextBlock x:Uid="OrderConfirmation.StoreLabel" Text="Pickup Store" Style="{StaticResource LabelLarge}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+                        <TextBlock Text="{Binding Data.StoreName}" Style="{StaticResource TitleMedium}" TextWrapping="WrapWholeWords" />
+                        <TextBlock Text="{Binding Data.StoreAddress}" Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" TextWrapping="WrapWholeWords" />
+                      </StackPanel>
+                    </Grid>
+                  </StackPanel>
+                </utu:CardContentControl>
+
+                <Button x:Uid="OrderConfirmation.TrackOrder"
+                        Content="Track order"
+                        uen:Navigation.Request="OrderStatus"
+                        uen:Navigation.Data="{Binding Data.Link}"
+                        Style="{StaticResource FilledButtonStyle}"
+                        HorizontalAlignment="Stretch"
+                        MinHeight="56"
+                        AutomationProperties.AutomationId="OrderConfirmation.TrackOrder" />
+
+                <!-- Items + total paid -->
+                <utu:CardContentControl HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Style="{StaticResource FilledCardContentControlStyle}">
+                  <StackPanel Padding="20" Spacing="12">
+                    <TextBlock x:Uid="OrderConfirmation.YourOrder" Text="Your order" Style="{StaticResource TitleMedium}" AutomationProperties.HeadingLevel="Level2" />
+                    <ItemsRepeater ItemsSource="{Binding Data.Lines}">
+                      <ItemsRepeater.Layout>
+                        <StackLayout Spacing="12" />
+                      </ItemsRepeater.Layout>
+                      <ItemsRepeater.ItemTemplate>
+                        <DataTemplate>
+                          <Grid ColumnSpacing="12" AutomationProperties.AutomationId="{Binding AutomationId}">
+                            <Grid.ColumnDefinitions>
+                              <ColumnDefinition Width="32" />
+                              <ColumnDefinition Width="*" />
+                              <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding QuantityText}" Style="{StaticResource BodyLarge}" />
+                            <StackPanel Grid.Column="1">
+                              <TextBlock Text="{Binding Name}" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
+                              <TextBlock Text="{Binding Details}" Style="{StaticResource BodySmall}" Foreground="{ThemeResource OnSurfaceVariantBrush}" TextWrapping="WrapWholeWords" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="{Binding PriceText}" Style="{StaticResource BodyLarge}" TextWrapping="NoWrap" />
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                    <utu:Divider />
+                    <Grid RowSpacing="8">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                      </Grid.ColumnDefinitions>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                      </Grid.RowDefinitions>
+                      <TextBlock x:Uid="OrderConfirmation.TaxLabel" Text="Tax" Style="{StaticResource BodyLarge}" />
+                      <TextBlock Grid.Column="1" Text="{Binding Data.TaxText}" Style="{StaticResource BodyLarge}" TextWrapping="NoWrap" />
+                      <TextBlock Grid.Row="1" x:Uid="OrderConfirmation.TotalLabel" Text="Total paid" Style="{StaticResource TitleMedium}" />
+                      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Data.TotalText}" Style="{StaticResource TitleMedium}" TextWrapping="NoWrap" AutomationProperties.AutomationId="OrderConfirmation.Total" />
+                    </Grid>
+                    <TextBlock Text="{Binding Data.PaidWithText}" Style="{StaticResource BodySmall}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+                  </StackPanel>
+                </utu:CardContentControl>
+
+                <!-- Email used + resend (the back-office sends the email, ORDER-FR-006) -->
+                <StackPanel Spacing="4">
+                  <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyLarge}" AutomationProperties.AutomationId="OrderConfirmation.Email">
+                    <Run x:Uid="OrderConfirmation.SentTo" Text="Confirmation sent to" />
+                    <Run Text="{Binding Data.Email}" FontWeight="SemiBold" />
+                  </TextBlock>
+                  <Button x:Uid="OrderConfirmation.ResendEmail"
+                          Content="Resend"
+                          Command="{Binding Parent.ResendEmail}"
+                          Style="{StaticResource TextButtonStyle}"
+                          MinHeight="{StaticResource MinTouchTarget}"
+                          AutomationProperties.AutomationId="OrderConfirmation.ResendEmail" />
+                  <TextBlock Text="{Binding Parent.ResendStatus}"
+                             Style="{StaticResource BodySmall}"
+                             Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                             Visibility="{Binding Parent.ResendStatus, Converter={StaticResource VisibleWhen}}"
+                             AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+              </StackPanel>
+            </DataTemplate>
+          </mvux:FeedView.ValueTemplate>
+        </mvux:FeedView>
+
+        <Button x:Uid="OrderConfirmation.BackToHome"
+                Content="Back to Home"
+                uen:Navigation.Request="-/Main"
+                Style="{StaticResource TextButtonStyle}"
+                HorizontalAlignment="Center"
+                MinHeight="{StaticResource MinTouchTarget}"
+                AutomationProperties.AutomationId="OrderConfirmation.BackToHome" />
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Page>

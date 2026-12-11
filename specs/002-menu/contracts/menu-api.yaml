@@ -1,0 +1,225 @@
+# OpenAPI 3.1 fragment owned by 002-menu. Merged into src/HearthCrumb.Data/Api/openapi.yaml (F017).
+# Store schema is owned by 003 (specs/003-stores/contracts); Money mirrors foundation Common.Money.
+openapi: 3.1.0
+info:
+  title: Hearth & Crumb Menu API (002-menu fragment)
+  version: 1.0.0
+paths:
+  /menu:
+    get:
+      operationId: getCatalogMenu
+      summary: Store-agnostic catalog (no Pickup Store chosen; US-MENU-01 S4). Catalog prices, no availability.
+      tags: [menu]
+      responses:
+        "200":
+          description: Catalog menu
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StoreMenu" }
+  /stores/{storeId}/menu:
+    get:
+      operationId: getStoreMenu
+      summary: Categories and Menu Items with this store's prices (MENU-FR-001..005, D-05)
+      tags: [menu]
+      parameters:
+        - $ref: "#/components/parameters/StoreId"
+      responses:
+        "200":
+          description: Store menu
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StoreMenu" }
+        "404":
+          description: Unknown store
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+  /stores/{storeId}/availability:
+    get:
+      operationId: getStoreAvailability
+      summary: Current Availability per Menu Item at the store (MENU-FR-009..012). Polled every 30 s while visible.
+      tags: [menu]
+      parameters:
+        - $ref: "#/components/parameters/StoreId"
+        - name: since
+          in: query
+          required: false
+          description: Only rows updated after this instant (delta polling)
+          schema: { type: string, format: date-time }
+      responses:
+        "200":
+          description: Availability rows
+          headers:
+            Cache-Control:
+              description: max-age ≤ 30
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [storeId, asOf, items]
+                properties:
+                  storeId: { type: string }
+                  asOf: { type: string, format: date-time }
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/StoreAvailability" }
+        "404":
+          description: Unknown store
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+  /menu/search:
+    get:
+      operationId: searchMenu
+      summary: Search Menu Items by name, description, ingredient (MENU-FR-013)
+      tags: [menu]
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string, minLength: 2, maxLength: 100 }
+        - name: storeId
+          in: query
+          required: false
+          description: When given, NotOffered items are excluded and store prices returned
+          schema: { type: string }
+      responses:
+        "200":
+          description: Matching items (may be empty)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [query, items]
+                properties:
+                  query: { type: string }
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/MenuItem" }
+        "400":
+          description: Query shorter than 2 characters
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+components:
+  parameters:
+    StoreId:
+      name: storeId
+      in: path
+      required: true
+      schema: { type: string, pattern: "^[a-z0-9-]+$" }
+  schemas:
+    Money:
+      type: object
+      required: [amount, currency]
+      properties:
+        amount: { type: number, multipleOf: 0.01 }
+        currency: { type: string, const: USD }
+    Allergen:
+      type: string
+      enum: [milk, eggs, fish, shellfish, tree-nuts, peanuts, wheat, soybeans, sesame]
+    DietaryTag:
+      type: string
+      enum: [vegan, vegetarian, gluten-free, dairy-free, nut-free]
+    Availability:
+      type: string
+      enum: [available, low-stock, sold-out, not-offered, available-from]
+    Category:
+      type: object
+      required: [id, name, sortOrder]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        sortOrder: { type: integer, minimum: 0 }
+        imageUrl: { type: [string, "null"], format: uri }
+        activeFrom: { type: [string, "null"], format: date }
+        activeUntil: { type: [string, "null"], format: date }
+    Option:
+      type: object
+      required: [id, name, priceModifier, isDefault, isAvailable]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        priceModifier: { $ref: "#/components/schemas/Money" }
+        isDefault: { type: boolean }
+        isAvailable: { type: boolean }
+    OptionGroup:
+      type: object
+      required: [id, name, isRequired, minSelections, maxSelections, options]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        isRequired: { type: boolean }
+        minSelections: { type: integer, minimum: 0 }
+        maxSelections: { type: integer, minimum: 1 }
+        options:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/Option" }
+    MenuItem:
+      type: object
+      required: [id, categoryId, name, shortDescription, description, photoUrls, basePrice, ingredients, allergens, mayContain, dietaryTags, caloriesPerServing, optionGroups, sortOrder]
+      properties:
+        id: { type: string }
+        categoryId: { type: string }
+        name: { type: string, maxLength: 80 }
+        shortDescription: { type: string, maxLength: 140 }
+        description: { type: string }
+        photoUrls:
+          type: array
+          items: { type: string, format: uri }
+        basePrice: { $ref: "#/components/schemas/Money" }
+        ingredients:
+          type: array
+          minItems: 1
+          items: { type: string }
+        allergens:
+          type: array
+          uniqueItems: true
+          items: { $ref: "#/components/schemas/Allergen" }
+        mayContain:
+          type: array
+          uniqueItems: true
+          items: { $ref: "#/components/schemas/Allergen" }
+        dietaryTags:
+          type: array
+          uniqueItems: true
+          items: { $ref: "#/components/schemas/DietaryTag" }
+        caloriesPerServing: { type: integer, minimum: 0 }
+        optionGroups:
+          type: array
+          items: { $ref: "#/components/schemas/OptionGroup" }
+        sortOrder: { type: integer, minimum: 0 }
+    StoreMenu:
+      type: object
+      required: [categories, menuItems, updatedAt]
+      properties:
+        storeId: { type: [string, "null"] }
+        categories:
+          type: array
+          items: { $ref: "#/components/schemas/Category" }
+        menuItems:
+          type: array
+          items: { $ref: "#/components/schemas/MenuItem" }
+        updatedAt: { type: string, format: date-time }
+    StoreAvailability:
+      type: object
+      required: [menuItemId, storeId, status, updatedAt]
+      properties:
+        menuItemId: { type: string }
+        storeId: { type: string }
+        status: { $ref: "#/components/schemas/Availability" }
+        availableFrom:
+          type: [string, "null"]
+          format: date-time
+          description: Required when status is available-from, otherwise null
+        updatedAt: { type: string, format: date-time }
+    Problem:
+      type: object
+      required: [title, status]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }

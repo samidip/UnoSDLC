@@ -1,0 +1,13 @@
+{
+  "group": "checkout",
+  "page": "checkout",
+  "boards": [
+    { "file": "Checkout-Compact.dc.html", "screen": "Checkout", "breakpoint": "compact", "w": 390, "h": 1600, "title": "Checkout · Compact (Guest, ASAP, card)", "interactive": true, "stories": ["US-ORDER-01"] },
+    { "file": "Checkout-Expanded.dc.html", "screen": "Checkout", "breakpoint": "expanded", "w": 1280, "h": 1240, "title": "Checkout · Expanded (Member, Scheduled: ScheduledPickup flag on, R2)", "fill": true, "stories": ["US-ORDER-01", "US-ORDER-03"] },
+    { "file": "OrderConfirmation-Compact.dc.html", "screen": "OrderConfirmation", "breakpoint": "compact", "w": 390, "h": 1400, "title": "Order confirmation · Compact (Guest, Save your details)", "interactive": true, "stories": ["US-ORDER-01", "US-ORDER-07"] },
+    { "file": "OrderConfirmation-Expanded.dc.html", "screen": "OrderConfirmation", "breakpoint": "expanded", "w": 1280, "h": 1060, "title": "Order confirmation · Expanded (Member, scheduled)", "fill": true, "stories": ["US-ORDER-01", "US-ORDER-03", "US-ORDER-07"] },
+    { "file": "OrderStatus-Compact.dc.html", "screen": "OrderStatus", "breakpoint": "compact", "w": 390, "h": 1060, "title": "Order status · Compact (Received, cancel confirm)", "interactive": true, "stories": ["US-ORDER-02", "US-ORDER-06"] },
+    { "file": "OrderStatus-Expanded.dc.html", "screen": "OrderStatus", "breakpoint": "expanded", "w": 1280, "h": 960, "title": "Order status · Expanded (Ready for pickup)", "fill": true, "stories": ["US-ORDER-02", "US-ORDER-06", "US-ORDER-07"] },
+    { "file": "Checkout-States.dc.html", "screen": "States", "breakpoint": "compact", "w": 1680, "h": 924, "title": "Checkout · States (declined, slot full, submitting, offline)", "stories": ["US-ORDER-01", "US-ORDER-03"] }
+  ]
+}

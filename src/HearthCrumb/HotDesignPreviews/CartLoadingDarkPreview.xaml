@@ -1,0 +1,8 @@
+<hd:Preview x:Class="HearthCrumb.HotDesignPreviews.CartLoadingDarkPreview"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:carts="using:HearthCrumb.Presentation.Carts"
+            xmlns:hd="using:Uno.UI.HotDesign">
+  <!-- Cart while revalidating, dark theme: FeedView ProgressTemplate, Cart.Progress (home-cart.md States, NFR-A11Y-05). -->
+  <carts:CartPage RequestedTheme="Dark" />
+</hd:Preview>

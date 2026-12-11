@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kit: photo placeholder</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<figure style="margin: 0; box-sizing: border-box; width: 100%; height: {{ height }}px; border-radius: {{ radius }}px; background: var(--hc-photo-placeholder); color: var(--hc-on-photo-placeholder); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: var(--font-family); overflow: hidden">
+<sc-if value="{{ isBread }}" hint-placeholder-val="{{ true }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 5.5 0 0 1 16 0v7H4z"/><path d="M9 9v3M12 8v4M15 9v3"/></svg></sc-if>
+<sc-if value="{{ isPastry }}" hint-placeholder-val="{{ false }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c2-6 5-9 9-9s7 3 9 9c-3 1.5-6 2-9 2s-6-.5-9-2z"/><path d="M8 8.5 9.5 16M12 6v11M16 8.5 14.5 16"/></svg></sc-if>
+<sc-if value="{{ isCake }}" hint-placeholder-val="{{ false }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V12h16v8z"/><path d="M4 15c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 0"/><path d="M12 12V8M12 5.5v.5"/></svg></sc-if>
+<sc-if value="{{ isCoffee }}" hint-placeholder-val="{{ false }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M11 3v3"/></svg></sc-if>
+<sc-if value="{{ isStore }}" hint-placeholder-val="{{ false }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></sc-if>
+<sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ true }}"><figcaption style="font: var(--label-medium); text-align: center; padding: 0 8px">{{ label }}</figcaption></sc-if>
+</figure>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["bread","pastry","cake","coffee","store"],"default":"bread"},"label":{"editor":"text","default":"Photo: sourdough loaf"},"height":{"editor":"int","default":160,"min":40,"max":600},"radius":{"editor":"int","default":12,"min":0,"max":28},"$preview":{"width":240,"height":160}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const k = this.props.kind ?? 'bread';
+    const label = this.props.label ?? 'Photo: sourdough loaf';
+    return {
+      height: this.props.height ?? 160,
+      radius: this.props.radius ?? 12,
+      label, hasLabel: label.length > 0,
+      isBread: k === 'bread', isPastry: k === 'pastry', isCake: k === 'cake', isCoffee: k === 'coffee', isStore: k === 'store',
+    };
+  }
+}
+</script>
+</body>
+</html>

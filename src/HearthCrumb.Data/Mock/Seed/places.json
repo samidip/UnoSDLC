@@ -1,0 +1,70 @@
+{
+  "98101": {
+    "latitude": 47.6101,
+    "longitude": -122.336
+  },
+  "98102": {
+    "latitude": 47.629,
+    "longitude": -122.322
+  },
+  "98103": {
+    "latitude": 47.671,
+    "longitude": -122.342
+  },
+  "98105": {
+    "latitude": 47.663,
+    "longitude": -122.302
+  },
+  "98107": {
+    "latitude": 47.668,
+    "longitude": -122.376
+  },
+  "98116": {
+    "latitude": 47.572,
+    "longitude": -122.396
+  },
+  "98004": {
+    "latitude": 47.618,
+    "longitude": -122.205
+  },
+  "98033": {
+    "latitude": 47.679,
+    "longitude": -122.196
+  },
+  "98052": {
+    "latitude": 47.68,
+    "longitude": -122.124
+  },
+  "98402": {
+    "latitude": 47.253,
+    "longitude": -122.443
+  },
+  "99201": {
+    "latitude": 47.66,
+    "longitude": -117.429
+  },
+  "Seattle": {
+    "latitude": 47.6062,
+    "longitude": -122.3321
+  },
+  "Bellevue": {
+    "latitude": 47.6101,
+    "longitude": -122.2015
+  },
+  "Kirkland": {
+    "latitude": 47.6815,
+    "longitude": -122.2087
+  },
+  "Redmond": {
+    "latitude": 47.674,
+    "longitude": -122.1215
+  },
+  "Tacoma": {
+    "latitude": 47.2529,
+    "longitude": -122.4443
+  },
+  "Spokane": {
+    "latitude": 47.6588,
+    "longitude": -117.426
+  }
+}

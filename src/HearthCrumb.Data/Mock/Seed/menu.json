@@ -1,0 +1,2079 @@
+{
+  "storeId": null,
+  "categories": [
+    {
+      "id": "breads",
+      "name": "Breads",
+      "sortOrder": 0,
+      "imageUrl": null,
+      "activeFrom": null,
+      "activeUntil": null
+    },
+    {
+      "id": "pastries",
+      "name": "Pastries",
+      "sortOrder": 1,
+      "imageUrl": null,
+      "activeFrom": null,
+      "activeUntil": null
+    },
+    {
+      "id": "cakes-tarts",
+      "name": "Cakes & Tarts",
+      "sortOrder": 2,
+      "imageUrl": null,
+      "activeFrom": null,
+      "activeUntil": null
+    },
+    {
+      "id": "cookies-bars",
+      "name": "Cookies & Bars",
+      "sortOrder": 3,
+      "imageUrl": null,
+      "activeFrom": null,
+      "activeUntil": null
+    },
+    {
+      "id": "savory",
+      "name": "Savory",
+      "sortOrder": 4,
+      "imageUrl": null,
+      "activeFrom": null,
+      "activeUntil": null
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "sortOrder": 5,
+      "imageUrl": null,
+      "activeFrom": null,
+      "activeUntil": null
+    },
+    {
+      "id": "seasonal",
+      "name": "Seasonal",
+      "sortOrder": 6,
+      "imageUrl": null,
+      "activeFrom": "2026-11-20",
+      "activeUntil": "2027-01-06"
+    }
+  ],
+  "menuItems": [
+    {
+      "id": "sourdough-loaf",
+      "categoryId": "breads",
+      "name": "Sourdough loaf",
+      "shortDescription": "Naturally leavened loaf with a crackling crust.",
+      "description": "Naturally leavened loaf with a crackling crust. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 9.0,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "water",
+        "salt",
+        "sourdough starter"
+      ],
+      "allergens": [
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegan",
+        "vegetarian",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 1600,
+      "optionGroups": [],
+      "sortOrder": 0
+    },
+    {
+      "id": "cinnamon-raisin-bread",
+      "categoryId": "breads",
+      "name": "Cinnamon raisin bread",
+      "shortDescription": "Soft swirl loaf with cinnamon and plump raisins.",
+      "description": "Soft swirl loaf with cinnamon and plump raisins. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 8.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "raisins",
+        "cinnamon",
+        "butter",
+        "milk",
+        "eggs",
+        "sugar"
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 1900,
+      "optionGroups": [],
+      "sortOrder": 1
+    },
+    {
+      "id": "baguette",
+      "categoryId": "breads",
+      "name": "Baguette",
+      "shortDescription": "Classic French baguette, baked every morning.",
+      "description": "Classic French baguette, baked every morning. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "water",
+        "salt",
+        "yeast"
+      ],
+      "allergens": [
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegan",
+        "vegetarian",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 800,
+      "optionGroups": [],
+      "sortOrder": 2
+    },
+    {
+      "id": "multigrain-loaf",
+      "categoryId": "breads",
+      "name": "Multigrain loaf",
+      "shortDescription": "Hearty loaf with oats, flax and sesame seeds.",
+      "description": "Hearty loaf with oats, flax and sesame seeds. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 8.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "oats",
+        "flaxseed",
+        "sesame seeds",
+        "honey"
+      ],
+      "allergens": [
+        "wheat",
+        "sesame"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 1700,
+      "optionGroups": [],
+      "sortOrder": 3
+    },
+    {
+      "id": "rye-loaf",
+      "categoryId": "breads",
+      "name": "Rye loaf",
+      "shortDescription": "Dense rye with caraway.",
+      "description": "Dense rye with caraway. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 8.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "rye flour",
+        "wheat flour",
+        "caraway",
+        "salt"
+      ],
+      "allergens": [
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegan",
+        "vegetarian",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 1500,
+      "optionGroups": [],
+      "sortOrder": 4
+    },
+    {
+      "id": "challah",
+      "categoryId": "breads",
+      "name": "Challah",
+      "shortDescription": "Braided egg bread, lightly sweet.",
+      "description": "Braided egg bread, lightly sweet. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 9.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "eggs",
+        "honey",
+        "oil"
+      ],
+      "allergens": [
+        "wheat",
+        "eggs"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 1800,
+      "optionGroups": [],
+      "sortOrder": 5
+    },
+    {
+      "id": "focaccia",
+      "categoryId": "breads",
+      "name": "Rosemary focaccia",
+      "shortDescription": "Olive oil focaccia with rosemary and sea salt.",
+      "description": "Olive oil focaccia with rosemary and sea salt. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 6.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "olive oil",
+        "rosemary",
+        "sea salt"
+      ],
+      "allergens": [
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegan",
+        "vegetarian",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 1200,
+      "optionGroups": [],
+      "sortOrder": 6
+    },
+    {
+      "id": "brioche-loaf",
+      "categoryId": "breads",
+      "name": "Brioche loaf",
+      "shortDescription": "Buttery, tender brioche.",
+      "description": "Buttery, tender brioche. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 9.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "eggs",
+        "milk",
+        "sugar"
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 2100,
+      "optionGroups": [],
+      "sortOrder": 7
+    },
+    {
+      "id": "gluten-free-sandwich-loaf",
+      "categoryId": "breads",
+      "name": "Gluten-free sandwich loaf",
+      "shortDescription": "Soft sandwich bread made without wheat.",
+      "description": "Soft sandwich bread made without wheat. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 10.0,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "rice flour",
+        "tapioca starch",
+        "eggs",
+        "psyllium"
+      ],
+      "allergens": [
+        "eggs"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "gluten-free",
+        "vegetarian",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 1400,
+      "optionGroups": [],
+      "sortOrder": 8
+    },
+    {
+      "id": "butter-croissant",
+      "categoryId": "pastries",
+      "name": "Butter croissant",
+      "shortDescription": "Flaky, all-butter croissant.",
+      "description": "Flaky, all-butter croissant. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 3.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "milk",
+        "eggs",
+        "sugar",
+        "yeast"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 340,
+      "optionGroups": [],
+      "sortOrder": 0
+    },
+    {
+      "id": "almond-croissant",
+      "categoryId": "pastries",
+      "name": "Almond croissant",
+      "shortDescription": "Twice-baked croissant with almond cream.",
+      "description": "Twice-baked croissant with almond cream. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "almonds",
+        "eggs",
+        "milk",
+        "sugar"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat",
+        "tree-nuts"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian"
+      ],
+      "caloriesPerServing": 480,
+      "optionGroups": [],
+      "sortOrder": 1
+    },
+    {
+      "id": "pain-au-chocolat",
+      "categoryId": "pastries",
+      "name": "Pain au chocolat",
+      "shortDescription": "Croissant dough wrapped around dark chocolate.",
+      "description": "Croissant dough wrapped around dark chocolate. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "dark chocolate",
+        "milk",
+        "eggs",
+        "soy lecithin"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat",
+        "soybeans"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 400,
+      "optionGroups": [],
+      "sortOrder": 2
+    },
+    {
+      "id": "cinnamon-roll",
+      "categoryId": "pastries",
+      "name": "Cinnamon roll",
+      "shortDescription": "Soft roll with cinnamon sugar and cream cheese icing.",
+      "description": "Soft roll with cinnamon sugar and cream cheese icing. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "cinnamon",
+        "brown sugar",
+        "butter",
+        "cream cheese",
+        "eggs"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 520,
+      "optionGroups": [],
+      "sortOrder": 3
+    },
+    {
+      "id": "morning-bun",
+      "categoryId": "pastries",
+      "name": "Morning bun",
+      "shortDescription": "Croissant dough rolled with orange sugar.",
+      "description": "Croissant dough rolled with orange sugar. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.0,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "orange zest",
+        "sugar",
+        "eggs"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 430,
+      "optionGroups": [],
+      "sortOrder": 4
+    },
+    {
+      "id": "kouign-amann",
+      "categoryId": "pastries",
+      "name": "Kouign-amann",
+      "shortDescription": "Caramelized Breton pastry.",
+      "description": "Caramelized Breton pastry. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "sugar",
+        "sea salt"
+      ],
+      "allergens": [
+        "milk",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 450,
+      "optionGroups": [],
+      "sortOrder": 5
+    },
+    {
+      "id": "blueberry-scone",
+      "categoryId": "pastries",
+      "name": "Blueberry scone",
+      "shortDescription": "Tender scone with wild blueberries.",
+      "description": "Tender scone with wild blueberries. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 3.95,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "blueberries",
+        "butter",
+        "cream",
+        "eggs"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 410,
+      "optionGroups": [],
+      "sortOrder": 6
+    },
+    {
+      "id": "cheese-danish",
+      "categoryId": "pastries",
+      "name": "Cheese danish",
+      "shortDescription": "Laminated pastry with sweet cheese filling.",
+      "description": "Laminated pastry with sweet cheese filling. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "cream cheese",
+        "eggs",
+        "sugar"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 420,
+      "optionGroups": [],
+      "sortOrder": 7
+    },
+    {
+      "id": "apple-turnover",
+      "categoryId": "pastries",
+      "name": "Apple turnover",
+      "shortDescription": "Puff pastry filled with baked apples.",
+      "description": "Puff pastry filled with baked apples. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.0,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "apples",
+        "sugar",
+        "milk"
+      ],
+      "allergens": [
+        "milk",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 380,
+      "optionGroups": [],
+      "sortOrder": 8
+    },
+    {
+      "id": "bear-claw",
+      "categoryId": "pastries",
+      "name": "Bear claw",
+      "shortDescription": "Almond-filled pastry topped with sliced almonds.",
+      "description": "Almond-filled pastry topped with sliced almonds. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "almonds",
+        "eggs",
+        "milk",
+        "sugar"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat",
+        "tree-nuts"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian"
+      ],
+      "caloriesPerServing": 470,
+      "optionGroups": [],
+      "sortOrder": 9
+    },
+    {
+      "id": "flourless-chocolate-cake",
+      "categoryId": "cakes-tarts",
+      "name": "Flourless chocolate cake",
+      "shortDescription": "Rich, dense chocolate cake made without flour.",
+      "description": "Rich, dense chocolate cake made without flour. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 6.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "dark chocolate",
+        "butter",
+        "eggs",
+        "sugar",
+        "cocoa"
+      ],
+      "allergens": [
+        "eggs",
+        "milk"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "gluten-free",
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 460,
+      "optionGroups": [],
+      "sortOrder": 0
+    },
+    {
+      "id": "lemon-tart",
+      "categoryId": "cakes-tarts",
+      "name": "Lemon tart",
+      "shortDescription": "Bright lemon curd in a buttery shell.",
+      "description": "Bright lemon curd in a buttery shell. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 5.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "lemons",
+        "eggs",
+        "sugar"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 390,
+      "optionGroups": [],
+      "sortOrder": 1
+    },
+    {
+      "id": "carrot-cake-slice",
+      "categoryId": "cakes-tarts",
+      "name": "Carrot cake slice",
+      "shortDescription": "Spiced carrot cake with walnuts and cream cheese frosting.",
+      "description": "Spiced carrot cake with walnuts and cream cheese frosting. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 5.95,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "carrots",
+        "walnuts",
+        "cream cheese",
+        "eggs",
+        "sugar"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat",
+        "tree-nuts"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian"
+      ],
+      "caloriesPerServing": 520,
+      "optionGroups": [],
+      "sortOrder": 2
+    },
+    {
+      "id": "cheesecake-slice",
+      "categoryId": "cakes-tarts",
+      "name": "New York cheesecake slice",
+      "shortDescription": "Creamy baked cheesecake on a graham crust.",
+      "description": "Creamy baked cheesecake on a graham crust. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 6.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "cream cheese",
+        "eggs",
+        "sugar",
+        "wheat flour",
+        "butter"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 480,
+      "optionGroups": [],
+      "sortOrder": 3
+    },
+    {
+      "id": "fruit-tart",
+      "categoryId": "cakes-tarts",
+      "name": "Seasonal fruit tart",
+      "shortDescription": "Vanilla pastry cream topped with fresh fruit.",
+      "description": "Vanilla pastry cream topped with fresh fruit. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 6.0,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "milk",
+        "eggs",
+        "fruit"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 350,
+      "optionGroups": [],
+      "sortOrder": 4
+    },
+    {
+      "id": "chocolate-layer-cake-slice",
+      "categoryId": "cakes-tarts",
+      "name": "Chocolate layer cake slice",
+      "shortDescription": "Three layers of chocolate cake with fudge frosting.",
+      "description": "Three layers of chocolate cake with fudge frosting. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 6.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "cocoa",
+        "butter",
+        "eggs",
+        "milk",
+        "sugar"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 560,
+      "optionGroups": [],
+      "sortOrder": 5
+    },
+    {
+      "id": "tiramisu",
+      "categoryId": "cakes-tarts",
+      "name": "Tiramisu",
+      "shortDescription": "Espresso-soaked ladyfingers with mascarpone.",
+      "description": "Espresso-soaked ladyfingers with mascarpone. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 6.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "mascarpone",
+        "espresso",
+        "ladyfingers",
+        "eggs",
+        "cocoa"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 450,
+      "optionGroups": [],
+      "sortOrder": 6
+    },
+    {
+      "id": "pear-frangipane-tart",
+      "categoryId": "cakes-tarts",
+      "name": "Pear frangipane tart",
+      "shortDescription": "Poached pears baked in almond cream.",
+      "description": "Poached pears baked in almond cream. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 6.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "pears",
+        "almonds",
+        "butter",
+        "eggs",
+        "sugar"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat",
+        "tree-nuts"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian"
+      ],
+      "caloriesPerServing": 430,
+      "optionGroups": [],
+      "sortOrder": 7
+    },
+    {
+      "id": "snickerdoodle",
+      "categoryId": "cookies-bars",
+      "name": "Snickerdoodle",
+      "shortDescription": "Chewy sugar cookie rolled in cinnamon sugar.",
+      "description": "Chewy sugar cookie rolled in cinnamon sugar. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 2.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "sugar",
+        "cinnamon",
+        "eggs"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 210,
+      "optionGroups": [],
+      "sortOrder": 0
+    },
+    {
+      "id": "vegan-gf-brownie",
+      "categoryId": "cookies-bars",
+      "name": "Vegan gluten-free brownie",
+      "shortDescription": "Fudgy brownie made without dairy, eggs or wheat.",
+      "description": "Fudgy brownie made without dairy, eggs or wheat. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 3.95,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "dark chocolate",
+        "oat flour",
+        "coconut oil",
+        "flaxseed",
+        "sugar"
+      ],
+      "allergens": [],
+      "mayContain": [
+        "tree-nuts"
+      ],
+      "dietaryTags": [
+        "vegan",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "caloriesPerServing": 290,
+      "optionGroups": [],
+      "sortOrder": 1
+    },
+    {
+      "id": "chocolate-chip-cookie",
+      "categoryId": "cookies-bars",
+      "name": "Chocolate chip cookie",
+      "shortDescription": "Brown-butter cookie with dark chocolate chunks.",
+      "description": "Brown-butter cookie with dark chocolate chunks. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 2.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "dark chocolate",
+        "brown sugar",
+        "eggs"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 230,
+      "optionGroups": [],
+      "sortOrder": 2
+    },
+    {
+      "id": "oatmeal-raisin-cookie",
+      "categoryId": "cookies-bars",
+      "name": "Oatmeal raisin cookie",
+      "shortDescription": "Chewy oat cookie with raisins.",
+      "description": "Chewy oat cookie with raisins. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 2.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "oats",
+        "wheat flour",
+        "raisins",
+        "butter",
+        "eggs"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 220,
+      "optionGroups": [],
+      "sortOrder": 3
+    },
+    {
+      "id": "peanut-butter-cookie",
+      "categoryId": "cookies-bars",
+      "name": "Peanut butter cookie",
+      "shortDescription": "Crisp-edged peanut butter cookie.",
+      "description": "Crisp-edged peanut butter cookie. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 2.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "peanut butter",
+        "wheat flour",
+        "butter",
+        "sugar",
+        "eggs"
+      ],
+      "allergens": [
+        "peanuts",
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian"
+      ],
+      "caloriesPerServing": 240,
+      "optionGroups": [],
+      "sortOrder": 4
+    },
+    {
+      "id": "lemon-bar",
+      "categoryId": "cookies-bars",
+      "name": "Lemon bar",
+      "shortDescription": "Tangy lemon curd on shortbread.",
+      "description": "Tangy lemon curd on shortbread. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 3.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "lemons",
+        "eggs",
+        "sugar",
+        "wheat flour",
+        "butter"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 260,
+      "optionGroups": [],
+      "sortOrder": 5
+    },
+    {
+      "id": "pistachio-macaron",
+      "categoryId": "cookies-bars",
+      "name": "Pistachio macaron",
+      "shortDescription": "Delicate almond meringue cookie with pistachio filling.",
+      "description": "Delicate almond meringue cookie with pistachio filling. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 2.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "almond flour",
+        "pistachios",
+        "egg whites",
+        "sugar"
+      ],
+      "allergens": [
+        "eggs",
+        "tree-nuts"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "gluten-free",
+        "vegetarian",
+        "dairy-free"
+      ],
+      "caloriesPerServing": 90,
+      "optionGroups": [],
+      "sortOrder": 6
+    },
+    {
+      "id": "shortbread",
+      "categoryId": "cookies-bars",
+      "name": "Butter shortbread",
+      "shortDescription": "Crumbly Scottish-style shortbread.",
+      "description": "Crumbly Scottish-style shortbread. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 2.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "sugar"
+      ],
+      "allergens": [
+        "milk",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 200,
+      "optionGroups": [],
+      "sortOrder": 7
+    },
+    {
+      "id": "sesame-tahini-cookie",
+      "categoryId": "cookies-bars",
+      "name": "Sesame tahini cookie",
+      "shortDescription": "Nutty tahini cookie rolled in sesame seeds.",
+      "description": "Nutty tahini cookie rolled in sesame seeds. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 2.95,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "tahini",
+        "sesame seeds",
+        "wheat flour",
+        "maple syrup"
+      ],
+      "allergens": [
+        "sesame",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegan",
+        "vegetarian",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 190,
+      "optionGroups": [],
+      "sortOrder": 8
+    },
+    {
+      "id": "ham-and-cheese-croissant",
+      "categoryId": "savory",
+      "name": "Ham and cheese croissant",
+      "shortDescription": "Croissant with smoked ham and Gruyère.",
+      "description": "Croissant with smoked ham and Gruyère. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 6.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "ham",
+        "gruyere",
+        "eggs"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "nut-free"
+      ],
+      "caloriesPerServing": 480,
+      "optionGroups": [],
+      "sortOrder": 0
+    },
+    {
+      "id": "spinach-feta-hand-pie",
+      "categoryId": "savory",
+      "name": "Spinach and feta hand pie",
+      "shortDescription": "Flaky pie with spinach, feta and herbs.",
+      "description": "Flaky pie with spinach, feta and herbs. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 5.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "butter",
+        "spinach",
+        "feta",
+        "eggs"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 420,
+      "optionGroups": [],
+      "sortOrder": 1
+    },
+    {
+      "id": "quiche-lorraine",
+      "categoryId": "savory",
+      "name": "Quiche Lorraine",
+      "shortDescription": "Bacon, Gruyère and custard in a buttery crust.",
+      "description": "Bacon, Gruyère and custard in a buttery crust. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 6.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "eggs",
+        "cream",
+        "bacon",
+        "gruyere",
+        "wheat flour"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "nut-free"
+      ],
+      "caloriesPerServing": 510,
+      "optionGroups": [],
+      "sortOrder": 2
+    },
+    {
+      "id": "mushroom-quiche",
+      "categoryId": "savory",
+      "name": "Mushroom and thyme quiche",
+      "shortDescription": "Roasted mushrooms and thyme in a savory custard.",
+      "description": "Roasted mushrooms and thyme in a savory custard. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 6.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "eggs",
+        "cream",
+        "mushrooms",
+        "thyme",
+        "wheat flour"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 470,
+      "optionGroups": [],
+      "sortOrder": 3
+    },
+    {
+      "id": "turkey-pesto-sandwich",
+      "categoryId": "savory",
+      "name": "Turkey pesto sandwich",
+      "shortDescription": "Roast turkey, basil pesto and greens on focaccia.",
+      "description": "Roast turkey, basil pesto and greens on focaccia. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 9.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "focaccia",
+        "turkey",
+        "basil pesto",
+        "pine nuts",
+        "parmesan",
+        "greens"
+      ],
+      "allergens": [
+        "milk",
+        "wheat",
+        "tree-nuts"
+      ],
+      "mayContain": [],
+      "dietaryTags": [],
+      "caloriesPerServing": 560,
+      "optionGroups": [],
+      "sortOrder": 4
+    },
+    {
+      "id": "tomato-mozzarella-sandwich",
+      "categoryId": "savory",
+      "name": "Tomato mozzarella sandwich",
+      "shortDescription": "Fresh mozzarella, tomato and basil on ciabatta.",
+      "description": "Fresh mozzarella, tomato and basil on ciabatta. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 8.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "ciabatta",
+        "mozzarella",
+        "tomato",
+        "basil",
+        "olive oil"
+      ],
+      "allergens": [
+        "milk",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 520,
+      "optionGroups": [],
+      "sortOrder": 5
+    },
+    {
+      "id": "everything-bagel",
+      "categoryId": "savory",
+      "name": "Everything bagel",
+      "shortDescription": "Chewy bagel with sesame, poppy, garlic and onion.",
+      "description": "Chewy bagel with sesame, poppy, garlic and onion. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 3.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "sesame seeds",
+        "poppy seeds",
+        "garlic",
+        "onion"
+      ],
+      "allergens": [
+        "wheat",
+        "sesame"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegan",
+        "vegetarian",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 290,
+      "optionGroups": [],
+      "sortOrder": 6
+    },
+    {
+      "id": "sausage-roll",
+      "categoryId": "savory",
+      "name": "Sausage roll",
+      "shortDescription": "Pork sausage wrapped in puff pastry.",
+      "description": "Pork sausage wrapped in puff pastry. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 5.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "pork sausage",
+        "wheat flour",
+        "butter",
+        "eggs"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "nut-free"
+      ],
+      "caloriesPerServing": 450,
+      "optionGroups": [],
+      "sortOrder": 7
+    },
+    {
+      "id": "latte",
+      "categoryId": "drinks",
+      "name": "Latte",
+      "shortDescription": "Espresso with steamed milk. Choose your size and milk.",
+      "description": "Espresso with steamed milk. Choose your size and milk. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "espresso",
+        "milk"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [
+        "tree-nuts"
+      ],
+      "dietaryTags": [
+        "vegetarian"
+      ],
+      "caloriesPerServing": 190,
+      "optionGroups": [
+        {
+          "id": "latte-size",
+          "name": "Size",
+          "isRequired": true,
+          "minSelections": 1,
+          "maxSelections": 1,
+          "options": [
+            {
+              "id": "latte-size-small",
+              "name": "Small",
+              "priceModifier": {
+                "amount": 0,
+                "currency": "USD"
+              },
+              "isDefault": true,
+              "isAvailable": true
+            },
+            {
+              "id": "latte-size-large",
+              "name": "Large",
+              "priceModifier": {
+                "amount": 0.75,
+                "currency": "USD"
+              },
+              "isDefault": false,
+              "isAvailable": true
+            }
+          ]
+        },
+        {
+          "id": "latte-milk",
+          "name": "Milk",
+          "isRequired": true,
+          "minSelections": 1,
+          "maxSelections": 1,
+          "options": [
+            {
+              "id": "latte-milk-whole",
+              "name": "Whole",
+              "priceModifier": {
+                "amount": 0,
+                "currency": "USD"
+              },
+              "isDefault": false,
+              "isAvailable": true
+            },
+            {
+              "id": "latte-milk-oat",
+              "name": "Oat",
+              "priceModifier": {
+                "amount": 0.6,
+                "currency": "USD"
+              },
+              "isDefault": false,
+              "isAvailable": true
+            },
+            {
+              "id": "latte-milk-almond",
+              "name": "Almond",
+              "priceModifier": {
+                "amount": 0.6,
+                "currency": "USD"
+              },
+              "isDefault": false,
+              "isAvailable": true
+            }
+          ]
+        },
+        {
+          "id": "latte-addons",
+          "name": "Add-ons",
+          "isRequired": false,
+          "minSelections": 0,
+          "maxSelections": 3,
+          "options": [
+            {
+              "id": "latte-addon-shot",
+              "name": "Extra shot",
+              "priceModifier": {
+                "amount": 1.0,
+                "currency": "USD"
+              },
+              "isDefault": false,
+              "isAvailable": true
+            },
+            {
+              "id": "latte-addon-vanilla",
+              "name": "Vanilla",
+              "priceModifier": {
+                "amount": 0.5,
+                "currency": "USD"
+              },
+              "isDefault": false,
+              "isAvailable": true
+            },
+            {
+              "id": "latte-addon-caramel",
+              "name": "Caramel",
+              "priceModifier": {
+                "amount": 0.5,
+                "currency": "USD"
+              },
+              "isDefault": false,
+              "isAvailable": true
+            },
+            {
+              "id": "latte-addon-hazelnut",
+              "name": "Hazelnut",
+              "priceModifier": {
+                "amount": 0.5,
+                "currency": "USD"
+              },
+              "isDefault": false,
+              "isAvailable": true
+            }
+          ]
+        }
+      ],
+      "sortOrder": 0
+    },
+    {
+      "id": "drip-coffee",
+      "categoryId": "drinks",
+      "name": "Drip coffee",
+      "shortDescription": "House blend, brewed fresh.",
+      "description": "House blend, brewed fresh. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 2.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "coffee",
+        "water"
+      ],
+      "allergens": [],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 5,
+      "optionGroups": [],
+      "sortOrder": 1
+    },
+    {
+      "id": "americano",
+      "categoryId": "drinks",
+      "name": "Americano",
+      "shortDescription": "Espresso with hot water.",
+      "description": "Espresso with hot water. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 3.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "espresso",
+        "water"
+      ],
+      "allergens": [],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 10,
+      "optionGroups": [],
+      "sortOrder": 2
+    },
+    {
+      "id": "cappuccino",
+      "categoryId": "drinks",
+      "name": "Cappuccino",
+      "shortDescription": "Espresso with a deep layer of milk foam.",
+      "description": "Espresso with a deep layer of milk foam. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.0,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "espresso",
+        "milk"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "gluten-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 130,
+      "optionGroups": [],
+      "sortOrder": 3
+    },
+    {
+      "id": "mocha",
+      "categoryId": "drinks",
+      "name": "Mocha",
+      "shortDescription": "Espresso, chocolate and steamed milk.",
+      "description": "Espresso, chocolate and steamed milk. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "espresso",
+        "milk",
+        "chocolate sauce"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "gluten-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 290,
+      "optionGroups": [],
+      "sortOrder": 4
+    },
+    {
+      "id": "chai-latte",
+      "categoryId": "drinks",
+      "name": "Chai latte",
+      "shortDescription": "Spiced black tea with steamed milk.",
+      "description": "Spiced black tea with steamed milk. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "black tea",
+        "spices",
+        "milk",
+        "honey"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "gluten-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 240,
+      "optionGroups": [],
+      "sortOrder": 5
+    },
+    {
+      "id": "hot-chocolate",
+      "categoryId": "drinks",
+      "name": "Hot chocolate",
+      "shortDescription": "Dark chocolate melted into steamed milk.",
+      "description": "Dark chocolate melted into steamed milk. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 3.75,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "milk",
+        "dark chocolate",
+        "sugar"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "gluten-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 320,
+      "optionGroups": [],
+      "sortOrder": 6
+    },
+    {
+      "id": "cold-brew",
+      "categoryId": "drinks",
+      "name": "Cold brew",
+      "shortDescription": "Slow-steeped coffee served over ice.",
+      "description": "Slow-steeped coffee served over ice. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "coffee",
+        "water"
+      ],
+      "allergens": [],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 5,
+      "optionGroups": [],
+      "sortOrder": 7
+    },
+    {
+      "id": "london-fog",
+      "categoryId": "drinks",
+      "name": "London Fog",
+      "shortDescription": "Earl Grey with vanilla and steamed milk.",
+      "description": "Earl Grey with vanilla and steamed milk. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "earl grey tea",
+        "milk",
+        "vanilla syrup"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "gluten-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 180,
+      "optionGroups": [],
+      "sortOrder": 8
+    },
+    {
+      "id": "fresh-orange-juice",
+      "categoryId": "drinks",
+      "name": "Fresh orange juice",
+      "shortDescription": "Squeezed to order.",
+      "description": "Squeezed to order. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 4.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "oranges"
+      ],
+      "allergens": [],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 110,
+      "optionGroups": [],
+      "sortOrder": 9
+    },
+    {
+      "id": "sparkling-water",
+      "categoryId": "drinks",
+      "name": "Sparkling water",
+      "shortDescription": "Chilled sparkling mineral water.",
+      "description": "Chilled sparkling mineral water. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 2.5,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "carbonated water"
+      ],
+      "allergens": [],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 0,
+      "optionGroups": [],
+      "sortOrder": 10
+    },
+    {
+      "id": "earl-grey-tea",
+      "categoryId": "drinks",
+      "name": "Earl Grey tea",
+      "shortDescription": "Bergamot-scented black tea.",
+      "description": "Bergamot-scented black tea. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 3.0,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "black tea",
+        "bergamot"
+      ],
+      "allergens": [],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 0,
+      "optionGroups": [],
+      "sortOrder": 11
+    },
+    {
+      "id": "gingerbread-cookie",
+      "categoryId": "seasonal",
+      "name": "Gingerbread cookie",
+      "shortDescription": "Spiced molasses cookie, hand-iced.",
+      "description": "Spiced molasses cookie, hand-iced. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 3.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "molasses",
+        "ginger",
+        "cloves",
+        "butter",
+        "eggs"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 250,
+      "optionGroups": [],
+      "sortOrder": 0
+    },
+    {
+      "id": "eggnog-latte",
+      "categoryId": "seasonal",
+      "name": "Eggnog latte",
+      "shortDescription": "Espresso with steamed eggnog and nutmeg.",
+      "description": "Espresso with steamed eggnog and nutmeg. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 5.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "espresso",
+        "eggnog",
+        "nutmeg"
+      ],
+      "allergens": [
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "gluten-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 330,
+      "optionGroups": [],
+      "sortOrder": 1
+    },
+    {
+      "id": "stollen",
+      "categoryId": "seasonal",
+      "name": "Stollen",
+      "shortDescription": "German Christmas bread with marzipan and dried fruit.",
+      "description": "German Christmas bread with marzipan and dried fruit. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 12.0,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "marzipan",
+        "dried fruit",
+        "butter",
+        "eggs"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat",
+        "tree-nuts"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian"
+      ],
+      "caloriesPerServing": 2400,
+      "optionGroups": [],
+      "sortOrder": 2
+    },
+    {
+      "id": "peppermint-mocha",
+      "categoryId": "seasonal",
+      "name": "Peppermint mocha",
+      "shortDescription": "Mocha with peppermint and whipped cream.",
+      "description": "Mocha with peppermint and whipped cream. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 5.25,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "espresso",
+        "milk",
+        "chocolate sauce",
+        "peppermint syrup",
+        "whipped cream"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "gluten-free",
+        "nut-free"
+      ],
+      "caloriesPerServing": 380,
+      "optionGroups": [],
+      "sortOrder": 3
+    },
+    {
+      "id": "buche-de-noel-slice",
+      "categoryId": "seasonal",
+      "name": "Bûche de Noël slice",
+      "shortDescription": "Chocolate yule log with mocha buttercream.",
+      "description": "Chocolate yule log with mocha buttercream. Made fresh at Hearth & Crumb.",
+      "photoUrls": [],
+      "basePrice": {
+        "amount": 6.95,
+        "currency": "USD"
+      },
+      "ingredients": [
+        "wheat flour",
+        "cocoa",
+        "butter",
+        "eggs",
+        "sugar",
+        "espresso"
+      ],
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [],
+      "dietaryTags": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "caloriesPerServing": 470,
+      "optionGroups": [],
+      "sortOrder": 4
+    }
+  ],
+  "updatedAt": "2026-12-07T06:00:00-08:00"
+}

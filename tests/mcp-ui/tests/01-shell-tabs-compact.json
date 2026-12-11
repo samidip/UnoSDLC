@@ -1,0 +1,56 @@
+{
+  "id": "shell-tabs-compact",
+  "title": "Bottom tabs switch between the four top-level areas",
+  "screen": "Shell",
+  "area": "HOME",
+  "stories": [
+    "US-HOME-01"
+  ],
+  "refs": [
+    "NFR-UX-01"
+  ],
+  "mockup": "sdlc/03-design/mockups/foundations/KitTabBar.png",
+  "setup": {
+    "size": "compact"
+  },
+  "steps": [
+    {
+      "expect": "Main.TabBar",
+      "visible": true
+    },
+    {
+      "expect": "Main.Nav.Home",
+      "absent": true,
+      "say": "Expect the side navigation items to be hidden at Compact"
+    },
+    {
+      "tab": "Menu"
+    },
+    {
+      "expect": "Menu.Page",
+      "visible": true
+    },
+    {
+      "tab": "Orders"
+    },
+    {
+      "expect": "Orders.Page",
+      "visible": true
+    },
+    {
+      "tab": "Home"
+    },
+    {
+      "expect": "Home.Page",
+      "visible": true
+    },
+    {
+      "expect": "Main.StoreChip.Name",
+      "contains": "Choose",
+      "say": "Expect the store chip to ask for a store after a reset"
+    },
+    {
+      "screenshot": "Home tab, no store yet"
+    }
+  ]
+}

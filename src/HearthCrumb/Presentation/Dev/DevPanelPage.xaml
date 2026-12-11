@@ -1,0 +1,98 @@
+<Page x:Class="HearthCrumb.Presentation.Dev.DevPanelPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      Background="{ThemeResource BackgroundBrush}"
+      AutomationProperties.AutomationId="DevPanel.Page">
+  <!-- F034 / F048. Debug only, so its labels are not localized. Area sections (DevPanel.<Area>.<Action>) are added by each spec. -->
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <utu:NavigationBar Content="DevPanel" AutomationProperties.AutomationId="DevPanel.NavigationBar" />
+    <ScrollViewer Grid.Row="1">
+      <utu:AutoLayout Spacing="20"
+                      Padding="{utu:Responsive Narrow={StaticResource PageGutterCompact}, Normal={StaticResource PageGutterMedium}, Wide={StaticResource PageGutterExpanded}}"
+                      MaxWidth="{StaticResource MaxContentWidth}">
+        <TextBlock Text="{Binding Status}"
+                   Style="{StaticResource BodyMedium}"
+                   TextWrapping="WrapWholeWords"
+                   AutomationProperties.AutomationId="DevPanel.Status"
+                   AutomationProperties.LiveSetting="Polite" />
+
+        <TextBlock Text="Clock" Style="{StaticResource TitleMedium}" AutomationProperties.HeadingLevel="Level2" />
+        <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Content="7:45 AM Seattle" Command="{Binding FreezeMorning}" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.SetNow.Morning" />
+          <Button Content="7:30 PM Seattle" Command="{Binding FreezeEvening}" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.SetNow.Evening" />
+          <Button Content="Real time" Command="{Binding RealTime}" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.SetNow.Real" />
+          </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock Text="Network" Style="{StaticResource TitleMedium}" AutomationProperties.HeadingLevel="Level2" />
+        <ToggleSwitch Header="Offline" IsOn="{Binding Offline, Mode=TwoWay}" AutomationProperties.AutomationId="DevPanel.SetOffline" />
+        <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Content="Latency 0 s" Command="{Binding SetLatency}" CommandParameter="0" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.SetLatency.0" />
+          <Button Content="Latency 1 s" Command="{Binding SetLatency}" CommandParameter="1" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.SetLatency.1" />
+          <Button Content="Latency 3 s" Command="{Binding SetLatency}" CommandParameter="3" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.SetLatency.3" />
+          </StackPanel>
+        </ScrollViewer>
+        <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Content="Fail next: any" Command="{Binding FailNext}" CommandParameter="*" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.FailNextRequest.Any" />
+          <Button Content="HOME" Command="{Binding FailNext}" CommandParameter="HOME" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.FailNextRequest.HOME" />
+          <Button Content="MENU" Command="{Binding FailNext}" CommandParameter="MENU" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.FailNextRequest.MENU" />
+          <Button Content="STORE" Command="{Binding FailNext}" CommandParameter="STORE" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.FailNextRequest.STORE" />
+          <Button Content="CART" Command="{Binding FailNext}" CommandParameter="CART" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.FailNextRequest.CART" />
+          <Button Content="ORDER" Command="{Binding FailNext}" CommandParameter="ORDER" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.FailNextRequest.ORDER" />
+          <Button Content="ACCT" Command="{Binding FailNext}" CommandParameter="ACCT" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.FailNextRequest.ACCT" />
+          </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock Text="Member" Style="{StaticResource TitleMedium}" AutomationProperties.HeadingLevel="Level2" />
+        <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Content="Sign in as Maya" Command="{Binding SignInAsMaya}" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.SignInAs.maya" />
+          <Button Content="Guest" Command="{Binding SignOut}" Style="{StaticResource OutlinedButtonStyle}" AutomationProperties.AutomationId="DevPanel.SignInAs.Guest" />
+          </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock Text="Scenarios" Style="{StaticResource TitleMedium}" AutomationProperties.HeadingLevel="Level2" />
+        <!-- ItemsControl + StackPanel, not ItemsRepeater: every scenario button stays realized so UI automation
+             (tests/mcp-ui) can find DevPanel.Scenario.<name> without scrolling (25+ scenarios from I2). -->
+        <ItemsControl ItemsSource="{Binding Scenarios}" IsTabStop="False">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="8" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Button Style="{StaticResource FilledTonalButtonStyle}"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Left"
+                      Command="{utu:AncestorBinding AncestorType=ItemsControl, Path=DataContext.ApplyScenario}"
+                      CommandParameter="{Binding Name}"
+                      AutomationProperties.AutomationId="{Binding AutomationId}">
+                <TextBlock TextWrapping="WrapWholeWords">
+                  <Run Text="{Binding Area}" FontWeight="SemiBold" />
+                  <Run Text="·" />
+                  <Run Text="{Binding Name}" />
+                  <Run Text="—" />
+                  <Run Text="{Binding Description}" />
+                </TextBlock>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Button Content="Reset device state"
+                Command="{Binding ResetDeviceState}"
+                Style="{StaticResource FilledButtonStyle}"
+                AutomationProperties.AutomationId="DevPanel.ResetDeviceState" />
+      </utu:AutoLayout>
+    </ScrollViewer>
+  </Grid>
+</Page>

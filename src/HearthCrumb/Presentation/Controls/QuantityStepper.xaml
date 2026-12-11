@@ -1,0 +1,45 @@
+<UserControl x:Class="HearthCrumb.Presentation.Controls.QuantityStepper"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+  <!--
+    Shared composite (design-system "QuantityStepper"): secondary-container pill, two 48×48 IconButtons and the value,
+    announced politely. AutomationIds are <AutomationIdPrefix>.Decrease / .Quantity / .Increase (e.g. Cart.Line.latte.Increase).
+  -->
+  <Border Background="{ThemeResource SecondaryContainerBrush}"
+          CornerRadius="24"
+          HorizontalAlignment="Left">
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" MinWidth="32" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Button x:Name="DecreaseButton"
+              Style="{StaticResource IconButtonStyle}"
+              MinWidth="{StaticResource MinTouchTarget}"
+              MinHeight="{StaticResource MinTouchTarget}"
+              Command="{Binding DecreaseCommand, ElementName=Root}"
+              CommandParameter="{Binding CommandParameter, ElementName=Root}">
+        <FontIcon Glyph="&#xE738;" Foreground="{ThemeResource OnSecondaryContainerBrush}" />
+      </Button>
+      <TextBlock x:Name="ValueText"
+                 Grid.Column="1"
+                 Style="{StaticResource TitleMedium}"
+                 Foreground="{ThemeResource OnSecondaryContainerBrush}"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 TextAlignment="Center"
+                 AutomationProperties.LiveSetting="Polite" />
+      <Button x:Name="IncreaseButton"
+              Grid.Column="2"
+              Style="{StaticResource IconButtonStyle}"
+              MinWidth="{StaticResource MinTouchTarget}"
+              MinHeight="{StaticResource MinTouchTarget}"
+              Command="{Binding IncreaseCommand, ElementName=Root}"
+              CommandParameter="{Binding CommandParameter, ElementName=Root}">
+        <FontIcon Glyph="&#xE710;" Foreground="{ThemeResource OnSecondaryContainerBrush}" />
+      </Button>
+    </Grid>
+  </Border>
+</UserControl>

@@ -1,0 +1,47 @@
+{
+  "id": "cart-panel-expanded",
+  "title": "At desktop width the menu shows the cart beside the items",
+  "screen": "Cart",
+  "area": "CART",
+  "stories": [
+    "US-CART-02"
+  ],
+  "refs": [
+    "O-5"
+  ],
+  "mockup": "sdlc/03-design/mockups/menu/Menu-Expanded.png",
+  "setup": {
+    "size": "expanded",
+    "scenario": "cart-with-items",
+    "tab": "Menu",
+    "store": "elm-street"
+  },
+  "steps": [
+    {
+      "expect": "Menu.CartPanel",
+      "visible": true
+    },
+    {
+      "expect": "Cart.Line.latte.Name",
+      "visible": true
+    },
+    {
+      "expect": "Cart.Title",
+      "equals": "5 items"
+    },
+    {
+      "invoke": "Cart.Line.latte.Increase"
+    },
+    {
+      "expect": "Cart.Title",
+      "equals": "6 items"
+    },
+    {
+      "expect": "Cart.Line.latte.Price",
+      "equals": "$16.80"
+    },
+    {
+      "screenshot": "Menu with cart panel"
+    }
+  ]
+}

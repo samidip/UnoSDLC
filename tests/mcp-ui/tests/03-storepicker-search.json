@@ -1,0 +1,20 @@
+{
+  "id": "storepicker-search",
+  "title": "Searching a ZIP lists nearby stores with today's status",
+  "screen": "StorePicker",
+  "area": "STORE",
+  "stories": ["US-STORE-01"],
+  "refs": ["STORE-FR-001", "STORE-FR-002"],
+  "mockup": "sdlc/03-design/mockups/stores/StorePicker-Compact.png",
+  "setup": { "size": "compact" },
+  "steps": [
+    { "invoke": "Main.StoreChip" },
+    { "expect": "StorePicker.Page", "visible": true },
+    { "type": "StorePicker.SearchBox", "text": "98101" },
+    { "invoke": "StorePicker.SearchButton" },
+    { "expect": "StorePicker.ResultsNote", "contains": "98101" },
+    { "expect": "StorePicker.Store.elm-street.Name", "equals": "Elm Street" },
+    { "expect": "StorePicker.Store.elm-street.OrderFromHere", "visible": true },
+    { "screenshot": "Results for 98101" }
+  ]
+}

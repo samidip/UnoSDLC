@@ -1,0 +1,40 @@
+{
+  "id": "orderstatus-advance",
+  "title": "Status moves on when the bakery advances the order",
+  "screen": "OrderStatus",
+  "area": "ORDER",
+  "stories": [
+    "US-ORDER-02"
+  ],
+  "refs": [
+    "ORDER-FR-006"
+  ],
+  "mockup": "sdlc/03-design/mockups/checkout/OrderStatus-Compact.png",
+  "setup": {
+    "size": "compact",
+    "scenario": [
+      "active-order",
+      "order-advance-status"
+    ],
+    "tab": "Orders"
+  },
+  "steps": [
+    {
+      "invoke": "ActiveOrderBanner.Open"
+    },
+    {
+      "expect": "OrderStatus.Status",
+      "equals": "Preparing"
+    },
+    {
+      "invoke": "OrderStatus.Refresh"
+    },
+    {
+      "expect": "OrderStatus.LastUpdated",
+      "visible": true
+    },
+    {
+      "screenshot": "Preparing"
+    }
+  ]
+}

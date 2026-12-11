@@ -1,0 +1,65 @@
+{
+  "id": "cart-edit",
+  "title": "Changing quantities updates the totals, and a removed line can be undone",
+  "screen": "Cart",
+  "area": "CART",
+  "stories": [
+    "US-CART-02"
+  ],
+  "refs": [
+    "CART-FR-004",
+    "CART-FR-005",
+    "CART-FR-006"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/Cart-Compact.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "cart-with-items"
+  },
+  "steps": [
+    {
+      "invoke": "CartBadge.Button"
+    },
+    {
+      "expect": "Cart.Title",
+      "equals": "5 items"
+    },
+    {
+      "expect": "Cart.Subtotal",
+      "equals": "$29.70"
+    },
+    {
+      "invoke": "Cart.Line.sourdough-loaf.Increase"
+    },
+    {
+      "expect": "Cart.Subtotal",
+      "equals": "$38.70"
+    },
+    {
+      "invoke": "Cart.Line.almond-croissant.Remove"
+    },
+    {
+      "expect": "Cart.UndoBar",
+      "visible": true
+    },
+    {
+      "expect": "Cart.Line.almond-croissant.Name",
+      "absent": true
+    },
+    {
+      "screenshot": "Removed with undo"
+    },
+    {
+      "invoke": "Cart.Undo"
+    },
+    {
+      "expect": "Cart.Line.almond-croissant.Name",
+      "visible": true,
+      "say": "Expect Undo to bring the croissants back"
+    },
+    {
+      "expect": "Cart.Subtotal",
+      "equals": "$38.70"
+    }
+  ]
+}

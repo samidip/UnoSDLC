@@ -1,0 +1,146 @@
+# OpenAPI 3.1 fragment owned by specs/001-home (HOME). Merged into src/HearthCrumb.Data/Api/openapi.yaml.
+# Consumed by IContentService (ApiContentService). Read-only; content is authored in the back-office.
+openapi: 3.1.0
+info:
+  title: Hearth & Crumb Back-office API - Content (Home)
+  version: 1.0.0
+paths:
+  /content/featured:
+    get:
+      operationId: getFeaturedPlacements
+      summary: Active featured placements (HOME-FR-001, HOME-FR-003)
+      description: >
+        Without storeId returns chain-wide placements only (StoreId null).
+        With storeId returns store-specific plus chain-wide placements active now.
+        The client re-applies window, availability and the 8-item limit (FeaturedRules).
+      tags: [content]
+      parameters:
+        - $ref: '#/components/parameters/StoreIdQuery'
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: Placements
+          headers:
+            ETag:
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FeaturedPlacementList' }
+              example:
+                generatedAt: '2026-12-07T07:00:00-05:00'
+                placements:
+                  - id: fp-butter-croissant-chain
+                    menuItemId: butter-croissant
+                    storeId: null
+                    priority: 1
+                    startsAt: '2026-12-01T00:00:00-05:00'
+                    endsAt: '2026-12-31T23:59:59-05:00'
+        '304':
+          description: Not modified (client keeps cached copy)
+        '404':
+          $ref: '#/components/responses/StoreNotFound'
+  /content/announcements:
+    get:
+      operationId: getAnnouncements
+      summary: Active announcements (HOME-FR-008)
+      description: >
+        Returns announcements whose window contains now and whose store scope includes storeId
+        (or all stores). Ordered by startsAt descending. Client still filters dismissals and limits to 3.
+      tags: [content]
+      parameters:
+        - $ref: '#/components/parameters/StoreIdQuery'
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: Announcements
+          headers:
+            ETag:
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnnouncementList' }
+        '304':
+          description: Not modified
+        '404':
+          $ref: '#/components/responses/StoreNotFound'
+components:
+  parameters:
+    StoreIdQuery:
+      name: storeId
+      in: query
+      required: false
+      description: Pickup Store id; omit for chain-wide content
+      schema: { type: string, pattern: '^[a-z0-9-]+$' }
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      required: false
+      schema: { type: string }
+  responses:
+    StoreNotFound:
+      description: Unknown storeId
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    FeaturedPlacement:
+      type: object
+      required: [id, menuItemId, priority, startsAt, endsAt]
+      properties:
+        id: { type: string, pattern: '^[a-z0-9-]+$' }
+        menuItemId: { type: string, description: 'MenuItem.id (002)' }
+        storeId: { type: ['string', 'null'], description: 'null = chain-wide' }
+        priority: { type: integer, minimum: 1, maximum: 100, description: 'lower = first' }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+    FeaturedPlacementList:
+      type: object
+      required: [generatedAt, placements]
+      properties:
+        generatedAt: { type: string, format: date-time }
+        placements:
+          type: array
+          items: { $ref: '#/components/schemas/FeaturedPlacement' }
+    AnnouncementLinkType:
+      type: string
+      enum: [MenuItem, Category, Store, Url]
+    AnnouncementLink:
+      type: object
+      required: [type, target]
+      properties:
+        type: { $ref: '#/components/schemas/AnnouncementLinkType' }
+        target: { type: string, minLength: 1, description: 'id for MenuItem/Category/Store; absolute https URL for Url' }
+    Announcement:
+      type: object
+      required: [id, title, body, startsAt, endsAt, isDismissible]
+      properties:
+        id: { type: string, pattern: '^[a-z0-9-]+$' }
+        title: { type: string, minLength: 1, maxLength: 60 }
+        body: { type: string, minLength: 1, maxLength: 200 }
+        imageUrl: { type: ['string', 'null'], format: uri }
+        link:
+          oneOf:
+            - $ref: '#/components/schemas/AnnouncementLink'
+            - type: 'null'
+        storeIds:
+          type: ['array', 'null']
+          items: { type: string }
+          description: 'null = all stores'
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        isDismissible: { type: boolean, default: true }
+    AnnouncementList:
+      type: object
+      required: [generatedAt, announcements]
+      properties:
+        generatedAt: { type: string, format: date-time }
+        announcements:
+          type: array
+          items: { $ref: '#/components/schemas/Announcement' }
+    Problem:
+      type: object
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }

@@ -1,0 +1,11 @@
+{
+  "group": "home-cart",
+  "page": "home-cart",
+  "boards": [
+    { "file": "Home-Compact.dc.html", "screen": "Home", "breakpoint": "compact", "w": 390, "h": 1480, "title": "Home · Compact (open store, active order)", "interactive": true, "stories": ["US-HOME-01", "US-HOME-02", "US-HOME-03", "US-HOME-04", "US-HOME-05"] },
+    { "file": "Home-Expanded.dc.html", "screen": "Home", "breakpoint": "expanded", "w": 1280, "h": 1100, "title": "Home · Expanded (2-column, store closed)", "fill": true, "stories": ["US-HOME-01", "US-HOME-02", "US-HOME-03", "US-HOME-04", "US-HOME-05"] },
+    { "file": "Cart-Compact.dc.html", "screen": "Cart", "breakpoint": "compact", "w": 390, "h": 1400, "title": "Cart · Compact (merge, sold out, live stepper)", "interactive": true, "stories": ["US-CART-01", "US-CART-02", "US-CART-03", "US-CART-04", "US-CART-05", "US-CART-06"] },
+    { "file": "Cart-Expanded.dc.html", "screen": "Cart", "breakpoint": "expanded", "w": 1280, "h": 1100, "title": "Cart · Expanded (side panel on Menu, store change)", "fill": true, "stories": ["US-CART-01", "US-CART-02", "US-CART-03", "US-CART-04", "US-CART-06"] },
+    { "file": "HomeCart-States.dc.html", "screen": "States", "breakpoint": "compact", "w": 1680, "h": 1810, "title": "Home & Cart · States", "stories": ["US-HOME-01", "US-HOME-02", "US-CART-02", "US-CART-03"] }
+  ]
+}

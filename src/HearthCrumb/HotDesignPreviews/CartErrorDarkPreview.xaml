@@ -1,0 +1,8 @@
+<hd:Preview x:Class="HearthCrumb.HotDesignPreviews.CartErrorDarkPreview"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:carts="using:HearthCrumb.Presentation.Carts"
+            xmlns:hd="using:Uno.UI.HotDesign">
+  <!-- Cart that failed to load, dark theme: FeedView ErrorTemplate, Cart.Error + Cart.Retry (NFR-A11Y-05). -->
+  <carts:CartPage RequestedTheme="Dark" />
+</hd:Preview>

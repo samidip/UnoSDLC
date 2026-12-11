@@ -1,0 +1,44 @@
+{
+  "id": "menu-category-kept",
+  "title": "The chosen category survives a store change, and chips are tappable by id",
+  "screen": "Menu",
+  "area": "MENU",
+  "stories": [
+    "US-MENU-01"
+  ],
+  "refs": [
+    "MENU-FR-002",
+    "O-2",
+    "O-3"
+  ],
+  "mockup": "sdlc/03-design/mockups/menu/Menu-Compact.png",
+  "setup": {
+    "size": "compact",
+    "store": "elm-street",
+    "tab": "Menu"
+  },
+  "steps": [
+    {
+      "toggle": "Menu.Category.drinks",
+      "say": "Toggle the Drinks chip by its AutomationId (O-3)"
+    },
+    {
+      "expect": "Menu.Item.latte",
+      "visible": true
+    },
+    {
+      "chooseStore": "capitol-hill"
+    },
+    {
+      "tab": "Menu"
+    },
+    {
+      "expect": "Menu.Item.latte",
+      "visible": true,
+      "say": "Expect Drinks to still be selected at Capitol Hill (O-2)"
+    },
+    {
+      "screenshot": "Drinks kept after a store change"
+    }
+  ]
+}

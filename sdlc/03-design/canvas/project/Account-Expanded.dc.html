@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Account · Expanded</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="flex: 0 0 240px; background: var(--color-surface-container-low)"><dc-import name="KitSideNav" active="account" hint-size="240px,360px"></dc-import></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="KitTopBar" title="Account" cart-count="{{ cartCount }}" cart-href="Cart-Expanded.dc.html" store-href="StorePicker-Expanded.dc.html" hint-size="100%,64px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; width: 100%; max-width: 1200px; padding: 24px var(--page-gutter-expanded) 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<aside style="flex: 1 1 280px; max-width: 360px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 16px; padding: 8px 8px 16px">
+<x-import component-from-global-scope="DesignSystem_0f59e7.Avatar" initials="MC" size="{{ avatarSize }}"></x-import>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span data-automation-id="Account.Header.Name" style="font: var(--headline-small)">Maya Chen</span>
+<span data-automation-id="Account.Header.Email" style="font: var(--body-medium); color: var(--color-on-surface-variant)">maya.chen@example.com</span>
+</div>
+</div>
+<nav aria-label="Account sections" style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ sections }}" as="s" hint-placeholder-count="6">
+<a href="{{ s.href }}" data-automation-id="{{ s.id }}" aria-current="{{ s.current }}" style="display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 8px 16px; border-radius: 28px; text-decoration: none; background: {{ s.bg }}; color: {{ s.fg }}">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{ s.d }}"/></svg>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+<span style="font: var(--label-large)">{{ s.label }}</span>
+<span style="font: var(--body-small); opacity: 0.85">{{ s.sub }}</span>
+</span>
+</a>
+</sc-for>
+</nav>
+<div data-automation-id="Account.SignOut" style="padding: 16px 8px 0"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined" size="medium" full-width="{{ yes }}">Sign out</x-import></div>
+<div data-automation-id="Account.Version" role="button" aria-label="App version 1.0.0, build 142, Debug" style="display: flex; align-items: center; justify-content: center; min-height: 48px; font: var(--label-medium); color: var(--color-on-surface-variant)">Version 1.0.0 (142) · Debug</div>
+</aside>
+<section data-automation-id="Account.Detail" aria-labelledby="detail-h" style="flex: 2 1 480px; min-width: 0; box-sizing: border-box; padding: 32px; border-radius: 12px; border: 1px solid var(--color-outline-variant); background: var(--color-surface); color: var(--color-on-surface); display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<h1 id="detail-h" style="margin: 0; font: var(--headline-small)">Profile</h1>
+<a href="Profile-Expanded.dc.html" style="display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--color-outline); color: var(--color-primary); font: var(--label-large); text-decoration: none">Edit profile</a>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 32px">
+<sc-for list="{{ fields }}" as="f" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<dt style="font: var(--label-medium); color: var(--color-on-surface-variant)">{{ f.k }}</dt>
+<dd style="margin: 0; font: var(--body-large)">{{ f.v }}</dd>
+</div>
+</sc-for>
+</dl>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font: var(--label-medium); color: var(--color-on-surface-variant)">Dietary preferences (pre-applied as Menu filters)</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--color-tertiary-container); color: var(--color-on-tertiary-container); font: var(--label-large)">Vegetarian</span>
+</div>
+</div>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
+<sc-for list="{{ stats }}" as="t" hint-placeholder-count="3">
+<a href="{{ t.href }}" style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; background: var(--color-surface-container); color: var(--color-on-surface); text-decoration: none">
+<span style="font: var(--title-large)">{{ t.v }}</span>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ t.k }}</span>
+</a>
+</sc-for>
+</div>
+<p style="margin: 0; font: var(--body-small); color: var(--color-on-surface-variant)">Profile, Settings, Payment methods and Privacy and data open in this pane. The full Profile form is on the Profile boards.</p>
+</section>
+<div data-automation-id="Cart.Notice.Merged" role="status" style="flex: 1 1 100%; display: flex; justify-content: center"><x-import component-from-global-scope="DesignSystem_0f59e7.Snackbar" message="Signed in. Carts combined: Almond Croissant added, Latte now 2." action="View cart"></x-import></div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      ['Account.Section.Profile', 'Profile-Expanded.dc.html', 'Profile', 'Name, phone, Pickup Store', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],
+      ['Account.Section.Favorites', 'Favorites-Expanded.dc.html', 'Favorites', '4 items at Elm Street', 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],
+      ['Account.Section.Orders', 'Orders-Expanded.dc.html', 'Order history', 'Last order Tue, Dec 1', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'],
+      ['Account.Section.PaymentMethods', 'PaymentMethods-Expanded.dc.html', 'Payment methods', 'Visa ending 4242 (default)', 'M3 6h18v12H3zM3 10h18M7 15h3'],
+      ['Account.Section.Settings', 'Settings-Expanded.dc.html', 'Notifications and privacy', 'Order updates on, marketing off', 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4'],
+      ['Account.Section.PrivacyData', 'PrivacyData-Expanded.dc.html', 'Privacy and data', 'Download data, delete account', 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z'],
+    ];
+    return {
+      yes: true, no: false, cartCount: 3, avatarSize: 56,
+      sections: rows.map(([id, href, label, sub, d], i) => ({
+        id, href, label, sub, d,
+        current: i === 0 ? 'page' : 'false',
+        bg: i === 0 ? 'var(--color-secondary-container)' : 'transparent',
+        fg: i === 0 ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface)',
+      })),
+      fields: [
+        { k: 'Name', v: 'Maya Chen' },
+        { k: 'Email', v: 'maya.chen@example.com' },
+        { k: 'Phone', v: '(206) 555-0142' },
+        { k: 'Preferred Pickup Store', v: 'Elm Street' },
+      ],
+      stats: [
+        { k: 'Favorites', v: '4 items', href: 'Favorites-Expanded.dc.html' },
+        { k: 'Orders this year', v: '18', href: 'Orders-Expanded.dc.html' },
+        { k: 'Saved cards', v: '2', href: 'PaymentMethods-Expanded.dc.html' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

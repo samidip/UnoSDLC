@@ -1,0 +1,48 @@
+{
+  "id": "checkout-validation",
+  "title": "Checkout blocks a guest order without contact details",
+  "screen": "Checkout",
+  "area": "ORDER",
+  "stories": [
+    "US-ORDER-01"
+  ],
+  "refs": [
+    "ORDER-FR-002"
+  ],
+  "mockup": "sdlc/03-design/mockups/checkout/Checkout-States.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "cart-with-items"
+  },
+  "steps": [
+    {
+      "invoke": "CartBadge.Button"
+    },
+    {
+      "invoke": "Cart.Checkout"
+    },
+    {
+      "expect": "Checkout.PlaceOrder",
+      "contains": "Place order"
+    },
+    {
+      "invoke": "Checkout.PlaceOrder"
+    },
+    {
+      "expect": "Checkout.Contact.Name.Error",
+      "visible": true
+    },
+    {
+      "expect": "Checkout.Contact.Email.Error",
+      "visible": true
+    },
+    {
+      "expect": "OrderConfirmation.Page",
+      "absent": true,
+      "say": "Expect no order to be placed"
+    },
+    {
+      "screenshot": "Contact errors"
+    }
+  ]
+}

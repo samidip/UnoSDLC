@@ -1,0 +1,52 @@
+{
+  "id": "storepicker-choose",
+  "title": "Choosing a store makes it the pickup store",
+  "screen": "StorePicker",
+  "area": "STORE",
+  "stories": [
+    "US-STORE-01"
+  ],
+  "refs": [
+    "STORE-FR-003"
+  ],
+  "mockup": "sdlc/03-design/mockups/stores/StorePicker-Compact.png",
+  "setup": {
+    "size": "compact"
+  },
+  "steps": [
+    {
+      "invoke": "Main.StoreChip"
+    },
+    {
+      "expect": "StorePicker.Store.elm-street.Status",
+      "visible": true
+    },
+    {
+      "invoke": "StorePicker.Store.elm-street.OrderFromHere"
+    },
+    {
+      "expect": "StorePicker.Page",
+      "absent": true,
+      "say": "Expect the picker to close"
+    },
+    {
+      "expect": "Main.StoreChip.Name",
+      "equals": "Elm Street"
+    },
+    {
+      "invoke": "Main.StoreChip",
+      "say": "Reopen the picker"
+    },
+    {
+      "expect": "StorePicker.Store.elm-street.Selected",
+      "visible": true,
+      "say": "Expect Elm Street to be marked as the current store"
+    },
+    {
+      "screenshot": "Elm Street selected"
+    },
+    {
+      "back": true
+    }
+  ]
+}

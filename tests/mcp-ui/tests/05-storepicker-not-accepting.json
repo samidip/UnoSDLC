@@ -1,0 +1,49 @@
+{
+  "id": "storepicker-not-accepting",
+  "title": "A store that has paused app orders says why",
+  "screen": "StorePicker",
+  "area": "STORE",
+  "stories": [
+    "US-STORE-02"
+  ],
+  "refs": [
+    "STORE-FR-006"
+  ],
+  "mockup": "sdlc/03-design/mockups/stores/StorePicker-Compact.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "store-pike-place-paused"
+  },
+  "steps": [
+    {
+      "invoke": "Main.StoreChip"
+    },
+    {
+      "type": "StorePicker.SearchBox",
+      "text": "98101"
+    },
+    {
+      "invoke": "StorePicker.SearchButton",
+      "say": "Search 98101 so Pike Place and Queen Anne are in view"
+    },
+    {
+      "expect": "StorePicker.Store.pike-place.NotAccepting",
+      "contains": "Not taking app orders"
+    },
+    {
+      "expect": "StorePicker.Store.queen-anne.NotAccepting",
+      "contains": "Not taking app orders"
+    },
+    {
+      "expect": "StorePicker.Store.elm-street.NotAccepting",
+      "absent": true,
+      "say": "Expect Elm Street to have no warning"
+    },
+    {
+      "screenshot": "Paused stores"
+    },
+    {
+      "back": true
+    }
+  ]
+}

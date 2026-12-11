@@ -1,0 +1,45 @@
+{
+  "id": "menu-store-prompt",
+  "title": "With no store chosen, the menu asks for one",
+  "screen": "Menu",
+  "area": "MENU",
+  "stories": [
+    "US-MENU-01"
+  ],
+  "refs": [
+    "MENU-FR-001"
+  ],
+  "mockup": "sdlc/03-design/mockups/menu/Menu-States.png",
+  "setup": {
+    "size": "compact",
+    "tab": "Menu"
+  },
+  "steps": [
+    {
+      "expect": "Menu.StorePrompt",
+      "visible": true
+    },
+    {
+      "screenshot": "Store prompt"
+    },
+    {
+      "invoke": "Menu.StorePromptChoose"
+    },
+    {
+      "expect": "StorePicker.Page",
+      "visible": true
+    },
+    {
+      "invoke": "StorePicker.Store.elm-street.OrderFromHere"
+    },
+    {
+      "expect": "Menu.CategorySelector",
+      "visible": true,
+      "say": "Expect the menu to load for Elm Street"
+    },
+    {
+      "expect": "Menu.StorePrompt",
+      "absent": true
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings · Expanded</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="flex: 0 0 240px; background: var(--color-surface-container-low)"><dc-import name="KitSideNav" active="account" hint-size="240px,360px"></dc-import></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="KitTopBar" title="Account" cart-count="{{ cartCount }}" cart-href="Cart-Expanded.dc.html" store-href="StorePicker-Expanded.dc.html" hint-size="100%,64px"></dc-import>
+<main style="width: 100%; max-width: 1200px; box-sizing: border-box; padding: 24px var(--page-gutter-expanded) 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<nav aria-label="Account sections" data-automation-id="Account.Sections" style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; box-sizing: border-box; border-radius: 12px; background: var(--color-surface-container-low); align-self: flex-start">
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px 16px">
+<x-import component-from-global-scope="DesignSystem_0f59e7.Avatar" initials="MC"></x-import>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<span data-automation-id="Account.Header.Name" style="font: var(--title-medium)">Maya Chen</span>
+<span data-automation-id="Account.Header.Email" style="font: var(--body-medium); color: var(--color-on-surface-variant)">maya.chen@example.com</span>
+</div>
+</div>
+<sc-for list="{{ hub }}" as="h" hint-placeholder-count="6">
+<a href="{{ h.href }}" data-automation-id="{{ h.id }}" aria-current="{{ h.cur }}" style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 16px; border-radius: 999px; text-decoration: none; background: {{ h.bg }}; color: {{ h.fg }}; font: var(--label-large)"><span>{{ h.label }}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+</sc-for>
+<div style="height: 1px; margin: 8px 16px; background: var(--color-outline-variant)"></div>
+<div data-automation-id="Account.SignOut" style="padding: 0 4px"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text">Sign out</x-import></div>
+</nav>
+<section data-automation-id="Account.Detail" aria-labelledby="se-h" style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 24px; box-sizing: border-box; border-radius: 12px; background: var(--color-surface); border: 1px solid var(--color-outline-variant)">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 id="se-h" style="margin: 0; font: var(--headline-medium)">Notifications &amp; privacy</h1>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">Changes save as you go and sync to your account on all your devices.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<section style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font: var(--title-medium)">{{ g.title }}</h2>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant); padding-bottom: 4px">{{ g.note }}</span>
+<div style="display: flex; flex-direction: column; border-radius: 12px; background: var(--color-surface-container-low)">
+<sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
+<div data-automation-id="{{ r.id }}" role="switch" aria-checked="{{ r.aria }}" tabindex="0" onClick="{{ r.toggle }}" style="display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 8px 16px; cursor: pointer; border-bottom: 1px solid var(--color-outline-variant)">
+<span style="flex: 1 1 auto; display: flex; flex-direction: column"><span style="font: var(--body-large)">{{ r.label }}</span><span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ r.state }}</span></span>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Switch" checked="{{ r.on }}"></x-import>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<section style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font: var(--title-medium)">Privacy</h2>
+<div style="display: flex; flex-direction: column; border-radius: 12px; background: var(--color-surface-container-low)">
+<div data-automation-id="Settings.Analytics" role="switch" aria-checked="{{ an.aria }}" tabindex="0" onClick="{{ an.toggle }}" style="display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 16px; cursor: pointer; border-bottom: 1px solid var(--color-outline-variant)">
+<span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px"><span style="font: var(--body-large)">Share usage analytics</span><span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ an.state }}. Helps us fix problems. No name, email or card data is sent. Turning it off stops it right away on this device.</span></span>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Switch" checked="{{ an.on }}"></x-import>
+</div>
+<a href="#privacy-policy" data-automation-id="Settings.PrivacyPolicy" style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 16px; color: var(--color-primary); text-decoration: none; font: var(--label-large)">Privacy policy<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font: var(--title-medium)">Appearance</h2>
+<div data-automation-id="Settings.Theme"><x-import component-from-global-scope="DesignSystem_0f59e7.SegmentedButton" segments="{{ themeSegs }}" selected="{{ themeSel }}" style="width: 100%"></x-import></div>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">System follows your device setting.</span>
+</section>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+  hubFor(sel) {
+    const rows = [['Profile', 'Profile', 'Profile'], ['Favorites', 'Favorites', 'Favorites'], ['Rewards', 'Rewards', 'Rewards'], ['PaymentMethods', 'Payment methods', 'PaymentMethods'], ['Settings', 'Notifications & privacy', 'Settings'], ['PrivacyData', 'Privacy & data', 'PrivacyData']];
+    return rows.map(([key, label, route]) => {
+      const on = key === sel;
+      return { label, href: route + '-Expanded.dc.html', id: 'Account.Section.' + key, cur: on ? 'page' : 'false', bg: on ? 'var(--color-secondary-container)' : 'transparent', fg: on ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface)' };
+    });
+  }
+  renderVals() {
+    const s = this.state || {};
+    const row = (key, label, def) => {
+      const on = s[key] ?? def;
+      return { id: 'Settings.' + key, label, on, aria: on ? 'true' : 'false', state: on ? 'On' : 'Off', toggle: () => this.setState({ [key]: !on }) };
+    };
+    const an = row('Analytics', 'Share usage analytics', true);
+    return {
+      yes: true, no: false, cartCount: 2, an, hub: this.hubFor('Settings'),
+      groups: [
+        { title: 'Order updates', note: 'Received, ready for pickup, and any change to your Order. On by default.', rows: [row('OrderUpdates.Push', 'Push notifications', true), row('OrderUpdates.Email', 'Email', true), row('OrderUpdates.Sms', 'Text message (SMS)', true)] },
+        { title: 'Offers and news', note: 'Off unless you turn them on.', rows: [row('Marketing.Push', 'Push notifications', false), row('Marketing.Email', 'Email', false)] },
+      ],
+      themeSegs: [{ label: 'Light', icon: 'LightMode' }, { label: 'Dark', icon: 'DarkMode' }, { label: 'System' }],
+      themeSel: [2],
+    };
+  }
+}
+</script>
+</body>
+</html>

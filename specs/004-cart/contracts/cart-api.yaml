@@ -1,0 +1,493 @@
+openapi: 3.1.0
+info:
+  title: Hearth & Crumb Cart API (004-cart fragment)
+  version: 0.1.0
+  description: >
+    Owned by specs/004-cart. Merged into src/HearthCrumb.Data/Api/openapi.yaml (foundation F017).
+    Guest Carts live on the device; these endpoints serve Member Carts (CART-FR-008/009),
+    limits (D-06), revalidation (CART-FR-011/012) and promos (CART-FR-014).
+servers:
+  - url: https://api.hearthcrumb.example/v1
+security:
+  - bearerAuth: []
+tags:
+  - name: carts
+  - name: promos
+paths:
+  /carts/limits:
+    get:
+      tags: [carts]
+      operationId: getCartLimits
+      summary: Configurable cart limits (D-06, CART-FR-003)
+      security: []
+      responses:
+        "200":
+          description: Current limits
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CartLimits" }
+  /carts/me:
+    get:
+      tags: [carts]
+      operationId: getMyCart
+      summary: Member Cart (CART-FR-008). Supports ETag polling every 5 s.
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatch"
+      responses:
+        "200":
+          description: Current Member Cart
+          headers:
+            ETag: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Cart" }
+        "304": { description: Not modified }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    put:
+      tags: [carts]
+      operationId: replaceMyCartStore
+      summary: Change the Cart's Pickup Store (D-05). Lines are kept and must be revalidated.
+      parameters:
+        - $ref: "#/components/parameters/IfMatch"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [storeId]
+              properties:
+                storeId: { type: string }
+      responses:
+        "200":
+          description: Updated Cart
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Cart" }
+        "412": { $ref: "#/components/responses/PreconditionFailed" }
+    delete:
+      tags: [carts]
+      operationId: clearMyCart
+      summary: Clear the Member Cart (expiry CART-FR-010 or explicit clear)
+      responses:
+        "204": { description: Cleared }
+  /carts/me/lines:
+    post:
+      tags: [carts]
+      operationId: addCartLine
+      summary: Add a configured item; identical configuration merges (CART-FR-002/003/015)
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AddToCartRequest" }
+      responses:
+        "200":
+          description: Added or merged (or duplicate request replayed)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CartMutationResult" }
+        "409":
+          description: Store mismatch (D-05)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Problem" }
+        "422":
+          description: Limit reached (LineLimitReached | CartLimitReached)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CartMutationResult" }
+  /carts/me/lines/{lineId}:
+    parameters:
+      - name: lineId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    patch:
+      tags: [carts]
+      operationId: updateCartLine
+      summary: Change quantity, options or note of a line (CART-FR-006/013). Last-write-wins per line.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CartLinePatch" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CartMutationResult" }
+        "404": { description: Line not found (deleted on another device) }
+        "422":
+          description: Limit or note length violated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CartMutationResult" }
+    put:
+      tags: [carts]
+      operationId: restoreCartLine
+      summary: Restore a removed line at a position (Undo, CART-FR-006)
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [line, index]
+              properties:
+                line: { $ref: "#/components/schemas/CartLine" }
+                index: { type: integer, minimum: 0 }
+      responses:
+        "200":
+          description: Restored
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CartMutationResult" }
+    delete:
+      tags: [carts]
+      operationId: removeCartLine
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200":
+          description: Removed
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CartMutationResult" }
+  /carts/me/merge:
+    post:
+      tags: [carts]
+      operationId: mergeGuestCart
+      summary: Merge the device Guest Cart into the Member Cart on sign-in (CART-FR-009)
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Cart" }
+      responses:
+        "200":
+          description: Merged Cart and summary
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CartMergeResult" }
+  /carts/me/revalidate:
+    post:
+      tags: [carts]
+      operationId: revalidateMyCart
+      summary: Revalidate availability, options, prices and promo for the Cart's store (CART-FR-011/012)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [trigger]
+              properties:
+                trigger: { $ref: "#/components/schemas/RevalidationTrigger" }
+      responses:
+        "200":
+          description: Revalidation result
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CartRevalidationResult" }
+  /carts/revalidate:
+    post:
+      tags: [carts]
+      operationId: revalidateGuestCart
+      summary: Stateless revalidation of a Guest Cart sent by the device (CART-FR-011/012)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cart, trigger]
+              properties:
+                cart: { $ref: "#/components/schemas/Cart" }
+                trigger: { $ref: "#/components/schemas/RevalidationTrigger" }
+      responses:
+        "200":
+          description: Revalidation result
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CartRevalidationResult" }
+  /carts/me/promo:
+    put:
+      tags: [carts]
+      operationId: applyPromoToMyCart
+      summary: Apply one Promo Code (CART-FR-014)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code: { type: string, pattern: "^[A-Z0-9]{3,20}$" }
+      responses:
+        "200":
+          description: Applied
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Cart" }
+        "422":
+          description: Rejected with a specific reason
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PromoValidationResult" }
+    delete:
+      tags: [carts]
+      operationId: removePromoFromMyCart
+      responses:
+        "204": { description: Removed }
+  /promos/validate:
+    post:
+      tags: [promos]
+      operationId: validatePromo
+      summary: Validate a code against a Cart (Guest or Member) without applying it (CART-FR-014)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code, cart]
+              properties:
+                code: { type: string, pattern: "^[A-Z0-9]{3,20}$" }
+                cart: { $ref: "#/components/schemas/Cart" }
+      responses:
+        "200":
+          description: Result (valid or with rejection reason)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PromoValidationResult" }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: AddToCartRequest.requestId or PendingCartOperation.operationId (CART-FR-015)
+      schema: { type: string, format: uuid }
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      required: false
+      schema: { type: string }
+    IfMatch:
+      name: If-Match
+      in: header
+      required: false
+      schema: { type: string }
+  responses:
+    Unauthorized:
+      description: Not signed in
+    PreconditionFailed:
+      description: Cart changed on another device; refetch and reconcile
+  schemas:
+    Money:
+      type: object
+      required: [amount, currency]
+      properties:
+        amount: { type: number, multipleOf: 0.01 }
+        currency: { type: string, enum: [USD] }
+    CartLimits:
+      type: object
+      required: [maxPerLine, maxPerCart]
+      properties:
+        maxPerLine: { type: integer, default: 24, minimum: 1 }
+        maxPerCart: { type: integer, default: 100, minimum: 1 }
+    CartLineOption:
+      type: object
+      required: [optionGroupId, optionId, name, priceDelta]
+      properties:
+        optionGroupId: { type: string }
+        optionId: { type: string }
+        name: { type: string }
+        priceDelta: { $ref: "#/components/schemas/Money" }
+    CartLineValidation:
+      type: string
+      enum: [Valid, SoldOut, NotOffered, OptionUnavailable, AvailableLater, Unverified]
+    CartLine:
+      type: object
+      required: [lineId, menuItemId, itemName, options, quantity, unitPrice, validation, updatedAt]
+      properties:
+        lineId: { type: string, format: uuid }
+        menuItemId: { type: string }
+        itemName: { type: string }
+        photoUrl: { type: [string, "null"], format: uri }
+        options:
+          type: array
+          items: { $ref: "#/components/schemas/CartLineOption" }
+        quantity: { type: integer, minimum: 1, maximum: 24 }
+        unitPrice: { $ref: "#/components/schemas/Money" }
+        previousUnitPrice:
+          oneOf:
+            - { $ref: "#/components/schemas/Money" }
+            - { type: "null" }
+        note: { type: [string, "null"], maxLength: 100 }
+        validation: { $ref: "#/components/schemas/CartLineValidation" }
+        suggestedSubstituteId: { type: [string, "null"] }
+        availableFrom: { type: [string, "null"], format: time }
+        updatedAt: { type: string, format: date-time }
+    CartLinePatch:
+      type: object
+      required: [baseUpdatedAt]
+      properties:
+        quantity: { type: integer, minimum: 0, maximum: 24, description: "0 removes the line" }
+        options:
+          type: array
+          items: { $ref: "#/components/schemas/CartLineOption" }
+        unitPrice: { $ref: "#/components/schemas/Money" }
+        note: { type: [string, "null"], maxLength: 100 }
+        baseUpdatedAt: { type: string, format: date-time }
+    PromoCode:
+      type: object
+      required: [code, kind, value, discountApplied]
+      properties:
+        code: { type: string }
+        kind: { type: string, enum: [Percent, Amount] }
+        value: { type: number }
+        minimumSubtotal:
+          oneOf:
+            - { $ref: "#/components/schemas/Money" }
+            - { type: "null" }
+        eligibleMenuItemIds:
+          type: array
+          items: { type: string }
+        startsAt: { type: [string, "null"], format: date-time }
+        endsAt: { type: [string, "null"], format: date-time }
+        singleUsePerMember: { type: boolean }
+        discountApplied: { $ref: "#/components/schemas/Money" }
+    PromoRejection:
+      type: string
+      enum: [NotFound, Expired, NotYetActive, BelowMinimum, NoEligibleItems, AlreadyUsed, OneCodePerOrder]
+    PromoValidationResult:
+      type: object
+      required: [isValid]
+      properties:
+        isValid: { type: boolean }
+        promo:
+          oneOf:
+            - { $ref: "#/components/schemas/PromoCode" }
+            - { type: "null" }
+        reason:
+          oneOf:
+            - { $ref: "#/components/schemas/PromoRejection" }
+            - { type: "null" }
+        minimumSubtotal:
+          oneOf:
+            - { $ref: "#/components/schemas/Money" }
+            - { type: "null" }
+    Cart:
+      type: object
+      required: [cartId, owner, storeId, lines, updatedAt]
+      properties:
+        cartId: { type: string }
+        owner:
+          type: object
+          required: [kind, id]
+          properties:
+            kind: { type: string, enum: [Guest, Member] }
+            id: { type: string }
+        storeId: { type: string }
+        lines:
+          type: array
+          maxItems: 100
+          items: { $ref: "#/components/schemas/CartLine" }
+        appliedPromo:
+          oneOf:
+            - { $ref: "#/components/schemas/PromoCode" }
+            - { type: "null" }
+        updatedAt: { type: string, format: date-time }
+        limits: { $ref: "#/components/schemas/CartLimits" }
+    AddToCartRequest:
+      type: object
+      required: [requestId, storeId, menuItemId, itemName, options, quantity, unitPrice]
+      properties:
+        requestId: { type: string, format: uuid }
+        storeId: { type: string }
+        menuItemId: { type: string }
+        itemName: { type: string }
+        photoUrl: { type: [string, "null"], format: uri }
+        options:
+          type: array
+          items: { $ref: "#/components/schemas/CartLineOption" }
+        quantity: { type: integer, minimum: 1, maximum: 24 }
+        unitPrice: { $ref: "#/components/schemas/Money" }
+    CartMutationOutcome:
+      type: string
+      enum: [Added, Merged, Updated, Removed, Restored, Duplicate, LineLimitReached, CartLimitReached, StoreMismatch, NoteTooLong]
+    CartMutationResult:
+      type: object
+      required: [cart, outcome]
+      properties:
+        cart: { $ref: "#/components/schemas/Cart" }
+        outcome: { $ref: "#/components/schemas/CartMutationOutcome" }
+        line:
+          oneOf:
+            - { $ref: "#/components/schemas/CartLine" }
+            - { type: "null" }
+    CartMergeResult:
+      type: object
+      required: [cart, combinedLines, addedLines, cappedItemNames, droppedItemNames]
+      properties:
+        cart: { $ref: "#/components/schemas/Cart" }
+        combinedLines: { type: integer }
+        addedLines: { type: integer }
+        cappedItemNames: { type: array, items: { type: string } }
+        droppedItemNames: { type: array, items: { type: string } }
+    RevalidationTrigger:
+      type: string
+      enum: [CartOpened, StoreChanged, CheckoutStart, Resumed]
+    CartLineChange:
+      type: object
+      required: [kind]
+      properties:
+        kind: { type: string, enum: [PriceChanged, Flagged, Cleared, PromoRemoved] }
+        lineId: { type: [string, "null"], format: uuid }
+        oldPrice:
+          oneOf:
+            - { $ref: "#/components/schemas/Money" }
+            - { type: "null" }
+        newPrice:
+          oneOf:
+            - { $ref: "#/components/schemas/Money" }
+            - { type: "null" }
+        reason: { type: [string, "null"] }
+        code: { type: [string, "null"] }
+    CartRevalidationResult:
+      type: object
+      required: [cart, trigger, changes, checkoutBlockers, canCheckout]
+      properties:
+        cart: { $ref: "#/components/schemas/Cart" }
+        trigger: { $ref: "#/components/schemas/RevalidationTrigger" }
+        changes:
+          type: array
+          items: { $ref: "#/components/schemas/CartLineChange" }
+        checkoutBlockers:
+          type: array
+          items: { type: string, enum: [InvalidLines, EmptyCart, Offline, OverLimit] }
+        canCheckout: { type: boolean }
+    Problem:
+      type: object
+      properties:
+        type: { type: string }
+        title: { type: string }
+        detail: { type: string }

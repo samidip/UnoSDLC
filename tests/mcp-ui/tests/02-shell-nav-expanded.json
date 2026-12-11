@@ -1,0 +1,47 @@
+{
+  "id": "shell-nav-expanded",
+  "title": "At desktop width the side navigation replaces the tabs",
+  "screen": "Shell",
+  "area": "HOME",
+  "stories": [
+    "US-HOME-01"
+  ],
+  "refs": [
+    "NFR-UX-01"
+  ],
+  "mockup": "sdlc/03-design/mockups/foundations/KitSideNav.png",
+  "setup": {
+    "size": "expanded"
+  },
+  "steps": [
+    {
+      "expect": "Main.Nav.Home",
+      "visible": true
+    },
+    {
+      "expect": "Main.TabBar",
+      "absent": true,
+      "say": "Expect the bottom tabs to be hidden at Expanded"
+    },
+    {
+      "tab": "Menu"
+    },
+    {
+      "expect": "Menu.Page",
+      "visible": true
+    },
+    {
+      "tab": "Orders"
+    },
+    {
+      "expect": "Orders.Page",
+      "visible": true
+    },
+    {
+      "tab": "Home"
+    },
+    {
+      "screenshot": "Expanded shell"
+    }
+  ]
+}

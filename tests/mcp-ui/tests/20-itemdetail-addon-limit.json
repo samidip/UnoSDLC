@@ -1,0 +1,52 @@
+{
+  "id": "itemdetail-addon-limit",
+  "title": "Add-ons stop at three with an explanation",
+  "screen": "ItemDetail",
+  "area": "MENU",
+  "stories": [
+    "US-MENU-03"
+  ],
+  "refs": [
+    "MENU-FR-007"
+  ],
+  "mockup": "sdlc/03-design/mockups/menu/ItemDetail-Compact.png",
+  "setup": {
+    "size": "compact",
+    "store": "elm-street",
+    "tab": "Menu"
+  },
+  "steps": [
+    {
+      "chip": "Drinks"
+    },
+    {
+      "invoke": "Menu.Item.latte"
+    },
+    {
+      "select": "ItemDetail.Option.latte-size-large"
+    },
+    {
+      "select": "ItemDetail.Option.latte-milk-oat"
+    },
+    {
+      "toggle": "ItemDetail.Option.latte-addon-shot"
+    },
+    {
+      "toggle": "ItemDetail.Option.latte-addon-vanilla"
+    },
+    {
+      "toggle": "ItemDetail.Option.latte-addon-caramel"
+    },
+    {
+      "expect": "ItemDetail.OptionGroupLimit.latte-addons",
+      "contains": "Maximum reached"
+    },
+    {
+      "expect": "ItemDetail.AddToCart",
+      "equals": "Add to cart · $7.60"
+    },
+    {
+      "screenshot": "Three add-ons"
+    }
+  ]
+}

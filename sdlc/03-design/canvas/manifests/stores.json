@@ -1,0 +1,11 @@
+{
+  "group": "stores",
+  "page": "stores",
+  "boards": [
+    { "file": "StorePicker-Compact.dc.html", "screen": "StorePicker", "breakpoint": "compact", "w": 390, "h": 1400, "title": "StorePicker · Compact", "interactive": true, "stories": ["US-STORE-01", "US-STORE-02", "US-STORE-03", "US-STORE-05"] },
+    { "file": "StorePicker-Expanded.dc.html", "screen": "StorePicker", "breakpoint": "expanded", "w": 1280, "h": 1660, "title": "StorePicker · Expanded (list + map, switch warning)", "fill": true, "stories": ["US-STORE-01", "US-STORE-02", "US-STORE-03", "US-STORE-05"] },
+    { "file": "StoreDetail-Compact.dc.html", "screen": "StoreDetail", "breakpoint": "compact", "w": 390, "h": 1340, "title": "StoreDetail · Compact", "interactive": true, "stories": ["US-STORE-02", "US-STORE-04"] },
+    { "file": "StoreDetail-Expanded.dc.html", "screen": "StoreDetail", "breakpoint": "expanded", "w": 1280, "h": 1000, "title": "StoreDetail · Expanded (list + detail pane)", "fill": true, "stories": ["US-STORE-02", "US-STORE-04"] },
+    { "file": "Stores-States.dc.html", "screen": "States", "breakpoint": "compact", "w": 2460, "h": 900, "title": "Stores · States", "stories": ["US-STORE-01", "US-STORE-03"] }
+  ]
+}

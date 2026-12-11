@@ -1,0 +1,86 @@
+{
+  "US-MENU-01": {
+    "code": "AvailabilityRules, ItemDetailModel, ItemDetailPage, MenuCatalogRules (+20) · 16 unit test(s)",
+    "status": "Built"
+  },
+  "US-MENU-02": {
+    "code": "AvailabilityRules, ItemDetailModel, ItemDetailPage, MenuModel (+15) · 6 unit test(s)",
+    "status": "Built"
+  },
+  "US-MENU-03": {
+    "code": "ItemDetailModel, ItemDetailPage, ItemSelectionRules (+3) · 10 unit test(s)",
+    "status": "Built"
+  },
+  "US-MENU-04": {
+    "code": "ItemDetailModel, ItemDetailPage, MenuModel, MenuPage (+2) · 12 unit test(s)",
+    "status": "Built"
+  },
+  "US-STORE-01": {
+    "code": "GeolocatorLocationService, MockLocationService, StorePickerModel, StorePickerPage (+6) · 22 unit test(s)",
+    "status": "Built"
+  },
+  "US-STORE-02": {
+    "code": "MockStoreService, PickupStoreService, StoreHoursRules, StorePickerModel (+12) · 15 unit test(s)",
+    "status": "Built"
+  },
+  "US-STORE-03": {
+    "code": "MockStoreService, StoreHoursRules, StorePickerModel, StorePickerPage (+7) · 9 unit test(s)",
+    "status": "Built"
+  },
+  "US-CART-01": {
+    "code": "CartBadgeModel, CartModel, CartPage, ItemDetailPage (+12) · 17 unit test(s)",
+    "status": "Built"
+  },
+  "US-CART-02": {
+    "code": "CartModel, CartPage, ItemDetailModel, ItemSelectionRules (+10) · 16 unit test(s)",
+    "status": "Built"
+  },
+  "US-CART-03": {
+    "code": "CartBadgeModel, CartModel, CartPage, CartSyncRules (+7) · 14 unit test(s)",
+    "status": "Built"
+  },
+  "US-CART-04": {
+    "code": "CartModel, CartPage, MockCartService (+5) · 16 unit test(s)",
+    "status": "Built"
+  },
+  "US-CART-05": {
+    "code": "MockCartService · 0 unit test(s)",
+    "status": "In progress"
+  },
+  "US-CART-06": {
+    "code": "MockCartService · 0 unit test(s)",
+    "status": "In progress"
+  },
+  "US-ORDER-01": {
+    "code": "CheckoutPage, CheckoutRules, MockCheckoutService, MockPaymentService (+13) · 38 unit test(s)",
+    "status": "Built"
+  },
+  "US-ORDER-02": {
+    "code": "OrderLinkRules, OrderStatusModel, OrderStatusPage, OrderStatusRules (+13) · 36 unit test(s)",
+    "status": "Built"
+  },
+  "US-ORDER-03": {
+    "code": "ItemDetailModel, MockCheckoutService, OrderConfirmationPage · 0 unit test(s)",
+    "status": "In progress"
+  },
+  "US-ORDER-04": {
+    "code": "OrdersModel, OrdersPage · 0 unit test(s)",
+    "status": "In progress"
+  },
+  "US-ORDER-06": {
+    "code": "OrderStatusPage, OrderStatusRules · 0 unit test(s)",
+    "status": "In progress"
+  },
+  "US-ORDER-07": {
+    "code": "OrderConfirmationPage · 0 unit test(s)",
+    "status": "In progress"
+  },
+  "US-ORDER-08": {
+    "code": "MockCheckoutService · 0 unit test(s)",
+    "status": "In progress"
+  },
+  "US-ACCT-06": {
+    "code": "AccountPage, DevPanelModel, SettingsModel, SettingsPage (+5) · 3 unit test(s)",
+    "status": "Built"
+  }
+}

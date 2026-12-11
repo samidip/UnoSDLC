@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PaymentMethods · Expanded</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="flex: 0 0 240px; background: var(--color-surface-container-low)"><dc-import name="KitSideNav" active="account" hint-size="240px,360px"></dc-import></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="KitTopBar" title="Account" cart-count="{{ cartCount }}" cart-href="Cart-Expanded.dc.html" store-href="StorePicker-Expanded.dc.html" hint-size="100%,64px"></dc-import>
+<main style="width: 100%; max-width: 1200px; box-sizing: border-box; padding: 24px var(--page-gutter-expanded) 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<nav aria-label="Account sections" data-automation-id="Account.Sections" style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; box-sizing: border-box; border-radius: 12px; background: var(--color-surface-container-low); align-self: flex-start">
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px 16px">
+<x-import component-from-global-scope="DesignSystem_0f59e7.Avatar" initials="MC"></x-import>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<span data-automation-id="Account.Header.Name" style="font: var(--title-medium)">Maya Chen</span>
+<span data-automation-id="Account.Header.Email" style="font: var(--body-medium); color: var(--color-on-surface-variant)">maya.chen@example.com</span>
+</div>
+</div>
+<sc-for list="{{ hub }}" as="h" hint-placeholder-count="6">
+<a href="{{ h.href }}" data-automation-id="{{ h.id }}" aria-current="{{ h.cur }}" style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 16px; border-radius: 999px; text-decoration: none; background: {{ h.bg }}; color: {{ h.fg }}; font: var(--label-large)"><span>{{ h.label }}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+</sc-for>
+<div style="height: 1px; margin: 8px 16px; background: var(--color-outline-variant)"></div>
+<div data-automation-id="Account.SignOut" style="padding: 0 4px"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text">Sign out</x-import></div>
+</nav>
+<section data-automation-id="Account.Detail" aria-labelledby="pe-h" style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding: 24px; box-sizing: border-box; border-radius: 12px; background: var(--color-surface); border: 1px solid var(--color-outline-variant)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<h1 id="pe-h" style="margin: 0; font: var(--headline-medium)">Payment methods</h1>
+<div data-automation-id="PaymentMethods.Add"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined" icon="Add">Add a card</x-import></div>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start; font: var(--body-medium); color: var(--color-on-surface-variant)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+<span>Cards are stored by our payment processor. We only keep the brand, last 4 digits and expiry date.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font: var(--title-medium)">Saved cards</h2>
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="3">
+<div data-automation-id="{{ c.id }}" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: var(--color-surface-container-low)">
+<div style="display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="flex: none; width: 48px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; background: var(--color-surface-container-highest); color: var(--color-on-surface); font: var(--label-small); letter-spacing: 0.04em">{{ c.abbr }}</span>
+<span style="flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0">
+<span style="font: var(--title-small)">{{ c.brand }} •••• {{ c.last4 }}</span>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ c.expiry }}</span>
+</span>
+<sc-if value="{{ c.isDefault }}" hint-placeholder-val="{{ true }}">
+<span data-automation-id="{{ c.defaultId }}" style="display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px; border-radius: 8px; background: var(--color-primary-container); color: var(--color-on-primary-container); font: var(--label-medium)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Default</span>
+</sc-if>
+<sc-if value="{{ c.expired }}" hint-placeholder-val="{{ false }}">
+<span data-automation-id="{{ c.expiredId }}" style="display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px; border-radius: 8px; background: var(--color-error-container); color: var(--color-on-error-container); font: var(--label-medium)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Expired</span>
+</sc-if>
+</div>
+<sc-if value="{{ c.expired }}" hint-placeholder-val="{{ false }}">
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">Not pre-selected at checkout. Add a new card to replace it.</span>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end">
+<sc-if value="{{ c.canSetDefault }}" hint-placeholder-val="{{ true }}">
+<div data-automation-id="{{ c.setDefaultId }}"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text">Set as default</x-import></div>
+</sc-if>
+<div data-automation-id="{{ c.removeId }}"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text" icon="Delete">Remove</x-import></div>
+</div>
+<sc-if value="{{ c.confirming }}" hint-placeholder-val="{{ false }}">
+<div data-automation-id="PaymentMethods.Remove.Confirm" role="alertdialog" aria-label="Remove card" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: var(--color-surface-container-high); color: var(--color-on-surface)">
+<span style="font: var(--title-small)">Remove {{ c.brand }} •••• {{ c.last4 }}?</span>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">It is deleted from our payment processor and disappears on all your devices.</span>
+<div style="display: flex; gap: 8px; justify-content: flex-end"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text">Cancel</x-import><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled">Remove card</x-import></div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<section aria-labelledby="pm-add" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; border: 1px solid var(--color-outline-variant); background: var(--color-surface)">
+<h2 id="pm-add" style="margin: 0; font: var(--title-medium)">Add a card</h2>
+<div role="img" aria-label="Secure card form from the payment processor" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 132px; border-radius: 8px; border: 2px dashed var(--color-outline); background: var(--color-surface-container-low); color: var(--color-on-surface-variant); text-align: center; padding: 0 16px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+<span style="font: var(--label-large)">Secure card form</span>
+<span style="font: var(--body-small)">Card number, expiry and security code are entered in our processor's hosted form. They never reach the app.</span>
+</div>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Checkbox" checked="{{ yes }}" label="Save for next time"></x-import>
+</section>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+  hubFor(sel) {
+    const rows = [['Profile', 'Profile', 'Profile'], ['Favorites', 'Favorites', 'Favorites'], ['Rewards', 'Rewards', 'Rewards'], ['PaymentMethods', 'Payment methods', 'PaymentMethods'], ['Settings', 'Notifications & privacy', 'Settings'], ['PrivacyData', 'Privacy & data', 'PrivacyData']];
+    return rows.map(([key, label, route]) => {
+      const on = key === sel;
+      return { label, href: route + '-Expanded.dc.html', id: 'Account.Section.' + key, cur: on ? 'page' : 'false', bg: on ? 'var(--color-secondary-container)' : 'transparent', fg: on ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface)' };
+    });
+  }
+  renderVals() {
+    const card = (id, brand, abbr, last4, expiry, isDefault, expired) => {
+      const p = 'PaymentMethods.Item.' + id;
+      return { id: p, brand, abbr, last4, expiry, isDefault, expired, canSetDefault: !isDefault && !expired, defaultId: p + '.Default', expiredId: p + '.Expired', setDefaultId: p + '.SetDefault', removeId: p + '.Remove', confirming: id === 'pm-mc-5100' };
+    };
+    return {
+      yes: true, no: false, cartCount: 2, hub: this.hubFor('PaymentMethods'),
+      cards: [
+        card('pm-visa-4242', 'Visa', 'VISA', '4242', 'Expires 08/28', true, false),
+        card('pm-mc-5100', 'Mastercard', 'MC', '5100', 'Expires 11/27', false, false),
+        card('pm-amex-1005', 'Amex', 'AMEX', '1005', 'Expired 01/26', false, true),
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

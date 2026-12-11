@@ -1,0 +1,35 @@
+<Page x:Class="HearthCrumb.Presentation.Orders.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:controls="using:HearthCrumb.Presentation.Controls"
+      xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      Background="{ThemeResource BackgroundBrush}"
+      AutomationProperties.AutomationId="Orders.Page">
+  <!-- Orders tab root. US-ORDER-02 S4: the active order (ActiveOrderBanner → OrderStatus). Order history is US-ORDER-04 (I5). -->
+  <ScrollViewer>
+    <StackPanel MaxWidth="{StaticResource MaxContentWidth}"
+                Padding="{utu:Responsive Narrow={StaticResource PageGutterCompact}, Normal={StaticResource PageGutterMedium}, Wide={StaticResource PageGutterExpanded}}"
+                Spacing="16">
+      <TextBlock x:Uid="Orders.ActiveHeader" Text="Active order" Style="{StaticResource TitleLarge}" AutomationProperties.HeadingLevel="Level2" />
+      <mvux:FeedView Source="{Binding ActiveOrder}"
+                     ProgressTemplate="{StaticResource FeedProgressTemplate}"
+                     ErrorTemplate="{StaticResource FeedErrorTemplate}">
+        <mvux:FeedView.ValueTemplate>
+          <DataTemplate>
+            <controls:ActiveOrderBanner Order="{Binding Data}" />
+          </DataTemplate>
+        </mvux:FeedView.ValueTemplate>
+        <mvux:FeedView.NoneTemplate>
+          <DataTemplate>
+            <controls:EmptyState x:Uid="Orders.Empty"
+                                 Glyph="&#xE8FD;"
+                                 Title="No active orders"
+                                 Message="When you place an order, you can follow it here."
+                                 AutomationProperties.AutomationId="Orders.Empty" />
+          </DataTemplate>
+        </mvux:FeedView.NoneTemplate>
+      </mvux:FeedView>
+    </StackPanel>
+  </ScrollViewer>
+</Page>

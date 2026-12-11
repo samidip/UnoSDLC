@@ -1,0 +1,51 @@
+{
+  "id": "cart-add-item",
+  "title": "Adding an item confirms it and the cart shows the line",
+  "screen": "Cart",
+  "area": "CART",
+  "stories": [
+    "US-CART-01"
+  ],
+  "refs": [
+    "CART-FR-001",
+    "CART-FR-002"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/Cart-Compact.png",
+  "setup": {
+    "size": "compact",
+    "store": "elm-street",
+    "tab": "Menu"
+  },
+  "steps": [
+    {
+      "chip": "Pastries"
+    },
+    {
+      "invoke": "Menu.Item.almond-croissant"
+    },
+    {
+      "invoke": "ItemDetail.AddToCart"
+    },
+    {
+      "expect": "CartBadge.AddedConfirmation",
+      "visible": true
+    },
+    {
+      "screenshot": "Added confirmation"
+    },
+    {
+      "invoke": "CartBadge.ViewCart"
+    },
+    {
+      "expect": "Cart.Page",
+      "visible": true
+    },
+    {
+      "expect": "Cart.Checkout",
+      "contains": "checkout"
+    },
+    {
+      "screenshot": "Cart with one croissant"
+    }
+  ]
+}

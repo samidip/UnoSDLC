@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orders · Compact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="width: 390px; height: 920px; display: flex; flex-direction: column; overflow: hidden; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<dc-import name="KitTopBar" title="Orders" cart-count="{{ cartCount }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; overflow: hidden; display: flex; flex-direction: column">
+<a href="OrderStatus-Compact.dc.html" data-automation-id="ActiveOrderBanner.Open" aria-label="Active order A142, Preparing, ready about 7:45 AM. Track order" style="margin: 12px 16px 0; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 12px; background: var(--color-primary-container); color: var(--color-on-primary-container); text-decoration: none">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+<span data-automation-id="ActiveOrderBanner.Status" style="flex: 1 1 auto; font: var(--label-large)">Order #A142 · Preparing · ready about 7:45 AM</span>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+</a>
+<div style="position: relative; margin-top: 8px">
+<x-import component-from-global-scope="DesignSystem_0f59e7.Tabs" tabs="{{ tabs }}" selected="{{ tabIdx }}" variant="primary" onChange="{{ onTab }}" style="width: 100%"></x-import>
+<div style="position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr">
+<button data-automation-id="Orders.Tab.Active" onClick="{{ showActive }}" aria-label="Active orders, 1" style="border: 0; background: transparent; cursor: pointer"></button>
+<button data-automation-id="Orders.Tab.Past" onClick="{{ showPast }}" aria-label="Past orders" style="border: 0; background: transparent; cursor: pointer"></button>
+</div>
+</div>
+<sc-if value="{{ isActive }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Active orders" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: var(--color-surface-container-low); border: 1px solid var(--color-outline-variant)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font: var(--title-medium)">Order #A142</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 8px; background: var(--color-tertiary-container); color: var(--color-on-tertiary-container); font: var(--label-medium)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Preparing</span>
+</div>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">Today, Mon, Dec 7 · Elm Street · ASAP, ready about 7:45 AM</span>
+<span style="font: var(--body-medium)">Large oat latte, Almond croissant</span>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font: var(--title-small)">$11.42</span>
+<a href="OrderStatus-Compact.dc.html" data-automation-id="Orders.Item.A142" style="display: flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Track order</a>
+</div>
+</div>
+<p style="margin: 0; font: var(--body-small); color: var(--color-on-surface-variant)">Status updates on its own. You can leave this screen.</p>
+</section>
+</sc-if>
+<sc-if value="{{ isPast }}" hint-placeholder-val="{{ true }}">
+<section aria-label="Past orders" data-automation-id="Orders.List" style="display: flex; flex-direction: column">
+<sc-for list="{{ orders }}" as="o" hint-placeholder-count="5">
+<a href="OrderDetail-Compact.dc.html" data-automation-id="{{ o.aid }}" style="min-height: 56px; display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--color-outline-variant); color: var(--color-on-surface); text-decoration: none">
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font: var(--label-medium); color: var(--color-on-surface-variant)">{{ o.date }} · {{ o.store }} · #{{ o.num }}</span>
+<span style="font: var(--body-large); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ o.items }}</span>
+<sc-if value="{{ o.done }}" hint-placeholder-val="{{ true }}">
+<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 8px; background: var(--color-surface-container-high); color: var(--color-on-surface-variant); font: var(--label-medium)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Picked up</span>
+</sc-if>
+<sc-if value="{{ o.cancelled }}" hint-placeholder-val="{{ false }}">
+<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 8px; background: var(--color-error-container); color: var(--color-on-error-container); font: var(--label-medium)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 18 18 6"/></svg>Cancelled · Refunded</span>
+</sc-if>
+</div>
+<div style="flex: none; display: flex; align-items: center; gap: 4px">
+<span style="font: var(--title-small)">{{ o.total }}</span>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-on-surface-variant)"><path d="m9 6 6 6-6 6"/></svg>
+</div>
+</a>
+</sc-for>
+<div data-automation-id="Orders.LoadingMore" role="status" aria-label="Loading older orders" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 56px; font: var(--body-medium); color: var(--color-on-surface-variant)">
+<x-import component-from-global-scope="DesignSystem_0f59e7.ProgressIndicator" type="circular" size="{{ ring }}"></x-import>
+<span>Loading older orders</span>
+</div>
+</section>
+</sc-if>
+</main>
+<dc-import name="KitTabBar" active="orders" hint-size="390px,80px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":920}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = Object.assign({ tab: 1 }, this.state || {});
+    const set = (t) => this.setState(Object.assign({}, s, { tab: t }));
+    const row = (num, date, store, items, total, status) => ({ num, date, store, items, total, aid: 'Orders.Item.' + num, done: status === 'done', cancelled: status === 'cancelled' });
+    return {
+      yes: true, no: false, cartCount: 2, ring: 24,
+      tabs: [{ label: 'Active', badge: 1 }, { label: 'Past' }],
+      tabIdx: s.tab, isActive: s.tab === 0, isPast: s.tab === 1,
+      onTab: (i) => set(i), showActive: () => set(0), showPast: () => set(1),
+      orders: [
+        row('A128', 'Fri, Dec 4', 'Elm Street', '2 Butter croissants, Large oat latte, Sourdough loaf', '$25.38', 'done'),
+        row('A117', 'Tue, Dec 1', 'Pike Place', 'Cinnamon roll, Latte, Pistachio macaron', '$12.41', 'done'),
+        row('A103', 'Sat, Nov 28', 'Elm Street', 'Flourless chocolate cake', '$41.93', 'cancelled'),
+        row('A096', 'Wed, Nov 25', 'Elm Street', '6 Vegan GF brownies', '$26.48', 'done'),
+        row('A081', 'Fri, Nov 20', 'Elm Street', 'Snickerdoodle, Latte', '$8.28', 'done'),
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

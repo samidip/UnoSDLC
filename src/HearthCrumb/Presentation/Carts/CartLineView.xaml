@@ -1,0 +1,167 @@
+<UserControl x:Class="HearthCrumb.Presentation.Carts.CartLineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:HearthCrumb.Presentation.Controls"
+             xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+             xmlns:utu="using:Uno.Toolkit.UI"
+             HorizontalAlignment="Stretch">
+  <!--
+    One Cart Line (task T038 "line template"), DataContext = CartLineItem. AutomationIds Cart.Line.<key>.* (004 ui-contract §1).
+    Photo (fixed 56 square, glyph only: DI-10) · name / price (or "Not in total") · options + each price · status tags
+    (text + icon, never color alone: NFR-A11Y-04) · stepper, Edit, Substitute, Remove. Commands reach CartModel through the lines
+    FeedView (AncestorBinding). Prices wrap instead of truncating (NFR-A11Y-03).
+  -->
+  <utu:CardContentControl HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Stretch"
+                          Style="{StaticResource FilledCardContentControlStyle}"
+                          AutomationProperties.AutomationId="{Binding Id}"
+                          AutomationProperties.Name="{Binding AccessibleName}">
+    <Grid Padding="12" ColumnSpacing="12" RowSpacing="6">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <Border Grid.RowSpan="3"
+              Width="56"
+              Height="56"
+              VerticalAlignment="Top"
+              CornerRadius="12"
+              Opacity="{Binding ContentOpacity}"
+              Background="{ThemeResource HCPhotoPlaceholderBrush}"
+              AutomationProperties.AutomationId="{Binding PhotoId}"
+              AutomationProperties.Name="{Binding Name}">
+        <FontIcon Glyph="&#xE7BF;"
+                  Foreground="{ThemeResource HCOnPhotoPlaceholderBrush}"
+                  AutomationProperties.AccessibilityView="Raw" />
+      </Border>
+
+      <TextBlock Grid.Column="1"
+                 Text="{Binding Name}"
+                 Opacity="{Binding ContentOpacity}"
+                 Style="{StaticResource TitleMedium}"
+                 TextWrapping="WrapWholeWords"
+                 AutomationProperties.AutomationId="{Binding NameId}" />
+      <TextBlock Grid.Column="2"
+                 Text="{Binding LinePriceText}"
+                 Style="{StaticResource TitleMedium}"
+                 TextAlignment="Right"
+                 TextWrapping="Wrap"
+                 AutomationProperties.AutomationId="{Binding PriceId}" />
+      <TextBlock Grid.Row="1"
+                 Grid.Column="1"
+                 Grid.ColumnSpan="2"
+                 Text="{Binding Details}"
+                 Style="{StaticResource BodyMedium}"
+                 Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                 TextWrapping="WrapWholeWords"
+                 AutomationProperties.AutomationId="{Binding OptionsId}" />
+
+      <!-- Status tags (US-CART-04 S1, S2, S4, edge case "Available from") -->
+      <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Spacing="6">
+        <Border HorizontalAlignment="Left"
+                Padding="8,4"
+                CornerRadius="8"
+                Background="{ThemeResource HCSoldOutContainerBrush}"
+                Visibility="{Binding FlagVisibility}">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <FontIcon Glyph="&#xE733;" FontSize="14" Foreground="{ThemeResource HCOnSoldOutContainerBrush}" AutomationProperties.AccessibilityView="Raw" />
+            <TextBlock Text="{Binding FlagText}"
+                       Style="{StaticResource LabelMedium}"
+                       Foreground="{ThemeResource HCOnSoldOutContainerBrush}"
+                       TextWrapping="WrapWholeWords"
+                       AutomationProperties.AutomationId="{Binding FlagId}" />
+          </StackPanel>
+        </Border>
+        <Border HorizontalAlignment="Left"
+                Padding="8,4"
+                CornerRadius="8"
+                Background="{ThemeResource HCLowStockContainerBrush}"
+                Visibility="{Binding PriceChangedVisibility}">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <FontIcon Glyph="&#xE946;" FontSize="14" Foreground="{ThemeResource HCOnLowStockContainerBrush}" AutomationProperties.AccessibilityView="Raw" />
+            <TextBlock Text="{Binding PriceChangedText}"
+                       Style="{StaticResource LabelMedium}"
+                       Foreground="{ThemeResource HCOnLowStockContainerBrush}"
+                       TextWrapping="WrapWholeWords"
+                       AutomationProperties.AutomationId="{Binding PriceChangedId}" />
+          </StackPanel>
+        </Border>
+        <Border HorizontalAlignment="Left"
+                Padding="8,4"
+                CornerRadius="8"
+                Background="{ThemeResource HCSurfaceContainerHighBrush}"
+                Visibility="{Binding AvailableFromVisibility}">
+          <!-- Grid, not a horizontal StackPanel: the text must be width-constrained to wrap at 390 (I2) -->
+          <Grid ColumnSpacing="6">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <FontIcon Glyph="&#xE823;" FontSize="14" VerticalAlignment="Top" Margin="0,2,0,0" Foreground="{ThemeResource OnSurfaceVariantBrush}" AutomationProperties.AccessibilityView="Raw" />
+            <TextBlock Grid.Column="1"
+                       Text="{Binding AvailableFromText}"
+                       Style="{StaticResource LabelMedium}"
+                       Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                       TextWrapping="WrapWholeWords"
+                       AutomationProperties.AutomationId="{Binding AvailableFromId}" />
+          </Grid>
+        </Border>
+      </StackPanel>
+
+      <!-- Actions -->
+      <Grid Grid.Row="3" Grid.ColumnSpan="3" ColumnSpacing="8">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <controls:QuantityStepper Visibility="{Binding StepperVisibility}"
+                                  Value="{Binding Quantity}"
+                                  Minimum="0"
+                                  Maximum="{Binding MaxPerLine}"
+                                  ItemName="{Binding Name}"
+                                  AutomationIdPrefix="{Binding Id}"
+                                  CommandParameter="{Binding}"
+                                  DecreaseCommand="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=DataContext.Decrease}"
+                                  IncreaseCommand="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=DataContext.Increase}" />
+        <Button Grid.Column="2"
+                Content="{Binding EditText}"
+                Visibility="{Binding EditVisibility}"
+                Style="{StaticResource TextButtonStyle}"
+                MinHeight="{StaticResource MinTouchTarget}"
+                Command="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=DataContext.EditLine}"
+                CommandParameter="{Binding}"
+                AutomationProperties.AutomationId="{Binding EditId}"
+                AutomationProperties.Name="{Binding EditName}" />
+        <Button Grid.Column="3"
+                Content="{Binding SubstituteText}"
+                Visibility="{Binding SubstituteVisibility}"
+                Style="{StaticResource FilledTonalButtonStyle}"
+                MinHeight="{StaticResource MinTouchTarget}"
+                Command="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=DataContext.UseSubstitute}"
+                CommandParameter="{Binding}"
+                AutomationProperties.AutomationId="{Binding SubstituteAutomationId}" />
+        <Button Grid.Column="4"
+                Style="{StaticResource IconButtonStyle}"
+                MinWidth="{StaticResource MinTouchTarget}"
+                MinHeight="{StaticResource MinTouchTarget}"
+                Command="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=DataContext.Remove}"
+                CommandParameter="{Binding}"
+                AutomationProperties.AutomationId="{Binding RemoveId}"
+                AutomationProperties.Name="{Binding RemoveName}">
+          <FontIcon Glyph="&#xE74D;" />
+        </Button>
+      </Grid>
+    </Grid>
+  </utu:CardContentControl>
+</UserControl>

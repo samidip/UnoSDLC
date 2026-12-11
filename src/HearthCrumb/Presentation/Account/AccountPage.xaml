@@ -1,0 +1,58 @@
+<Page x:Class="HearthCrumb.Presentation.Account.AccountPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:controls="using:HearthCrumb.Presentation.Controls"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      xmlns:uen="using:Uno.Extensions.Navigation.UI"
+      Background="{ThemeResource BackgroundBrush}"
+      AutomationProperties.AutomationId="Account.Page">
+  <!-- I0 placeholder (F022/F024). Replaced by specs/006-customer-account; keep Account.Version (F035). -->
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <!-- US-ACCT-06: Settings row (Guest + Member), ui-contract Account.Section.Settings -->
+    <Button Style="{StaticResource TextButtonStyle}"
+            HorizontalAlignment="Stretch"
+            HorizontalContentAlignment="Stretch"
+            MinHeight="64"
+            Margin="16,16,16,0"
+            uen:Navigation.Request="Settings"
+            AutomationProperties.AutomationId="Account.Section.Settings">
+      <Grid ColumnSpacing="16">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <FontIcon Glyph="&#xE713;" FontSize="20" Foreground="{ThemeResource OnSurfaceBrush}" AutomationProperties.AccessibilityView="Raw" />
+        <TextBlock x:Uid="Account.Section.Settings.Label"
+                   Grid.Column="1"
+                   Text="Notifications &amp; privacy"
+                   Style="{StaticResource BodyLarge}"
+                   Foreground="{ThemeResource OnSurfaceBrush}"
+                   VerticalAlignment="Center" />
+        <FontIcon Grid.Column="2" Glyph="&#xE76C;" FontSize="16" Foreground="{ThemeResource OnSurfaceVariantBrush}" AutomationProperties.AccessibilityView="Raw" />
+      </Grid>
+    </Button>
+    <controls:EmptyState Grid.Row="1"
+                         Glyph="&#xE77B;"
+                         Title="Account"
+                         Message="Coming soon"
+                         VerticalAlignment="Center" />
+    <!-- F035: seven taps open the DevPanel in Debug builds -->
+    <Button Grid.Row="2"
+            Style="{StaticResource TextButtonStyle}"
+            Command="{Binding TapVersion}"
+            HorizontalAlignment="Center"
+            Margin="0,0,0,16"
+            AutomationProperties.AutomationId="Account.Version">
+      <TextBlock Style="{StaticResource BodySmall}" Foreground="{ThemeResource OnSurfaceVariantBrush}">
+        <Run x:Uid="Account.Version.Label" Text="Version" />
+        <Run Text="{Binding Version}" />
+      </TextBlock>
+    </Button>
+  </Grid>
+</Page>

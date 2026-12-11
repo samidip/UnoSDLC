@@ -1,0 +1,88 @@
+{
+  "id": "settings-toggles",
+  "title": "Order updates are on and offers are off by default, and a change is kept on the device",
+  "screen": "Settings",
+  "area": "ACCT",
+  "stories": [
+    "US-ACCT-06"
+  ],
+  "refs": [
+    "ACCT-FR-004",
+    "ACCT-FR-014"
+  ],
+  "mockup": "sdlc/03-design/mockups/profile/Settings-Compact.png",
+  "setup": {
+    "size": "compact",
+    "tab": "Account"
+  },
+  "steps": [
+    {
+      "invoke": "Account.Section.Settings"
+    },
+    {
+      "expect": "Settings.Page",
+      "visible": true
+    },
+    {
+      "expect": "Settings.OrderUpdates.Push",
+      "checked": true
+    },
+    {
+      "expect": "Settings.OrderUpdates.Email",
+      "checked": true
+    },
+    {
+      "expect": "Settings.OrderUpdates.Sms",
+      "checked": true
+    },
+    {
+      "expect": "Settings.Marketing.Push",
+      "checked": false
+    },
+    {
+      "expect": "Settings.Marketing.Email",
+      "checked": false
+    },
+    {
+      "expect": "Settings.Analytics",
+      "checked": true,
+      "say": "Expect analytics on by default (PD-13)"
+    },
+    {
+      "expect": "Settings.GuestNote",
+      "equals": "Saved on this device"
+    },
+    {
+      "screenshot": "Defaults"
+    },
+    {
+      "toggle": "Settings.Marketing.Email"
+    },
+    {
+      "expect": "Settings.Marketing.Email",
+      "checked": true
+    },
+    {
+      "back": true
+    },
+    {
+      "expect": "Account.Page",
+      "visible": true
+    },
+    {
+      "invoke": "Account.Section.Settings"
+    },
+    {
+      "expect": "Settings.Marketing.Email",
+      "checked": true,
+      "say": "Expect the offers email choice kept on this device (S3)"
+    },
+    {
+      "expect": "Settings.Marketing.Push",
+      "checked": false
+    },
+    {
+      "screenshot": "Change kept"
+    }
+  ]
+}

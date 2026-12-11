@@ -1,0 +1,38 @@
+<UserControl x:Class="HearthCrumb.Presentation.Controls.PriceSummary"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:utu="using:Uno.Toolkit.UI"
+             x:Name="Root">
+  <!--
+    Shared composite (design-system "PriceSummary"; Cart, Checkout and Receipt reuse it): label/value rows + Divider.
+    Value AutomationIds are <AutomationIdPrefix>.Subtotal / .Discount / .EstimatedTax / .EstimatedTotal (004 ui-contract).
+    Prices wrap instead of truncating (NFR-A11Y-03; no nowrap, visual-qa RC-7 defect not copied).
+  -->
+  <Grid RowSpacing="8" ColumnSpacing="16">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <TextBlock x:Uid="PriceSummary.Subtotal" Text="Subtotal" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
+    <TextBlock x:Name="SubtotalValue" Grid.Column="1" Style="{StaticResource BodyLarge}" TextWrapping="Wrap" TextAlignment="Right" />
+
+    <TextBlock x:Name="DiscountLabel" x:Uid="PriceSummary.Discount" Grid.Row="1" Text="Discount" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
+    <TextBlock x:Name="DiscountValue" Grid.Row="1" Grid.Column="1" Style="{StaticResource BodyLarge}" TextWrapping="Wrap" TextAlignment="Right" />
+
+    <TextBlock x:Name="TaxLabel" Grid.Row="2" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
+    <TextBlock x:Name="TaxValue" Grid.Row="2" Grid.Column="1" Style="{StaticResource BodyLarge}" TextWrapping="Wrap" TextAlignment="Right" />
+
+    <utu:Divider Grid.Row="3" Grid.ColumnSpan="2" />
+
+    <TextBlock x:Uid="PriceSummary.EstimatedTotal" Grid.Row="4" Text="Estimated total" Style="{StaticResource TitleLarge}" TextWrapping="WrapWholeWords" />
+    <TextBlock x:Name="TotalValue" Grid.Row="4" Grid.Column="1" Style="{StaticResource TitleLarge}" TextWrapping="Wrap" TextAlignment="Right" />
+  </Grid>
+</UserControl>

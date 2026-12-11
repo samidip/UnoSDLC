@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stores · States</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+
+<div style="width: 2460px; height: 900px; display: flex; gap: 40px; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font: var(--label-large)">StorePicker · Loading</span>
+<div data-automation-id="StorePicker.Loading" style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px">
+<dc-import name="KitTopBar" title="Choose a Pickup Store" back="{{ yes }}" show-store="{{ no }}" hint-size="390px,64px"></dc-import>
+<div aria-busy="true" style="display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<div style="height: 56px; border-radius: 8px; background: var(--color-surface-container-high)"></div>
+<div style="width: 160px; height: 32px; border-radius: 8px; background: var(--color-surface-container-high)"></div>
+<sc-for list="{{ skel }}" as="k" hint-placeholder-count="5"><div style="height: 88px; border-radius: 12px; background: var(--color-surface-container-high)"></div></sc-for>
+<div style="align-self: center"><x-import component-from-global-scope="DesignSystem_0f59e7.ProgressIndicator" type="circular"></x-import></div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font: var(--label-large)">StorePicker · Location not requested yet (pre-prompt)</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px">
+<dc-import name="KitTopBar" title="Choose a Pickup Store" back="{{ yes }}" show-store="{{ no }}" hint-size="390px,64px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<section data-automation-id="StorePicker.LocationPrompt" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px; border-radius: 28px; background: var(--color-surface-container); color: var(--color-on-surface); text-align: center">
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-primary)"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+<h2 style="margin: 0; font: var(--headline-small)">Find your nearest bakery</h2>
+<p style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">We use your location only to sort stores by distance. It stays on this device.</p>
+<div data-automation-id="StorePicker.LocationPrompt.UseLocation" style="width: 100%"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" icon="LocationOn" full-width="{{ yes }}">Use my location</x-import></div>
+<div data-automation-id="StorePicker.LocationPrompt.SearchInstead" style="width: 100%"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text" full-width="{{ yes }}">Search by city or ZIP instead</x-import></div>
+</section>
+<section data-automation-id="StorePicker.LocationHelp" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; border: 1px solid var(--color-outline-variant)">
+<span style="font: var(--title-small)">Variant: location services are off</span>
+<span style="font: var(--body-medium); color: var(--color-on-surface-variant)">Turn on Location in your device settings, or search by city, ZIP, or store name.</span>
+<div data-automation-id="StorePicker.LocationHelp.OpenSettings" style="align-self: flex-start"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined" icon="Settings">Open settings</x-import></div>
+</section>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font: var(--label-large)">StorePicker · Location denied, manual search</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px">
+<dc-import name="KitTopBar" title="Choose a Pickup Store" back="{{ yes }}" show-store="{{ no }}" hint-size="390px,64px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<div data-automation-id="StorePicker.SearchBox"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="City, ZIP, or store name" leading-icon="Search" value="98101" style="width: 100%"></x-import></div>
+<p data-automation-id="StorePicker.ResultsNote" style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">Showing stores near Seattle, WA 98101</p>
+<sc-for list="{{ zipRows }}" as="it" hint-placeholder-count="5">
+<div data-automation-id="StorePicker.Store.{{ it.id }}" style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--color-outline-variant); background: var(--color-surface); color: var(--color-on-surface)"><span style="display: flex; justify-content: space-between"><span style="font: var(--title-small)">{{ it.name }}</span><span style="font: var(--label-medium); color: var(--color-on-surface-variant)">{{ it.dist }}</span></span><span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ it.addr }}</span><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 8px; background: {{ it.tagBg }}; color: {{ it.tagFg }}; font: var(--label-small)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ it.icon }}"></path></svg>{{ it.status }}</span></div>
+</sc-for>
+<div data-automation-id="StorePicker.SeeAll" style="align-self: center"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text">See all stores</x-import></div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font: var(--label-large)">StorePicker · No stores found</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px">
+<dc-import name="KitTopBar" title="Choose a Pickup Store" back="{{ yes }}" show-store="{{ no }}" hint-size="390px,64px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<div data-automation-id="StorePicker.SearchBox"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="City, ZIP, or store name" leading-icon="Search" value="Spokane" style="width: 100%"></x-import></div>
+<div data-automation-id="StorePicker.ResultsNote" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--color-surface-container); color: var(--color-on-surface)">
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--color-primary)"><path d="M8 20v20h32V20M6 20l4-12h28l4 12z"></path><circle cx="34" cy="34" r="7"></circle><path d="m39 39 5 5"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font: var(--title-small)">No stores near Spokane</strong><span style="font: var(--body-small); color: var(--color-on-surface-variant)">Our 12 stores are in the Seattle area. Here they are, A to Z.</span></span>
+</div>
+<sc-for list="{{ azRows }}" as="it" hint-placeholder-count="6">
+<div data-automation-id="StorePicker.Store.{{ it.id }}" style="display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--color-outline-variant); background: var(--color-surface); color: var(--color-on-surface)"><span style="display: flex; flex-direction: column"><span style="font: var(--title-small)">{{ it.name }}</span><span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ it.addr }}</span></span><span style="font: var(--label-small); padding: 2px 8px; border-radius: 8px; background: {{ it.tagBg }}; color: {{ it.tagFg }}">{{ it.status }}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font: var(--label-large)">StorePicker · Error</span>
+<div data-automation-id="StorePicker.Error" style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px">
+<dc-import name="KitTopBar" title="Choose a Pickup Store" back="{{ yes }}" show-store="{{ no }}" hint-size="390px,64px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<div><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="City, ZIP, or store name" leading-icon="Search" value="Capitol Hill" style="width: 100%"></x-import></div>
+<div role="alert" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: var(--color-error-container); color: var(--color-on-error-container)">
+<span style="display: flex; gap: 8px; font: var(--title-medium)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16h.01"></path></svg>We couldn't load stores</span>
+<span style="font: var(--body-medium)">Something went wrong on our side. Your search is kept. Try again in a moment.</span>
+<div data-automation-id="StorePicker.Retry" style="align-self: flex-start"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" icon="Redo">Retry</x-import></div>
+</div>
+<p style="margin: 0; font: var(--body-small); color: var(--color-on-surface-variant)">StoreDetail uses the same pattern (StoreDetail.Error, StoreDetail.Retry).</p>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font: var(--label-large)">StorePicker · Offline</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px">
+<dc-import name="KitTopBar" title="Choose a Pickup Store" back="{{ yes }}" show-store="{{ no }}" hint-size="390px,64px"></dc-import>
+<div role="status" data-automation-id="StorePicker.Offline" style="display: flex; gap: 8px; align-items: center; padding: 12px 16px; background: var(--color-surface-inverse); color: var(--color-on-surface-inverse); font: var(--body-medium)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M3 3l18 18"></path></svg>You're offline. Showing what we saved at 9:41 AM.</div>
+<div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<p style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">Distances from your last known location. Hours may have changed.</p>
+<sc-for list="{{ offRows }}" as="it" hint-placeholder-count="5">
+<div data-automation-id="StorePicker.Store.{{ it.id }}" style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--color-outline-variant); background: var(--color-surface); color: var(--color-on-surface)"><span style="display: flex; justify-content: space-between"><span style="font: var(--title-small)">{{ it.name }}</span><span style="font: var(--label-medium); color: var(--color-on-surface-variant)">{{ it.dist }}</span></span><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 8px; background: {{ it.tagBg }}; color: {{ it.tagFg }}; font: var(--label-small)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ it.icon }}"></path></svg>{{ it.status }}</span></div>
+</sc-for>
+</div>
+<div style="padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 8px; background: var(--color-surface-container); border-top: 1px solid var(--color-outline-variant)">
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">You can change your Pickup Store when you're back online.</span>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" disabled="{{ yes }}" full-width="{{ yes }}">Order from here</x-import>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2460,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const OPEN = 'M5 12l5 5L20 7', SOON = 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', SHUT = 'M6 6l12 12M18 6 6 18';
+    const tag = {
+      open: ['var(--hc-available-container)', 'var(--hc-on-available-container)', OPEN],
+      soon: ['var(--hc-low-stock-container)', 'var(--hc-on-low-stock-container)', SOON],
+      closed: ['var(--hc-sold-out-container)', 'var(--hc-on-sold-out-container)', SHUT]
+    };
+    const row = ([id, name, addr, dist, kind, status]) => ({ id, name, addr, dist, status, tagBg: tag[kind][0], tagFg: tag[kind][1], icon: tag[kind][2] });
+    return {
+      yes: true, skel: [1, 2, 3, 4, 5],
+      zipRows: [
+        ['elm-street', 'Elm Street', '412 Elm St, Seattle, WA 98101', '0.1 mi', 'open', 'Open until 7pm'],
+        ['pike-place', 'Pike Place', '1530 Post Alley, Seattle, WA 98101', '0.5 mi', 'open', 'Open until 6pm'],
+        ['capitol-hill', 'Capitol Hill', '1520 12th Ave, Seattle, WA 98122', '1.4 mi', 'open', 'Open until 1am'],
+        ['queen-anne', 'Queen Anne', '2107 Queen Anne Ave N, Seattle, WA 98109', '1.8 mi', 'closed', 'Not taking app orders'],
+        ['fremont', 'Fremont', '3509 Fremont Ave N, Seattle, WA 98103', '3.5 mi', 'open', 'Open until 6pm']
+      ].map(row),
+      azRows: [
+        ['ballard', 'Ballard', 'Seattle, WA 98107', '', 'open', 'Open until 5pm'],
+        ['bellevue', 'Bellevue', 'Bellevue, WA 98004', '', 'open', 'Open until 7pm'],
+        ['capitol-hill', 'Capitol Hill', 'Seattle, WA 98122', '', 'open', 'Open until 1am'],
+        ['elm-street', 'Elm Street', 'Seattle, WA 98101', '', 'open', 'Open until 7pm'],
+        ['fremont', 'Fremont', 'Seattle, WA 98103', '', 'open', 'Open until 6pm'],
+        ['kirkland', 'Kirkland', 'Kirkland, WA 98033', '', 'open', 'Open until 6pm'],
+        ['pike-place', 'Pike Place', 'Seattle, WA 98101', '', 'open', 'Open until 6pm'],
+        ['queen-anne', 'Queen Anne', 'Seattle, WA 98109', '', 'closed', 'Not taking app orders']
+      ].map(row),
+      offRows: [
+        ['elm-street', 'Elm Street', '', '0.2 mi', 'open', 'Open until 7pm'],
+        ['pike-place', 'Pike Place', '', '0.6 mi', 'open', 'Open until 6pm'],
+        ['capitol-hill', 'Capitol Hill', '', '1.3 mi', 'open', 'Open until 1am'],
+        ['university-district', 'University District', '', '4.1 mi', 'soon', 'Closing soon · 3pm'],
+        ['west-seattle', 'West Seattle', '', '5.2 mi', 'closed', 'Closed · Opens 6am Sat']
+      ].map(row)
+    };
+  }
+}
+</script>
+</body>
+</html>

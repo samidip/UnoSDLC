@@ -1,0 +1,76 @@
+{
+  "id": "settings-appearance",
+  "title": "Appearance switches the app between System, Dark and Light",
+  "screen": "Settings",
+  "area": "ACCT",
+  "stories": [
+    "US-ACCT-06"
+  ],
+  "refs": [
+    "NFR-A11Y-05"
+  ],
+  "mockup": "sdlc/03-design/mockups/profile/Settings-Compact.png",
+  "setup": {
+    "size": "compact",
+    "tab": "Account"
+  },
+  "steps": [
+    {
+      "invoke": "Account.Section.Settings"
+    },
+    {
+      "expect": "Settings.Theme.System",
+      "checked": true,
+      "say": "Expect System selected after a device reset"
+    },
+    {
+      "toggle": "Settings.Theme.Dark"
+    },
+    {
+      "expect": "Settings.Theme.Dark",
+      "checked": true
+    },
+    {
+      "expect": "Settings.Theme.System",
+      "checked": false
+    },
+    {
+      "screenshot": "Dark · Compact"
+    },
+    {
+      "resize": "expanded"
+    },
+    {
+      "expect": "Settings.Page",
+      "visible": true
+    },
+    {
+      "screenshot": "Dark · Expanded"
+    },
+    {
+      "resize": "compact"
+    },
+    {
+      "toggle": "Settings.Theme.Light"
+    },
+    {
+      "expect": "Settings.Theme.Light",
+      "checked": true
+    },
+    {
+      "expect": "Settings.Theme.Dark",
+      "checked": false
+    },
+    {
+      "screenshot": "Light · Compact"
+    },
+    {
+      "toggle": "Settings.Theme.System",
+      "say": "Toggle Settings.Theme.System (leave the default for later tests)"
+    },
+    {
+      "expect": "Settings.Theme.System",
+      "checked": true
+    }
+  ]
+}

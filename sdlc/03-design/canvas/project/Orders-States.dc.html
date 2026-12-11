@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orders · States</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="width: 1680px; height: 940px; box-sizing: border-box; display: flex; gap: 40px; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="flex: 0 0 390px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large); padding-top: 24px">Orders · Empty (no orders yet)</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Orders" cart-count="{{ zero }}" hint-size="390px,64px"></dc-import>
+<main data-automation-id="Orders.Empty" style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 32px; text-align: center">
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="56" style="fill: var(--color-primary-container)"/><path d="M38 30h44v62l-11-7-11 7-11-7-11 7z" style="fill: var(--color-surface); stroke: var(--color-primary)" stroke-width="3" stroke-linejoin="round"/><path d="M48 48h24M48 60h24M48 72h14" style="stroke: var(--color-primary)" stroke-width="3" stroke-linecap="round"/></svg>
+<h2 style="margin: 0; font: var(--headline-small)">No orders yet</h2>
+<p style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">When you order ahead, your orders and receipts show up here.</p>
+<a href="Menu-Compact.dc.html" data-automation-id="Orders.Empty.BrowseMenu" style="display: flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Browse the menu</a>
+</main>
+<dc-import name="KitTabBar" active="orders" hint-size="390px,80px"></dc-import>
+</div>
+</div>
+<div style="flex: 0 0 390px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large); padding-top: 24px">Orders · Guest (sign in to see history)</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Orders" cart-count="{{ two }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 32px; text-align: center">
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="56" style="fill: var(--color-secondary-container)"/><circle cx="60" cy="48" r="14" style="stroke: var(--color-on-secondary-container)" stroke-width="3"/><path d="M34 88a26 26 0 0 1 52 0" style="stroke: var(--color-on-secondary-container)" stroke-width="3" stroke-linecap="round"/></svg>
+<h2 style="margin: 0; font: var(--headline-small)">Sign in to see your orders</h2>
+<p style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">Members get order history, receipts and one-tap reorder. Orders you placed as a Guest with the same email are added to your account.</p>
+<a href="SignIn-Compact.dc.html" data-automation-id="Orders.SignIn" style="display: flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Sign in</a>
+<a href="SignUp-Compact.dc.html" data-automation-id="Orders.CreateAccount" style="display: flex; align-items: center; height: 48px; padding: 0 16px; color: var(--color-primary); font: var(--label-large); text-decoration: none">Create an account</a>
+<p style="margin: 0; font: var(--body-small); color: var(--color-on-surface-variant)">Tracking a Guest order? Use the link in your confirmation email.</p>
+</main>
+<dc-import name="KitTabBar" active="orders" hint-size="390px,80px"></dc-import>
+</div>
+</div>
+<div style="flex: 0 0 390px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large); padding-top: 24px">Orders · Loading</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Orders" cart-count="{{ two }}" hint-size="390px,64px"></dc-import>
+<main aria-busy="true" style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; padding: 16px">
+<div style="height: 48px; border-radius: 8px; background: var(--color-surface-container-high)"></div>
+<sc-for list="{{ skel }}" as="k" hint-placeholder-count="5">
+<div style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--color-outline-variant)">
+<div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px">
+<div style="width: 55%; height: 12px; border-radius: 4px; background: var(--color-surface-container-high)"></div>
+<div style="width: 85%; height: 16px; border-radius: 4px; background: var(--color-surface-container-high)"></div>
+<div style="width: 30%; height: 20px; border-radius: 8px; background: var(--color-surface-container-high)"></div>
+</div>
+<div style="width: 56px; height: 16px; border-radius: 4px; background: var(--color-surface-container-high)"></div>
+</div>
+</sc-for>
+<div style="display: flex; justify-content: center; padding-top: 16px"><x-import component-from-global-scope="DesignSystem_0f59e7.ProgressIndicator" type="circular" size="{{ ring }}"></x-import></div>
+</main>
+<dc-import name="KitTabBar" active="orders" hint-size="390px,80px"></dc-import>
+</div>
+</div>
+<div style="flex: 0 0 390px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: var(--label-large); padding-top: 24px">Orders · Offline (cached history)</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: 24px; background: var(--color-background)">
+<dc-import name="KitTopBar" title="Orders" cart-count="{{ two }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; display: flex; flex-direction: column">
+<div role="status" data-automation-id="Main.OfflineBanner" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--color-surface-inverse); color: var(--color-on-surface-inverse); font: var(--body-medium)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01M3 3l18 18"/></svg>You're offline. Showing what we saved at 9:41 AM.</div>
+<sc-for list="{{ cached }}" as="o" hint-placeholder-count="4">
+<div data-automation-id="{{ o.aid }}" style="min-height: 56px; display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--color-outline-variant)">
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font: var(--label-medium); color: var(--color-on-surface-variant)">{{ o.meta }}</span>
+<span style="font: var(--body-large); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ o.items }}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font: var(--label-medium); color: var(--color-on-surface-variant)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Picked up</span>
+</div>
+<span style="flex: none; font: var(--title-small)">{{ o.total }}</span>
+</div>
+</sc-for>
+<div style="margin: 16px; display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: var(--color-surface-container-low)">
+<span style="font: var(--title-small)">Order #A128 · $25.38</span>
+<div style="display: flex; gap: 8px">
+<div data-automation-id="OrderDetail.OrderAgain" style="flex: 1 1 0"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="tonal" size="medium" disabled="{{ yes }}" full-width="{{ yes }}">Order again</x-import></div>
+<div data-automation-id="OrderDetail.Receipt" style="flex: 1 1 0"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined" size="medium" full-width="{{ yes }}">View receipt</x-import></div>
+</div>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">Order again needs a connection to check today's availability. Saved receipts still open.</span>
+</div>
+</main>
+<dc-import name="KitTabBar" active="orders" hint-size="390px,80px"></dc-import>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1680,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      yes: true, no: false, zero: 0, two: 2, ring: 32,
+      skel: [1, 2, 3, 4, 5],
+      cached: [
+        { aid: 'Orders.Item.A128', meta: 'Fri, Dec 4 · Elm Street · #A128', items: '2 Butter croissants, Large oat latte, Sourdough loaf', total: '$25.38' },
+        { aid: 'Orders.Item.A117', meta: 'Tue, Dec 1 · Pike Place · #A117', items: 'Cinnamon roll, Latte, Pistachio macaron', total: '$12.41' },
+        { aid: 'Orders.Item.A096', meta: 'Wed, Nov 25 · Elm Street · #A096', items: '6 Vegan GF brownies', total: '$26.48' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+{
+  "US-STORE-03": {
+    "feature": "F-02",
+    "release": "R1",
+    "iterations": [
+      "I1"
+    ],
+    "workItems": [
+      "WI-STORE-03"
+    ]
+  },
+  "US-STORE-02": {
+    "feature": "F-02",
+    "release": "R1",
+    "iterations": [
+      "I1"
+    ],
+    "workItems": [
+      "WI-STORE-02"
+    ]
+  },
+  "US-MENU-01": {
+    "feature": "F-04",
+    "release": "R1",
+    "iterations": [
+      "I1"
+    ],
+    "workItems": [
+      "WI-MENU-01"
+    ]
+  },
+  "US-MENU-02": {
+    "feature": "F-05",
+    "release": "R1",
+    "iterations": [
+      "I1"
+    ],
+    "workItems": [
+      "WI-MENU-02"
+    ]
+  },
+  "US-CART-01": {
+    "feature": "F-06",
+    "release": "R1",
+    "iterations": [
+      "I1"
+    ],
+    "workItems": [
+      "WI-CART-01"
+    ]
+  },
+  "US-ORDER-01": {
+    "feature": "F-07",
+    "release": "R1",
+    "iterations": [
+      "I1",
+      "I3"
+    ],
+    "workItems": [
+      "WI-ORDER-01a",
+      "WI-ORDER-01b"
+    ]
+  },
+  "US-ORDER-02": {
+    "feature": "F-08",
+    "release": "R1",
+    "iterations": [
+      "I1"
+    ],
+    "workItems": [
+      "WI-ORDER-02"
+    ]
+  },
+  "US-STORE-01": {
+    "feature": "F-02",
+    "release": "R1",
+    "iterations": [
+      "I2"
+    ],
+    "workItems": [
+      "WI-STORE-01"
+    ]
+  },
+  "US-MENU-03": {
+    "feature": "F-05",
+    "release": "R1",
+    "iterations": [
+      "I2"
+    ],
+    "workItems": [
+      "WI-MENU-03"
+    ]
+  },
+  "US-MENU-04": {
+    "feature": "F-04",
+    "release": "R1",
+    "iterations": [
+      "I2"
+    ],
+    "workItems": [
+      "WI-MENU-04"
+    ]
+  },
+  "US-CART-02": {
+    "feature": "F-06",
+    "release": "R1",
+    "iterations": [
+      "I2"
+    ],
+    "workItems": [
+      "WI-CART-02"
+    ]
+  },
+  "US-CART-04": {
+    "feature": "F-06",
+    "release": "R1",
+    "iterations": [
+      "I2"
+    ],
+    "workItems": [
+      "WI-CART-04"
+    ]
+  },
+  "US-CART-03": {
+    "feature": "F-06",
+    "release": "R1",
+    "iterations": [
+      "I2"
+    ],
+    "workItems": [
+      "WI-CART-03"
+    ]
+  },
+  "US-ACCT-01": {
+    "feature": "F-10",
+    "release": "R1",
+    "iterations": [
+      "I3"
+    ],
+    "workItems": [
+      "WI-ACCT-01"
+    ]
+  },
+  "US-ACCT-02": {
+    "feature": "F-10",
+    "release": "R1",
+    "iterations": [
+      "I3"
+    ],
+    "workItems": [
+      "WI-ACCT-02"
+    ]
+  },
+  "US-ACCT-03": {
+    "feature": "F-11",
+    "release": "R1",
+    "iterations": [
+      "I3"
+    ],
+    "workItems": [
+      "WI-ACCT-03"
+    ]
+  },
+  "US-HOME-01": {
+    "feature": "F-03",
+    "release": "R1",
+    "iterations": [
+      "I3"
+    ],
+    "workItems": [
+      "WI-HOME-01"
+    ]
+  },
+  "US-HOME-02": {
+    "feature": "F-03",
+    "release": "R1",
+    "iterations": [
+      "I3"
+    ],
+    "workItems": [
+      "WI-HOME-02"
+    ]
+  },
+  "US-ORDER-04": {
+    "feature": "F-09",
+    "release": "R2",
+    "iterations": [
+      "I5"
+    ],
+    "workItems": [
+      "WI-ORDER-04"
+    ]
+  },
+  "US-ORDER-05": {
+    "feature": "F-09",
+    "release": "R2",
+    "iterations": [
+      "I5"
+    ],
+    "workItems": [
+      "WI-ORDER-05"
+    ]
+  },
+  "US-HOME-03": {
+    "feature": "F-03",
+    "release": "R2",
+    "iterations": [
+      "I5"
+    ],
+    "workItems": [
+      "WI-HOME-03"
+    ]
+  },
+  "US-ORDER-03": {
+    "feature": "F-07",
+    "release": "R2",
+    "iterations": [
+      "I5"
+    ],
+    "workItems": [
+      "WI-ORDER-03"
+    ]
+  },
+  "US-STORE-04": {
+    "feature": "F-02",
+    "release": "R2",
+    "iterations": [
+      "I5"
+    ],
+    "workItems": [
+      "WI-STORE-04"
+    ]
+  },
+  "US-ACCT-04": {
+    "feature": "F-11",
+    "release": "R2",
+    "iterations": [
+      "I6"
+    ],
+    "workItems": [
+      "WI-ACCT-04"
+    ]
+  },
+  "US-MENU-07": {
+    "feature": "F-12",
+    "release": "R2",
+    "iterations": [
+      "I6"
+    ],
+    "workItems": [
+      "WI-MENU-07"
+    ]
+  },
+  "US-ACCT-05": {
+    "feature": "F-12",
+    "release": "R2",
+    "iterations": [
+      "I6"
+    ],
+    "workItems": [
+      "WI-ACCT-05"
+    ]
+  },
+  "US-MENU-06": {
+    "feature": "F-04",
+    "release": "R2",
+    "iterations": [
+      "I6"
+    ],
+    "workItems": [
+      "WI-MENU-06"
+    ]
+  },
+  "US-MENU-05": {
+    "feature": "F-04",
+    "release": "R2",
+    "iterations": [
+      "I6"
+    ],
+    "workItems": [
+      "WI-MENU-05"
+    ]
+  },
+  "US-ACCT-06": {
+    "feature": "F-11",
+    "release": "R2",
+    "iterations": [
+      "I7"
+    ],
+    "workItems": [
+      "WI-ACCT-06"
+    ]
+  },
+  "US-ORDER-07": {
+    "feature": "F-08",
+    "release": "R2",
+    "iterations": [
+      "I7"
+    ],
+    "workItems": [
+      "WI-ORDER-07"
+    ]
+  },
+  "US-ORDER-06": {
+    "feature": "F-08",
+    "release": "R2",
+    "iterations": [
+      "I7"
+    ],
+    "workItems": [
+      "WI-ORDER-06"
+    ]
+  },
+  "US-ACCT-07": {
+    "feature": "F-11",
+    "release": "R2",
+    "iterations": [
+      "I7"
+    ],
+    "workItems": [
+      "WI-ACCT-07"
+    ]
+  },
+  "US-STORE-05": {
+    "feature": "F-02",
+    "release": "R2",
+    "iterations": [
+      "I7"
+    ],
+    "workItems": [
+      "WI-STORE-05"
+    ]
+  },
+  "US-ACCT-08": {
+    "feature": "F-13",
+    "release": "R3",
+    "iterations": [
+      "I9"
+    ],
+    "workItems": [
+      "WI-ACCT-08"
+    ]
+  },
+  "US-HOME-05": {
+    "feature": "F-03",
+    "release": "R3",
+    "iterations": [
+      "I9"
+    ],
+    "workItems": [
+      "WI-HOME-05"
+    ]
+  },
+  "US-CART-06": {
+    "feature": "F-06",
+    "release": "R3",
+    "iterations": [
+      "I9"
+    ],
+    "workItems": [
+      "WI-CART-06"
+    ]
+  },
+  "US-CART-05": {
+    "feature": "F-06",
+    "release": "R3",
+    "iterations": [
+      "I9"
+    ],
+    "workItems": [
+      "WI-CART-05"
+    ]
+  },
+  "US-HOME-04": {
+    "feature": "F-03",
+    "release": "R3",
+    "iterations": [
+      "I9"
+    ],
+    "workItems": [
+      "WI-HOME-04"
+    ]
+  },
+  "US-ORDER-08": {
+    "feature": "F-07",
+    "release": "R3",
+    "iterations": [
+      "I10"
+    ],
+    "workItems": [
+      "WI-ORDER-08"
+    ]
+  }
+}

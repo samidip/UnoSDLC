@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Crumb UI Tests</title>
+<meta name="claude:search" content="UI integration tests for the Hearth and Crumb bakery app, run through the Uno Platform App MCP. Lists each test with its screen, stories, design mockup, the app screenshots it captured and every step with pass or fail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a test bench for the team, plain and exact
+   IDEA the bakery's pass: each test is a ticket that goes through the line and comes back stamped pass or fail
+   COLOUR the app's own tokens: crust brown primary, sage = pass, brick = fail, warm paper ground; night = app dark theme
+   TYPE Fraunces (the app's display face) + Roboto (its body face)
+   LAYOUT laptop: header with counts and Run all; list of tickets left, the open ticket right (mockup, shots, steps); phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#FFF8F4,#1A120E);--paper:light-dark(#FFFFFF,#2A201B);--ink:light-dark(#221A15,#F0DFD7);--mute:light-dark(#5E4E45,#C9B6AC);--line:light-dark(#E4D3C8,#4A3B33);--pri:light-dark(#8F4C1F,#FFB68E);--onpri:light-dark(#FFFFFF,#4E2100);--pri-soft:light-dark(#FFDBC9,#5A2E12);--pass:light-dark(#4F6440,#B5CEA1);--pass-soft:light-dark(#D1EABC,#2E3F24);--fail:light-dark(#BA1A1A,#FFB4AB);--fail-soft:light-dark(#FFDAD6,#5C1A14);--todo:light-dark(#F3E7DF,#332822)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.6vw,44px)}
+h2{font-size:clamp(22px,2.4vw,28px)}
+h3{font-size:17px;font-family:Roboto,system-ui,sans-serif;letter-spacing:0;font-weight:700}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+.top{background:var(--pri);color:var(--onpri);padding:28px max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.top p{margin-top:10px;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fig-n{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,3vw,40px);font-weight:650;line-height:1;font-variant-numeric:tabular-nums}
+.fig-l{font-size:14px;opacity:.9}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;font-weight:500}
+.btn.solid{background:var(--onpri);color:var(--pri)}
+.btn.ghost{background:transparent;border:1px solid currentColor}
+.btn.pri{background:var(--pri);color:var(--onpri)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.row:focus-visible,.chip:focus-visible,.shot:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.top .btn:focus-visible{outline-color:var(--onpri)}
+.status{font-size:15px}
+.note{background:var(--pri-soft);color:var(--ink);padding:12px max(4vw,16px);font-size:15px}
+.note .wrap{display:flex;gap:8px;flex-wrap:wrap}
+main{padding:24px max(4vw,16px) 56px}
+main .wrap{display:grid;grid-template-columns:minmax(300px,4fr) minmax(0,8fr);gap:28px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:6px}
+.grp{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 2px}
+.row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.row[aria-current=true]{border-color:var(--pri);box-shadow:inset 4px 0 0 var(--pri)}
+.row .t{font-weight:500;line-height:1.3}
+.row .s{grid-column:2;font-size:13px;color:var(--mute)}
+.row .ms{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--todo);border:2px solid var(--line)}
+.dot.pass{background:var(--pass);border-color:var(--pass)}
+.dot.fail{background:var(--fail);border-color:var(--fail)}
+.dot.running,.dot.queued{background:var(--pri-soft);border-color:var(--pri)}
+.dot.running{animation:pulse 1s infinite alternate}
+@keyframes pulse{to{background:var(--pri)}}
+@media (prefers-reduced-motion:reduce){.dot.running{animation:none;background:var(--pri)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.dhead{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:start}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--pri-soft);white-space:nowrap}
+.tag.pass{background:var(--pass-soft)}
+.tag.fail{background:var(--fail-soft)}
+.verdict{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:4px 12px;border-radius:999px;background:var(--todo)}
+.verdict.pass{background:var(--pass-soft)}
+.verdict.fail{background:var(--fail-soft)}
+.err{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--fail-soft);font-size:15px}
+.visuals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;margin-top:20px}
+.vlabel{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.mock{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0;overflow:hidden}
+.mock img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}
+.shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.shot{flex:0 0 auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0;overflow:hidden;text-align:left}
+.shot img{display:block;height:360px;width:auto;max-width:640px}
+.shot span{display:block;font-size:13px;padding:6px 10px;color:var(--mute)}
+.shot.live{border-color:var(--pri)}
+.empty{color:var(--mute);font-size:15px;padding:24px;border:1px dashed var(--line);border-radius:10px;text-align:center}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 10px;padding:8px 10px;border-radius:8px;align-items:baseline}
+.steps li:nth-child(odd){background:light-dark(#FBF3EE,#241B16)}
+.ic{font-weight:700;text-align:center}
+.ic.pass{color:var(--pass)}
+.ic.fail{color:var(--fail)}
+.ic.todo{color:var(--mute)}
+.ic.running{color:var(--pri)}
+.obs{grid-column:2;font-size:14px;color:var(--mute)}
+.steps .err{grid-column:2/4;margin-top:4px}
+.ms{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.how{margin-top:20px;font-size:14px;color:var(--mute)}
+.how code{background:var(--todo);padding:1px 6px;border-radius:4px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgb(0 0 0/.7)}
+dialog img{display:block;max-width:96vw;max-height:88vh;border-radius:8px}
+dialog p{color:#fff;margin-top:8px;font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){.top .wrap,main .wrap,.visuals{grid-template-columns:minmax(0,1fr)}.shot img{height:300px}}
+@media (max-width:520px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>Hearth &amp; Crumb UI tests</h1>
+      <p>Small end-to-end checks of every screen built so far. Each test drives the running desktop app through the Uno Platform App MCP, using only AutomationIds, and records what it saw.</p>
+      <div class="bar" id="bar">
+        <button class="btn solid" id="runAll">Run all tests</button>
+        <button class="btn ghost" id="runFailed">Run failed</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+<div class="note" id="snapNote" hidden><div class="wrap"></div></div>
+<main>
+  <div class="wrap">
+    <nav aria-label="Tests">
+      <div class="chips" id="chips" role="group" aria-label="Filter by screen"></div>
+      <div class="list" id="list"></div>
+    </nav>
+    <section class="card" id="detail" aria-live="polite"></section>
+  </div>
+</main>
+<dialog id="lb"><form method="dialog"><button class="sr">Close</button></form><img alt=""><p></p></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let data = { tests: [], latest: { tests: {} } };
+let live = false, running = new Set(), runningIds = null, current = null, filter = 'All';
+const progress = {}; // id → in-flight result while running
+let liveTimer = null;
+
+const shotUrl = (s) => s.url ?? `results/${s.file}`;
+const mockUrl = (t) => t.mockupUrl ?? (t.mockup ? `mockups/${t.mockup.replace(/^sdlc\/03-design\/mockups\//, '')}` : null);
+const resultOf = (id) => progress[id] ?? data.latest.tests[id];
+const stateOf = (id) => progress[id]?.status === 'running' ? 'running' : runningIds?.includes(id) && !progress[id] ? 'queued' : resultOf(id)?.status ?? 'todo';
+
+async function load() {
+  try {
+    const r = await fetch('api/tests', { cache: 'no-store' });
+    if (!r.ok) throw 0;
+    data = await r.json(); live = true;
+    runningIds = data.running;
+  } catch {
+    data = await (await fetch('data.json')).json(); live = false;
+  }
+  if (!live) {
+    const n = $('#snapNote'); n.hidden = false;
+    n.firstElementChild.innerHTML = `<strong>Snapshot</strong><span>Results from ${esc(new Date(data.latest.updatedAt).toLocaleString())}. To run tests, start the local dashboard with <code>node tests/mcp-ui/runner/serve.mjs</code> and open http://localhost:4517.</span>`;
+    $('#bar').querySelectorAll('button').forEach((b) => b.hidden = true);
+  } else connect();
+  const hash = location.hash.slice(1);
+  current = data.tests.find((t) => t.id === hash)?.id ?? data.tests[0]?.id;
+  render();
+}
+
+function connect() {
+  const es = new EventSource('api/events');
+  es.onmessage = (m) => {
+    const e = JSON.parse(m.data);
+    if (e.type === 'hello') { runningIds = e.running; }
+    if (e.type === 'run-start') { runningIds = e.ids; for (const id of e.ids) delete progress[id]; startLive(); }
+    if (e.type === 'test-start') { progress[e.id] = { id: e.id, status: 'running', steps: [], shots: [] }; if (runningIds?.length > 1) select(e.id, false); }
+    if (e.type === 'step') {
+      const p = progress[e.id]; if (!p) return;
+      p.steps[e.step.index] = e.step;
+      if (e.step.shot && !p.shots.some((s) => s.file === e.step.shot)) p.shots.push({ label: e.step.status === 'fail' ? 'At failure' : e.step.say.replace(/^Screenshot: /, ''), file: e.step.shot });
+    }
+    if (e.type === 'test-end') { data.latest.tests[e.id] = e.result; delete progress[e.id]; }
+    if (e.type === 'log') $('#status').textContent = e.message;
+    if (e.type === 'run-end') { const s = e.summary; $('#status').textContent = `Last run: ${s.passed} of ${s.total} passed in ${(s.ms / 1000).toFixed(1)} s`; }
+    if (e.type === 'idle') { runningIds = null; stopLive(); }
+    render();
+  };
+  es.onerror = () => { $('#status').textContent = 'Lost the connection to the dashboard server.'; };
+}
+
+function startLive() {
+  stopLive();
+  liveTimer = setInterval(() => { const img = $('#liveImg'); if (img) img.src = `api/live.png?t=${Date.now()}`; }, 1500);
+}
+function stopLive() { clearInterval(liveTimer); liveTimer = null; }
+
+async function run(ids) {
+  const r = await fetch('api/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids }) });
+  if (r.status === 409) $('#status').textContent = 'A run is already in progress.';
+}
+
+function figs() {
+  const ids = data.tests.map((t) => t.id);
+  const st = ids.map((id) => resultOf(id)?.status);
+  const n = { total: ids.length, pass: st.filter((s) => s === 'pass').length, fail: st.filter((s) => s === 'fail').length };
+  n.none = n.total - n.pass - n.fail;
+  $('#figs').innerHTML = [[n.total, 'tests'], [n.pass, 'passed'], [n.fail, 'failed'], [n.none, 'not run yet']]
+    .map(([v, l]) => `<div><div class="fig-n">${v}</div><div class="fig-l">${l}</div></div>`).join('');
+  const busy = !!runningIds;
+  $('#runAll').disabled = busy; $('#runFailed').disabled = busy || !n.fail;
+  if (busy && !$('#status').textContent.startsWith('Run')) $('#status').textContent = `Running ${runningIds.length} test${runningIds.length > 1 ? 's' : ''}…`;
+}
+
+function list() {
+  const screens = ['All', ...new Set(data.tests.map((t) => t.screen))];
+  $('#chips').innerHTML = screens.map((s) => `<button class="chip" aria-pressed="${s === filter}" data-f="${esc(s)}">${esc(s)}</button>`).join('');
+  const shown = data.tests.filter((t) => filter === 'All' || t.screen === filter);
+  let html = '', grp = null;
+  for (const t of shown) {
+    if (t.screen !== grp) { grp = t.screen; html += `<div class="grp">${esc(grp)}</div>`; }
+    const r = resultOf(t.id), s = stateOf(t.id);
+    const label = { pass: 'passed', fail: 'failed', running: 'running', queued: 'queued', todo: 'not run' }[s];
+    html += `<button class="row" data-id="${t.id}" aria-current="${t.id === current}">
+      <span class="dot ${s}" role="img" aria-label="${label}"></span>
+      <span class="t">${esc(t.title)}</span>
+      <span class="ms">${r?.ms && s !== 'running' ? (r.ms / 1000).toFixed(1) + ' s' : label === 'not run' ? '' : label}</span>
+      <span class="s">${esc(t.id)} · ${esc(t.stories.join(', '))}</span></button>`;
+  }
+  $('#list').innerHTML = html;
+}
+
+function detail() {
+  const t = data.tests.find((x) => x.id === current);
+  if (!t) { $('#detail').innerHTML = '<p>No tests found.</p>'; return; }
+  const r = resultOf(t.id), s = stateOf(t.id);
+  const verdict = { pass: '✓ Passed', fail: '✗ Failed', running: 'Running…', queued: 'Queued', todo: 'Not run yet' }[s];
+  const when = r?.finishedAt && s !== 'running' ? ` · ${new Date(r.finishedAt).toLocaleString()}` : '';
+  const planned = [{ say: setupSay(t.setup ?? {}) }, ...t.steps.map((st) => ({ say: st.say ?? describe(st) }))];
+  const steps = planned.map((p, i) => {
+    const got = r?.steps?.[i];
+    const st = got?.status ?? (s === 'running' ? 'todo' : r && r.status === 'fail' ? 'skipped' : 'todo');
+    const ic = { pass: '✓', fail: '✗', running: '…', todo: '○', skipped: '–' }[st];
+    const srIc = { pass: 'passed', fail: 'failed', running: 'running', todo: 'not run', skipped: 'skipped' }[st];
+    return `<li><span class="ic ${st === 'skipped' ? 'todo' : st}" aria-label="${srIc}">${ic}</span>
+      <span>${esc(got?.say ?? p.say)}</span><span class="ms">${got?.ms != null ? got.ms + ' ms' : ''}</span>
+      ${got?.observed ? `<span class="obs">saw “${esc(got.observed)}”</span>` : ''}
+      ${got?.error ? `<div class="err">${esc(got.error)}</div>` : ''}</li>`;
+  }).join('');
+  const shots = (r?.shots ?? []).map((x) => `<button class="shot" data-src="${esc(shotUrl(x))}" data-cap="${esc(x.label)}"><img src="${esc(shotUrl(x))}" alt="App screenshot: ${esc(x.label)}" loading="lazy"><span>${esc(x.label)}</span></button>`).join('');
+  const liveShot = live && s === 'running' ? `<button class="shot live" data-src="api/live.png" data-cap="Live view"><img id="liveImg" src="api/live.png?t=${Date.now()}" alt="The app right now"><span>Live view</span></button>` : '';
+  const mu = mockUrl(t);
+  $('#detail').innerHTML = `
+    <div class="dhead">
+      <div>
+        <h2>${esc(t.title)}</h2>
+        <div class="meta"><span class="tag">${esc(t.screen)}</span>${t.stories.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}${(t.refs ?? []).map((x) => `<span class="tag">${esc(x)}</span>`).join('')}<span class="tag">${esc((t.setup?.size ?? 'compact'))}</span></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span class="verdict ${s}">${verdict}${r?.ms && s !== 'running' ? ` · ${(r.ms / 1000).toFixed(1)} s` : ''}</span>
+        ${live ? `<button class="btn pri" id="runOne" ${runningIds ? 'disabled' : ''}>Run this test</button>` : ''}
+      </div>
+    </div>
+    ${r?.error && s === 'fail' ? `<div class="err"><strong>Why it failed:</strong> ${esc(r.error)}</div>` : ''}
+    <div class="visuals">
+      <div><div class="vlabel">Design mockup</div>${mu ? `<button class="mock" data-src="${esc(mu)}" data-cap="Mockup: ${esc(t.mockup.split('/').pop())}"><img src="${esc(mu)}" alt="Design mockup for ${esc(t.screen)}" loading="lazy"></button>` : '<div class="empty">No mockup linked</div>'}</div>
+      <div><div class="vlabel">What the test saw${when}</div>${shots || liveShot ? `<div class="shots">${liveShot}${shots}</div>` : `<div class="empty">${live ? 'Run the test to capture screenshots.' : 'No screenshots in this snapshot.'}</div>`}</div>
+    </div>
+    <ol class="steps" aria-label="Steps">${steps}</ol>
+    <p class="how">Run from a terminal: <code>node tests/mcp-ui/runner/run.mjs ${esc(t.id)}</code> · defined in <code>${esc(t.file)}</code></p>`;
+  $('#runOne')?.addEventListener('click', () => run([t.id]));
+}
+
+// Mirrors runner/engine.mjs describe() so steps read the same before a run.
+function describe(step) {
+  const k = Object.keys(step).find((x) => !['timeout', 'say', 'text', 'value', 'equals', 'contains', 'matches', 'visible', 'absent', 'enabled', 'checked'].includes(x));
+  const v = step[k];
+  switch (k) {
+    case 'invoke': return `Tap ${v}`;
+    case 'toggle': return `Toggle ${v}`;
+    case 'select': return `Select ${v}`;
+    case 'type': return `Type "${step.text}" into ${v}`;
+    case 'tab': return `Go to the ${v} tab`;
+    case 'back': return 'Go back';
+    case 'chip': return `Pick the "${v}" chip`;
+    case 'listItem': return `Pick "${step.text}" in ${v}`;
+    case 'chooseStore': return `Choose the ${v} store`;
+    case 'screenshot': return `Screenshot: ${v}`;
+    case 'expect': return `Expect ${v} ${step.absent ? 'is gone' : step.equals != null ? `reads "${step.equals}"` : step.contains != null ? `contains "${step.contains}"` : step.matches != null ? `matches /${step.matches}/` : step.checked === true ? 'is checked' : step.checked === false ? 'is unchecked' : 'is visible'}`;
+    default: return JSON.stringify(step);
+  }
+}
+function setupSay(s) {
+  const parts = [`${s.size ?? 'compact'} window`, 'reset device', s.clock === 'real' ? 'real time' : `clock ${s.clock === 'evening' ? '7:30 PM' : '7:45 AM'} Seattle`];
+  if (s.scenario) parts.push(`scenario ${[].concat(s.scenario).join(' + ')}`);
+  if (s.store) parts.push(`store ${s.store}`);
+  return `Setup via DevPanel: ${parts.join(', ')}`;
+}
+
+function select(id, scroll = true) {
+  current = id; history.replaceState(null, '', `#${id}`);
+  render();
+  if (scroll && matchMedia('(max-width:900px)').matches) $('#detail').scrollIntoView({ behavior: 'smooth' });
+}
+
+function render() { figs(); list(); detail(); }
+
+document.addEventListener('click', (e) => {
+  const row = e.target.closest('.row'); if (row) return select(row.dataset.id);
+  const chip = e.target.closest('.chip'); if (chip) { filter = chip.dataset.f; return render(); }
+  const img = e.target.closest('.shot,.mock');
+  if (img) { const d = $('#lb'); d.querySelector('img').src = img.dataset.src.startsWith('api/') ? `api/live.png?t=${Date.now()}` : img.dataset.src; d.querySelector('img').alt = img.dataset.cap; d.querySelector('p').textContent = img.dataset.cap; d.showModal(); }
+});
+$('#lb').addEventListener('click', (e) => { if (e.target.tagName !== 'BUTTON') $('#lb').close(); });
+$('#runAll').addEventListener('click', () => run(null));
+$('#runFailed').addEventListener('click', () => run(data.tests.filter((t) => resultOf(t.id)?.status === 'fail').map((t) => t.id)));
+load();
+</script>
+</body>
+</html>

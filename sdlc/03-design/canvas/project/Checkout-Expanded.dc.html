@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checkout · Expanded</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="flex: 0 0 240px; background: var(--color-surface-container-low)"><dc-import name="KitSideNav" active="none" hint-size="240px,360px"></dc-import></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="KitTopBar" title="Checkout" back="{{ yes }}" back-href="Cart-Expanded.dc.html" show-store="{{ no }}" cart-count="{{ cartCount }}" cart-href="Cart-Expanded.dc.html" store-href="StorePicker-Expanded.dc.html" hint-size="100%,64px"></dc-import>
+<main style="box-sizing: border-box; width: 100%; max-width: 1200px; padding: 24px var(--page-gutter-expanded) 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<div style="flex: 3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font: var(--title-large)">Pickup Store</h2>
+<div data-automation-id="Checkout.Store" style="display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 12px; border: 1px solid var(--color-outline-variant); background: var(--color-surface)">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--color-primary)"><path d="M4 10v10h16V10"/><path d="M3 4h18l-1 6H4z"/><path d="M10 20v-5h4v5"/></svg>
+<div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px"><span style="font: var(--title-medium)">Elm Street</span><span style="font: var(--body-medium); color: var(--color-on-surface-variant)">1420 Elm Street, Seattle, WA 98101 · Fri hours 6:30 AM – 7:00 PM</span></div>
+<a href="StorePicker-Expanded.dc.html" data-automation-id="Checkout.ChangeStore" style="display: flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--color-outline); color: var(--color-primary); font: var(--label-large); text-decoration: none">Change store</a>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font: var(--title-large)">Pickup Time</h2>
+<div data-automation-id="Checkout.PickupTime.Schedule" style="max-width: 420px"><x-import component-from-global-scope="DesignSystem_0f59e7.SegmentedButton" segments="{{ segs }}" selected="{{ sel }}" style="width: 100%"></x-import></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">Date</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ dates }}" as="d" hint-placeholder-count="7">
+<div data-automation-id="{{ d.id }}"><x-import component-from-global-scope="DesignSystem_0f59e7.Chip" type="filter" selected="{{ d.on }}">{{ d.label }}</x-import></div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font: var(--label-large); color: var(--color-on-surface-variant)">Pickup Slot · Fri, Dec 11</span>
+<div role="radiogroup" aria-label="Pickup slots" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="12">
+<div data-automation-id="{{ s.id }}" role="radio" aria-checked="{{ s.checked }}" aria-disabled="{{ s.full }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; padding: 4px 8px; border-radius: 8px; border: 1px solid {{ s.border }}; background: {{ s.bg }}; color: {{ s.fg }}">
+<span style="font: var(--label-large); text-decoration: {{ s.strike }}">{{ s.time }}</span>
+<span data-automation-id="{{ s.rid }}" style="font: var(--label-small)">{{ s.reason }}</span>
+</div>
+</sc-for>
+</div>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">Full slots stay visible so you can see why they can't be chosen. Your order will be ready between 8:15 and 8:30 AM.</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font: var(--title-large)">Contact details</h2>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant)">Filled in from your profile, Maya. Changes here apply to this order only.</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div data-automation-id="Checkout.Contact.Name"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Full name" value="Maya Chen" style="width: 100%"></x-import></div>
+<div data-automation-id="Checkout.Contact.Email"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Email" type="email" value="maya.chen@example.com" style="width: 100%"></x-import></div>
+<div data-automation-id="Checkout.Contact.Phone"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Mobile number" type="tel" value="(206) 555-01" error="{{ yes }}" supporting-text="Enter a 10-digit mobile number" style="width: 100%"></x-import></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font: var(--title-large)">Payment</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="OrderConfirmation-Expanded.dc.html" data-automation-id="Checkout.PaymentMethod.ApplePay" style="flex: 1 1 200px; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; background: var(--color-surface-inverse); color: var(--color-on-surface-inverse); font: var(--label-large); text-decoration: none">Pay with Apple Pay</a>
+<a href="OrderConfirmation-Expanded.dc.html" data-automation-id="Checkout.PaymentMethod.GooglePay" style="flex: 1 1 200px; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; border: 1px solid var(--color-outline); color: var(--color-on-surface); font: var(--label-large); text-decoration: none">Pay with Google Pay</a>
+</div>
+<div data-automation-id="Checkout.PaymentMethod.Card" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; border: 2px solid var(--color-primary); background: var(--color-surface)">
+<div style="display: flex; align-items: center; gap: 8px; font: var(--title-small)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Credit or debit card</div>
+<div data-automation-id="Checkout.CardHost" aria-label="Secure card entry" style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 8px; padding: 12px; border-radius: 8px; border: 1px dashed var(--color-outline); background: var(--color-surface-container-low)">
+<div style="display: flex; align-items: center; height: 48px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--color-outline); font: var(--body-large); color: var(--color-on-surface-variant)">Card number</div>
+<div style="display: flex; align-items: center; height: 48px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--color-outline); font: var(--body-large); color: var(--color-on-surface-variant)">MM / YY</div>
+<div style="display: flex; align-items: center; height: 48px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--color-outline); font: var(--body-large); color: var(--color-on-surface-variant)">CVC</div>
+<div style="display: flex; align-items: center; height: 48px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--color-outline); font: var(--body-large); color: var(--color-on-surface-variant)">ZIP</div>
+</div>
+<span style="display: flex; gap: 6px; font: var(--body-small); color: var(--color-on-surface-variant)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Entered in our payment partner's secure form. We never see your full card number.</span>
+</div>
+</section>
+</div>
+
+<aside aria-label="Order summary" style="flex: 2 1 320px; min-width: 0; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 12px; background: var(--color-surface-container-low)">
+<h2 style="margin: 0; font: var(--title-large)">Order summary</h2>
+<div style="display: flex; align-items: center; gap: 8px; font: var(--body-medium); color: var(--color-on-surface-variant)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pickup Fri, Dec 11 · 8:15–8:30 AM at Elm Street</div>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import>
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+<div data-automation-id="{{ l.id }}" style="display: flex; gap: 12px; font: var(--body-medium)">
+<span style="flex: none; min-width: 24px; font: var(--label-large); color: var(--color-on-surface-variant)">{{ l.qty }}</span>
+<div style="flex: 1 1 auto; display: flex; flex-direction: column"><span>{{ l.name }}</span><span style="font: var(--body-small); color: var(--color-on-surface-variant)">{{ l.opts }}</span></div>
+<span style="font: var(--label-large)">{{ l.price }}</span>
+</div>
+</sc-for>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import>
+<div data-automation-id="Checkout.Subtotal" style="display: flex; justify-content: space-between; font: var(--body-medium)"><span>Subtotal</span><span>$10.35</span></div>
+<div data-automation-id="Checkout.Tax" style="display: flex; justify-content: space-between; font: var(--body-medium)"><span>Tax (Seattle 10.35%)</span><span>$1.07</span></div>
+<div data-automation-id="Checkout.Total" style="display: flex; justify-content: space-between; font: var(--title-large)"><span>Total</span><span>$11.42</span></div>
+<a href="OrderConfirmation-Expanded.dc.html" data-automation-id="Checkout.PlaceOrder" style="margin-top: 8px; display: flex; align-items: center; justify-content: center; height: 56px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font: var(--label-large); text-decoration: none">Place order · $11.42</a>
+<span style="font: var(--body-small); color: var(--color-on-surface-variant); text-align: center">Check the highlighted field before you place your order. You'll be charged once, when you place your order.</span>
+</aside>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1240}}'>
+class Component extends DCLogic {
+renderVals() {
+    const days = [['07', 'Today'], ['08', 'Tue, Dec 8'], ['09', 'Wed, Dec 9'], ['10', 'Thu, Dec 10'], ['11', 'Fri, Dec 11'], ['12', 'Sat, Dec 12'], ['13', 'Sun, Dec 13']];
+    const times = [['0700', '7:00 AM'], ['0715', '7:15 AM', 'Full'], ['0730', '7:30 AM'], ['0745', '7:45 AM'], ['0800', '8:00 AM', 'Full'], ['0815', '8:15 AM', 'Selected'], ['0830', '8:30 AM'], ['0845', '8:45 AM'], ['0900', '9:00 AM'], ['0915', '9:15 AM', 'Full'], ['0930', '9:30 AM'], ['0945', '9:45 AM']];
+    return {
+      yes: true, no: false, cartCount: 2,
+      segs: [{ label: 'ASAP', icon: 'Schedule' }, { label: 'Scheduled', icon: 'Today' }],
+      sel: [1],
+      dates: days.map(([d, label]) => ({ id: 'Checkout.Date.2026-12-' + d, label, on: d === '11' })),
+      slots: times.map(([k, time, r]) => {
+        const full = r === 'Full', on = r === 'Selected';
+        return {
+          id: 'Checkout.Slot.' + k, rid: 'Checkout.Slot.' + k + '.Reason', time, reason: full ? 'Full' : (on ? 'Selected' : 'Open'),
+          full: full ? 'true' : 'false', checked: on ? 'true' : 'false', strike: full ? 'line-through' : 'none',
+          bg: on ? 'var(--color-primary)' : (full ? 'var(--hc-sold-out-container)' : 'var(--color-surface)'),
+          fg: on ? 'var(--color-on-primary)' : (full ? 'var(--hc-on-sold-out-container)' : 'var(--color-on-surface)'),
+          border: on ? 'var(--color-primary)' : 'var(--color-outline-variant)',
+        };
+      }),
+      lines: [
+        { id: 'Checkout.Line.1', qty: '1×', name: 'Oat milk latte', opts: 'Large · Oat milk', price: '$5.60' },
+        { id: 'Checkout.Line.2', qty: '1×', name: 'Almond croissant', opts: 'Warmed', price: '$4.75' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

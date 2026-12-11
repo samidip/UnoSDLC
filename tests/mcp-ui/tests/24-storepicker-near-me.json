@@ -1,0 +1,41 @@
+{
+  "id": "storepicker-near-me",
+  "title": "With location on, stores are listed nearest first with distances",
+  "screen": "StorePicker",
+  "area": "STORE",
+  "stories": [
+    "US-STORE-01"
+  ],
+  "refs": [
+    "STORE-FR-001",
+    "STORE-FR-002"
+  ],
+  "mockup": "sdlc/03-design/mockups/stores/StorePicker-Compact.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "store-location-seattle"
+  },
+  "steps": [
+    {
+      "invoke": "Main.StoreChip"
+    },
+    {
+      "expect": "StorePicker.ResultsNote",
+      "contains": "nearest first"
+    },
+    {
+      "expect": "StorePicker.Store.elm-street.Distance",
+      "equals": "0.1 mi"
+    },
+    {
+      "expect": "StorePicker.Store.pike-place.Distance",
+      "equals": "0.3 mi"
+    },
+    {
+      "screenshot": "Nearest first"
+    },
+    {
+      "back": true
+    }
+  ]
+}

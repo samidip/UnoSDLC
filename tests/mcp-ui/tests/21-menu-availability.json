@@ -1,0 +1,57 @@
+{
+  "id": "menu-availability",
+  "title": "The menu shows each item's availability and offers an alternative to a sold-out item",
+  "screen": "Menu",
+  "area": "MENU",
+  "stories": [
+    "US-MENU-04"
+  ],
+  "refs": [
+    "MENU-FR-010",
+    "MENU-FR-011"
+  ],
+  "mockup": "sdlc/03-design/mockups/menu/Menu-States.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "menu-us04-availability",
+    "store": "elm-street",
+    "tab": "Menu"
+  },
+  "steps": [
+    {
+      "chip": "Pastries"
+    },
+    {
+      "expect": "Menu.ItemAvailability.butter-croissant",
+      "contains": "Sold out"
+    },
+    {
+      "expect": "Menu.ItemAvailability.cinnamon-roll",
+      "contains": "Only a few left"
+    },
+    {
+      "screenshot": "Pastries availability"
+    },
+    {
+      "invoke": "Menu.Item.butter-croissant"
+    },
+    {
+      "expect": "ItemDetail.SoldOutNotice",
+      "contains": "Sold out"
+    },
+    {
+      "expect": "ItemDetail.AddToCart",
+      "equals": "Sold out"
+    },
+    {
+      "expect": "ItemDetail.AlternativeItem.pain-au-chocolat",
+      "visible": true
+    },
+    {
+      "screenshot": "Sold out with an alternative"
+    },
+    {
+      "back": true
+    }
+  ]
+}

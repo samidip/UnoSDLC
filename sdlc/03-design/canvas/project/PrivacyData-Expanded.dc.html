@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy and data · Expanded</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<div style="flex: 0 0 240px; background: var(--color-surface-container-low)"><dc-import name="KitSideNav" active="account" hint-size="240px,360px"></dc-import></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="KitTopBar" title="Account" cart-count="{{ cartCount }}" cart-href="Cart-Expanded.dc.html" store-href="StorePicker-Expanded.dc.html" hint-size="100%,64px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; width: 100%; max-width: 1200px; padding: 24px var(--page-gutter-expanded) 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<aside style="flex: 1 1 280px; max-width: 360px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 8px 16px 16px">
+<span data-automation-id="Account.Header.Name" style="font: var(--headline-small)">Maya Chen</span>
+<span data-automation-id="Account.Header.Email" style="font: var(--body-medium); color: var(--color-on-surface-variant)">maya.chen@example.com</span>
+</div>
+<nav aria-label="Account sections" style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ sections }}" as="s" hint-placeholder-count="6">
+<a href="{{ s.href }}" data-automation-id="{{ s.id }}" aria-current="{{ s.current }}" style="display: flex; align-items: center; min-height: 56px; padding: 0 24px; border-radius: 28px; text-decoration: none; font: var(--label-large); background: {{ s.bg }}; color: {{ s.fg }}">{{ s.label }}</a>
+</sc-for>
+</nav>
+</aside>
+<section data-automation-id="Account.Detail" aria-labelledby="pd-h" style="position: relative; flex: 2 1 480px; min-width: 0; min-height: 720px; box-sizing: border-box; padding: 32px; border-radius: 12px; border: 1px solid var(--color-outline-variant); background: var(--color-surface-container-lowest); display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+<h1 id="pd-h" style="margin: 0; font: var(--headline-small)">Privacy and data</h1>
+<section aria-labelledby="export-h" style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 12px; border: 1px solid var(--color-outline-variant); background: var(--color-surface); color: var(--color-on-surface)">
+<h2 id="export-h" style="margin: 0; font: var(--title-large)">Download my data</h2>
+<p style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">A machine-readable file (JSON) with your profile, preferences, Favorites, Loyalty Points and order history. Ready within 72 hours.</p>
+<div data-automation-id="PrivacyData.Export.Status" role="status" style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: var(--hc-available-container); color: var(--hc-on-available-container); font: var(--label-large)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Ready – download until Mon, Dec 14</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<div data-automation-id="PrivacyData.Export.Download"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="tonal" icon="Download">Download file</x-import></div>
+<div data-automation-id="PrivacyData.Export"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text">Request a new export</x-import></div>
+</div>
+</section>
+<section aria-labelledby="delete-h" style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 12px; border: 1px solid var(--color-outline-variant); background: var(--color-surface); color: var(--color-on-surface)">
+<h2 id="delete-h" style="margin: 0; font: var(--title-large)">Delete account</h2>
+<p style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">Permanently removes your account. You'll be signed out on every device.</p>
+<p style="margin: 0; font: var(--body-small); color: var(--color-on-surface-variant)">We delete your personal data within 30 days. We keep order records for 7 years for tax purposes, with your name and contact details removed.</p>
+<div data-automation-id="PrivacyData.Delete"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined" icon="Delete">Delete account</x-import></div>
+</section>
+<x-import component-from-global-scope="DesignSystem_0f59e7.Dialog" open="{{ yes }}" modal="{{ yes }}" icon="Person" headline="Confirm it's you">
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 300px; font: var(--body-medium); color: var(--color-on-surface-variant)">
+<span>Enter your password to delete the account for maya.chen@example.com. Your 35 Loyalty Points and order history will be lost.</span>
+<div data-automation-id="PrivacyData.Reauth.Password"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Password" type="password" value="sunday-sourdough-club" style="width: 100%"></x-import></div>
+<span style="font: var(--body-small)">Signed up with Apple or Google? Confirm with it instead.</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<div data-automation-id="PrivacyData.Reauth.Apple"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined">Apple</x-import></div>
+<div data-automation-id="PrivacyData.Reauth.Google"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined">Google</x-import></div>
+</div>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 16px">
+<div data-automation-id="PrivacyData.Delete.Cancel"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="text">Cancel</x-import></div>
+<div data-automation-id="PrivacyData.Delete.Confirm"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled">Delete permanently</x-import></div>
+</div>
+</x-import>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      ['Account.Section.Profile', 'Profile-Expanded.dc.html', 'Profile'],
+      ['Account.Section.Favorites', 'Favorites-Expanded.dc.html', 'Favorites'],
+      ['Account.Section.Orders', 'Orders-Expanded.dc.html', 'Order history'],
+      ['Account.Section.PaymentMethods', 'PaymentMethods-Expanded.dc.html', 'Payment methods'],
+      ['Account.Section.Settings', 'Settings-Expanded.dc.html', 'Notifications and privacy'],
+      ['Account.Section.PrivacyData', 'PrivacyData-Expanded.dc.html', 'Privacy and data'],
+    ];
+    return {
+      yes: true, no: false, cartCount: 3,
+      sections: rows.map(([id, href, label], i) => ({
+        id, href, label,
+        current: i === 5 ? 'page' : 'false',
+        bg: i === 5 ? 'var(--color-secondary-container)' : 'transparent',
+        fg: i === 5 ? 'var(--color-on-secondary-container)' : 'var(--color-on-surface)',
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

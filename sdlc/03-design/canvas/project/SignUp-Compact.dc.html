@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create account · Compact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/designsystem-0f59e7/styles.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fonts.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/fig-typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/colors.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/states.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/typography.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/spacing.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/shape.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/elevation.css">
+<link rel="stylesheet" href="ds/designsystem-0f59e7/tokens/base.css">
+<link rel="stylesheet" href="brand/hearth-crumb.css">
+<script src="ds/designsystem-0f59e7/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-primary)}a:hover{color:var(--color-primary-variant-dark)}
+</style>
+</helmet>
+<div style="width: 390px; height: 1180px; display: flex; flex-direction: column; overflow: hidden; background: var(--color-background); color: var(--color-on-background); font-family: var(--font-family)">
+<dc-import name="KitTopBar" title="Create account" back="{{ yes }}" back-href="Account-Compact.dc.html" show-store="{{ no }}" cart-count="{{ cartCount }}" hint-size="390px,64px"></dc-import>
+<main style="flex: 1 1 auto; overflow: hidden; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font: var(--headline-medium)">Join Hearth &amp; Crumb</h1>
+<p style="margin: 0; font: var(--body-medium); color: var(--color-on-surface-variant)">Keep your orders, Favorites and preferred Pickup Store on every device. Guest checkout stays available.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div data-automation-id="SignUp.Apple"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined" size="medium" full-width="{{ yes }}">Sign up with Apple</x-import></div>
+<div data-automation-id="SignUp.Google"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="outlined" size="medium" full-width="{{ yes }}">Sign up with Google</x-import></div>
+<p style="margin: 0; font: var(--body-small); color: var(--color-on-surface-variant)">With Apple or Google you don't need a password.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: 1 1 auto"><x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import></div>
+<span style="font: var(--label-medium); color: var(--color-on-surface-variant)">or use email</span>
+<div style="flex: 1 1 auto"><x-import component-from-global-scope="DesignSystem_0f59e7.Divider"></x-import></div>
+</div>
+<div data-automation-id="SignUp.Name"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Name" value="Maya Chen" style="width: 100%"></x-import></div>
+<div data-automation-id="SignUp.Email"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Email" type="email" value="maya.chen@example.com" supporting-text="We send a link to verify this address" style="width: 100%"></x-import></div>
+<div data-automation-id="SignUp.Password"><x-import component-from-global-scope="DesignSystem_0f59e7.TextField" label="Password" type="password" value="warm-rye-loaf" style="width: 100%"></x-import></div>
+<div data-automation-id="SignUp.PasswordStrength" role="status" aria-label="Password strength: Fair" style="display: flex; flex-direction: column; gap: 8px; margin-top: -4px">
+<div style="display: flex; gap: 4px" aria-hidden="true">
+<span style="flex: 1 1 0; height: 4px; border-radius: 2px; background: var(--color-primary)"></span>
+<span style="flex: 1 1 0; height: 4px; border-radius: 2px; background: var(--color-primary)"></span>
+<span style="flex: 1 1 0; height: 4px; border-radius: 2px; background: var(--color-surface-container-highest)"></span>
+<span style="flex: 1 1 0; height: 4px; border-radius: 2px; background: var(--color-surface-container-highest)"></span>
+</div>
+<span style="font: var(--label-medium); color: var(--color-on-surface)">Strength: Fair (2 of 4)</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font: var(--body-small); color: var(--color-on-surface-variant)">
+<li style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-tertiary)"><path d="m5 12 5 5 9-10"/></svg>Done: at least 10 characters (13)</li>
+<li style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>Tip: a longer phrase of 3 or more words is stronger</li>
+<li style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>Tip: avoid your name or email</li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 8px">
+<div data-automation-id="SignUp.AcceptTerms"><x-import component-from-global-scope="DesignSystem_0f59e7.Checkbox" checked="{{ yes }}" label="I agree to the Terms of Use and Privacy Policy (required)"></x-import></div>
+<a href="SignUp-Compact.dc.html" data-automation-id="SignUp.TermsLink" style="display: flex; align-items: center; min-height: 44px; padding-left: 48px; font: var(--label-large); color: var(--color-primary)">Read the Terms of Use and Privacy Policy</a>
+<div data-automation-id="SignUp.MarketingConsent"><x-import component-from-global-scope="DesignSystem_0f59e7.Checkbox" checked="{{ no }}" label="Send me offers and new-bake news by email (optional)"></x-import></div>
+<p style="margin: 0; padding-left: 48px; font: var(--body-small); color: var(--color-on-surface-variant)">Off unless you turn it on. Change it anytime in Settings.</p>
+</div>
+<div data-automation-id="SignUp.Submit" style="padding-top: 8px"><x-import component-from-global-scope="DesignSystem_0f59e7.Button" variant="filled" size="medium" full-width="{{ yes }}">Create account</x-import></div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 4px; font: var(--body-medium); color: var(--color-on-surface-variant)">
+<span>Already a Member?</span>
+<a href="SignIn-Compact.dc.html" data-automation-id="SignUp.SignIn" style="display: flex; align-items: center; min-height: 48px; padding: 0 8px; font: var(--label-large); color: var(--color-primary); text-decoration: none">Sign in</a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true, no: false, cartCount: 2 }; }
+}
+</script>
+</body>
+</html>

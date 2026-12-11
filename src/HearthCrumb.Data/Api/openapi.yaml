@@ -1,0 +1,6 @@
+# Merged back-office contract (F017). Each feature plan appends its paths from specs/<NNN-area>/contracts/*-api.yaml.
+openapi: 3.0.3
+info:
+  title: Hearth & Crumb API
+  version: 0.1.0
+paths: {}

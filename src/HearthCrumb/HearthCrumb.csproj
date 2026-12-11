@@ -1,0 +1,54 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-android;net10.0-ios;net10.0-browserwasm;net10.0-desktop;net10.0</TargetFrameworks>
+
+    <OutputType>Exe</OutputType>
+    <UnoSingleProject>true</UnoSingleProject>
+
+    <!-- Display name -->
+    <ApplicationTitle>Hearth &amp; Crumb</ApplicationTitle>
+    <!-- App Identifier -->
+    <ApplicationId>com.hearthcrumb.app</ApplicationId>
+    <!-- Versions -->
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <!-- Package Publisher -->
+    <ApplicationPublisher>Hearth &amp; Crumb</ApplicationPublisher>
+    <!-- Package Description -->
+    <Description>Hearth &amp; Crumb: order ahead for pickup. Built with Uno Platform.</Description>
+
+    <!--
+      UnoFeatures are used to quickly add and manage features enabled for your app.
+      https://aka.platform.uno/singleproject-features
+    -->
+    <UnoFeatures>
+      Material;
+      Hosting;
+      Toolkit;
+      Logging;
+      MVUX;
+      Mvvm;
+      Configuration;
+      Http;
+      HttpKiota;
+      Serialization;
+      Localization;
+      Storage;
+      Authentication;
+      AuthenticationOidc;
+      Navigation;
+      Skia;
+    </UnoFeatures>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='Debug' or '$(IsUiAutomationMappingEnabled)'=='True'">
+    <IsUiAutomationMappingEnabled>True</IsUiAutomationMappingEnabled>
+    <DefineConstants>$(DefineConstants);USE_UITESTS</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HearthCrumb.Core\HearthCrumb.Core.csproj" />
+    <ProjectReference Include="..\HearthCrumb.Data\HearthCrumb.Data.csproj" />
+  </ItemGroup>
+
+</Project>

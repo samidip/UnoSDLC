@@ -1,0 +1,87 @@
+<Page x:Class="HearthCrumb.Presentation.Carts.CartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:HearthCrumb.Presentation.Carts"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      Background="{ThemeResource BackgroundBrush}"
+      AutomationProperties.AutomationId="Cart.Page">
+  <!--
+    004 ui-contract §1, sdlc/03-design/screens/home-cart.md "Cart". US-CART-01..04. Pushed page (Toolkit NavigationBar with back,
+    no store chip: RC-1). The Expanded side panel inside Menu is CartPanel (same CartBody / CartFooterView).
+      Compact < 600: single column; PriceSummary + "Go to checkout" pinned in a footer.
+      Medium/Expanded ≥ 600: lines | summary card (Auto column sized by its content: DV-12, no star GridLength from Responsive).
+  -->
+  <Grid x:Name="LayoutRoot">
+    <VisualStateManager.VisualStateGroups>
+      <VisualStateGroup x:Name="WidthStates">
+        <VisualState x:Name="Compact">
+          <VisualState.StateTriggers>
+            <AdaptiveTrigger MinWindowWidth="0" />
+          </VisualState.StateTriggers>
+          <VisualState.Setters>
+            <Setter Target="BodyContent.(Grid.ColumnSpan)" Value="2" />
+            <Setter Target="Footer.(Grid.Row)" Value="1" />
+            <Setter Target="Footer.(Grid.Column)" Value="0" />
+            <Setter Target="Footer.(Grid.ColumnSpan)" Value="2" />
+            <Setter Target="Footer.Width" Value="NaN" />
+            <Setter Target="Footer.CornerRadius" Value="0" />
+            <Setter Target="Footer.Margin" Value="0" />
+            <Setter Target="Footer.BorderThickness" Value="0,1,0,0" />
+            <Setter Target="Body.MaxWidth" Value="100000" />
+          </VisualState.Setters>
+        </VisualState>
+        <VisualState x:Name="Wide">
+          <VisualState.StateTriggers>
+            <AdaptiveTrigger MinWindowWidth="600" />
+          </VisualState.StateTriggers>
+          <VisualState.Setters>
+            <Setter Target="BodyContent.(Grid.ColumnSpan)" Value="1" />
+            <Setter Target="Footer.(Grid.Row)" Value="0" />
+            <Setter Target="Footer.(Grid.Column)" Value="1" />
+            <Setter Target="Footer.(Grid.ColumnSpan)" Value="1" />
+            <Setter Target="Footer.Width" Value="360" />
+            <Setter Target="Footer.VerticalAlignment" Value="Top" />
+            <Setter Target="Footer.CornerRadius" Value="16" />
+            <Setter Target="Footer.Margin" Value="0,24,24,24" />
+            <Setter Target="Footer.BorderThickness" Value="0" />
+            <Setter Target="Body.MaxWidth" Value="{StaticResource MaxContentWidth}" />
+          </VisualState.Setters>
+        </VisualState>
+      </VisualStateGroup>
+    </VisualStateManager.VisualStateGroups>
+
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <utu:NavigationBar x:Uid="Cart.NavigationBar"
+                       Content="Your cart"
+                       AutomationProperties.AutomationId="Cart.NavigationBar" />
+
+    <Grid x:Name="Body" Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <local:CartBody x:Name="BodyContent"
+                      ContentPadding="{utu:Responsive Narrow={StaticResource PageGutterCompact}, Normal={StaticResource PageGutterMedium}, Wide={StaticResource PageGutterExpanded}}" />
+
+      <!-- Footer: pinned at the bottom on Compact, summary card in the right column on Medium/Expanded. -->
+      <Border x:Name="Footer"
+              Grid.Row="1"
+              Grid.ColumnSpan="2"
+              Background="{ThemeResource HCSurfaceContainerBrush}"
+              BorderBrush="{ThemeResource OutlineVariantBrush}"
+              BorderThickness="0,1,0,0"
+              AutomationProperties.AutomationId="Cart.Footer">
+        <local:CartFooterView ContentPadding="{utu:Responsive Narrow={StaticResource PageGutterCompact}, Normal={StaticResource PageGutterMedium}, Wide={StaticResource PageGutterMedium}}" />
+      </Border>
+    </Grid>
+  </Grid>
+</Page>
