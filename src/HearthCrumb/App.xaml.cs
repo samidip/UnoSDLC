@@ -16,7 +16,74 @@ namespace HearthCrumb;
 /// <summary>F019: host builder: configuration, logging, localization, storage, HTTP, authentication, data mode, navigation.</summary>
 public partial class App : Application
 {
-    public App() => InitializeComponent();
+    public App()
+    {
+        InitializeComponent();
+
+        // Material (App.xaml) or Simple, as last chosen in Settings. Before any page loads, so no page needs rebuilding.
+        DesignSystemSwitcher.ApplySaved(this);
+        _ui = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+    }
+
+    private static Microsoft.UI.Dispatching.DispatcherQueue? _ui;
+
+    /// <summary>
+    /// Saves Material or Simple (Settings → Simple design system, Debug builds) and restarts the app to apply it, because a
+    /// theme swap in a running app leaves already-built controls half-styled. Desktop relaunches itself and WebAssembly
+    /// reloads the page. Phones can't restart themselves, so the choice applies the next time the app opens.
+    /// </summary>
+    /// <returns>False when the app could not restart, so the change waits for the next launch.</returns>
+    internal static Task<bool> SwitchDesignSystemAsync(DesignSystem designSystem)
+    {
+        DesignSystemSwitcher.Save(designSystem);
+        if (designSystem == DesignSystemSwitcher.Current || _ui is null)
+        {
+            return Task.FromResult(false);
+        }
+
+        var done = new TaskCompletionSource<bool>();
+        _ui.TryEnqueue(() => done.TrySetResult(TryRestart()));
+        return done.Task;
+    }
+
+    private static bool TryRestart()
+    {
+        try
+        {
+#if __WASM__
+            Uno.Foundation.WebAssemblyRuntime.InvokeJS("globalThis.location.reload()");
+            return true;
+#else
+            if (!OperatingSystem.IsWindows() && !OperatingSystem.IsMacOS() && !OperatingSystem.IsLinux())
+            {
+                return false;
+            }
+
+            // Same executable and arguments. Under "dotnet HearthCrumb.dll" the first argument is the dll, which dotnet needs.
+            var path = Environment.ProcessPath;
+            if (path is null)
+            {
+                return false;
+            }
+
+            var args = Environment.GetCommandLineArgs();
+            var isDotnetHost = Path.GetFileNameWithoutExtension(path).Equals("dotnet", StringComparison.OrdinalIgnoreCase);
+            var start = new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = false };
+            foreach (var arg in isDotnetHost ? args : args.Skip(1))
+            {
+                start.ArgumentList.Add(arg);
+            }
+
+            System.Diagnostics.Process.Start(start);
+            Current.Exit();
+            return true;
+#endif
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
 
     protected Window? MainWindow { get; private set; }
 

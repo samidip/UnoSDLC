@@ -16,6 +16,7 @@
   <Page.Resources>
     <local:OnOffTextConverter x:Key="OnOffText" />
     <menu:AutomationKeyConverter x:Key="AutomationKey" />
+    <menu:BoolToVisibilityConverter x:Key="BoolToVisibility" />
     <Style x:Key="SettingsRowGridStyle" TargetType="Grid">
       <Setter Property="MinHeight" Value="64" />
       <Setter Property="Padding" Value="16,12" />
@@ -252,6 +253,38 @@
                    Style="{StaticResource BodyMedium}"
                    Foreground="{ThemeResource OnSurfaceVariantBrush}"
                    TextWrapping="WrapWholeWords" />
+
+        <!-- Developer tool (Debug builds only), not part of US-ACCT-06: Material (the shipping design) or Uno's Simple
+             theme, for working on the app in Uno Platform Studio. Switching saves the choice and restarts the app (DesignSystemSwitcher). -->
+        <utu:CardContentControl Style="{StaticResource SettingsGroupCardStyle}"
+                                Visibility="{Binding DesignSystemVisibility}">
+          <Grid Style="{StaticResource SettingsRowGridStyle}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock x:Uid="Settings.DesignSystem.Title" Text="Simple design system" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
+              <TextBlock x:Uid="Settings.DesignSystem.Description"
+                         Text="Off uses Material, the app's design. On uses Uno's Simple theme, for Uno Platform Studio. The app restarts to switch."
+                         Style="{StaticResource BodyMedium}"
+                         Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                         TextWrapping="WrapWholeWords" />
+              <TextBlock x:Uid="Settings.DesignSystem.Pending"
+                         Text="Takes effect the next time you open the app."
+                         Style="{StaticResource BodyMedium}"
+                         Foreground="{ThemeResource PrimaryBrush}"
+                         TextWrapping="WrapWholeWords"
+                         Visibility="{Binding DesignSystemPending, Converter={StaticResource BoolToVisibility}}"
+                         AutomationProperties.AutomationId="Settings.DesignSystem.Pending" />
+            </StackPanel>
+            <ToggleSwitch x:Uid="Settings.DesignSystem"
+                          Grid.Column="1"
+                          OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" HorizontalAlignment="Right"
+                          IsOn="{Binding SimpleDesignSystem, Mode=TwoWay}"
+                          AutomationProperties.AutomationId="Settings.DesignSystem" />
+          </Grid>
+        </utu:CardContentControl>
 
         <!-- US-ACCT-06 S3: device storage until 006's account sync exists -->
         <TextBlock x:Uid="Settings.GuestNote"

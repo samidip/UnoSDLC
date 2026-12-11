@@ -1,0 +1,33 @@
+<!--
+  Lightweight-styling fixes for Uno's Simple theme, merged only when Settings → Simple design system is on
+  (Infrastructure/Platform/DesignSystemSwitcher.cs). Material never loads this file.
+  Hand-written. Simple loads the generated brand palette (Themes/ColorPaletteOverride.xaml); only these control fixes live here.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Filter chips (Menu categories, Settings → Appearance), shaped like Material's: unselected chips are outlined on the page
+    surface and the selected one is filled. Simple's own look didn't work here: it fills selected chips with Primary while their
+    templated text keeps the unselected colour (unreadable), and with the brand palette its unselected fill is close to the
+    selected one.
+  -->
+  <Thickness x:Key="ChipBorderThickness">1</Thickness>
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <StaticResource x:Key="ChipBackground" ResourceKey="SurfaceBrush" />
+      <StaticResource x:Key="ChipBackgroundPointerOver" ResourceKey="SurfaceVariantBrush" />
+      <StaticResource x:Key="ChipBorderBrush" ResourceKey="OutlineVariantBrush" />
+      <StaticResource x:Key="ChipBackgroundChecked" ResourceKey="SecondaryContainerBrush" />
+      <StaticResource x:Key="ChipBackgroundCheckedPointerOver" ResourceKey="SecondaryContainerBrush" />
+      <StaticResource x:Key="ChipForegroundChecked" ResourceKey="OnSecondaryContainerBrush" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Default">
+      <StaticResource x:Key="ChipBackground" ResourceKey="SurfaceBrush" />
+      <StaticResource x:Key="ChipBackgroundPointerOver" ResourceKey="SurfaceVariantBrush" />
+      <StaticResource x:Key="ChipBorderBrush" ResourceKey="OutlineVariantBrush" />
+      <StaticResource x:Key="ChipBackgroundChecked" ResourceKey="SecondaryContainerBrush" />
+      <StaticResource x:Key="ChipBackgroundCheckedPointerOver" ResourceKey="SecondaryContainerBrush" />
+      <StaticResource x:Key="ChipForegroundChecked" ResourceKey="OnSecondaryContainerBrush" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

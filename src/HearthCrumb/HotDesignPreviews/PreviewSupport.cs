@@ -30,7 +30,7 @@ internal static class PreviewServices
         ?? throw new InvalidOperationException("Hot Design previews need the running app: start it in Debug, then open Previews.");
 
     /// <summary>Builds <typeparamref name="T"/> from the root services; <paramref name="overrides"/> win over registrations by type.</summary>
-    public static T Create<T>(params object[] overrides) => ActivatorUtilities.CreateInstance<T>(Root, overrides);
+    public static T Create<[System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembers(System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicConstructors)] T>(params object[] overrides) => ActivatorUtilities.CreateInstance<T>(Root, overrides);
 
     /// <summary>A Cart page view model pinned to <paramref name="mode"/>.</summary>
     public static CartViewModel Cart(PreviewCartMode mode) =>

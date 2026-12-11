@@ -869,5 +869,9 @@
   <data name="Settings.Theme.Dark" xml:space="preserve"><value>Dark</value></data>
   <data name="Settings.Theme.System" xml:space="preserve"><value>System</value></data>
   <data name="Settings.Theme.Help.Text" xml:space="preserve"><value>System follows your device setting.</value></data>
+  <data name="Settings.DesignSystem.Title.Text" xml:space="preserve"><value>Simple design system</value></data>
+  <data name="Settings.DesignSystem.Description.Text" xml:space="preserve"><value>Off uses Material, the app's design. On uses Uno's Simple theme, for Uno Platform Studio. The app restarts to switch.</value></data>
+  <data name="Settings.DesignSystem.Pending.Text" xml:space="preserve"><value>Takes effect the next time you open the app.</value></data>
+  <data name="Settings.DesignSystem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Simple design system</value></data>
   <data name="Settings.GuestNote.Text" xml:space="preserve"><value>Saved on this device</value></data>
 </root>

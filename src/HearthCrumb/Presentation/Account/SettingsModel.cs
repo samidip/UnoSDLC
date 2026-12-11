@@ -1,3 +1,4 @@
+using HearthCrumb.Infrastructure.Platform;
 using HearthCrumb.Abstractions;
 using HearthCrumb.Services;
 using HearthCrumb.Telemetry;
@@ -88,6 +89,27 @@ public partial record SettingsModel
         .ForEach(async (choice, ct) => await ApplyThemeAsync(choice));
 
     /// <summary>"Privacy policy" (<c>Settings.PrivacyPolicy</c>): opens the policy in the browser.</summary>
+    /// <summary>
+    /// <c>Settings.DesignSystem</c>: Material (off) or Uno's Simple theme (on), for working on the app in Uno Platform Studio.
+    /// A developer tool, not part of US-ACCT-06: shown in Debug builds only.
+    /// </summary>
+    public IState<bool> SimpleDesignSystem => State.Value(this, () => DesignSystemSwitcher.Saved == DesignSystem.Simple)
+        .ForEach(async (simple, ct) =>
+        {
+            var restarted = await App.SwitchDesignSystemAsync(simple ? DesignSystem.Simple : DesignSystem.Material);
+            await DesignSystemPending.SetAsync(!restarted && DesignSystemSwitcher.Saved != DesignSystemSwitcher.Current, ct);
+        });
+
+    /// <summary>True when the saved choice waits for the next launch (phones can't restart themselves).</summary>
+    public IState<bool> DesignSystemPending => State.Value(this, () => DesignSystemSwitcher.Saved != DesignSystemSwitcher.Current);
+
+    public Visibility DesignSystemVisibility { get; } =
+#if DEBUG
+        Visibility.Visible;
+#else
+        Visibility.Collapsed;
+#endif
+
     public async ValueTask OpenPrivacyPolicy(CancellationToken ct) => await _launcher.OpenUriAsync(PrivacyPolicyUri, ct);
 
     private ThemeChoice ChoiceFor(AppTheme theme) =>

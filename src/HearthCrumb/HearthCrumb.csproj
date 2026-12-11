@@ -23,6 +23,7 @@
     -->
     <UnoFeatures>
       Material;
+      SimpleTheme;
       Hosting;
       Toolkit;
       Logging;

@@ -165,22 +165,22 @@
                       Style="{StaticResource BottomTabBarStyle}"
                       Visibility="Collapsed"
                       AutomationProperties.AutomationId="Main.TabBar">
-            <utu:TabBarItem x:Uid="Main.Tab.Home" uen:Region.Name="Home" Content="Home" Style="{StaticResource MaterialBottomTabBarItemStyle}" AutomationProperties.AutomationId="Main.Tab.Home">
+            <utu:TabBarItem x:Uid="Main.Tab.Home" uen:Region.Name="Home" Content="Home" Style="{StaticResource BottomTabBarItemStyle}" AutomationProperties.AutomationId="Main.Tab.Home">
               <utu:TabBarItem.Icon>
                 <FontIcon Glyph="&#xE80F;" />
               </utu:TabBarItem.Icon>
             </utu:TabBarItem>
-            <utu:TabBarItem x:Uid="Main.Tab.Menu" uen:Region.Name="Menu" Content="Menu" Style="{StaticResource MaterialBottomTabBarItemStyle}" AutomationProperties.AutomationId="Main.Tab.Menu">
+            <utu:TabBarItem x:Uid="Main.Tab.Menu" uen:Region.Name="Menu" Content="Menu" Style="{StaticResource BottomTabBarItemStyle}" AutomationProperties.AutomationId="Main.Tab.Menu">
               <utu:TabBarItem.Icon>
                 <FontIcon Glyph="&#xE719;" />
               </utu:TabBarItem.Icon>
             </utu:TabBarItem>
-            <utu:TabBarItem x:Uid="Main.Tab.Orders" uen:Region.Name="Orders" Content="Orders" Style="{StaticResource MaterialBottomTabBarItemStyle}" AutomationProperties.AutomationId="Main.Tab.Orders">
+            <utu:TabBarItem x:Uid="Main.Tab.Orders" uen:Region.Name="Orders" Content="Orders" Style="{StaticResource BottomTabBarItemStyle}" AutomationProperties.AutomationId="Main.Tab.Orders">
               <utu:TabBarItem.Icon>
                 <FontIcon Glyph="&#xE8FD;" />
               </utu:TabBarItem.Icon>
             </utu:TabBarItem>
-            <utu:TabBarItem x:Uid="Main.Tab.Account" uen:Region.Name="Account" Content="Account" Style="{StaticResource MaterialBottomTabBarItemStyle}" AutomationProperties.AutomationId="Main.Tab.Account">
+            <utu:TabBarItem x:Uid="Main.Tab.Account" uen:Region.Name="Account" Content="Account" Style="{StaticResource BottomTabBarItemStyle}" AutomationProperties.AutomationId="Main.Tab.Account">
               <utu:TabBarItem.Icon>
                 <FontIcon Glyph="&#xE77B;" />
               </utu:TabBarItem.Icon>
