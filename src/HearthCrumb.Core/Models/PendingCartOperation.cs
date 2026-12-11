@@ -10,7 +10,7 @@ namespace HearthCrumb.Models;
 /// <param name="Payload">The line as it was after the local mutation (add/update/restore).</param>
 /// <param name="BaseUpdatedAt">The line or Cart <c>UpdatedAt</c> the operation was based on (sent as <c>baseUpdatedAt</c>).</param>
 public sealed partial record PendingCartOperation(
-    [property: Key] Guid OperationId,
+    [property: System.ComponentModel.DataAnnotations.Key] Guid OperationId,
     CartOperationKind Kind,
     Guid? LineId,
     CartLine? Payload,

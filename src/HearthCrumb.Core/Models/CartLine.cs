@@ -21,7 +21,7 @@ namespace HearthCrumb.Models;
 /// <param name="AvailableFrom">When <see cref="Validation"/> is <see cref="CartLineValidation.AvailableLater"/>.</param>
 /// <param name="UpdatedAt">Per-line LWW. CART-FR-008.</param>
 public sealed partial record CartLine(
-    [property: Key] Guid LineId,
+    [property: System.ComponentModel.DataAnnotations.Key] Guid LineId,
     string MenuItemId,
     string ItemName,
     string? PhotoUrl,

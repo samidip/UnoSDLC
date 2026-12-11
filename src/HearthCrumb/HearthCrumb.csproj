@@ -47,8 +47,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\HearthCrumb.Core\HearthCrumb.Core.csproj" />
-    <ProjectReference Include="..\HearthCrumb.Data\HearthCrumb.Data.csproj" />
+    <EmbeddedResource Include="_Data\Mock\Seed\*.json" LogicalName="HearthCrumb.Data.Mock.Seed.%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

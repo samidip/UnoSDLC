@@ -11,7 +11,7 @@ namespace HearthCrumb.Models;
 /// </summary>
 /// <param name="Id">Unique within the item, e.g. <c>latte-size</c>.</param>
 public sealed partial record OptionGroup(
-    [property: Key] string Id,
+    [property: System.ComponentModel.DataAnnotations.Key] string Id,
     string Name,
     bool IsRequired,
     int MinSelections,
@@ -32,7 +32,7 @@ public sealed partial record OptionGroup(
 /// <param name="IsDefault">Pre-selected on open (US-MENU-03 S4).</param>
 /// <param name="IsAvailable">Unavailable options are shown disabled with the text "Unavailable".</param>
 public sealed partial record Option(
-    [property: Key] string Id,
+    [property: System.ComponentModel.DataAnnotations.Key] string Id,
     string Name,
     Money PriceModifier,
     bool IsDefault = false,

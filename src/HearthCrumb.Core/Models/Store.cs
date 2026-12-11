@@ -28,7 +28,7 @@ public sealed record GeoPoint(double Latitude, double Longitude);
 /// <param name="TaxRate">0–0.15, combined sales-tax rate. Consumed by 004 for the estimated tax (IC-03).</param>
 /// <param name="IsActive">False = deactivated; excluded from lists (edge case).</param>
 public sealed partial record Store(
-    [property: Key] string Id,
+    [property: System.ComponentModel.DataAnnotations.Key] string Id,
     string Name,
     StoreAddress Address,
     GeoPoint Location,

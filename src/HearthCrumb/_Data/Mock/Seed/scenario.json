@@ -1,0 +1,7 @@
+{
+  "//": "The shared scenario (visual-qa RC-5, CR-05). Areas add their own seed files next to this one and reuse these ids.",
+  "member": { "id": "maya", "firstName": "Maya", "email": "maya@example.com", "phone": "(206) 555-0142", "points": 135 },
+  "pickupStoreId": "elm-street",
+  "taxRate": 0.1025,
+  "activeOrderNumber": "A142"
+}

@@ -17,7 +17,7 @@ namespace HearthCrumb.Models;
 /// <param name="OptionGroups">Ordered; may be empty. MENU-FR-005.</param>
 /// <param name="SortOrder">Order within category.</param>
 public sealed partial record MenuItem(
-    [property: Key] string Id,
+    [property: System.ComponentModel.DataAnnotations.Key] string Id,
     string CategoryId,
     string Name,
     string ShortDescription,

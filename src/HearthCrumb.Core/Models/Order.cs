@@ -27,7 +27,7 @@ namespace HearthCrumb.Models;
 /// <param name="StatusToken">Read-only guest link token. ORDER-FR-009.</param>
 /// <param name="DeliveryFee">R3 only (order-api.yaml); null for Pickup.</param>
 public sealed partial record Order(
-    [property: Key] string OrderId,
+    [property: System.ComponentModel.DataAnnotations.Key] string OrderId,
     string OrderNumber,
     string StoreId,
     string StoreName,
@@ -70,7 +70,7 @@ public sealed partial record Order(
 /// <param name="Quantity">1..24 (D-06).</param>
 /// <param name="Note">≤ 100 chars (CART-FR-013).</param>
 public sealed partial record OrderLine(
-    [property: Key] string LineId,
+    [property: System.ComponentModel.DataAnnotations.Key] string LineId,
     string MenuItemId,
     string ItemName,
     IImmutableList<OrderLineOption> SelectedOptions,

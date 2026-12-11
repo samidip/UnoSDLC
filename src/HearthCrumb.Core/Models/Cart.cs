@@ -19,7 +19,7 @@ namespace HearthCrumb.Models;
 /// <param name="UpdatedAt">Last change; drives 7-day expiry (CART-FR-010) and cart-level LWW.</param>
 /// <param name="ETag">Server version (Members only).</param>
 public sealed partial record Cart(
-    [property: Key] string CartId,
+    [property: System.ComponentModel.DataAnnotations.Key] string CartId,
     CartOwner Owner,
     string StoreId,
     IImmutableList<CartLine> Lines,

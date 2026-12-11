@@ -7,7 +7,7 @@ namespace HearthCrumb.Models;
 /// <param name="SortOrder">≥ 0, unique; bakery-defined order. MENU-FR-001.</param>
 /// <param name="ActiveFrom">With <paramref name="ActiveUntil"/>: both null = always active (used by Seasonal).</param>
 public sealed partial record Category(
-    [property: Key] string Id,
+    [property: System.ComponentModel.DataAnnotations.Key] string Id,
     string Name,
     int SortOrder,
     string? ImageUrl = null,

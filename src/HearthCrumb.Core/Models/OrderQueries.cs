@@ -6,7 +6,7 @@ namespace HearthCrumb.Models;
 /// <summary>An order history row (US-ORDER-04 S1). Key: <see cref="OrderId"/>. ORDER-FR-012.</summary>
 /// <param name="StoreTimeZoneId">IANA id snapshot; history dates are shown in the store's zone (PCR-01, STORE-FR-004).</param>
 public sealed partial record OrderSummary(
-    [property: Key] string OrderId,
+    [property: System.ComponentModel.DataAnnotations.Key] string OrderId,
     string OrderNumber,
     DateTimeOffset CreatedAt,
     string StoreName,
