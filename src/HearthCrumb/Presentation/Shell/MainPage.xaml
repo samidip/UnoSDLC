@@ -1,24 +1,10 @@
-<Page x:Class="HearthCrumb.Presentation.MainPage"
-      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:uen="using:Uno.Extensions.Navigation.UI"
-      xmlns:utu="using:Uno.Toolkit.UI"
-      xmlns:controls="using:HearthCrumb.Presentation.Controls"
-      Background="{ThemeResource BackgroundBrush}"
-      AutomationProperties.AutomationId="Main.Page">
 
-  <!--
-    F022 responsive shell (uno-navigation-responsive-shell skill, breakpoints from the foundation plan):
-      Compact  < 600     bottom TabBar, header with wordmark + StoreChip + CartBadge
-      Medium   600–1023  NavigationView rail (LeftCompact), header with wordmark
-      Expanded ≥ 1024    NavigationView left pane 240 with the wordmark, header with the section title
-    TabBarItem and NavigationViewItem share each uen:Region.Name. The content Grid stays empty: navigation injects the views.
-  -->
+<Page x:Class="HearthCrumb.Presentation.MainPage" Background="{ThemeResource BackgroundBrush}" AutomationProperties.AutomationId="Main.Page" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uen="using:Uno.Extensions.Navigation.UI" xmlns:utu="using:Uno.Toolkit.UI" xmlns:controls="using:HearthCrumb.Presentation.Controls">
+
   <Grid uen:Region.Attached="True">
     <VisualStateManager.VisualStateGroups>
       <VisualStateGroup x:Name="WidthStates">
         <VisualState x:Name="Compact">
-          <!-- An explicit 0 trigger: a trigger-less state is never applied at startup -->
           <VisualState.StateTriggers>
             <AdaptiveTrigger MinWindowWidth="0" />
           </VisualState.StateTriggers>
@@ -34,6 +20,7 @@
             <Setter Target="HeaderWordmark.Style" Value="{StaticResource WordmarkCompactTextBlockStyle}" />
             <Setter Target="HeaderStoreChip.MaxNameWidth" Value="150" />
           </VisualState.Setters>
+                    <!-- An explicit 0 trigger: a trigger-less state is never applied at startup -->
         </VisualState>
         <VisualState x:Name="Medium">
           <VisualState.StateTriggers>
@@ -71,40 +58,29 @@
       </VisualStateGroup>
     </VisualStateManager.VisualStateGroups>
 
-    <NavigationView x:Name="NavView"
-                    uen:Region.Attached="True"
-                    IsSettingsVisible="False"
-                    IsBackButtonVisible="Collapsed"
-                    OpenPaneLength="240"
-                    AutomationProperties.AutomationId="Main.NavigationView">
+    <NavigationView x:Name="NavView" uen:Region.Attached="True" IsSettingsVisible="False" IsBackButtonVisible="Collapsed" OpenPaneLength="240" AutomationProperties.AutomationId="Main.NavigationView">
       <NavigationView.PaneHeader>
-        <TextBlock x:Uid="Main.Wordmark"
-                   Text="Hearth &amp; Crumb"
-                   Style="{StaticResource WordmarkTextBlockStyle}"
-                   TextWrapping="WrapWholeWords"
-                   Margin="16,24,16,24"
-                   AutomationProperties.AutomationId="Main.Pane.Wordmark"
-                   AutomationProperties.HeadingLevel="Level1" />
+        <TextBlock x:Uid="Main.Wordmark" Text="Hearth &amp; Crumb" Style="{StaticResource WordmarkTextBlockStyle}" TextWrapping="WrapWholeWords" Margin="16,24" AutomationProperties.AutomationId="Main.Pane.Wordmark" AutomationProperties.HeadingLevel="Level1" />
       </NavigationView.PaneHeader>
       <NavigationView.MenuItems>
         <NavigationViewItem x:Uid="Main.Nav.Home" uen:Region.Name="Home" Content="Home" AutomationProperties.AutomationId="Main.Nav.Home">
           <NavigationViewItem.Icon>
-            <FontIcon Glyph="&#xE80F;" />
+            <FontIcon Glyph="" />
           </NavigationViewItem.Icon>
         </NavigationViewItem>
         <NavigationViewItem x:Uid="Main.Nav.Menu" uen:Region.Name="Menu" Content="Menu" AutomationProperties.AutomationId="Main.Nav.Menu">
           <NavigationViewItem.Icon>
-            <FontIcon Glyph="&#xE719;" />
+            <FontIcon Glyph="" />
           </NavigationViewItem.Icon>
         </NavigationViewItem>
         <NavigationViewItem x:Uid="Main.Nav.Orders" uen:Region.Name="Orders" Content="Orders" AutomationProperties.AutomationId="Main.Nav.Orders">
           <NavigationViewItem.Icon>
-            <FontIcon Glyph="&#xE8FD;" />
+            <FontIcon Glyph="" />
           </NavigationViewItem.Icon>
         </NavigationViewItem>
         <NavigationViewItem x:Uid="Main.Nav.Account" uen:Region.Name="Account" Content="Account" AutomationProperties.AutomationId="Main.Nav.Account">
           <NavigationViewItem.Icon>
-            <FontIcon Glyph="&#xE77B;" />
+            <FontIcon Glyph="" />
           </NavigationViewItem.Icon>
         </NavigationViewItem>
       </NavigationView.MenuItems>
@@ -117,77 +93,55 @@
             <RowDefinition Height="Auto" />
           </Grid.RowDefinitions>
 
-          <!-- F023 global header (PD-03). Pushed pages are routed outside Main, so they never show the store chip (visual-qa RC-1). -->
-          <Border x:Name="Header"
-                  BorderBrush="{ThemeResource OutlineVariantBrush}"
-                  BorderThickness="0,0,0,1"
-                  AutomationProperties.AutomationId="Main.Header">
+          <Border x:Name="Header" BorderBrush="{ThemeResource OutlineVariantBrush}" BorderThickness="0,0,0,1" AutomationProperties.AutomationId="Main.Header">
             <Grid ColumnSpacing="4">
-              <!-- Brand first: the wordmark/title keeps its width, the store chip takes what is left and trims its name -->
               <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
-              <TextBlock x:Name="HeaderWordmark"
-                         x:Uid="Main.HeaderWordmark"
-                         Text="Hearth &amp; Crumb"
-                         Style="{StaticResource WordmarkTextBlockStyle}"
-                         TextTrimming="CharacterEllipsis"
-                         AutomationProperties.AutomationId="Main.Wordmark"
-                         AutomationProperties.HeadingLevel="Level1" />
-              <TextBlock x:Name="HeaderTitle"
-                         Text="{Binding SelectedItem.Content, ElementName=NavView}"
-                         Style="{StaticResource TopBarTitleTextBlockStyle}"
-                         AutomationProperties.AutomationId="Main.Title"
-                         AutomationProperties.HeadingLevel="Level1" />
-              <controls:StoreChip x:Name="HeaderStoreChip"
-                                  Grid.Column="1"
-                                  HostRoute="Main"
-                                  StoreName="{Binding StoreName}"
-                                  HorizontalAlignment="Right"
-                                  VerticalAlignment="Center" />
-              <controls:CartBadge Grid.Column="2"
-                                  Count="{Binding CartCount}"
-                                  VerticalAlignment="Center" />
+              <TextBlock x:Name="HeaderWordmark" x:Uid="Main.HeaderWordmark" Text="Hearth &amp; Crumb" Style="{StaticResource WordmarkTextBlockStyle}" TextTrimming="CharacterEllipsis" AutomationProperties.AutomationId="Main.Wordmark" AutomationProperties.HeadingLevel="Level1" />
+              <TextBlock x:Name="HeaderTitle" Text="{Binding SelectedItem.Content, ElementName=NavView}" Style="{StaticResource TopBarTitleTextBlockStyle}" AutomationProperties.AutomationId="Main.Title" AutomationProperties.HeadingLevel="Level1" />
+              <controls:StoreChip x:Name="HeaderStoreChip" Grid.Column="1" HostRoute="Main" StoreName="{Binding StoreName}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+              <controls:CartBadge Grid.Column="2" Count="{Binding CartCount}" VerticalAlignment="Center" />
+                            <!-- Brand first: the wordmark/title keeps its width, the store chip takes what is left and trims its name -->
             </Grid>
           </Border>
+          <Grid Grid.Row="1" uen:Region.Attached="True" uen:Region.Navigator="Visibility" AutomationProperties.AutomationId="Main.Content" />
 
-          <!-- Shared content area for both navigation controls (must stay empty) -->
-          <Grid Grid.Row="1"
-                uen:Region.Attached="True"
-                uen:Region.Navigator="Visibility"
-                AutomationProperties.AutomationId="Main.Content" />
-
-          <utu:TabBar x:Name="BottomTabs"
-                      Grid.Row="2"
-                      uen:Region.Attached="True"
-                      Style="{StaticResource BottomTabBarStyle}"
-                      Visibility="Collapsed"
-                      AutomationProperties.AutomationId="Main.TabBar">
-            <utu:TabBarItem x:Uid="Main.Tab.Home" uen:Region.Name="Home" Content="Home" Style="{StaticResource MaterialBottomTabBarItemStyle}" AutomationProperties.AutomationId="Main.Tab.Home">
+          <utu:TabBar x:Name="BottomTabs" Grid.Row="2" uen:Region.Attached="True" Style="{StaticResource BottomTabBarStyle}" Visibility="Collapsed" AutomationProperties.AutomationId="Main.TabBar">
+            <utu:TabBarItem x:Uid="Main.Tab.Home" uen:Region.Name="Home" Content="Home" AutomationProperties.AutomationId="Main.Tab.Home">
               <utu:TabBarItem.Icon>
-                <FontIcon Glyph="&#xE80F;" />
+                <FontIcon Glyph="" />
               </utu:TabBarItem.Icon>
             </utu:TabBarItem>
-            <utu:TabBarItem x:Uid="Main.Tab.Menu" uen:Region.Name="Menu" Content="Menu" Style="{StaticResource MaterialBottomTabBarItemStyle}" AutomationProperties.AutomationId="Main.Tab.Menu">
+            <utu:TabBarItem x:Uid="Main.Tab.Menu" uen:Region.Name="Menu" Content="Menu" AutomationProperties.AutomationId="Main.Tab.Menu">
               <utu:TabBarItem.Icon>
-                <FontIcon Glyph="&#xE719;" />
+                <FontIcon Glyph="" />
               </utu:TabBarItem.Icon>
             </utu:TabBarItem>
-            <utu:TabBarItem x:Uid="Main.Tab.Orders" uen:Region.Name="Orders" Content="Orders" Style="{StaticResource MaterialBottomTabBarItemStyle}" AutomationProperties.AutomationId="Main.Tab.Orders">
+            <utu:TabBarItem x:Uid="Main.Tab.Orders" uen:Region.Name="Orders" Content="Orders" AutomationProperties.AutomationId="Main.Tab.Orders">
               <utu:TabBarItem.Icon>
-                <FontIcon Glyph="&#xE8FD;" />
+                <FontIcon Glyph="" />
               </utu:TabBarItem.Icon>
             </utu:TabBarItem>
-            <utu:TabBarItem x:Uid="Main.Tab.Account" uen:Region.Name="Account" Content="Account" Style="{StaticResource MaterialBottomTabBarItemStyle}" AutomationProperties.AutomationId="Main.Tab.Account">
+            <utu:TabBarItem x:Uid="Main.Tab.Account" uen:Region.Name="Account" Content="Account" AutomationProperties.AutomationId="Main.Tab.Account">
               <utu:TabBarItem.Icon>
-                <FontIcon Glyph="&#xE77B;" />
+                <FontIcon Glyph="" />
               </utu:TabBarItem.Icon>
             </utu:TabBarItem>
           </utu:TabBar>
+                    <!-- F023 global header (PD-03). Pushed pages are routed outside Main, so they never show the store chip (visual-qa RC-1). -->
+                    <!-- Shared content area for both navigation controls (must stay empty) -->
         </Grid>
       </NavigationView.Content>
     </NavigationView>
   </Grid>
+    <!--
+    F022 responsive shell (uno-navigation-responsive-shell skill, breakpoints from the foundation plan):
+      Compact  < 600     bottom TabBar, header with wordmark + StoreChip + CartBadge
+      Medium   600–1023  NavigationView rail (LeftCompact), header with wordmark
+      Expanded ≥ 1024    NavigationView left pane 240 with the wordmark, header with the section title
+    TabBarItem and NavigationViewItem share each uen:Region.Name. The content Grid stays empty: navigation injects the views.
+  -->
 </Page>

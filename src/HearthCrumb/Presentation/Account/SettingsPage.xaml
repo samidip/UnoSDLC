@@ -1,18 +1,5 @@
-<Page x:Class="HearthCrumb.Presentation.Account.SettingsPage"
-      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:local="using:HearthCrumb.Presentation.Account"
-      xmlns:menu="using:HearthCrumb.Presentation.Menu"
-      xmlns:utu="using:Uno.Toolkit.UI"
-      Background="{ThemeResource BackgroundBrush}"
-      AutomationProperties.AutomationId="Settings.Page">
-  <!--
-    006 ui-contract "Settings", sdlc/03-design/screens/profile.md "Settings" (Settings-Compact.png). US-ACCT-06 S1–S3, PD-13.
-    Pushed page with a Toolkit NavigationBar (back + title), no store chip (RC-1).
-    Groups: Order updates (on) · Offers and news (off) · Privacy (analytics, policy link) · Appearance (Light / Dark / System).
-    Every toggle row shows its state as text ("On" / "Off") as well as the switch (Constitution VI).
-    Theme-sensitive: only ThemeResource brushes, so the Light and Dark previews (HotDesignPreviews/) render both palettes.
-  -->
+
+<Page x:Class="HearthCrumb.Presentation.Account.SettingsPage" Background="{ThemeResource BackgroundBrush}" AutomationProperties.AutomationId="Settings.Page" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:HearthCrumb.Presentation.Account" xmlns:menu="using:HearthCrumb.Presentation.Menu" xmlns:utu="using:Uno.Toolkit.UI">
   <Page.Resources>
     <local:OnOffTextConverter x:Key="OnOffText" />
     <menu:AutomationKeyConverter x:Key="AutomationKey" />
@@ -28,33 +15,19 @@
       <Setter Property="Padding" Value="0" />
     </Style>
   </Page.Resources>
-
   <Grid>
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
       <RowDefinition Height="*" />
     </Grid.RowDefinitions>
 
-    <utu:NavigationBar x:Uid="Settings.NavigationBar"
-                       Content="Notifications &amp; privacy"
-                       AutomationProperties.AutomationId="Settings.NavigationBar" />
+    <utu:NavigationBar x:Uid="Settings.NavigationBar" Content="Notifications &amp; privacy" AutomationProperties.AutomationId="Settings.NavigationBar" />
 
     <ScrollViewer Grid.Row="1">
-      <utu:AutoLayout Spacing="12"
-                      MaxWidth="720"
-                      HorizontalAlignment="Stretch"
-                      Padding="{utu:Responsive Narrow={StaticResource PageGutterCompact}, Normal={StaticResource PageGutterMedium}, Wide={StaticResource PageGutterExpanded}}">
+      <utu:AutoLayout Spacing="12" MaxWidth="720" HorizontalAlignment="Stretch" Padding="{utu:Responsive Narrow={StaticResource PageGutterCompact}, Normal={StaticResource PageGutterMedium}, Wide={StaticResource PageGutterExpanded}}">
 
-        <!-- Order updates (US-ACCT-06 S1: on by default) -->
-        <TextBlock x:Uid="Settings.OrderUpdates.Header"
-                   Text="Order updates"
-                   Style="{StaticResource TitleMedium}"
-                   AutomationProperties.HeadingLevel="Level2" />
-        <TextBlock x:Uid="Settings.OrderUpdates.Description"
-                   Text="Received, ready for pickup, and any change to your Order. On by default."
-                   Style="{StaticResource BodyMedium}"
-                   Foreground="{ThemeResource OnSurfaceVariantBrush}"
-                   TextWrapping="WrapWholeWords" />
+        <TextBlock x:Uid="Settings.OrderUpdates.Header" Text="Order updates" Style="{StaticResource TitleMedium}" AutomationProperties.HeadingLevel="Level2" />
+        <TextBlock x:Uid="Settings.OrderUpdates.Description" Text="Received, ready for pickup, and any change to your Order. On by default." Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" TextWrapping="WrapWholeWords" />
         <utu:CardContentControl Style="{StaticResource SettingsGroupCardStyle}">
           <StackPanel>
             <Grid Style="{StaticResource SettingsRowGridStyle}">
@@ -64,15 +37,9 @@
               </Grid.ColumnDefinitions>
               <StackPanel VerticalAlignment="Center">
                 <TextBlock x:Uid="Settings.Channel.Push" Text="Push notifications" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
-                <TextBlock Text="{Binding OrderUpdatesPush, Converter={StaticResource OnOffText}}"
-                           Style="{StaticResource BodyMedium}"
-                           Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+                <TextBlock Text="{Binding OrderUpdatesPush, Converter={StaticResource OnOffText}}" Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
               </StackPanel>
-              <ToggleSwitch x:Uid="Settings.OrderUpdates.Push"
-                            Grid.Column="1"
-                            OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" HorizontalAlignment="Right"
-                            IsOn="{Binding OrderUpdatesPush, Mode=TwoWay}"
-                            AutomationProperties.AutomationId="Settings.OrderUpdates.Push" />
+              <ToggleSwitch x:Uid="Settings.OrderUpdates.Push" Grid.Column="1" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" HorizontalAlignment="Right" IsOn="{Binding OrderUpdatesPush, Mode=TwoWay}" AutomationProperties.AutomationId="Settings.OrderUpdates.Push" />
             </Grid>
             <utu:Divider />
             <Grid Style="{StaticResource SettingsRowGridStyle}">
@@ -82,15 +49,9 @@
               </Grid.ColumnDefinitions>
               <StackPanel VerticalAlignment="Center">
                 <TextBlock x:Uid="Settings.Channel.Email" Text="Email" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
-                <TextBlock Text="{Binding OrderUpdatesEmail, Converter={StaticResource OnOffText}}"
-                           Style="{StaticResource BodyMedium}"
-                           Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+                <TextBlock Text="{Binding OrderUpdatesEmail, Converter={StaticResource OnOffText}}" Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
               </StackPanel>
-              <ToggleSwitch x:Uid="Settings.OrderUpdates.Email"
-                            Grid.Column="1"
-                            OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" HorizontalAlignment="Right"
-                            IsOn="{Binding OrderUpdatesEmail, Mode=TwoWay}"
-                            AutomationProperties.AutomationId="Settings.OrderUpdates.Email" />
+              <ToggleSwitch x:Uid="Settings.OrderUpdates.Email" Grid.Column="1" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" HorizontalAlignment="Right" IsOn="{Binding OrderUpdatesEmail, Mode=TwoWay}" AutomationProperties.AutomationId="Settings.OrderUpdates.Email" />
             </Grid>
             <utu:Divider />
             <Grid Style="{StaticResource SettingsRowGridStyle}">
@@ -100,30 +61,15 @@
               </Grid.ColumnDefinitions>
               <StackPanel VerticalAlignment="Center">
                 <TextBlock x:Uid="Settings.Channel.Sms" Text="Text message (SMS)" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
-                <TextBlock Text="{Binding OrderUpdatesSms, Converter={StaticResource OnOffText}}"
-                           Style="{StaticResource BodyMedium}"
-                           Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+                <TextBlock Text="{Binding OrderUpdatesSms, Converter={StaticResource OnOffText}}" Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
               </StackPanel>
-              <ToggleSwitch x:Uid="Settings.OrderUpdates.Sms"
-                            Grid.Column="1"
-                            OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" HorizontalAlignment="Right"
-                            IsOn="{Binding OrderUpdatesSms, Mode=TwoWay}"
-                            AutomationProperties.AutomationId="Settings.OrderUpdates.Sms" />
+              <ToggleSwitch x:Uid="Settings.OrderUpdates.Sms" Grid.Column="1" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" HorizontalAlignment="Right" IsOn="{Binding OrderUpdatesSms, Mode=TwoWay}" AutomationProperties.AutomationId="Settings.OrderUpdates.Sms" />
             </Grid>
           </StackPanel>
         </utu:CardContentControl>
+        <TextBlock x:Uid="Settings.Marketing.Header" Text="Offers and news" Style="{StaticResource TitleMedium}" Margin="0,12,0,0" AutomationProperties.HeadingLevel="Level2" />
 
-        <!-- Offers and news (US-ACCT-06 S1: off by default; no SMS, ACCT-FR-004) -->
-        <TextBlock x:Uid="Settings.Marketing.Header"
-                   Text="Offers and news"
-                   Style="{StaticResource TitleMedium}"
-                   Margin="0,12,0,0"
-                   AutomationProperties.HeadingLevel="Level2" />
-        <TextBlock x:Uid="Settings.Marketing.Description"
-                   Text="Off unless you turn them on."
-                   Style="{StaticResource BodyMedium}"
-                   Foreground="{ThemeResource OnSurfaceVariantBrush}"
-                   TextWrapping="WrapWholeWords" />
+        <TextBlock x:Uid="Settings.Marketing.Description" Text="Off unless you turn them on." Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" TextWrapping="WrapWholeWords" />
         <utu:CardContentControl Style="{StaticResource SettingsGroupCardStyle}">
           <StackPanel>
             <Grid Style="{StaticResource SettingsRowGridStyle}">
@@ -133,15 +79,9 @@
               </Grid.ColumnDefinitions>
               <StackPanel VerticalAlignment="Center">
                 <TextBlock x:Uid="Settings.Channel.Push" Text="Push notifications" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
-                <TextBlock Text="{Binding MarketingPush, Converter={StaticResource OnOffText}}"
-                           Style="{StaticResource BodyMedium}"
-                           Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+                <TextBlock Text="{Binding MarketingPush, Converter={StaticResource OnOffText}}" Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
               </StackPanel>
-              <ToggleSwitch x:Uid="Settings.Marketing.Push"
-                            Grid.Column="1"
-                            OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" HorizontalAlignment="Right"
-                            IsOn="{Binding MarketingPush, Mode=TwoWay}"
-                            AutomationProperties.AutomationId="Settings.Marketing.Push" />
+              <ToggleSwitch x:Uid="Settings.Marketing.Push" Grid.Column="1" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" HorizontalAlignment="Right" IsOn="{Binding MarketingPush, Mode=TwoWay}" AutomationProperties.AutomationId="Settings.Marketing.Push" />
             </Grid>
             <utu:Divider />
             <Grid Style="{StaticResource SettingsRowGridStyle}">
@@ -151,25 +91,13 @@
               </Grid.ColumnDefinitions>
               <StackPanel VerticalAlignment="Center">
                 <TextBlock x:Uid="Settings.Channel.Email" Text="Email" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
-                <TextBlock Text="{Binding MarketingEmail, Converter={StaticResource OnOffText}}"
-                           Style="{StaticResource BodyMedium}"
-                           Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+                <TextBlock Text="{Binding MarketingEmail, Converter={StaticResource OnOffText}}" Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
               </StackPanel>
-              <ToggleSwitch x:Uid="Settings.Marketing.Email"
-                            Grid.Column="1"
-                            OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" HorizontalAlignment="Right"
-                            IsOn="{Binding MarketingEmail, Mode=TwoWay}"
-                            AutomationProperties.AutomationId="Settings.Marketing.Email" />
+              <ToggleSwitch x:Uid="Settings.Marketing.Email" Grid.Column="1" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" HorizontalAlignment="Right" IsOn="{Binding MarketingEmail, Mode=TwoWay}" AutomationProperties.AutomationId="Settings.Marketing.Email" />
             </Grid>
           </StackPanel>
         </utu:CardContentControl>
-
-        <!-- Privacy (US-ACCT-06 S2, PD-13: analytics on by default and always visible) -->
-        <TextBlock x:Uid="Settings.Privacy.Header"
-                   Text="Privacy"
-                   Style="{StaticResource TitleMedium}"
-                   Margin="0,12,0,0"
-                   AutomationProperties.HeadingLevel="Level2" />
+        <TextBlock x:Uid="Settings.Privacy.Header" Text="Privacy" Style="{StaticResource TitleMedium}" Margin="0,12,0,0" AutomationProperties.HeadingLevel="Level2" />
         <utu:CardContentControl Style="{StaticResource SettingsGroupCardStyle}">
           <StackPanel>
             <Grid Style="{StaticResource SettingsRowGridStyle}">
@@ -179,89 +107,56 @@
               </Grid.ColumnDefinitions>
               <StackPanel VerticalAlignment="Center">
                 <TextBlock x:Uid="Settings.Analytics.Title" Text="Share usage analytics" Style="{StaticResource BodyLarge}" TextWrapping="WrapWholeWords" />
-                <TextBlock Style="{StaticResource BodyMedium}"
-                           Foreground="{ThemeResource OnSurfaceVariantBrush}"
-                           TextWrapping="WrapWholeWords">
-                  <Run Text="{Binding Analytics, Converter={StaticResource OnOffText}}" /><Run Text=". " /><Run x:Uid="Settings.Analytics.Description" Text="Helps us fix problems. No name, email or card data is sent. Turning it off stops it right away on this device." />
-                </TextBlock>
+                <TextBlock Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" TextWrapping="WrapWholeWords">
+                  <Run Text="{Binding Analytics, Converter={StaticResource OnOffText}}" />
+                <Run Text=". " /><Run x:Uid="Settings.Analytics.Description" Text="Helps us fix problems. No name, email or card data is sent. Turning it off stops it right away on this device." /></TextBlock>
               </StackPanel>
-              <ToggleSwitch x:Uid="Settings.Analytics"
-                            Grid.Column="1"
-                            OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" HorizontalAlignment="Right"
-                            IsOn="{Binding Analytics, Mode=TwoWay}"
-                            AutomationProperties.AutomationId="Settings.Analytics" />
+              <ToggleSwitch x:Uid="Settings.Analytics" Grid.Column="1" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" HorizontalAlignment="Right" IsOn="{Binding Analytics, Mode=TwoWay}" AutomationProperties.AutomationId="Settings.Analytics" />
             </Grid>
             <utu:Divider />
-            <Button x:Uid="Settings.PrivacyPolicy"
-                    Style="{StaticResource TextButtonStyle}"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Stretch"
-                    MinHeight="56"
-                    Padding="16,0"
-                    CornerRadius="0"
-                    Command="{Binding OpenPrivacyPolicy}"
-                    AutomationProperties.AutomationId="Settings.PrivacyPolicy">
+            <Button x:Uid="Settings.PrivacyPolicy" Style="{StaticResource TextButtonStyle}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" MinHeight="56" Padding="16,0" CornerRadius="0" Command="{Binding OpenPrivacyPolicy}" AutomationProperties.AutomationId="Settings.PrivacyPolicy">
               <Grid ColumnSpacing="16">
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Uid="Settings.PrivacyPolicy.Label"
-                           Text="Privacy policy"
-                           Style="{StaticResource LabelLarge}"
-                           Foreground="{ThemeResource PrimaryBrush}"
-                           VerticalAlignment="Center" />
-                <FontIcon Grid.Column="1"
-                          Glyph="&#xE8A7;"
-                          FontSize="20"
-                          Foreground="{ThemeResource PrimaryBrush}"
-                          AutomationProperties.AccessibilityView="Raw" />
+                <TextBlock x:Uid="Settings.PrivacyPolicy.Label" Text="Privacy policy" Style="{StaticResource LabelLarge}" Foreground="{ThemeResource PrimaryBrush}" VerticalAlignment="Center" />
+                <FontIcon Grid.Column="1" Glyph="" FontSize="20" Foreground="{ThemeResource PrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
               </Grid>
             </Button>
           </StackPanel>
         </utu:CardContentControl>
 
-        <!-- Appearance (design R2, review CR-03): Light / Dark / System via IThemeService -->
-        <TextBlock x:Uid="Settings.Appearance.Header"
-                   Text="Appearance"
-                   Style="{StaticResource TitleMedium}"
-                   Margin="0,12,0,0"
-                   AutomationProperties.HeadingLevel="Level2" />
-        <!-- Material has no segmented TabBar style (SegmentedStyle is Cupertino-only): single-select filter chips, the
-             design system's listed alternative (design-system.md "SegmentedButton"). The check mark marks the selection. -->
-        <utu:ChipGroup x:Uid="Settings.Theme"
-                       ItemsSource="{Binding ThemeChoices}"
-                       SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
-                       SelectionMode="Single"
-                       Style="{StaticResource FilterChipGroupStyle}"
-                       AutomationProperties.AutomationId="Settings.Theme">
+        <TextBlock x:Uid="Settings.Appearance.Header" Text="Appearance" Style="{StaticResource TitleMedium}" Margin="0,12,0,0" AutomationProperties.HeadingLevel="Level2" />
+        <utu:ChipGroup x:Uid="Settings.Theme" ItemsSource="{Binding ThemeChoices}" SelectedItem="{Binding SelectedTheme, Mode=TwoWay}" SelectionMode="Single" Style="{StaticResource FilterChipGroupStyle}" AutomationProperties.AutomationId="Settings.Theme">
           <utu:ChipGroup.ItemTemplate>
             <DataTemplate>
-              <!-- Settings.Theme.<Theme> goes on the Chip (Toggle pattern), not on this panel -->
-              <StackPanel Orientation="Horizontal"
-                          Spacing="8"
-                          menu:ContainerAutomation.Id="{Binding Theme, Converter={StaticResource AutomationKey}, ConverterParameter='Settings.Theme.'}">
+              <StackPanel Orientation="Horizontal" Spacing="8" presentation_menu:ContainerAutomation.Id="{Binding Theme, Converter={StaticResource AutomationKey}, ConverterParameter=Settings.Theme.}">
                 <FontIcon Glyph="{Binding Glyph}" FontSize="18" AutomationProperties.AccessibilityView="Raw" />
                 <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
               </StackPanel>
+                            <!-- Settings.Theme.<Theme> goes on the Chip (Toggle pattern), not on this panel -->
             </DataTemplate>
           </utu:ChipGroup.ItemTemplate>
         </utu:ChipGroup>
-        <TextBlock x:Uid="Settings.Theme.Help"
-                   Text="System follows your device setting."
-                   Style="{StaticResource BodyMedium}"
-                   Foreground="{ThemeResource OnSurfaceVariantBrush}"
-                   TextWrapping="WrapWholeWords" />
+        <TextBlock x:Uid="Settings.Theme.Help" Text="System follows your device setting." Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" TextWrapping="WrapWholeWords" />
 
-        <!-- US-ACCT-06 S3: device storage until 006's account sync exists -->
-        <TextBlock x:Uid="Settings.GuestNote"
-                   Text="Saved on this device"
-                   Style="{StaticResource BodyMedium}"
-                   Foreground="{ThemeResource OnSurfaceVariantBrush}"
-                   Margin="0,12,0,0"
-                   TextWrapping="WrapWholeWords"
-                   AutomationProperties.AutomationId="Settings.GuestNote" />
+        <TextBlock x:Uid="Settings.GuestNote" Text="Saved on this device" Style="{StaticResource BodyMedium}" Foreground="{ThemeResource OnSurfaceVariantBrush}" Margin="0,12,0,0" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="Settings.GuestNote" />
+                <!-- Order updates (US-ACCT-06 S1: on by default) -->
+                <!-- Offers and news (US-ACCT-06 S1: off by default; no SMS, ACCT-FR-004) -->
+                <!-- Privacy (US-ACCT-06 S2, PD-13: analytics on by default and always visible) -->
+                <!-- Appearance (design R2, review CR-03): Light / Dark / System via IThemeService -->
+                <!-- Simple (like Material) has no segmented TabBar style (SegmentedStyle is Cupertino-only): single-select filter chips, the
+             design system's listed alternative (design-system.md "SegmentedButton"). The check mark marks the selection. -->
+                <!-- US-ACCT-06 S3: device storage until 006's account sync exists -->
       </utu:AutoLayout>
     </ScrollViewer>
   </Grid>
+    <!--
+    006 ui-contract "Settings", sdlc/03-design/screens/profile.md "Settings" (Settings-Compact.png). US-ACCT-06 S1–S3, PD-13.
+    Pushed page with a Toolkit NavigationBar (back + title), no store chip (RC-1).
+    Groups: Order updates (on) · Offers and news (off) · Privacy (analytics, policy link) · Appearance (Light / Dark / System).
+    Every toggle row shows its state as text ("On" / "Off") as well as the switch (Constitution VI).
+    Theme-sensitive: only ThemeResource brushes, so the Light and Dark previews (HotDesignPreviews/) render both palettes.
+  -->
 </Page>
