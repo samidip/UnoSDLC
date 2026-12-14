@@ -881,4 +881,67 @@
   <data name="Settings.DesignSystem.Pending.Text" xml:space="preserve"><value>Takes effect the next time you open the app.</value></data>
   <data name="Settings.DesignSystem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Simple design system</value></data>
   <data name="Settings.GuestNote.Text" xml:space="preserve"><value>Saved on this device</value></data>
+  <!-- ==== Account ==== -->
+  <!-- US-ACCT-01 Account hub: Guest card, Member header, verification banner (ACCT-FR-002) -->
+  <data name="Account.Guest.Title.Text" xml:space="preserve"><value>Your bakery, on every device</value></data>
+  <data name="Account.Guest.Message.Text" xml:space="preserve"><value>Create an account to keep your orders, Favorites and preferred Pickup Store. Guest checkout still works.</value></data>
+  <data name="Account.SignUp.Content" xml:space="preserve"><value>Create account</value></data>
+  <data name="Account.VerifyBanner.Title.Text" xml:space="preserve"><value>Verify your email</value></data>
+  <data name="Account.VerifyBanner.Message.Text" xml:space="preserve"><value>Use the link we sent you. You can order now; verify to change your email or redeem rewards.</value></data>
+  <data name="Account.VerifyBanner.Resend.Content" xml:space="preserve"><value>Resend link</value></data>
+  <data name="Account.VerifyBanner.Sent" xml:space="preserve"><value>We sent a new link. It can take a minute to arrive.</value></data>
+  <data name="Account.VerifyBanner.Failed" xml:space="preserve"><value>Couldn't send the link. Try again.</value></data>
+  <!-- US-ACCT-01 SignUp -->
+  <data name="SignUp.NavigationBar.Content" xml:space="preserve"><value>Create account</value></data>
+  <data name="SignUp.Heading.Join" xml:space="preserve"><value>Join Hearth &amp; Crumb</value></data>
+  <data name="SignUp.Heading.SaveDetails" xml:space="preserve"><value>Save your details</value></data>
+  <data name="SignUp.Intro.Join" xml:space="preserve"><value>Keep your orders, Favorites and preferred Pickup Store on every device. Guest checkout stays available.</value></data>
+  <data name="SignUp.Intro.SaveDetails" xml:space="preserve"><value>We filled this in from your order. Add a password to finish.</value></data>
+  <data name="SignUp.LinkedOrderNote.Format" xml:space="preserve"><value>Your order #{0} will be saved to this account.</value></data>
+  <data name="SignUp.LinkedOrderNote.Generic" xml:space="preserve"><value>Your order will be saved to this account.</value></data>
+  <data name="SignUp.Apple.Content" xml:space="preserve"><value>Sign up with Apple</value></data>
+  <data name="SignUp.Google.Content" xml:space="preserve"><value>Sign up with Google</value></data>
+  <data name="SignUp.ProviderHint.Text" xml:space="preserve"><value>With Apple or Google you don't need a password.</value></data>
+  <data name="SignUp.Divider.Text" xml:space="preserve"><value>or use email</value></data>
+  <data name="SignUp.Name.Header" xml:space="preserve"><value>Name</value></data>
+  <data name="SignUp.Name.FromOrder.Text" xml:space="preserve"><value>From your order</value></data>
+  <data name="SignUp.Email.Header" xml:space="preserve"><value>Email</value></data>
+  <data name="SignUp.Email.Hint.Text" xml:space="preserve"><value>We send a link to verify this address</value></data>
+  <data name="SignUp.Password.Header" xml:space="preserve"><value>Password</value></data>
+  <data name="SignUp.EmailUnavailable.Title.Text" xml:space="preserve"><value>This email can't be used for a new account</value></data>
+  <data name="SignUp.EmailUnavailable.Message.Text" xml:space="preserve"><value>If it's yours, sign in or reset your password.</value></data>
+  <data name="SignUp.EmailUnavailable.SignIn.Content" xml:space="preserve"><value>Sign in</value></data>
+  <data name="SignUp.EmailUnavailable.Reset.Content" xml:space="preserve"><value>Reset password</value></data>
+  <data name="SignUp.Strength.Empty" xml:space="preserve"><value>Use at least 10 characters</value></data>
+  <data name="SignUp.Strength.Format" xml:space="preserve"><value>Strength: {0} ({1} of {2})</value></data>
+  <data name="SignUp.Strength.TooShort" xml:space="preserve"><value>Too short</value></data>
+  <data name="SignUp.Strength.Weak" xml:space="preserve"><value>Weak</value></data>
+  <data name="SignUp.Strength.Fair" xml:space="preserve"><value>Fair</value></data>
+  <data name="SignUp.Strength.Strong" xml:space="preserve"><value>Strong</value></data>
+  <data name="SignUp.Rule.Length.Done.Format" xml:space="preserve"><value>Done: at least {0} characters ({1})</value></data>
+  <data name="SignUp.Rule.Length.Todo.Format" xml:space="preserve"><value>Needed: at least {0} characters ({1} so far)</value></data>
+  <data name="SignUp.Rule.Phrase.Text" xml:space="preserve"><value>Tip: a longer phrase of 3 or more words is stronger</value></data>
+  <data name="SignUp.Rule.Personal.Text" xml:space="preserve"><value>Tip: avoid your name or email</value></data>
+  <data name="SignUp.AcceptTerms.Content" xml:space="preserve"><value>I agree to the Terms of Use and Privacy Policy (required)</value></data>
+  <data name="SignUp.TermsLink.Content" xml:space="preserve"><value>Read the Terms of Use and Privacy Policy</value></data>
+  <data name="SignUp.MarketingConsent.Content" xml:space="preserve"><value>Send me offers and new-bake news by email (optional)</value></data>
+  <data name="SignUp.MarketingConsent.Hint.Text" xml:space="preserve"><value>Off unless you turn it on. Change it anytime in Settings.</value></data>
+  <data name="SignUp.Submit.Content" xml:space="preserve"><value>Create account</value></data>
+  <data name="SignUp.AlreadyMember.Text" xml:space="preserve"><value>Already a Member?</value></data>
+  <data name="SignUp.SignIn.Content" xml:space="preserve"><value>Sign in</value></data>
+  <data name="SignUp.CheckEmail.Title.Format" xml:space="preserve"><value>Welcome, {0}</value></data>
+  <data name="SignUp.CheckEmail.Message.Format" xml:space="preserve"><value>We sent a verification link to {0}. You can order right away. Verify to change your email or redeem rewards.</value></data>
+  <data name="SignUp.CheckEmail.Done.Content" xml:space="preserve"><value>Done</value></data>
+  <data name="SignUp.Error.NameRequired" xml:space="preserve"><value>Enter your name</value></data>
+  <data name="SignUp.Error.NameTooLong" xml:space="preserve"><value>Use 80 characters or fewer</value></data>
+  <data name="SignUp.Error.EmailRequired" xml:space="preserve"><value>Enter your email</value></data>
+  <data name="SignUp.Error.EmailInvalid" xml:space="preserve"><value>Enter an email like name@example.com</value></data>
+  <data name="SignUp.Error.PasswordRequired" xml:space="preserve"><value>Choose a password</value></data>
+  <data name="SignUp.Error.PasswordTooShort" xml:space="preserve"><value>Use at least 10 characters</value></data>
+  <data name="SignUp.Error.PasswordTooLong" xml:space="preserve"><value>Use 128 characters or fewer</value></data>
+  <data name="SignUp.Error.PasswordSameAsEmail" xml:space="preserve"><value>Choose a password that isn't your email</value></data>
+  <data name="SignUp.Error.TermsRequired" xml:space="preserve"><value>Accept the Terms to create your account</value></data>
+  <data name="SignUp.Error.Generic" xml:space="preserve"><value>Something went wrong. Try again.</value></data>
+  <data name="SignUp.Error.Network" xml:space="preserve"><value>Couldn't create your account. Check your connection and try again.</value></data>
+  <data name="SignUp.Error.Provider" xml:space="preserve"><value>Couldn't sign up with that provider. Try again or use email.</value></data>
 </root>

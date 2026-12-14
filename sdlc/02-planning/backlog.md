@@ -27,7 +27,7 @@ release, iteration, and feature.** `scripts/validate-plan.mjs` reads it and cont
 | 11 | WI-CART-02 | US-CART-02 | Review and edit my cart | F-06 | R1 | I2 | M | WI-CART-01 | [004 US2](../../specs/004-cart/tasks.md) | ✅ Done (I2) |
 | 12 | WI-CART-04 | US-CART-04 | Be warned about sold-out items and price changes | F-06 | R1 | I2 | M | WI-MENU-04 | [004 US4](../../specs/004-cart/tasks.md) | ✅ Done (I2) |
 | 13 | WI-CART-03 | US-CART-03 | Keep my cart between visits and devices | F-06 | R1 | I2 | M | WI-CART-02 | [004 US3](../../specs/004-cart/tasks.md) | ✅ Done (I2) |
-| 14 | WI-ACCT-01 | US-ACCT-01 | Create an account | F-10 | R1 | I3 | M | WI-FND | [006 US1](../../specs/006-customer-account/tasks.md) |  |
+| 14 | WI-ACCT-01 | US-ACCT-01 | Create an account | F-10 | R1 | I3 | M | WI-FND | [006 US1](../../specs/006-customer-account/tasks.md) | ✅ Done (I3): Mock mode; Uno Authentication wiring and Api services pending |
 | 15 | WI-ACCT-02 | US-ACCT-02 | Sign in, stay signed in, sign out, reset password | F-10 | R1 | I3 | M | WI-ACCT-01 | [006 US2](../../specs/006-customer-account/tasks.md) |  |
 | 16 | WI-ACCT-03 | US-ACCT-03 | Delete my account and export my data | F-11 | R1 | I3 | M | WI-ACCT-02 | [006 US3](../../specs/006-customer-account/tasks.md) |  |
 | 17 | WI-HOME-01 | US-HOME-01 | See what's fresh today at my store | F-03 | R1 | I3 | M | WI-MENU-04 | [001 US1](../../specs/001-home/tasks.md) |  |

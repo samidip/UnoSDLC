@@ -1,0 +1,12 @@
+{
+  "//": "006 seed Members (quickstart.md §2, task T025). Mock passwords exist only here. Ids match the shared scenario (scenario.json: maya). Favorites, points and cards arrive with US-ACCT-04..08.",
+  "members": [
+    { "id": "rosa", "name": "Rosa Alvarez", "email": "rosa@example.com", "password": "CroissantLover1!", "emailVerified": true, "preferredStoreId": "elm-street", "createdAt": "2025-03-14T09:00:00-08:00" },
+    { "id": "daniel", "name": "Daniel Okafor", "email": "daniel@example.com", "password": "EventCakes2026!", "emailVerified": true, "preferredStoreId": "elm-street", "createdAt": "2025-09-02T12:00:00-08:00" },
+    { "id": "maya", "name": "Maya Chen", "email": "maya@example.com", "password": "QuickCoffee99", "emailVerified": false, "preferredStoreId": "elm-street", "createdAt": "2026-11-20T08:15:00-08:00" }
+  ],
+  "socialIdentities": [
+    { "provider": "Apple", "subject": "apple-sub-001", "email": "relay@privaterelay.example", "name": "Sam Rivera" },
+    { "provider": "Google", "subject": "google-sub-001", "email": "sam.g@example.com", "name": "Sam Garcia" }
+  ]
+}

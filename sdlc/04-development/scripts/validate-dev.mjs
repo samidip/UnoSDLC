@@ -80,7 +80,7 @@ for (const dir of readdirSync(join(root, 'specs')).filter((d) => /^\d{3}-/.test(
   for (const m of spec.matchAll(/\*\*Story ID\*\*: `(US-[A-Z]+-\d{2})`/g)) stories.push({ id: m[1], folder: dir });
 }
 // Seams (Core Models/Services) cite every story they serve; implementation is everything else in src/.
-const srcFiles = walk(join(root, 'src'), (p) => /\.(cs|xaml)$/.test(p) && !/HearthCrumb\.Core\/(Models|Services|Telemetry)\//.test(p));
+const srcFiles = walk(join(root, 'src'), (p) => /\.(cs|xaml)$/.test(p) && !/HearthCrumb\/Core\/(Models|Services|Telemetry)\//.test(p));
 const testFiles = walk(join(root, 'tests'), (p) => p.endsWith('.cs'));
 // Unimplemented rule stubs (still throwing NotImplementedException) don't count as built code.
 const srcText = new Map(srcFiles.map((p) => [p, readFileSync(p, 'utf8')]).filter(([, t]) => !t.includes('NotImplementedException')));

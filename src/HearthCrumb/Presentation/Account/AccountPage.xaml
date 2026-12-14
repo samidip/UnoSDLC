@@ -1,49 +1,177 @@
 <Page x:Class="HearthCrumb.Presentation.Account.AccountPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:controls="using:HearthCrumb.Presentation.Controls"
+      xmlns:local="using:HearthCrumb.Presentation.Account"
+      xmlns:mvux="using:Uno.Extensions.Reactive.UI"
       xmlns:utu="using:Uno.Toolkit.UI"
       xmlns:uen="using:Uno.Extensions.Navigation.UI"
       Background="{ThemeResource BackgroundBrush}"
       AutomationProperties.AutomationId="Account.Page">
-  <!-- I0 placeholder (F022/F024). Replaced by specs/006-customer-account; keep Account.Version (F035). -->
+  <!--
+    Account hub (006 ui-contract "Account", screens/auth.md "Account hub", Auth-States "Account signed out (Guest)").
+    US-ACCT-01: Guest card with Create account (Account.SignUp); Member header (Account.Header.Name/.Email) and the
+    unverified-email banner (Account.VerifyBanner, .Resend, ACCT-FR-002). US-ACCT-06: Settings row. F035: Account.Version.
+    Not yet: Account.SignIn / SignOut (sign-in story), Member sections (later stories), Expanded AccountDetail region (R-09).
+  -->
+  <Page.Resources>
+    <local:AccountVisibleWhenConverter x:Key="VisibleWhen" />
+    <local:AccountVisibleWhenConverter x:Key="CollapsedWhen" Invert="True" />
+  </Page.Resources>
+
   <Grid>
     <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
-    <!-- US-ACCT-06: Settings row (Guest + Member), ui-contract Account.Section.Settings -->
-    <Button Style="{StaticResource TextButtonStyle}"
-            HorizontalAlignment="Stretch"
-            HorizontalContentAlignment="Stretch"
-            MinHeight="64"
-            Margin="16,16,16,0"
-            uen:Navigation.Request="Settings"
-            AutomationProperties.AutomationId="Account.Section.Settings">
-      <Grid ColumnSpacing="16">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="*" />
-          <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-        <FontIcon Glyph="&#xE713;" FontSize="20" Foreground="{ThemeResource OnSurfaceBrush}" AutomationProperties.AccessibilityView="Raw" />
-        <TextBlock x:Uid="Account.Section.Settings.Label"
-                   Grid.Column="1"
-                   Text="Notifications &amp; privacy"
-                   Style="{StaticResource BodyLarge}"
-                   Foreground="{ThemeResource OnSurfaceBrush}"
-                   VerticalAlignment="Center" />
-        <FontIcon Grid.Column="2" Glyph="&#xE76C;" FontSize="16" Foreground="{ThemeResource OnSurfaceVariantBrush}" AutomationProperties.AccessibilityView="Raw" />
-      </Grid>
-    </Button>
-    <controls:EmptyState Grid.Row="1"
-                         Glyph="&#xE77B;"
-                         Title="Account"
-                         Message="Coming soon"
-                         VerticalAlignment="Center" />
+
+    <ScrollViewer>
+      <StackPanel Spacing="16"
+                  MaxWidth="720"
+                  HorizontalAlignment="Stretch"
+                  Padding="{utu:Responsive Narrow={StaticResource PageGutterCompact}, Normal={StaticResource PageGutterMedium}, Wide={StaticResource PageGutterExpanded}}">
+
+        <mvux:FeedView Source="{Binding Member}"
+                       HorizontalContentAlignment="Stretch"
+                       ProgressTemplate="{StaticResource FeedProgressTemplate}"
+                       ErrorTemplate="{StaticResource FeedErrorTemplate}">
+          <!-- Member (US-ACCT-01 after sign-up) -->
+          <DataTemplate>
+            <StackPanel Spacing="16">
+              <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <PersonPicture DisplayName="{Binding Data.DisplayName}"
+                               Width="56"
+                               Height="56"
+                               AutomationProperties.AccessibilityView="Raw" />
+                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Data.DisplayName}"
+                             Style="{StaticResource HeadlineSmall}"
+                             TextWrapping="WrapWholeWords"
+                             AutomationProperties.HeadingLevel="Level1"
+                             AutomationProperties.AutomationId="Account.Header.Name" />
+                  <TextBlock Text="{Binding Data.Email}"
+                             Style="{StaticResource BodyMedium}"
+                             Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                             TextWrapping="Wrap"
+                             AutomationProperties.AutomationId="Account.Header.Email" />
+                </StackPanel>
+              </Grid>
+
+              <!-- ACCT-FR-002: unverified email. The Member can still order (spec edge case) -->
+              <Border Background="{ThemeResource PrimaryContainerBrush}"
+                      CornerRadius="12"
+                      Padding="16,12"
+                      Visibility="{Binding Data.IsEmailVerified, Converter={StaticResource CollapsedWhen}}"
+                      AutomationProperties.AutomationId="Account.VerifyBanner">
+                <Grid ColumnSpacing="12" RowSpacing="8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <FontIcon Glyph="&#xE715;" FontSize="20" Foreground="{ThemeResource OnPrimaryContainerBrush}" AutomationProperties.AccessibilityView="Raw" />
+                  <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock x:Uid="Account.VerifyBanner.Title"
+                               Text="Verify your email"
+                               Style="{StaticResource TitleSmall}"
+                               Foreground="{ThemeResource OnPrimaryContainerBrush}" />
+                    <TextBlock x:Uid="Account.VerifyBanner.Message"
+                               Text="Use the link we sent you. You can order now; verify to change your email or redeem rewards."
+                               Style="{StaticResource BodyMedium}"
+                               Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                               TextWrapping="WrapWholeWords" />
+                  </StackPanel>
+                  <Button x:Uid="Account.VerifyBanner.Resend"
+                          Grid.Row="1"
+                          Grid.Column="1"
+                          Content="Resend link"
+                          Style="{StaticResource TextButtonStyle}"
+                          MinHeight="{StaticResource MinTouchTarget}"
+                          Command="{Binding Parent.ResendVerification}"
+                          AutomationProperties.AutomationId="Account.VerifyBanner.Resend" />
+                  <TextBlock Grid.Row="2"
+                             Grid.Column="1"
+                             Text="{Binding Parent.ResendStatus}"
+                             Style="{StaticResource BodySmall}"
+                             Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                             TextWrapping="WrapWholeWords"
+                             Visibility="{Binding Parent.ResendStatus, Converter={StaticResource VisibleWhen}}"
+                             AutomationProperties.LiveSetting="Polite"
+                             AutomationProperties.AutomationId="Account.VerifyBanner.Status" />
+                </Grid>
+              </Border>
+            </StackPanel>
+          </DataTemplate>
+
+          <!-- Guest (Auth-States "Account signed out") -->
+          <mvux:FeedView.NoneTemplate>
+            <DataTemplate>
+              <utu:CardContentControl Style="{StaticResource FilledCardContentControlStyle}"
+                                      Background="{ThemeResource PrimaryContainerBrush}"
+                                      HorizontalAlignment="Stretch"
+                                      HorizontalContentAlignment="Stretch"
+                                      Padding="24">
+                <StackPanel Spacing="12">
+                  <TextBlock x:Uid="Account.Guest.Title"
+                             Text="Your bakery, on every device"
+                             Style="{StaticResource HeadlineSmall}"
+                             Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                             TextWrapping="WrapWholeWords"
+                             AutomationProperties.HeadingLevel="Level1" />
+                  <TextBlock x:Uid="Account.Guest.Message"
+                             Text="Create an account to keep your orders, Favorites and preferred Pickup Store. Guest checkout still works."
+                             Style="{StaticResource BodyMedium}"
+                             Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                             TextWrapping="WrapWholeWords" />
+                  <Button x:Uid="Account.SignUp"
+                          Content="Create account"
+                          Style="{StaticResource FilledButtonStyle}"
+                          HorizontalAlignment="Stretch"
+                          MinHeight="{StaticResource MinTouchTarget}"
+                          Margin="0,8,0,0"
+                          Command="{Binding CreateAccount}"
+                          AutomationProperties.AutomationId="Account.SignUp" />
+                </StackPanel>
+              </utu:CardContentControl>
+            </DataTemplate>
+          </mvux:FeedView.NoneTemplate>
+        </mvux:FeedView>
+
+        <!-- US-ACCT-06: Settings row (Guest + Member), ui-contract Account.Section.Settings -->
+        <Button Style="{StaticResource TextButtonStyle}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                MinHeight="64"
+                uen:Navigation.Request="Settings"
+                AutomationProperties.AutomationId="Account.Section.Settings">
+          <Grid ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <FontIcon Glyph="&#xE713;" FontSize="20" Foreground="{ThemeResource OnSurfaceBrush}" AutomationProperties.AccessibilityView="Raw" />
+            <TextBlock x:Uid="Account.Section.Settings.Label"
+                       Grid.Column="1"
+                       Text="Notifications &amp; privacy"
+                       Style="{StaticResource BodyLarge}"
+                       Foreground="{ThemeResource OnSurfaceBrush}"
+                       VerticalAlignment="Center" />
+            <FontIcon Grid.Column="2" Glyph="&#xE76C;" FontSize="16" Foreground="{ThemeResource OnSurfaceVariantBrush}" AutomationProperties.AccessibilityView="Raw" />
+          </Grid>
+        </Button>
+      </StackPanel>
+    </ScrollViewer>
+
     <!-- F035: seven taps open the DevPanel in Debug builds -->
-    <Button Grid.Row="2"
+    <Button Grid.Row="1"
             Style="{StaticResource TextButtonStyle}"
             Command="{Binding TapVersion}"
             HorizontalAlignment="Center"
