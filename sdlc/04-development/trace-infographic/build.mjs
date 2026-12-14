@@ -66,14 +66,17 @@ const shotsDir = join(root, 'sdlc/04-development/screenshots');
 const shot = (n) => jpg(join(shotsDir, `${n}.png`), `a-${n}.jpg`, 1100);
 // Running-app screenshots per screen (Uno App MCP, Desktop): latest iteration first (I2 from the MCP UI tests, else the I1 walk)
 const app = {
+  Home: { c: shot('i3-home-compact'), e: shot('i3-home-expanded') },
   StorePicker: { c: shot('i2-storepicker-near-me-compact') },
   Menu: { c: shot('i1-menu-pastries-compact'), e: shot('i2-menu-cart-panel-expanded') },
   ItemDetail: { c: shot('i2-itemdetail-options-compact'), e: shot('i1-itemdetail-expanded') },
   Cart: { c: shot('i1-cart-compact'), e: shot('i1-cart-expanded') },
-  Checkout: { c: shot('i1-checkout-compact'), e: shot('i1-checkout-expanded') },
+  Checkout: { c: shot('i3-checkout-wallets-compact'), e: shot('i3-checkout-wallets-expanded') },
   OrderConfirmation: { c: shot('i1-confirmation-compact'), e: shot('i1-confirmation-expanded') },
   OrderStatus: { c: shot('i1-orderstatus-ready-compact'), e: shot('i1-orderstatus-expanded') },
   Settings: { c: shot('i3-settings-compact'), e: shot('i3-settings-expanded') },
+  Account: { c: shot('i3-account-member-compact'), e: shot('i3-account-member-expanded') },
+  SignUp: { c: shot('i3-signup-compact'), e: shot('i3-signup-expanded') },
 };
 const shell = { c: shot('i0-shell-compact'), m: shot('i0-shell-medium'), e: shot('i0-shell-expanded') };
 

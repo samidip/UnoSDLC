@@ -1,4 +1,8 @@
 {
+  "US-HOME-01": {
+    "code": "FeaturedRules, HomeModel, HomePage, MockContentService (+9) · 25 unit test(s)",
+    "status": "Built"
+  },
   "US-MENU-01": {
     "code": "AvailabilityRules, ItemDetailModel, ItemDetailPage, MenuCatalogRules (+20) · 16 unit test(s)",
     "status": "Built"
@@ -36,7 +40,7 @@
     "status": "Built"
   },
   "US-CART-03": {
-    "code": "CartBadgeModel, CartModel, CartPage, CartSyncRules (+7) · 14 unit test(s)",
+    "code": "AuthService, CartBadgeModel, CartModel, CartPage (+8) · 14 unit test(s)",
     "status": "Built"
   },
   "US-CART-04": {
@@ -52,7 +56,7 @@
     "status": "In progress"
   },
   "US-ORDER-01": {
-    "code": "CheckoutPage, CheckoutRules, MockCheckoutService, MockPaymentService (+13) · 38 unit test(s)",
+    "code": "CheckoutPage, CheckoutRules, MockCheckoutService, MockPaymentService (+15) · 61 unit test(s)",
     "status": "Built"
   },
   "US-ORDER-02": {
@@ -79,8 +83,12 @@
     "code": "MockCheckoutService · 0 unit test(s)",
     "status": "In progress"
   },
+  "US-ACCT-01": {
+    "code": "AccountModel, AccountPage, AuthService, MockIdentityService (+13) · 43 unit test(s)",
+    "status": "Built"
+  },
   "US-ACCT-06": {
-    "code": "AccountPage, DevPanelModel, SettingsModel, SettingsPage (+5) · 3 unit test(s)",
+    "code": "AccountModel, AccountPage, DevPanelModel, SettingsModel (+6) · 3 unit test(s)",
     "status": "Built"
   }
 }
