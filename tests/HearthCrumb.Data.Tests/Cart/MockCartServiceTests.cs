@@ -138,6 +138,8 @@ public class MockCartServiceTests
         await Service.AddLineAsync(Latte(2), CancellationToken.None);
 
         using var restarted = Build(_cache, new() { ["DataMode"] = "Mock" });
+        // Same frozen clock after the restart: on the real clock the saved Cart would pass the 7-day expiry (CART-FR-010).
+        restarted.GetRequiredService<MockControl>().SetNow(Now);
         var restored = await restarted.GetRequiredService<ICartService>().GetCartAsync(CancellationToken.None);
 
         restored!.Lines.Should().ContainSingle();

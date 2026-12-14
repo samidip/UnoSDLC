@@ -176,7 +176,7 @@
                         Content="Try again"
                         Style="{StaticResource FilledTonalButtonStyle}"
                         MinHeight="{StaticResource MinTouchTarget}"
-                        Command="{Binding Refresh}"
+                        Command="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=DataContext.Retry}"
                         utu:AutoLayout.CounterAlignment="Center"
                         AutomationProperties.AutomationId="Home.Featured.Retry">
                   <ut:ControlExtensions.Icon>

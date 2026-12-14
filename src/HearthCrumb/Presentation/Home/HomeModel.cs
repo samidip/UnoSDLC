@@ -122,6 +122,12 @@ public partial record HomeModel
         await _navigator.NavigateRouteAsync(this, "-/Main/Menu", cancellation: ct);
     }
 
+    /// <summary>
+    /// "Try again" on the featured section's error state (<c>Home.Featured.Retry</c>, HOME-FR-010): loads it again. A model
+    /// command, as in the Cart (004): the FeedView's own Refresh didn't re-run <see cref="LoadFeaturedAsync"/> here.
+    /// </summary>
+    public void Retry() => _reload.Raise();
+
     /// <summary>"Choose a store" (US-HOME-01 S3) → 003 StorePicker; Home reloads through PickupStoreChangedMessage.</summary>
     public async ValueTask ChooseStore(CancellationToken ct)
     {
