@@ -3,7 +3,7 @@ info:
   title: Hearth & Crumb Cart API (004-cart fragment)
   version: 0.1.0
   description: >
-    Owned by specs/004-cart. Merged into src/HearthCrumb.Data/Api/openapi.yaml (foundation F017).
+    Owned by specs/004-cart. Merged into src/HearthCrumb/Data/Api/openapi.yaml (foundation F017).
     Guest Carts live on the device; these endpoints serve Member Carts (CART-FR-008/009),
     limits (D-06), revalidation (CART-FR-011/012) and promos (CART-FR-014).
 servers:

@@ -20,7 +20,7 @@ WebAuthenticationBroker on Android/iOS/WASM and the loopback broker on Desktop. 
 auth token cache over `IKeyValueStorage`. Session restore follows the documented "User login requested"
 flow in `ShellModel`. Member-only routes go through `MemberGuard` + `SignIn` as a `ResultDataViewMap`
 returning `Member`. Changes propagate with foundation `EntityMessage<T>` (sign-in drives 004's Cart merge).
-Business rules live in `HearthCrumb.Core/Rules` with exhaustive NUnit tests.
+Business rules live in `src/HearthCrumb/Core/Rules` with exhaustive NUnit tests.
 
 ## Story → feature → iteration (from the backlog)
 
@@ -87,7 +87,7 @@ specs/006-customer-account/
 ### Source Code (files added inside foundation folders only)
 
 ```text
-src/HearthCrumb.Core/
+src/HearthCrumb/Core/
 ├── Models/        Member.cs, CustomerAccount.cs (AccountStatus, AuthIdentity, AuthProvider), Profile.cs,
 │                  Preferences.cs (ChannelSet), Favorite.cs (FavoriteEntry, FavoriteState), Loyalty.cs
 │                  (LoyaltyAccount, LoyaltyTransaction, Reward, AppliedReward), SavedPaymentMethod.cs,
@@ -97,7 +97,7 @@ src/HearthCrumb.Core/
 ├── Services/      IAuthService.cs, IIdentityService.cs (FCR-2), IAccountService.cs, IFavoritesService.cs,
 │                  ILoyaltyService.cs
 └── Telemetry/     TelemetryEvents.cs (+ acct_* constants), IAnalyticsConsent.cs (FCR-3)
-src/HearthCrumb.Data/
+src/HearthCrumb/Data/
 ├── Mock/          MockIdentityService.cs, MockAccountService.cs, MockFavoritesService.cs, MockLoyaltyService.cs,
 │                  MockAccountStore.cs, MockOutbox.cs, MockAccountControl.cs (IAccountMockControl, FCR-5)
 │   └── Seed/      members.json

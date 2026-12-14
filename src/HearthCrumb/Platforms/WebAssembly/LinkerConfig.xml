@@ -1,8 +1,9 @@
 <linker>
+  <!--
+    Keeps the app whole, including Core/ (domain records) and Data/ (seed DTOs), which OfflineCache and
+    SeedLoader serialize through reflection-based System.Text.Json.
+  -->
   <assembly fullname="HearthCrumb" />
-  <!-- Domain records are serialized by OfflineCache and SeedLoader through reflection-based System.Text.Json: keep them whole -->
-  <assembly fullname="HearthCrumb.Core" />
-  <assembly fullname="HearthCrumb.Data" />
 
   <!--
   Uncomment this section when using JSON.NET

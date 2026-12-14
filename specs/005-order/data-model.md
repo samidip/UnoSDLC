@@ -2,7 +2,7 @@
 
 **Phase 1 output** for [plan.md](plan.md) · **Date**: 2026-12-07
 
-All records are C# immutable `record`s in `src/HearthCrumb.Core/Models/` (namespace `HearthCrumb.Core.Models`),
+All records are C# immutable `record`s in `src/HearthCrumb/Core/Models/` (namespace `HearthCrumb.Core.Models`),
 named per the [glossary](../../sdlc/01-requirements/glossary.md). Money uses the foundation `Money` record
 (`Common.cs`, F012). Times are `DateTimeOffset` from `IClock`, and are **shown in the store's time zone** (`StoreTimeZoneId`, 003 "Time zone" rule; PCR-01). Collections are `IImmutableList<T>`.
 Keyed records override equality on their ID so MVUX list diffing works (`uno-mvux-records`).
@@ -170,7 +170,7 @@ stateDiagram-v2
 - Backward transitions are invalid; `OrderStatusRules.Apply` ignores stale events (older `At`) so polling
   never moves the UI backward.
 
-## Rule classes (`src/HearthCrumb.Core/Rules/`)
+## Rule classes (`src/HearthCrumb/Core/Rules/`)
 
 | Class | Members | Enforces | Tests |
 |---|---|---|---|
@@ -184,7 +184,7 @@ stateDiagram-v2
 
 Every enforcing method carries a `// ORDER-FR-NNN` comment (foundation convention).
 
-## Service interfaces (`src/HearthCrumb.Core/Services/`)
+## Service interfaces (`src/HearthCrumb/Core/Services/`)
 
 ```csharp
 public interface ICheckoutService            // 005

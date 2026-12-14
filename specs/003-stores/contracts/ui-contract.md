@@ -124,7 +124,7 @@ presentation-only `UserControl` with no service lookups. Hosts own the data.
 - **Style**: Toolkit `Chip` with `AssistChipStyle` and a store icon. No hard-coded colors.
 - **Data source for hosts**: `IPickupStoreService.GetPickupStoreAsync` + `StoreHoursRules.GetStatus`, refreshed on `EntityMessage<PickupStoreSelection>`.
 
-## Telemetry events (constants in `HearthCrumb.Core/Telemetry/TelemetryEvents.cs`)
+## Telemetry events (constants in `src/HearthCrumb/Core/Telemetry/TelemetryEvents.cs`)
 
 No coordinates, no query text, no store-to-user linkage beyond `storeId`. All events honor consent (NFR-OBS-03).
 

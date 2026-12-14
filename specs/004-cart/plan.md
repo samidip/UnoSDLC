@@ -71,7 +71,7 @@ specs/004-cart/
 ### Source code (files added inside foundation folders)
 
 ```text
-src/HearthCrumb.Core/
+src/HearthCrumb/Core/
 ├── Models/        Cart.cs (Cart, CartOwner, CartLimits) · CartLine.cs (CartLine, CartLineOption,
 │                  CartLineValidation, AddToCartRequest) · PriceSummary.cs · PromoCode.cs (PromoCode,
 │                  PromoRejection, PromoValidationResult) · CartRevalidationResult.cs · CartMutationResult.cs ·
@@ -79,7 +79,7 @@ src/HearthCrumb.Core/
 ├── Rules/         CartRules.cs · CartSyncRules.cs · PromoRules.cs
 ├── Services/      ICartService.cs · IPromoService.cs           # fill F013 stubs
 └── Telemetry/     TelemetryEvents.Cart.cs                      # partial class, cart_* constants
-src/HearthCrumb.Data/
+src/HearthCrumb/Data/
 ├── Mock/          MockCartService.cs · MockPromoService.cs · MockCartServer.cs (in-memory Member carts)
 │   └── Seed/      carts.json · promos.json
 ├── Api/           ApiCartService.cs · ApiPromoService.cs · CartSyncLoop.cs   (+ cart-api.yaml merged into openapi.yaml)

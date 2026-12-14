@@ -126,7 +126,7 @@ Total → Add to cart.
 | `ItemDetail.SignInPrompt`, `ItemDetail.SignInConfirm`, `ItemDetail.SignInCancel` | guest favorite dialog | US-MENU-07 |
 | `ItemDetail.Loading`, `ItemDetail.Error`, `ItemDetail.ErrorRetry`, `ItemDetail.Removed`, `ItemDetail.BackToMenu` | states | all |
 
-## Telemetry events (constants in `HearthCrumb.Core/Telemetry/TelemetryEvents.Menu.cs`)
+## Telemetry events (constants in `src/HearthCrumb/Core/Telemetry/TelemetryEvents.Menu.cs`)
 
 No personal data; store id and item id only (constitution VII).
 

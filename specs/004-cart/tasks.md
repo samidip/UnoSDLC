@@ -17,23 +17,23 @@ per [contracts/ui-contract.md](contracts/ui-contract.md); UI test names `US_CART
 - [ ] T001 Confirm foundation F001–F038 done and apply FCR-CART-1 (add `Mvvm` to `UnoFeatures`) in src/HearthCrumb/HearthCrumb.csproj
 - [ ] T002 [P] Add `Cart` section (`MaxPerLine` 24, `MaxPerCart` 100, `SyncIntervalSeconds` 5) in src/HearthCrumb/appsettings.json
 - [ ] T003 [P] Create test folders with a placeholder fixture each in tests/HearthCrumb.Core.Tests/Cart/, tests/HearthCrumb.Data.Tests/Cart/, tests/HearthCrumb.UITests/Cart/
-- [ ] T004 [P] Add `cart_*` telemetry constants (each with its SC/story ref from ui-contract §3) as a partial class in src/HearthCrumb.Core/Telemetry/TelemetryEvents.Cart.cs
-- [ ] T005 [P] Add seed files `carts.json` (Daniel's Member Cart: latte Large Oat ×23, store-downtown) and `promos.json` (WELCOME10, SPRING5 expired, BIG20 min $20) in src/HearthCrumb.Data/Mock/Seed/
+- [ ] T004 [P] Add `cart_*` telemetry constants (each with its SC/story ref from ui-contract §3) as a partial class in src/HearthCrumb/Core/Telemetry/TelemetryEvents.Cart.cs
+- [ ] T005 [P] Add seed files `carts.json` (Daniel's Member Cart: latte Large Oat ×23, store-downtown) and `promos.json` (WELCOME10, SPRING5 expired, BIG20 min $20) in src/HearthCrumb/Data/Mock/Seed/
 
 ## Phase 2: Foundational (blocks all stories)
 
-- [ ] T006 [P] Create `Cart`, `CartOwner`, `GuestOwner`, `MemberOwner`, `CartLimits` records per data-model.md in src/HearthCrumb.Core/Models/Cart.cs
-- [ ] T007 [P] Create `CartLine`, `CartLineOption`, `CartLineValidation`, `AddToCartRequest` records (with `ConfigurationKey`, `LinePrice`) in src/HearthCrumb.Core/Models/CartLine.cs
-- [ ] T008 [P] Create `PriceSummary` in src/HearthCrumb.Core/Models/PriceSummary.cs, plus the record shapes (fields only, per data-model.md) that `Cart` and `ICartService` reference: `PromoCode`/`PromoDiscountKind`/`PromoRejection`/`PromoValidationResult` in src/HearthCrumb.Core/Models/PromoCode.cs and `CartRevalidationResult`/`RevalidationTrigger`/`CartLineChange`/`CheckoutBlocker` in src/HearthCrumb.Core/Models/CartRevalidationResult.cs
-- [ ] T009 [P] Create `CartMutationResult` + `CartMutationOutcome` in src/HearthCrumb.Core/Models/CartMutationResult.cs and `CartMergeResult` (fields only) in src/HearthCrumb.Core/Models/CartMergeResult.cs
-- [ ] T010 [P] Create `CartNotice` + `CartNoticeKind` in src/HearthCrumb.Core/Models/CartNotice.cs
-- [ ] T011 [P] Create `PendingCartOperation` + `CartOperationKind` in src/HearthCrumb.Core/Models/PendingCartOperation.cs
-- [ ] T012 Write `CartRules` skeleton (static class, method signatures from data-model.md throwing NotImplemented) in src/HearthCrumb.Core/Rules/CartRules.cs
-- [ ] T013 Define `ICartService` (GetCartAsync, GetLimitsAsync, AddLineAsync, SetQuantityAsync, ReplaceLineAsync, RemoveLineAsync, RestoreLineAsync, SetNoteAsync, RevalidateAsync(RevalidationTrigger), MergeOnSignInAsync, OnSignedOutAsync, ApplyPromoAsync, RemovePromoAsync, DismissNoticeAsync, ClearAsync) in src/HearthCrumb.Core/Services/ICartService.cs
-- [ ] T014 Implement `MockCartService` skeleton: holds Cart in memory, loads/saves `cart/current` via `IOfflineCache` (pinned, FCR-CART-3), publishes `EntityMessage<Cart>`/`EntityMessage<CartLine>` via `IMessenger`, in src/HearthCrumb.Data/Mock/MockCartService.cs
-- [ ] T015 [P] Implement `MockCartServer` (in-memory Member Carts keyed by MemberId, seeded from carts.json, server-assigned `UpdatedAt` via `IClock`) in src/HearthCrumb.Data/Mock/MockCartServer.cs
-- [ ] T016 Register `ICartService`/`IPromoService` (Mock or Api by DataMode) as singletons in src/HearthCrumb.Data/ServiceCollectionExtensions.cs
-- [ ] T017 Merge contracts/cart-api.yaml paths and schemas into src/HearthCrumb.Data/Api/openapi.yaml and regenerate the Kiota client via src/HearthCrumb.Data/Api/generate.sh
+- [ ] T006 [P] Create `Cart`, `CartOwner`, `GuestOwner`, `MemberOwner`, `CartLimits` records per data-model.md in src/HearthCrumb/Core/Models/Cart.cs
+- [ ] T007 [P] Create `CartLine`, `CartLineOption`, `CartLineValidation`, `AddToCartRequest` records (with `ConfigurationKey`, `LinePrice`) in src/HearthCrumb/Core/Models/CartLine.cs
+- [ ] T008 [P] Create `PriceSummary` in src/HearthCrumb/Core/Models/PriceSummary.cs, plus the record shapes (fields only, per data-model.md) that `Cart` and `ICartService` reference: `PromoCode`/`PromoDiscountKind`/`PromoRejection`/`PromoValidationResult` in src/HearthCrumb/Core/Models/PromoCode.cs and `CartRevalidationResult`/`RevalidationTrigger`/`CartLineChange`/`CheckoutBlocker` in src/HearthCrumb/Core/Models/CartRevalidationResult.cs
+- [ ] T009 [P] Create `CartMutationResult` + `CartMutationOutcome` in src/HearthCrumb/Core/Models/CartMutationResult.cs and `CartMergeResult` (fields only) in src/HearthCrumb/Core/Models/CartMergeResult.cs
+- [ ] T010 [P] Create `CartNotice` + `CartNoticeKind` in src/HearthCrumb/Core/Models/CartNotice.cs
+- [ ] T011 [P] Create `PendingCartOperation` + `CartOperationKind` in src/HearthCrumb/Core/Models/PendingCartOperation.cs
+- [ ] T012 Write `CartRules` skeleton (static class, method signatures from data-model.md throwing NotImplemented) in src/HearthCrumb/Core/Rules/CartRules.cs
+- [ ] T013 Define `ICartService` (GetCartAsync, GetLimitsAsync, AddLineAsync, SetQuantityAsync, ReplaceLineAsync, RemoveLineAsync, RestoreLineAsync, SetNoteAsync, RevalidateAsync(RevalidationTrigger), MergeOnSignInAsync, OnSignedOutAsync, ApplyPromoAsync, RemovePromoAsync, DismissNoticeAsync, ClearAsync) in src/HearthCrumb/Core/Services/ICartService.cs
+- [ ] T014 Implement `MockCartService` skeleton: holds Cart in memory, loads/saves `cart/current` via `IOfflineCache` (pinned, FCR-CART-3), publishes `EntityMessage<Cart>`/`EntityMessage<CartLine>` via `IMessenger`, in src/HearthCrumb/Data/Mock/MockCartService.cs
+- [ ] T015 [P] Implement `MockCartServer` (in-memory Member Carts keyed by MemberId, seeded from carts.json, server-assigned `UpdatedAt` via `IClock`) in src/HearthCrumb/Data/Mock/MockCartServer.cs
+- [ ] T016 Register `ICartService`/`IPromoService` (Mock or Api by DataMode) as singletons in src/HearthCrumb/Data/ServiceCollectionExtensions.cs
+- [ ] T017 Merge contracts/cart-api.yaml paths and schemas into src/HearthCrumb/Data/Api/openapi.yaml and regenerate the Kiota client via src/HearthCrumb/Data/Api/generate.sh
 - [ ] T018 Create `CartRoutes.RegisterCartRoutes` (ViewMap `CartPage`/`CartModel`, RouteMap `Cart` nested in `Main`) in src/HearthCrumb/Presentation/Cart/CartRoutes.cs
 
 **Checkpoint**: solution builds; Cart models, rule signatures, service contract and mock persistence exist.
@@ -53,9 +53,9 @@ per [contracts/ui-contract.md](contracts/ui-contract.md); UI test names `US_CART
 
 ### Implementation
 
-- [ ] T022 [US1] Implement `CartRules.AddLine` (`// CART-FR-001`, `// CART-FR-002`, `// CART-FR-003`, `// CART-FR-015`), `ItemCount` (`// CART-FR-004`) and `DisplayKeys` in src/HearthCrumb.Core/Rules/CartRules.cs
-- [ ] T023 [US1] Implement `MockCartService.AddLineAsync` and `GetLimitsAsync` (config fallback) with telemetry `cart_line_added`, `cart_limit_reached`, `cart_add_duplicate_ignored` in src/HearthCrumb.Data/Mock/MockCartService.cs
-- [ ] T024 [P] [US1] Implement `ApiCartService.GetCartAsync`/`AddLineAsync` (`POST /carts/me/lines` with `Idempotency-Key`) and `GetLimitsAsync` (`GET /carts/limits`) in src/HearthCrumb.Data/Api/ApiCartService.cs
+- [ ] T022 [US1] Implement `CartRules.AddLine` (`// CART-FR-001`, `// CART-FR-002`, `// CART-FR-003`, `// CART-FR-015`), `ItemCount` (`// CART-FR-004`) and `DisplayKeys` in src/HearthCrumb/Core/Rules/CartRules.cs
+- [ ] T023 [US1] Implement `MockCartService.AddLineAsync` and `GetLimitsAsync` (config fallback) with telemetry `cart_line_added`, `cart_limit_reached`, `cart_add_duplicate_ignored` in src/HearthCrumb/Data/Mock/MockCartService.cs
+- [ ] T024 [P] [US1] Implement `ApiCartService.GetCartAsync`/`AddLineAsync` (`POST /carts/me/lines` with `Idempotency-Key`) and `GetLimitsAsync` (`GET /carts/limits`) in src/HearthCrumb/Data/Api/ApiCartService.cs
 - [ ] T025 [US1] Implement `CartBadgeModel` (`IState<Cart>` observed by `CartId`, `IFeed<int> Count`, latest add outcome for confirmation) in src/HearthCrumb/Presentation/Controls/CartBadgeModel.cs
 - [ ] T026 [US1] Replace F023 placeholder with `CartBadge` (count, `AutomationProperties.Name` "Cart, {n} items", `LiveSetting=Polite`, `uen:Navigation.Request="Cart"`, `InfoBar` confirmation with View cart / limit message; AutomationIds `CartBadge.*`) in src/HearthCrumb/Presentation/Controls/CartBadge.xaml
 - [ ] T027 [US1] Create minimal `CartPage` + `CartModel` listing lines (name, options, quantity, price) in FeedView with `Cart.Lines`, `Cart.Line.<key>.*` AutomationIds in src/HearthCrumb/Presentation/Cart/CartPage.xaml
@@ -80,9 +80,9 @@ per [contracts/ui-contract.md](contracts/ui-contract.md); UI test names `US_CART
 
 ### Implementation
 
-- [ ] T034 [US2] Implement `CartRules.SetQuantity`, `ReplaceLine`, `RemoveLine`, `RestoreLine` (`// CART-FR-003`, `// CART-FR-006`) and `Summarize` (`// CART-FR-005`) in src/HearthCrumb.Core/Rules/CartRules.cs
-- [ ] T035 [US2] Implement `SetQuantityAsync`, `ReplaceLineAsync`, `RemoveLineAsync`, `RestoreLineAsync` in src/HearthCrumb.Data/Mock/MockCartService.cs
-- [ ] T036 [P] [US2] Implement the same operations via `PATCH`/`DELETE`/`PUT /carts/me/lines/{lineId}` in src/HearthCrumb.Data/Api/ApiCartService.cs
+- [ ] T034 [US2] Implement `CartRules.SetQuantity`, `ReplaceLine`, `RemoveLine`, `RestoreLine` (`// CART-FR-003`, `// CART-FR-006`) and `Summarize` (`// CART-FR-005`) in src/HearthCrumb/Core/Rules/CartRules.cs
+- [ ] T035 [US2] Implement `SetQuantityAsync`, `ReplaceLineAsync`, `RemoveLineAsync`, `RestoreLineAsync` in src/HearthCrumb/Data/Mock/MockCartService.cs
+- [ ] T036 [P] [US2] Implement the same operations via `PATCH`/`DELETE`/`PUT /carts/me/lines/{lineId}` in src/HearthCrumb/Data/Api/ApiCartService.cs
 - [ ] T037 [US2] Extend `CartModel`: `IListState<CartLine> Lines` observed by `LineId`, `Summary` feed using `IStoreService` tax rate, commands Increase/Decrease/SetQuantity/Remove (qty 0 ⇒ `ShowMessageDialogAsync` confirm)/Undo (6 s `LastRemoved` state)/EditLine (`NavigateDataForResultAsync<CartLine, CartLine>` → `ReplaceLineAsync`)/BrowseMenu, telemetry `cart_review_opened`, `cart_line_quantity_changed`, `cart_line_edited`, `cart_line_removed`, `cart_line_restored`, `cart_edit_session_completed` in src/HearthCrumb/Presentation/Cart/CartModel.cs
 - [ ] T038 [P] [US2] Create line template (photo, name, options, `NumberBox` quantity + 44×44 steppers, price, Edit, Remove; AutomationIds `Cart.Line.<key>.*`) in src/HearthCrumb/Presentation/Cart/CartLineTemplate.xaml
 - [ ] T039 [US2] Complete `CartPage` layout: FeedView (Progress/Error/None `Cart.Empty` + `Cart.BrowseMenu`/Value), summary rows `Cart.Subtotal`/`Cart.EstimatedTax`/`Cart.EstimatedTotal`, `Cart.Checkout`, `InfoBar` `Cart.UndoBar`/`Cart.Undo`, `Cart.RemoveConfirm`, Responsive columns per ui-contract in src/HearthCrumb/Presentation/Cart/CartPage.xaml
@@ -110,13 +110,13 @@ per [contracts/ui-contract.md](contracts/ui-contract.md); UI test names `US_CART
 
 ### Implementation
 
-- [ ] T049 [P] [US3] Add `ToNotice()` (builds the `Merged` `CartNotice` args from counts and item names) to `CartMergeResult` in src/HearthCrumb.Core/Models/CartMergeResult.cs
-- [ ] T050 [US3] Implement `CartRules.Merge` (`// CART-FR-009`) and `IsExpired` (`// CART-FR-010`) in src/HearthCrumb.Core/Rules/CartRules.cs
-- [ ] T051 [P] [US3] Implement `CartSyncRules.Reconcile` (`// CART-FR-008`) in src/HearthCrumb.Core/Rules/CartSyncRules.cs
-- [ ] T052 [US3] Add to `MockCartService`: debounced persistence + outbox `cart/outbox`, expiry check on load, `MergeOnSignInAsync`, `OnSignedOutAsync`, 5 s poll of `MockCartServer` while signed in, `IConnectivity`-driven flush, notices `Merged`/`Expired`/`SyncConflict`, telemetry `cart_restored`, `cart_sync_applied`, `cart_sync_conflict`, `cart_merged`, `cart_expired_cleared` in src/HearthCrumb.Data/Mock/MockCartService.cs
-- [ ] T053 [US3] Add `SimulateRemoteCartChange` to `MockControl` (FCR-CART-2) delegating to `MockCartServer` in src/HearthCrumb.Data/Mock/MockControl.cs
-- [ ] T054 [P] [US3] Implement `CartSyncLoop` (ETag polling `GET /carts/me`, `If-None-Match`, pause in background, resume/reconnect refresh) and `POST /carts/me/merge` in src/HearthCrumb.Data/Api/CartSyncLoop.cs
-- [ ] T055 [US3] Wire `ApiCartService` to local-first persistence, outbox replay with `Idempotency-Key`, `CartSyncRules.Reconcile`, merge and sign-out in src/HearthCrumb.Data/Api/ApiCartService.cs
+- [ ] T049 [P] [US3] Add `ToNotice()` (builds the `Merged` `CartNotice` args from counts and item names) to `CartMergeResult` in src/HearthCrumb/Core/Models/CartMergeResult.cs
+- [ ] T050 [US3] Implement `CartRules.Merge` (`// CART-FR-009`) and `IsExpired` (`// CART-FR-010`) in src/HearthCrumb/Core/Rules/CartRules.cs
+- [ ] T051 [P] [US3] Implement `CartSyncRules.Reconcile` (`// CART-FR-008`) in src/HearthCrumb/Core/Rules/CartSyncRules.cs
+- [ ] T052 [US3] Add to `MockCartService`: debounced persistence + outbox `cart/outbox`, expiry check on load, `MergeOnSignInAsync`, `OnSignedOutAsync`, 5 s poll of `MockCartServer` while signed in, `IConnectivity`-driven flush, notices `Merged`/`Expired`/`SyncConflict`, telemetry `cart_restored`, `cart_sync_applied`, `cart_sync_conflict`, `cart_merged`, `cart_expired_cleared` in src/HearthCrumb/Data/Mock/MockCartService.cs
+- [ ] T053 [US3] Add `SimulateRemoteCartChange` to `MockControl` (FCR-CART-2) delegating to `MockCartServer` in src/HearthCrumb/Data/Mock/MockControl.cs
+- [ ] T054 [P] [US3] Implement `CartSyncLoop` (ETag polling `GET /carts/me`, `If-None-Match`, pause in background, resume/reconnect refresh) and `POST /carts/me/merge` in src/HearthCrumb/Data/Api/CartSyncLoop.cs
+- [ ] T055 [US3] Wire `ApiCartService` to local-first persistence, outbox replay with `Idempotency-Key`, `CartSyncRules.Reconcile`, merge and sign-out in src/HearthCrumb/Data/Api/ApiCartService.cs
 - [ ] T056 [P] [US3] Create `CartNoticeHost` (global `InfoBar` for newest undisplayed notice, `CartNoticeHost.*` AutomationIds) in src/HearthCrumb/Presentation/Controls/CartNoticeHost.xaml
 - [ ] T057 [US3] Host `CartNoticeHost` in the shell overlay in src/HearthCrumb/Presentation/Shell/MainPage.xaml
 - [ ] T058 [US3] Show `Cart.Notices` list with `Cart.Notice.<Kind>` and dismiss command in src/HearthCrumb/Presentation/Cart/CartPage.xaml
@@ -142,11 +142,11 @@ per [contracts/ui-contract.md](contracts/ui-contract.md); UI test names `US_CART
 
 ### Implementation
 
-- [ ] T066 [P] [US4] Add `CartLineChange` factory methods (`PriceChanged`, `Flagged`, `Cleared`, `PromoRemoved`) and computed `CanCheckout` to the T008 records in src/HearthCrumb.Core/Models/CartRevalidationResult.cs
-- [ ] T067 [US4] Implement `CartRules.Revalidate` (`// CART-FR-011`, `// CART-FR-012`) using 002 `PricingRules`/`AvailabilityRules`, and `CheckoutBlockers` (`// CART-FR-011`) in src/HearthCrumb.Core/Rules/CartRules.cs
-- [ ] T068 [US4] Implement `MockCartService.RevalidateAsync` (reads `IMenuService`/`IAvailabilityService`), subscribe to `EntityMessage<PickupStoreSelection>` and `EntityMessage<StoreAvailability>`, telemetry `cart_revalidation_completed`, `cart_checkout_blocked` in src/HearthCrumb.Data/Mock/MockCartService.cs
-- [ ] T069 [P] [US4] Implement `RevalidateAsync` via `POST /carts/me/revalidate` (Member) or `POST /carts/revalidate` (Guest) and `PUT /carts/me` store change in src/HearthCrumb.Data/Api/ApiCartService.cs
-- [ ] T070 [P] [US4] Add `SetPrice` and `SetOptionAvailability` to `MockControl` (FCR-CART-2) in src/HearthCrumb.Data/Mock/MockControl.cs
+- [ ] T066 [P] [US4] Add `CartLineChange` factory methods (`PriceChanged`, `Flagged`, `Cleared`, `PromoRemoved`) and computed `CanCheckout` to the T008 records in src/HearthCrumb/Core/Models/CartRevalidationResult.cs
+- [ ] T067 [US4] Implement `CartRules.Revalidate` (`// CART-FR-011`, `// CART-FR-012`) using 002 `PricingRules`/`AvailabilityRules`, and `CheckoutBlockers` (`// CART-FR-011`) in src/HearthCrumb/Core/Rules/CartRules.cs
+- [ ] T068 [US4] Implement `MockCartService.RevalidateAsync` (reads `IMenuService`/`IAvailabilityService`), subscribe to `EntityMessage<PickupStoreSelection>` and `EntityMessage<StoreAvailability>`, telemetry `cart_revalidation_completed`, `cart_checkout_blocked` in src/HearthCrumb/Data/Mock/MockCartService.cs
+- [ ] T069 [P] [US4] Implement `RevalidateAsync` via `POST /carts/me/revalidate` (Member) or `POST /carts/revalidate` (Guest) and `PUT /carts/me` store change in src/HearthCrumb/Data/Api/ApiCartService.cs
+- [ ] T070 [P] [US4] Add `SetPrice` and `SetOptionAvailability` to `MockControl` (FCR-CART-2) in src/HearthCrumb/Data/Mock/MockControl.cs
 - [ ] T071 [US4] Extend `CartModel`: revalidate on load (`CartOpened`), `Blockers` feed, `Checkout()` revalidates (`CheckoutStart`) and navigates to `Checkout` with the Cart only if `CanCheckout`, `UseSubstitute`, `DismissNotice`, telemetry `cart_substitute_used` in src/HearthCrumb/Presentation/Cart/CartModel.cs
 - [ ] T072 [US4] Add line flag (text + icon), `.PriceChanged`, `.Substitute`, `.AvailableFrom`, `Cart.CheckoutBlockedReason`, notices `PriceChanged`/`StoreChanged` in src/HearthCrumb/Presentation/Cart/CartLineTemplate.xaml
 - [ ] T073 [P] [US4] Add `DevPanel.SetPrice` and `DevPanel.SetOptionAvailability` buttons in src/HearthCrumb/Presentation/Dev/DevPanelPage.xaml
@@ -170,8 +170,8 @@ per [contracts/ui-contract.md](contracts/ui-contract.md); UI test names `US_CART
 
 ### Implementation
 
-- [ ] T079 [US5] Implement `CartRules.SetNote` (`// CART-FR-013`) in src/HearthCrumb.Core/Rules/CartRules.cs
-- [ ] T080 [US5] Implement `SetNoteAsync` in Mock (src/HearthCrumb.Data/Mock/MockCartService.cs) and Api (`PATCH` note) in src/HearthCrumb.Data/Api/ApiCartService.cs
+- [ ] T079 [US5] Implement `CartRules.SetNote` (`// CART-FR-013`) in src/HearthCrumb/Core/Rules/CartRules.cs
+- [ ] T080 [US5] Implement `SetNoteAsync` in Mock (src/HearthCrumb/Data/Mock/MockCartService.cs) and Api (`PATCH` note) in src/HearthCrumb/Data/Api/ApiCartService.cs
 - [ ] T081 [US5] Add note `TextBox` (`MaxLength=100`), `.NoteCounter`, `.NoteText`, `SetNote` command with telemetry `cart_note_saved` in src/HearthCrumb/Presentation/Cart/CartLineTemplate.xaml
 - [ ] T082 [P] [US5] Add note strings in src/HearthCrumb/Strings/en/Resources.resw
 - [ ] T083 [US5] Verify US-CART-05 scenarios S1–S2 and the Independent Test with the Uno App MCP (type into `Cart.Line.sourdough-loaf.Note`, check counter, start checkout) on Desktop, WebAssembly and Android in src/HearthCrumb/Presentation/Cart/CartPage.xaml
@@ -191,12 +191,12 @@ per [contracts/ui-contract.md](contracts/ui-contract.md); UI test names `US_CART
 
 ### Implementation
 
-- [ ] T087 [P] [US6] Add code normalization/format validation (uppercase, `^[A-Z0-9]{3,20}$`) and the `IsActiveAt(now)` helper to the T008 `PromoCode` record in src/HearthCrumb.Core/Models/PromoCode.cs
-- [ ] T088 [US6] Implement `PromoRules.Evaluate`/`Discount` (`// CART-FR-014`) and call them from `CartRules.Summarize`/`Revalidate` in src/HearthCrumb.Core/Rules/PromoRules.cs
-- [ ] T089 [US6] Define `IPromoService.ValidateAsync(string code, Cart cart)` in src/HearthCrumb.Core/Services/IPromoService.cs
-- [ ] T090 [P] [US6] Implement `MockPromoService` (promos.json, `IClock`) in src/HearthCrumb.Data/Mock/MockPromoService.cs
-- [ ] T091 [P] [US6] Implement `ApiPromoService` (`POST /promos/validate`) and `PUT`/`DELETE /carts/me/promo` in src/HearthCrumb.Data/Api/ApiPromoService.cs
-- [ ] T092 [US6] Implement `ApplyPromoAsync`/`RemovePromoAsync` and `PromoRemoved` notice in src/HearthCrumb.Data/Mock/MockCartService.cs
+- [ ] T087 [P] [US6] Add code normalization/format validation (uppercase, `^[A-Z0-9]{3,20}$`) and the `IsActiveAt(now)` helper to the T008 `PromoCode` record in src/HearthCrumb/Core/Models/PromoCode.cs
+- [ ] T088 [US6] Implement `PromoRules.Evaluate`/`Discount` (`// CART-FR-014`) and call them from `CartRules.Summarize`/`Revalidate` in src/HearthCrumb/Core/Rules/PromoRules.cs
+- [ ] T089 [US6] Define `IPromoService.ValidateAsync(string code, Cart cart)` in src/HearthCrumb/Core/Services/IPromoService.cs
+- [ ] T090 [P] [US6] Implement `MockPromoService` (promos.json, `IClock`) in src/HearthCrumb/Data/Mock/MockPromoService.cs
+- [ ] T091 [P] [US6] Implement `ApiPromoService` (`POST /promos/validate`) and `PUT`/`DELETE /carts/me/promo` in src/HearthCrumb/Data/Api/ApiPromoService.cs
+- [ ] T092 [US6] Implement `ApplyPromoAsync`/`RemovePromoAsync` and `PromoRemoved` notice in src/HearthCrumb/Data/Mock/MockCartService.cs
 - [ ] T093 [US6] Add `PromoInput`/`PromoError` states and `ApplyPromo`/`RemovePromo` commands with telemetry `cart_promo_applied`, `cart_promo_rejected`, `cart_promo_removed` in src/HearthCrumb/Presentation/Cart/CartModel.cs
 - [ ] T094 [US6] Add `Cart.PromoCode`, `Cart.PromoApply`, `Cart.PromoError`, `Cart.PromoRemove`, `Cart.Discount` to src/HearthCrumb/Presentation/Cart/CartPage.xaml
 - [ ] T095 [P] [US6] Add promo rejection strings (one per `PromoRejection`) in src/HearthCrumb/Strings/en/Resources.resw

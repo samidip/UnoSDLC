@@ -47,9 +47,28 @@
     <DefineConstants>$(DefineConstants);USE_UITESTS</DefineConstants>
   </PropertyGroup>
 
+  <!--
+    The plain net10.0 target is not a runnable head: unit tests (tests/HearthCrumb.Core.Tests, .Data.Tests)
+    reference it to reach Core and Data. Skip Uno's ICU module initializer there so loading the assembly
+    in a test host does not try to load native ICU data.
+  -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <SkipIcuDataInitializerGenerator>true</SkipIcuDataInitializerGenerator>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <CompilerVisibleProperty Include="SkipIcuDataInitializerGenerator" />
+  </ItemGroup>
+
+  <!--
+    Core (Core/: records, rules, service interfaces; no UI) and Data (Data/: Mock and Api service
+    implementations) live inside this single app project so Uno Platform Studio sees one app.
+    Namespaces are unchanged (HearthCrumb.Models/Rules/Services/..., HearthCrumb.Data.*).
+  -->
   <ItemGroup>
-    <ProjectReference Include="..\HearthCrumb.Core\HearthCrumb.Core.csproj" />
-    <ProjectReference Include="..\HearthCrumb.Data\HearthCrumb.Data.csproj" />
+    <!-- Seed files keep their original resource names; SeedLoader resolves them by namespace. -->
+    <EmbeddedResource Include="Data\Mock\Seed\*.json" LogicalName="HearthCrumb.Data.Mock.Seed.%(Filename)%(Extension)" />
+    <Content Remove="Data\Mock\Seed\*.json" />
+    <None Remove="Data\Mock\Seed\*.json" />
   </ItemGroup>
 
 </Project>

@@ -1,2 +1,14 @@
-﻿<Project>
+<Project>
+  <!--
+    Test projects reference the single app project (Core and Data live in src/HearthCrumb). The app's Uno
+    packages flow implicit global usings (e.g. Uno.Extensions) into the tests, where Uno.Extensions.Option
+    collides with the Core Option record. Tests compile against plain C# usings, as before the merge.
+  -->
+  <Target Name="RemoveTransitiveUnoUsings" BeforeTargets="GenerateGlobalUsings"
+          Condition="'$(IsTestProject)' == 'true' and '$(UnoSingleProject)' != 'true'">
+    <ItemGroup>
+      <_TransitiveUnoUsing Include="@(Using)" Condition="$([System.String]::Copy('%(Identity)').StartsWith('Uno.'))" />
+      <Using Remove="@(_TransitiveUnoUsing)" />
+    </ItemGroup>
+  </Target>
 </Project>

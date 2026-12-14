@@ -24,11 +24,11 @@ description: "Task list for 003-stores: Store Locator & Pickup Store (F-02 Store
 **Purpose**: Feature folders, contract merge, platform permissions, and approved foundation extensions.
 
 - [ ] T001 Confirm Foundation F001–F038 are complete, then create feature folders src/HearthCrumb/Presentation/Stores/, tests/HearthCrumb.Core.Tests/Stores/, tests/HearthCrumb.Data.Tests/Stores/, tests/HearthCrumb.UITests/Stores/
-- [ ] T002 [P] Append the paths and schemas from specs/003-stores/contracts/stores-api.yaml into src/HearthCrumb.Data/Api/openapi.yaml and regenerate the Kiota client with src/HearthCrumb.Data/Api/generate.sh
+- [ ] T002 [P] Append the paths and schemas from specs/003-stores/contracts/stores-api.yaml into src/HearthCrumb/Data/Api/openapi.yaml and regenerate the Kiota client with src/HearthCrumb/Data/Api/generate.sh
 - [ ] T003 [P] Add `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION` uses-permissions to src/HearthCrumb/Platforms/Android/AndroidManifest.xml (research R1)
 - [ ] T004 [P] Add `NSLocationWhenInUseUsageDescription` (string: "Find the Hearth & Crumb bakery closest to you. Your location stays on this device.") to src/HearthCrumb/Platforms/iOS/Info.plist (NFR-SEC-05)
 - [ ] T005 [P] Ensure `InvariantTimezone` is not `true` for `net10.0-browserwasm` in src/HearthCrumb/HearthCrumb.csproj so IANA time zones resolve on WASM (research R5)
-- [ ] T006 Implement FCR-01: add `SetLocation(LocationPermission, GeoPoint?)`, `SetStoreAcceptingOrders(string, bool, string?)`, `SetStoreActive(string, bool)`, and read-only `LastLaunchedUri` to `IMockControl`/`MockControl` in src/HearthCrumb.Data/Mock/MockControl.cs
+- [ ] T006 Implement FCR-01: add `SetLocation(LocationPermission, GeoPoint?)`, `SetStoreAcceptingOrders(string, bool, string?)`, `SetStoreActive(string, bool)`, and read-only `LastLaunchedUri` to `IMockControl`/`MockControl` in src/HearthCrumb/Data/Mock/MockControl.cs
 - [ ] T007 Add DevPanel actions with AutomationIds `DevPanel.SetLocation`, `DevPanel.SetStoreAcceptingOrders`, `DevPanel.SetStoreActive`, and `DevPanel.LastLaunchedUri` (read-only text) in src/HearthCrumb/Presentation/Dev/DevPanelPage.xaml
 - [ ] T008 [P] Implement FCR-04: fill `ILauncherService` with `bool CanCall`, `ValueTask<bool> OpenUriAsync(Uri)`, and `ValueTask CopyToClipboardAsync(string)` in src/HearthCrumb/Infrastructure/Platform/ILauncherService.cs
 
@@ -40,12 +40,12 @@ description: "Task list for 003-stores: Store Locator & Pickup Store (F-02 Store
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T009 [P] Create `GeoPoint`, `Store`, `StoreAddress` (with `FormatSingleLine()`), and `[Flags] StoreAmenity` records per data-model.md in src/HearthCrumb.Core/Models/Store.cs
-- [ ] T010 [P] Create `OpeningHours` and `SpecialHours` records (null Opens/Closes = closed; Closes ≤ Opens = spans midnight) in src/HearthCrumb.Core/Models/OpeningHours.cs
-- [ ] T011 [P] Create `StoreStatus`, `StoreOpenState`, and `StoreDayHours` in src/HearthCrumb.Core/Models/StoreStatus.cs
-- [ ] T012 [P] Create `StoreCatalog`, `StoreWithDistance`, `StoreSearchResult`, and `StoreSearchOutcome` in src/HearthCrumb.Core/Models/StoreSearch.cs
-- [ ] T013 [P] Create `PickupStoreSelection`, `PickupStoreSelectionSource`, `PickupStoreChangedMessage`, `PickupStoreChangeReason`, `PickupStoreRestoreResult`, and `StoreNotSelectableException` in src/HearthCrumb.Core/Models/PickupStoreSelection.cs
-- [ ] T014 [P] Create the `LocationPermission` enum (`NotDetermined, Granted, Denied, ServicesOff, Unsupported`) in src/HearthCrumb.Core/Models/LocationPermission.cs
+- [ ] T009 [P] Create `GeoPoint`, `Store`, `StoreAddress` (with `FormatSingleLine()`), and `[Flags] StoreAmenity` records per data-model.md in src/HearthCrumb/Core/Models/Store.cs
+- [ ] T010 [P] Create `OpeningHours` and `SpecialHours` records (null Opens/Closes = closed; Closes ≤ Opens = spans midnight) in src/HearthCrumb/Core/Models/OpeningHours.cs
+- [ ] T011 [P] Create `StoreStatus`, `StoreOpenState`, and `StoreDayHours` in src/HearthCrumb/Core/Models/StoreStatus.cs
+- [ ] T012 [P] Create `StoreCatalog`, `StoreWithDistance`, `StoreSearchResult`, and `StoreSearchOutcome` in src/HearthCrumb/Core/Models/StoreSearch.cs
+- [ ] T013 [P] Create `PickupStoreSelection`, `PickupStoreSelectionSource`, `PickupStoreChangedMessage`, `PickupStoreChangeReason`, `PickupStoreRestoreResult`, and `StoreNotSelectableException` in src/HearthCrumb/Core/Models/PickupStoreSelection.cs
+- [ ] T014 [P] Create the `LocationPermission` enum (`NotDetermined, Granted, Denied, ServicesOff, Unsupported`) in src/HearthCrumb/Core/Models/LocationPermission.cs
 - [ ] T015 [P] Write exhaustive StoreHoursRules tests in tests/HearthCrumb.Core.Tests/Stores/StoreHoursRulesTests.cs (SC-STORE-004). Use `[TestCaseSource]` over 4 zones: America/Los_Angeles, America/New_York, Pacific/Honolulu, Australia/Lord_Howe. Cover:
   - open/closed at the exact open and close boundaries
   - closed all day
@@ -55,24 +55,24 @@ description: "Task list for 003-stores: Store Locator & Pickup Store (F-02 Store
   - the DST transitions 2027-03-14 and 2027-11-07
   - device zone ≠ store zone
   - `IsOpenAt` parity with `GetStatus`
-- [ ] T016 Implement `StoreHoursRules.GetEffectiveInterval`, `GetStatus`, `IsOpenAt`, `GetWeek`, and `GetUpcomingSpecialHours` (pure; `TimeZoneInfo.FindSystemTimeZoneById` cached; `// STORE-FR-004`, `// STORE-FR-008` comments) in src/HearthCrumb.Core/Rules/StoreHoursRules.cs
+- [ ] T016 Implement `StoreHoursRules.GetEffectiveInterval`, `GetStatus`, `IsOpenAt`, `GetWeek`, and `GetUpcomingSpecialHours` (pure; `TimeZoneInfo.FindSystemTimeZoneById` cached; `// STORE-FR-004`, `// STORE-FR-008` comments) in src/HearthCrumb/Core/Rules/StoreHoursRules.cs
 - [ ] T017 [P] Write `DistanceMiles` tests (zero distance, known Seattle→Tacoma ≈ 25 mi ± 0.5, antipodal, symmetry) in tests/HearthCrumb.Core.Tests/Stores/StoreDistanceTests.cs
-- [ ] T018 Implement `StoreSearchRules.DistanceMiles` (haversine, R = 3958.8 mi, `// STORE-FR-001`) in src/HearthCrumb.Core/Rules/StoreSearchRules.cs
-- [ ] T019 [P] Fill `IStoreService` and `IPickupStoreService` signatures per data-model.md in src/HearthCrumb.Core/Services/IStoreService.cs and src/HearthCrumb.Core/Services/IPickupStoreService.cs
-- [ ] T020 [P] Add `ILocationService` (FCR-02) per data-model.md in src/HearthCrumb.Core/Services/ILocationService.cs
-- [ ] T021 [P] Create the 12-store seed per the data-model.md table in src/HearthCrumb.Data/Mock/Seed/stores.json. Include:
+- [ ] T018 Implement `StoreSearchRules.DistanceMiles` (haversine, R = 3958.8 mi, `// STORE-FR-001`) in src/HearthCrumb/Core/Rules/StoreSearchRules.cs
+- [ ] T019 [P] Fill `IStoreService` and `IPickupStoreService` signatures per data-model.md in src/HearthCrumb/Core/Services/IStoreService.cs and src/HearthCrumb/Core/Services/IPickupStoreService.cs
+- [ ] T020 [P] Add `ILocationService` (FCR-02) per data-model.md in src/HearthCrumb/Core/Services/ILocationService.cs
+- [ ] T021 [P] Create the 12-store seed per the data-model.md table in src/HearthCrumb/Data/Mock/Seed/stores.json. Include:
   - capitol-hill hours that span midnight, ballard closed on Sunday
   - fremont renovation closure, queen-anne not accepting orders
   - Special Hours for 2026-12-24, 2026-12-25, and 2027-01-01
-- [ ] T022 [P] Create the mock geocoding table (98101, 98103, 98004, 98033, 98402, Seattle, Bellevue, Kirkland, Tacoma, 99201 Spokane) in src/HearthCrumb.Data/Mock/Seed/places.json
+- [ ] T022 [P] Create the mock geocoding table (98101, 98103, 98004, 98033, 98402, Seattle, Bellevue, Kirkland, Tacoma, 99201 Spokane) in src/HearthCrumb/Data/Mock/Seed/places.json
 - [ ] T023 [P] Write MockStoreService catalog tests in tests/HearthCrumb.Data.Tests/Stores/MockStoreServiceTests.cs. Cover:
   - 12 stores load; `GetStoreAsync` returns inactive stores but `GetStoresAsync` excludes them
   - `SetStoreAcceptingOrders` and `SetStoreActive` are reflected
   - offline returns the cached catalog with `IsFromCache` and `RetrievedAt`
-- [ ] T024 Implement `MockStoreService.GetStoresAsync`/`GetStoreAsync` (seed + `IMockControl` overrides + `IOfflineCache` key `stores`; `// STORE-FR-011`) in src/HearthCrumb.Data/Mock/MockStoreService.cs
-- [ ] T025 [P] Implement `MockLocationService` driven by `IMockControl.SetLocation` (tracks `DeniedThisSession` and `LastKnownPosition`) in src/HearthCrumb.Data/Mock/MockLocationService.cs
-- [ ] T026 Register `MockStoreService`/`ApiStoreService`, `MockLocationService` (Mock mode), and `PickupStoreService` in `AddHearthCrumbData` in src/HearthCrumb.Data/ServiceCollectionExtensions.cs
-- [ ] T027 [P] Add every `store_*` telemetry constant from contracts/ui-contract.md, with SC/story refs, in src/HearthCrumb.Core/Telemetry/TelemetryEvents.cs
+- [ ] T024 Implement `MockStoreService.GetStoresAsync`/`GetStoreAsync` (seed + `IMockControl` overrides + `IOfflineCache` key `stores`; `// STORE-FR-011`) in src/HearthCrumb/Data/Mock/MockStoreService.cs
+- [ ] T025 [P] Implement `MockLocationService` driven by `IMockControl.SetLocation` (tracks `DeniedThisSession` and `LastKnownPosition`) in src/HearthCrumb/Data/Mock/MockLocationService.cs
+- [ ] T026 Register `MockStoreService`/`ApiStoreService`, `MockLocationService` (Mock mode), and `PickupStoreService` in `AddHearthCrumbData` in src/HearthCrumb/Data/ServiceCollectionExtensions.cs
+- [ ] T027 [P] Add every `store_*` telemetry constant from contracts/ui-contract.md, with SC/story refs, in src/HearthCrumb/Core/Telemetry/TelemetryEvents.cs
 - [ ] T028 [P] Implement `StoreStatusText` mapping `StoreStatus` → localized "Open until {time}", "Closing soon", "Closed · Opens {time}", "Closed · Opens {day} {time}", "Closed until further notice" (store-local time, zone suffix only when it differs from the device) in src/HearthCrumb/Presentation/Stores/StoreStatusText.cs
 - [ ] T029 Create the StorePicker skeleton: `StorePickerModel` with an `IFeed<StoreCatalog>` and an alphabetical list in src/HearthCrumb/Presentation/Stores/StorePickerModel.cs
 - [ ] T030 Create `StorePickerPage` with FeedView Progress/Error/None/Value templates (`StorePicker.Loading`, `.Error`, `.Retry`, `.Empty`, `.List`), the shared `OfflineBanner` (`StorePicker.Offline`), and an item template with `StorePicker.Store.<storeId>`, `.Name`, `.Address`, `.Status` (text + icon) in src/HearthCrumb/Presentation/Stores/StorePickerPage.xaml
@@ -113,7 +113,7 @@ description: "Task list for 003-stores: Store Locator & Pickup Store (F-02 Store
 
 ### Implementation for User Story 1
 
-- [ ] T038 [US1] Implement `StoreSearchRules.SortByDistance` with the 50-mile `NoneNearby` rule (`// STORE-FR-001`) in src/HearthCrumb.Core/Rules/StoreSearchRules.cs
+- [ ] T038 [US1] Implement `StoreSearchRules.SortByDistance` with the 50-mile `NoneNearby` rule (`// STORE-FR-001`) in src/HearthCrumb/Core/Rules/StoreSearchRules.cs
 - [ ] T039 [P] [US1] Implement `GeolocatorLocationService` in src/HearthCrumb/Infrastructure/Platform/Location/GeolocatorLocationService.cs (`// STORE-FR-002`, NFR-SEC-05). Behavior:
   - Android: check `IsLocationEnabled` first → `ServicesOff`
   - `RequestAccessAsync` only from `RequestPermissionAsync`
@@ -159,13 +159,13 @@ description: "Task list for 003-stores: Store Locator & Pickup Store (F-02 Store
 
 ### Implementation for User Story 2
 
-- [ ] T049 [P] [US2] Implement `StoreSelectionRules.Check` (`// STORE-FR-006`, `// STORE-FR-007`) in src/HearthCrumb.Core/Rules/StoreSelectionRules.cs
-- [ ] T050 [US2] Implement `PickupStoreService` (FCR-03) in src/HearthCrumb.Data/Shared/PickupStoreService.cs (`// STORE-FR-005`):
+- [ ] T049 [P] [US2] Implement `StoreSelectionRules.Check` (`// STORE-FR-006`, `// STORE-FR-007`) in src/HearthCrumb/Core/Rules/StoreSelectionRules.cs
+- [ ] T050 [US2] Implement `PickupStoreService` (FCR-03) in src/HearthCrumb/Data/Shared/PickupStoreService.cs (`// STORE-FR-005`):
   - `Current`, `GetPickupStoreAsync`, `SetPickupStoreAsync`, `RestoreAsync`
   - persist via `IOfflineCache` key `pickup-store-selection`
   - publish `PickupStoreChangedMessage` + `EntityMessage<PickupStoreSelection>` via `IMessenger`
   - throw `StoreNotSelectableException`
-- [ ] T051 [US2] Add Member sync to `PickupStoreService`: push to the `Profile` preferred store via `IAccountService` (specs/006-customer-account) when signed in, and reconcile on sign-in with last-write-wins on `SelectedAt` (NFR-PLAT-03). File: src/HearthCrumb.Data/Shared/PickupStoreService.cs
+- [ ] T051 [US2] Add Member sync to `PickupStoreService`: push to the `Profile` preferred store via `IAccountService` (specs/006-customer-account) when signed in, and reconcile on sign-in with last-write-wins on `SelectedAt` (NFR-PLAT-03). File: src/HearthCrumb/Data/Shared/PickupStoreService.cs
 - [ ] T052 [US2] Call `IPickupStoreService.RestoreAsync` during startup and keep `PickupStoreRestoreResult` for the header in src/HearthCrumb/Presentation/Shell/ShellModel.cs
 - [ ] T053 [US2] Add `ChooseStore(Store)` to `StorePickerModel` in src/HearthCrumb/Presentation/Stores/StorePickerModel.cs:
   - flow: `StoreSelectionRules.Check` with the Cart line count from `ICartService` (specs/004-cart) → block / `PendingSwitch` / set → `NavigateBackWithResultAsync(this, data: store)`
@@ -207,9 +207,9 @@ description: "Task list for 003-stores: Store Locator & Pickup Store (F-02 Store
 
 ### Implementation for User Story 3
 
-- [ ] T062 [US3] Implement `StoreSearchRules.Merge`, `MatchLocally`, and `All` (`// STORE-FR-003`) in src/HearthCrumb.Core/Rules/StoreSearchRules.cs
-- [ ] T063 [US3] Implement `MockStoreService.SearchAsync`: resolve via places.json, name matches, `Merge`, and offline `MatchLocally`. File: src/HearthCrumb.Data/Mock/MockStoreService.cs
-- [ ] T064 [P] [US3] Implement `ApiStoreService` in src/HearthCrumb.Data/Api/ApiStoreService.cs (`// STORE-FR-003`, `// STORE-FR-011`):
+- [ ] T062 [US3] Implement `StoreSearchRules.Merge`, `MatchLocally`, and `All` (`// STORE-FR-003`) in src/HearthCrumb/Core/Rules/StoreSearchRules.cs
+- [ ] T063 [US3] Implement `MockStoreService.SearchAsync`: resolve via places.json, name matches, `Merge`, and offline `MatchLocally`. File: src/HearthCrumb/Data/Mock/MockStoreService.cs
+- [ ] T064 [P] [US3] Implement `ApiStoreService` in src/HearthCrumb/Data/Api/ApiStoreService.cs (`// STORE-FR-003`, `// STORE-FR-011`):
   - Kiota client for `listStores`, `getStore`, `searchStores`
   - cache-first catalog via `IOfflineCache`
   - search falls back to `MatchLocally` when offline
@@ -247,7 +247,7 @@ description: "Task list for 003-stores: Store Locator & Pickup Store (F-02 Store
 
 ### Implementation for User Story 4
 
-- [ ] T072 [P] [US4] Implement `StoreLinkRules.DirectionsUri` and `CallUri` (`// STORE-FR-009`) in src/HearthCrumb.Core/Rules/StoreLinkRules.cs
+- [ ] T072 [P] [US4] Implement `StoreLinkRules.DirectionsUri` and `CallUri` (`// STORE-FR-009`) in src/HearthCrumb/Core/Rules/StoreLinkRules.cs
 - [ ] T073 [P] [US4] Implement `LauncherService : ILauncherService` in src/HearthCrumb/Infrastructure/Platform/Launcher/LauncherService.cs:
   - `Launcher.LaunchUriAsync` on Android/iOS/WASM
   - Desktop fallback `Process.Start` with `UseShellExecute`
@@ -296,7 +296,7 @@ description: "Task list for 003-stores: Store Locator & Pickup Store (F-02 Store
 ### Implementation for User Story 5
 
 - [ ] T084 [US5] Add the map package version chosen in specs/003-stores/spike-map.md to Directory.Packages.props and reference it from src/HearthCrumb/HearthCrumb.csproj
-- [ ] T085 [P] [US5] Implement `StoreSearchRules.MapViewport` (`// STORE-FR-010`) in src/HearthCrumb.Core/Rules/StoreSearchRules.cs
+- [ ] T085 [P] [US5] Implement `StoreSearchRules.MapViewport` (`// STORE-FR-010`) in src/HearthCrumb/Core/Rules/StoreSearchRules.cs
 - [ ] T086 [US5] Implement the `StoreMap` wrapper control in src/HearthCrumb/Presentation/Stores/StoreMap.xaml:
   - DPs `Stores`, `Center`, `SelectedStoreId` (two-way), `StoreSelectedCommand`
   - Mapsui types stay internal; marker colors from theme resources

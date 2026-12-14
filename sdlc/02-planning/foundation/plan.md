@@ -19,7 +19,7 @@ it.** If a feature plan needs a change here, it raises a change to this plan.
 `Material; Toolkit; Hosting; Configuration; Logging; MVUX; Mvvm; Navigation; Http; HttpKiota; Serialization; Localization; Storage; Authentication; AuthenticationOidc`
 (`Mvvm` supplies the CommunityToolkit.Mvvm `IMessenger` that MVUX messaging observes. `AuthenticationOidc` supports Apple/Google sign-in, per 006 research.)
 **Storage**: Uno.Extensions.Storage. `IKeyValueStorage` is secure on iOS (Keychain) and Android (Keystore), but **not** on every target: Skia Desktop defaults to an unencrypted file, and WebAssembly to browser storage. Credentials therefore go through an `ISecureStorage` seam (the OS secret store on Desktop; tokens handled per 006 research on Web) to meet NFR-SEC-02. `IOfflineCache` (file storage) holds the JSON offline cache and durable device state.
-**Testing**: NUnit unit tests for `HearthCrumb.Core` (domain rules) and `HearthCrumb.Data` (mock and API services). Uno.UITest UI tests for journeys. MVUX feed mocks (`Uno.HotTesting.Reactive`, auto-referenced in Debug) for state previews. Agents verify against the running app with the Uno App MCP.
+**Testing**: NUnit unit tests for `Core` (domain rules, `HearthCrumb.Core.Tests`) and `Data` (mock and API services, `HearthCrumb.Data.Tests`), both referencing the app's `net10.0` target. Uno.UITest UI tests for journeys. MVUX feed mocks (`Uno.HotTesting.Reactive`, auto-referenced in Debug) for state previews. Agents verify against the running app with the Uno App MCP.
 **Target Platform**: `net10.0-android; net10.0-ios; net10.0-browserwasm; net10.0-desktop`. Desktop covers Windows, macOS, and Linux via Skia. Uno 7 removed the Mac Catalyst head. No WinAppSDK head (see Complexity Tracking).
 **Project Type**: Cross-platform client app + domain library + data library
 **Performance Goals**: NFR-PERF-01..03: content ≤ 3 s cold start on a mid-range phone; 300 ms navigation; smooth scrolling with 100+ items
@@ -66,31 +66,36 @@ src/
 │   │   └── Platform/                  # platform seam implementations: Location, Payments, Notifications, Share, Launcher
 │   ├── Themes/                        # ColorPaletteOverride.xaml, FontOverride, control style dictionaries (Layer 3)
 │   ├── Strings/en/Resources.resw      # all UI text (x:Uid)
-│   └── Platforms/                     # Android/, iOS/, Desktop/, WebAssembly/ (heads, manifests, entitlements)
-├── HearthCrumb.Core/                  # net10.0: no UI, no Uno dependency
-│   ├── Models/                        # immutable records named per glossary: Store, MenuItem, Cart, Order…
-│   ├── Rules/                         # pure domain logic: StoreHoursRules, PricingRules, CartRules,
-│   │                                  #   AvailabilityRules, PickupSlotRules, LoyaltyRules
-│   ├── Services/                      # interfaces only: IStoreService, IMenuService, ICartService…
-│   ├── Telemetry/                     # ITelemetry, IAnalyticsConsent, TelemetryEvents (partial per area, with SC refs)
-│   └── Abstractions/                  # IClock, IConnectivity, IOfflineCache
-└── HearthCrumb.Data/                  # net10.0: service implementations
-    ├── Shared/                        # services identical in Mock and Api modes (e.g., PickupStoreService)
-    ├── Mock/                          # Mock*Service + MockControl : IMockControl (partial per area)
-    │   └── Seed/                      # stores.json, menu.json, availability.json, content.json, members.json
-    └── Api/                           # Kiota client generated from openapi.yaml + Api*Service implementations
-        └── openapi.yaml               # merged from specs/*/contracts/*-api.yaml
+│   ├── Platforms/                     # Android/, iOS/, Desktop/, WebAssembly/ (heads, manifests, entitlements)
+│   ├── Core/                          # domain layer: no UI code (namespaces HearthCrumb.Models, .Rules, .Services…)
+│   │   ├── Models/                    # immutable records named per glossary: Store, MenuItem, Cart, Order…
+│   │   ├── Rules/                     # pure domain logic: StoreHoursRules, PricingRules, CartRules,
+│   │   │                              #   AvailabilityRules, PickupSlotRules, LoyaltyRules
+│   │   ├── Services/                  # interfaces only: IStoreService, IMenuService, ICartService…
+│   │   ├── Telemetry/                 # ITelemetry, IAnalyticsConsent, TelemetryEvents (partial per area, with SC refs)
+│   │   └── Abstractions/              # IClock, IConnectivity, IOfflineCache
+│   └── Data/                          # service implementations (namespace HearthCrumb.Data.*)
+│       ├── Shared/                    # services identical in Mock and Api modes (e.g., PickupStoreService)
+│       ├── Mock/                      # Mock*Service + MockControl : IMockControl (partial per area)
+│       │   └── Seed/                  # stores.json, menu.json, … (EmbeddedResource, names HearthCrumb.Data.Mock.Seed.*)
+│       └── Api/                       # Kiota client generated from openapi.yaml + Api*Service implementations
+│           └── openapi.yaml           # merged from specs/*/contracts/*-api.yaml
 tests/
 ├── HearthCrumb.Core.Tests/            # NUnit: Rules/*, one fixture per rule class; <Area>/ folders
 ├── HearthCrumb.Data.Tests/            # NUnit: mock service behavior; API contract tests against openapi.yaml
 └── HearthCrumb.UITests/               # Uno.UITest (NUnit): <Area>/<StoryId>Tests.cs, one test per acceptance scenario
 ```
 
-**Structure decision**: Three source projects. `Core` holds the business rules every spec defines
-(store hours, pricing, availability, slots, cart limits, loyalty). It is a plain `net10.0` library
-so rules get fast, exhaustive unit tests with no UI runtime. `Data` holds the swappable mock and
-live implementations (PD-05). Presentation and platform seams stay in the app project. Feature
-plans add files **only inside these folders**.
+**Structure decision**: One source project. Uno Platform Studio builds a single Uno app project, so
+`Core` and `Data` are folders inside `src/HearthCrumb` rather than separate libraries (they started
+as `HearthCrumb.Core` / `HearthCrumb.Data`; namespaces are unchanged). `Core` holds the business
+rules every spec defines (store hours, pricing, availability, slots, cart limits, loyalty) and stays
+free of UI code, so rules get fast, exhaustive unit tests: the test projects reference the app's
+plain `net10.0` target. `Data` holds the swappable mock and live implementations (PD-05).
+Presentation and platform seams sit beside them in the same project. Feature plans add files
+**only inside these folders**. Two consequences of sharing the app compilation: MVUX generates
+bindable wrappers for Core records used in feeds (as it did before), and `Money` is a plain
+`readonly struct` rather than a `record struct` so MVUX keeps it a simple value.
 
 ## Conventions
 
@@ -136,7 +141,7 @@ These are binding for all feature plans and tasks.
 | `IAnalyticsConsent` | foundation (set by 006) | Consent flag read by `ITelemetry` (NFR-OBS-03) |
 | `ITelemetry`, `IClock`, `IConnectivity`, `IOfflineCache`, `ISecureStorage`, `IStartupTask` | foundation | Cross-cutting |
 
-**All interfaces, including platform seams (`ILocationService`, `IPaymentService`, `INotificationService`, `IShareService`, `ILauncherService`), live in `HearthCrumb.Core/Services`**, so mock implementations in `Data` can reference them. Platform implementations live in `src/HearthCrumb/Infrastructure/Platform/`.
+**All interfaces, including platform seams (`ILocationService`, `IPaymentService`, `INotificationService`, `IShareService`, `ILauncherService`), live in `src/HearthCrumb/Core/Services`**, so mock implementations in `Data` can reference them. Platform implementations live in `src/HearthCrumb/Infrastructure/Platform/`.
 
 **Change propagation**: services publish `EntityMessage<T>` through CommunityToolkit.Mvvm
 `IMessenger`. Models react via MVUX messaging (`uno-mvux-messaging` skill), e.g., a Pickup

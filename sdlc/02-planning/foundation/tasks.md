@@ -23,20 +23,20 @@ stories.
 
 ## Phase 2: Cross-cutting Abstractions (Core)
 
-- [ ] F008 [P] Add `IClock` + `SystemClock` in src/HearthCrumb.Core/Abstractions/IClock.cs
-- [ ] F009 [P] Add `IConnectivity` in src/HearthCrumb.Core/Abstractions/IConnectivity.cs
-- [ ] F010 [P] Add `IOfflineCache` (Get/Set with last-updated timestamp) in src/HearthCrumb.Core/Abstractions/IOfflineCache.cs
-- [ ] F011 [P] Add `ITelemetry` and `TelemetryEvents` (constants with SC/story refs, consent-aware) in src/HearthCrumb.Core/Telemetry/
-- [ ] F012 [P] Add shared value records `Money` (USD, banker-safe rounding) and `LocalizedText` in src/HearthCrumb.Core/Models/Common.cs
-- [ ] F013 Add empty service interface files listed in the plan's Services table (signatures filled by each feature plan) in src/HearthCrumb.Core/Services/
+- [ ] F008 [P] Add `IClock` + `SystemClock` in src/HearthCrumb/Core/Abstractions/IClock.cs
+- [ ] F009 [P] Add `IConnectivity` in src/HearthCrumb/Core/Abstractions/IConnectivity.cs
+- [ ] F010 [P] Add `IOfflineCache` (Get/Set with last-updated timestamp) in src/HearthCrumb/Core/Abstractions/IOfflineCache.cs
+- [ ] F011 [P] Add `ITelemetry` and `TelemetryEvents` (constants with SC/story refs, consent-aware) in src/HearthCrumb/Core/Telemetry/
+- [ ] F012 [P] Add shared value records `Money` (USD, banker-safe rounding) and `LocalizedText` in src/HearthCrumb/Core/Models/Common.cs
+- [ ] F013 Add empty service interface files listed in the plan's Services table (signatures filled by each feature plan) in src/HearthCrumb/Core/Services/
 
 ## Phase 3: Data Layer Skeleton
 
-- [ ] F014 Add `IMockControl` + `MockControl` (SetAvailability, AdvanceOrderStatus, SetSlotCapacity, FailNextPayment, SetOffline, SetNow) in src/HearthCrumb.Data/Mock/MockControl.cs
-- [ ] F015 [P] Add `MockClock : IClock` controlled by MockControl.SetNow in src/HearthCrumb.Data/Mock/MockClock.cs
-- [ ] F016 [P] Add seed loader for embedded JSON in src/HearthCrumb.Data/Mock/Seed/SeedLoader.cs
-- [ ] F017 Add empty merged contract src/HearthCrumb.Data/Api/openapi.yaml and a Kiota generation script at src/HearthCrumb.Data/Api/generate.sh (feature plans append their paths)
-- [ ] F018 Add `DataMode` switch: `services.AddHearthCrumbData(config)` registering Mock* or Api* implementations in src/HearthCrumb.Data/ServiceCollectionExtensions.cs
+- [ ] F014 Add `IMockControl` + `MockControl` (SetAvailability, AdvanceOrderStatus, SetSlotCapacity, FailNextPayment, SetOffline, SetNow) in src/HearthCrumb/Data/Mock/MockControl.cs
+- [ ] F015 [P] Add `MockClock : IClock` controlled by MockControl.SetNow in src/HearthCrumb/Data/Mock/MockClock.cs
+- [ ] F016 [P] Add seed loader for embedded JSON in src/HearthCrumb/Data/Mock/Seed/SeedLoader.cs
+- [ ] F017 Add empty merged contract src/HearthCrumb/Data/Api/openapi.yaml and a Kiota generation script at src/HearthCrumb/Data/Api/generate.sh (feature plans append their paths)
+- [ ] F018 Add `DataMode` switch: `services.AddHearthCrumbData(config)` registering Mock* or Api* implementations in src/HearthCrumb/Data/ServiceCollectionExtensions.cs
 
 ## Phase 4: App Host, Shell & Navigation (F-01)
 
@@ -56,7 +56,7 @@ stories.
 - [ ] F029 [P] Implement `OfflineCache : IOfflineCache` on Uno.Extensions.Storage in src/HearthCrumb/Infrastructure/Cache/OfflineCache.cs
 - [ ] F030 [P] Implement `ConnectivityService : IConnectivity` in src/HearthCrumb/Infrastructure/Connectivity/ConnectivityService.cs
 - [ ] F031 [P] Implement `LoggingTelemetry : ITelemetry` honoring the analytics consent flag in src/HearthCrumb/Infrastructure/Telemetry/LoggingTelemetry.cs
-- [ ] F032 [P] Add platform seam interfaces (`ILocationService`, `IPaymentService`, `INotificationService`, `IShareService`, `ILauncherService`) in src/HearthCrumb.Core/Services/, with no-op default implementations in src/HearthCrumb/Infrastructure/Platform/
+- [ ] F032 [P] Add platform seam interfaces (`ILocationService`, `IPaymentService`, `INotificationService`, `IShareService`, `ILauncherService`) in src/HearthCrumb/Core/Services/, with no-op default implementations in src/HearthCrumb/Infrastructure/Platform/
 - [ ] F033 Create `Strings/en/Resources.resw` with shell strings, keyed per the x:Uid convention, in src/HearthCrumb/Strings/en/Resources.resw
 
 ## Phase 6: Dev & Demo Tools (F-14)
@@ -72,14 +72,14 @@ stories.
 
 ## Phase 8: Integration Review Additions (v1.1)
 
-- [ ] F039 Make `IMockControl`/`MockControl` partial, with foundation members `SetNow`, `SetOffline`, `FailNextRequest`, `SetLatency`, `ResetDeviceState`, `SignInAs`, `ApplyScenario` and a scenario registry, in src/HearthCrumb.Data/Mock/MockControl.cs
-- [ ] F040 [P] Make `TelemetryEvents` a `static partial class` (one `TelemetryEvents.<Area>.cs` per spec) and add `IAnalyticsConsent` in src/HearthCrumb.Core/Telemetry/
-- [ ] F041 [P] Create `static partial class PricingRules` with shared `Money` helpers in src/HearthCrumb.Core/Rules/PricingRules.cs
-- [ ] F042 [P] Add `Cached<T>(Value, LastUpdated)` reads and the no-auto-eviction guarantee to `IOfflineCache` in src/HearthCrumb.Core/Abstractions/IOfflineCache.cs
-- [ ] F043 [P] Add `ISecureStorage` in src/HearthCrumb.Core/Abstractions/ISecureStorage.cs, with a Desktop OS-secret-store implementation in src/HearthCrumb/Infrastructure/Authentication/ (NFR-SEC-02)
-- [ ] F044 [P] Define the `ILauncherService` (`CanCall`, `OpenUriAsync`, `CopyToClipboardAsync`) and `IShareService` (`ShareLinkAsync`, `SaveOrPrintAsync`) members in src/HearthCrumb.Core/Services/
+- [ ] F039 Make `IMockControl`/`MockControl` partial, with foundation members `SetNow`, `SetOffline`, `FailNextRequest`, `SetLatency`, `ResetDeviceState`, `SignInAs`, `ApplyScenario` and a scenario registry, in src/HearthCrumb/Data/Mock/MockControl.cs
+- [ ] F040 [P] Make `TelemetryEvents` a `static partial class` (one `TelemetryEvents.<Area>.cs` per spec) and add `IAnalyticsConsent` in src/HearthCrumb/Core/Telemetry/
+- [ ] F041 [P] Create `static partial class PricingRules` with shared `Money` helpers in src/HearthCrumb/Core/Rules/PricingRules.cs
+- [ ] F042 [P] Add `Cached<T>(Value, LastUpdated)` reads and the no-auto-eviction guarantee to `IOfflineCache` in src/HearthCrumb/Core/Abstractions/IOfflineCache.cs
+- [ ] F043 [P] Add `ISecureStorage` in src/HearthCrumb/Core/Abstractions/ISecureStorage.cs, with a Desktop OS-secret-store implementation in src/HearthCrumb/Infrastructure/Authentication/ (NFR-SEC-02)
+- [ ] F044 [P] Define the `ILauncherService` (`CanCall`, `OpenUriAsync`, `CopyToClipboardAsync`) and `IShareService` (`ShareLinkAsync`, `SaveOrPrintAsync`) members in src/HearthCrumb/Core/Services/
 - [ ] F045 Add the `IStartupTask` pipeline that `ShellModel` runs before `Main` (launch time, session restore, checkout reconciliation, deep-link routing) in src/HearthCrumb/Presentation/Shell/ShellModel.cs
-- [ ] F046 [P] Create `src/HearthCrumb.Data/Shared/` with registration hooks in src/HearthCrumb.Data/ServiceCollectionExtensions.cs
+- [ ] F046 [P] Create `src/HearthCrumb/Data/Shared/` with registration hooks in src/HearthCrumb/Data/ServiceCollectionExtensions.cs
 - [ ] F047 [P] Add a shared `UiTestBase` (launch per platform, `ApplyScenario` through the DevPanel, compact/expanded resize, screenshot capture) in tests/HearthCrumb.UITests/UiTestBase.cs
 - [ ] F048 Add DevPanel sections that render each area's `IMockControl` members and scenarios, with AutomationIds `DevPanel.<Area>.<Action>`, in src/HearthCrumb/Presentation/Dev/DevPanelPage.xaml
 

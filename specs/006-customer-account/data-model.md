@@ -2,7 +2,7 @@
 
 **Plan**: [plan.md](plan.md) · **Conventions**: [foundation plan](../../sdlc/02-planning/foundation/plan.md#conventions)
 
-All types are C# immutable `record`s in `src/HearthCrumb.Core/Models/` (namespace
+All types are C# immutable `record`s in `src/HearthCrumb/Core/Models/` (namespace
 `HearthCrumb.Core.Models`), named per the [glossary](../../sdlc/01-requirements/glossary.md).
 Collections are `IImmutableList<T>`/`IImmutableSet<T>`. Identifiers are strongly typed
 `readonly record struct`s (`MemberId`, `DataRequestId`, …). Money uses foundation `Money`.
@@ -174,7 +174,7 @@ stateDiagram-v2
   Completed --> [*]
 ```
 
-## Rule classes (`src/HearthCrumb.Core/Rules/`, pure, exhaustively unit-tested)
+## Rule classes (`src/HearthCrumb/Core/Rules/`, pure, exhaustively unit-tested)
 
 | Class | Enforces | Key members |
 |---|---|---|
@@ -188,7 +188,7 @@ stateDiagram-v2
 | `DataRetentionRules` | ACCT-FR-009, ACCT-FR-010, D-13 | `ExportDueBy = +72 h`; `PersonalDataDeleteBy = confirmedAt + 30 days`; `OrderRetention = 7 years anonymized`; `IsActiveOrder(OrderStatus)` |
 | `LoyaltyRules` | ACCT-FR-013, D-10 | `PointsFor(Money preTaxAfterDiscounts) = floor(dollars)`; `Tiers = [50, 100, 200]`; `NextTier(balance)`/`ProgressToNextTier`; `CanRedeem(account, reward, isEmailVerified)`; `ExpiresOn(lastActivity) = +12 months`; `ShouldWarnExpiry(now) = now ≥ ExpiresOn − 30 days`; `RestoreOnCancel(transaction)` |
 
-## Services (interfaces in `src/HearthCrumb.Core/Services/`)
+## Services (interfaces in `src/HearthCrumb/Core/Services/`)
 
 | Interface | Members (all async, `CancellationToken`) |
 |---|---|

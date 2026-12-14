@@ -13,7 +13,7 @@ drives Menu, Cart, Home, and Checkout. It delivers two routes from the feature m
 It also delivers the shared `StoreChip` control.
 
 Technical approach:
-- Store hours logic is pure and lives in `HearthCrumb.Core/Rules/StoreHoursRules.cs`. It computes status
+- Store hours logic is pure and lives in `src/HearthCrumb/Core/Rules/StoreHoursRules.cs`. It computes status
   (Open, Closing soon ≤ 30 min, Closed with next opening), hours that span midnight, Special Hours overrides, and
   the store's time zone (IANA id) from `IClock`. It is tested exhaustively for SC-STORE-004.
 - Search and distance logic lives in `StoreSearchRules.cs`: haversine distance in miles, the 50-mile "nearby"
@@ -86,7 +86,7 @@ specs/003-stores/
 ├── data-model.md      # Phase 1
 ├── quickstart.md      # Phase 1
 ├── contracts/
-│   ├── stores-api.yaml   # OpenAPI 3.1 fragment (merged into src/HearthCrumb.Data/Api/openapi.yaml)
+│   ├── stores-api.yaml   # OpenAPI 3.1 fragment (merged into src/HearthCrumb/Data/Api/openapi.yaml)
 │   └── ui-contract.md    # routes, states, AutomationIds, telemetry, StoreChip
 ├── spike-map.md       # PD-09 spike report (produced by task in US5 phase)
 └── tasks.md           # Phase 2
@@ -95,7 +95,7 @@ specs/003-stores/
 ### Source code (only within foundation folders)
 
 ```text
-src/HearthCrumb.Core/
+src/HearthCrumb/Core/
 ├── Models/
 │   ├── Store.cs                      # Store, StoreAddress, StoreAmenity, GeoPoint
 │   ├── OpeningHours.cs               # OpeningHours, SpecialHours
@@ -113,7 +113,7 @@ src/HearthCrumb.Core/
 │   ├── IPickupStoreService.cs        # signatures filled (F013 file)
 │   └── ILocationService.cs           # signatures filled (FCR-02)
 └── Telemetry/TelemetryEvents.cs      # + store_* constants
-src/HearthCrumb.Data/
+src/HearthCrumb/Data/
 ├── Mock/
 │   ├── MockStoreService.cs
 │   ├── MockLocationService.cs
@@ -147,8 +147,8 @@ lives in `Presentation/Controls/`. Platform code exists only under `Infrastructu
 | ID | Request | Why |
 |---|---|---|
 | FCR-01 | Extend `IMockControl` with `SetLocation(LocationPermission permission, GeoPoint? position)`, `SetStoreAcceptingOrders(string storeId, bool accepting, string? reason)`, `SetStoreActive(string storeId, bool active)`, and a read-only `LastLaunchedUri` (recorded by a launcher decorator in Mock mode). Add DevPanel AutomationIds `DevPanel.SetLocation`, `DevPanel.SetStoreAcceptingOrders`, `DevPanel.SetStoreActive`, `DevPanel.LastLaunchedUri` | US-STORE-01 S2/S3 and the OS-off edge case, US-STORE-02 S4, the deactivated-store edge case, and US-STORE-04 S3/S4 must be reproducible on every platform by Layer 5 and the Uno App MCP |
-| FCR-02 | Place the `ILocationService` interface in `HearthCrumb.Core/Services/` (as the Services table says) rather than `Infrastructure/Platform/` (F032). Only the platform implementation stays in `Infrastructure/Platform/` | `MockLocationService` lives in `HearthCrumb.Data`, which cannot reference the app project |
-| FCR-03 | Allow `src/HearthCrumb.Data/Shared/` for mode-independent service implementations (first use: `PickupStoreService`), and guarantee that `IOfflineCache` entries are never evicted (or add an `ISettingsStore` abstraction) | Pickup Store persistence is the same in Mock and Api modes. Selection must survive restarts (US-STORE-02 S2) |
+| FCR-02 | Place the `ILocationService` interface in `src/HearthCrumb/Core/Services/` (as the Services table says) rather than `Infrastructure/Platform/` (F032). Only the platform implementation stays in `Infrastructure/Platform/` | `MockLocationService` lives in `HearthCrumb.Data`, which cannot reference the app project |
+| FCR-03 | Allow `src/HearthCrumb/Data/Shared/` for mode-independent service implementations (first use: `PickupStoreService`), and guarantee that `IOfflineCache` entries are never evicted (or add an `ISettingsStore` abstraction) | Pickup Store persistence is the same in Mock and Api modes. Selection must survive restarts (US-STORE-02 S2) |
 | FCR-04 | Fill `ILauncherService` signatures: `bool CanCall`, `ValueTask<bool> OpenUriAsync(Uri uri)` (synchronous call path, see research R7), `ValueTask CopyToClipboardAsync(string text)`. Desktop implementation falls back to the OS shell when `Launcher.LaunchUriAsync` is unsupported | STORE-FR-009, US-STORE-04 S3/S4 |
 
 ## Complexity Tracking

@@ -23,7 +23,7 @@ and each step's output is the next step's input.
 | `sdlc/02-planning/` | Backlog, release plan, and implementation plans |
 | `sdlc/03-design/` | Design tokens, design system, screen mockups and handoff specs |
 | `sdlc/04-development/` | Development notes and screenshots of the running app |
-| `src/` | The app: `HearthCrumb` (Uno single project), `HearthCrumb.Core` (models and rules), `HearthCrumb.Data` (services) |
+| `src/` | The app: `HearthCrumb`, one Uno single project with `Core/` (models and rules) and `Data/` (services) folders |
 | `tests/` | Unit tests, plus UI tests that drive the running app through the Uno App MCP |
 
 Every artifact carries IDs (`US-CART-01`, `CART-FR-011`, …), so you can follow a story from its

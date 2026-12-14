@@ -8,7 +8,7 @@ DevPanel controls are `DevPanel.<Action>` (foundation F034).
 
 - Foundation F001–F038 complete; 003 US2 (Pickup Store) and 004 US1 (Cart) available for US-ORDER-01/02.
 - `src/HearthCrumb/appsettings.development.json`: `"DataMode": "Mock"`.
-- Seed: `src/HearthCrumb.Data/Mock/Seed/orders.json` provides Member `maya@example.com` (3 past orders, one at a
+- Seed: `src/HearthCrumb/Data/Mock/Seed/orders.json` provides Member `maya@example.com` (3 past orders, one at a
   different store) and `daniel@example.com` (25 past orders). Password for both in mock auth: `Test1234!`.
 - Mock payment tokens: card `tok_mock_visa_4242`; wallets appear only where `MockPaymentService` reports them
   (all three in Mock mode so wallet UI can be exercised on every target).

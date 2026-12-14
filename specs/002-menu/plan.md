@@ -12,7 +12,7 @@ Customers browse the Pickup Store's menu by Category, open an item to read aller
 configure Option Groups and quantity with a live total, see per-store Availability refreshed within
 60 s, search, filter by Dietary Tags / excluded Allergens, and toggle Favorites. Technically: two
 routes (`Menu`, `ItemDetail`) built with MVUX feeds over `IMenuService` + `IAvailabilityService`
-(owned here), pure rule classes in `HearthCrumb.Core/Rules` (catalog, pricing, selection,
+(owned here), pure rule classes in `src/HearthCrumb/Core/Rules` (catalog, pricing, selection,
 availability, filter) with exhaustive unit tests, deterministic mock services seeded with 61 items,
 and a `CartLine` hand-off to 004. Research decisions: [research.md](research.md).
 
@@ -76,13 +76,13 @@ specs/002-menu/
 ### Source code added by this feature (inside foundation folders only)
 
 ```text
-src/HearthCrumb.Core/
+src/HearthCrumb/Core/
 ├── Models/        Category.cs, MenuItem.cs, OptionGroup.cs (OptionGroup + Option), Allergen.cs, DietaryTag.cs,
 │                  Availability.cs, StoreAvailability.cs, StoreMenu.cs, MenuFilter.cs, OptionSelection.cs, AddDecision.cs
 ├── Rules/         MenuCatalogRules.cs, PricingRules.Menu.cs, ItemSelectionRules.cs, AvailabilityRules.cs, MenuFilterRules.cs
 ├── Services/      IMenuService.cs, IAvailabilityService.cs        (fill foundation stubs, F013)
 └── Telemetry/     TelemetryEvents.Menu.cs
-src/HearthCrumb.Data/
+src/HearthCrumb/Data/
 ├── Mock/          MockMenuService.cs, MockAvailabilityService.cs, Scenarios/MenuScenarios.cs
 │   └── Seed/      menu.json, availability.json
 ├── Api/           ApiMenuService.cs, ApiAvailabilityService.cs (+ paths merged into openapi.yaml)

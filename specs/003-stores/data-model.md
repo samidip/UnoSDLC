@@ -1,6 +1,6 @@
 # Data Model: Store Locator & Pickup Store (003-stores)
 
-**Plan**: [plan.md](plan.md) · All records are C# immutable `record`s in `src/HearthCrumb.Core/Models/` (namespace
+**Plan**: [plan.md](plan.md) · All records are C# immutable `record`s in `src/HearthCrumb/Core/Models/` (namespace
 `HearthCrumb.Core.Models`). Collections use `IImmutableList<T>`. Names follow the
 [glossary](../../sdlc/01-requirements/glossary.md).
 
@@ -125,7 +125,7 @@ public sealed record PickupStoreChangedMessage(
 | `LocationPermission` (`LocationPermission.cs`) | enum `NotDetermined, Granted, Denied, ServicesOff, Unsupported` | `ILocationService` |
 | `StoreSelectionCheck` (`StoreSelectionRules.cs`) | enum `Allowed, NotAcceptingOrders, Inactive, RequiresSwitchWarning, AlreadySelected` | `StoreSelectionRules.Check` |
 
-## Rule classes (`src/HearthCrumb.Core/Rules/`)
+## Rule classes (`src/HearthCrumb/Core/Rules/`)
 
 All rules are static and pure. They take `DateTimeOffset nowUtc` (from `IClock`) instead of reading the clock.
 
@@ -144,7 +144,7 @@ All rules are static and pure. They take `DateTimeOffset nowUtc` (from `IClock`)
 | `StoreSelectionRules.Check(store, currentStoreId, cartLineCount)` | `Inactive` / `NotAcceptingOrders` (with reason) block selection. A different store with `cartLineCount > 0` → `RequiresSwitchWarning`. Same store → `AlreadySelected` | FR-006, FR-007 |
 | `StoreLinkRules.DirectionsUri(store, LinkTarget)` / `CallUri(store)` | URIs per research R7 | FR-009 |
 
-## Services (signatures, in `src/HearthCrumb.Core/Services/`)
+## Services (signatures, in `src/HearthCrumb/Core/Services/`)
 
 ```csharp
 public interface IStoreService                       // owner 003
@@ -172,7 +172,7 @@ public interface ILocationService                    // owner 003, platform seam
 }
 ```
 
-## Seed data (`src/HearthCrumb.Data/Mock/Seed/stores.json`)
+## Seed data (`src/HearthCrumb/Data/Mock/Seed/stores.json`)
 
 12 stores, all `America/Los_Angeles` (the code does not assume a single zone). Ids:
 

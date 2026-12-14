@@ -9,7 +9,7 @@ namespace HearthCrumb.Infrastructure.Cache;
 /// F029 / F042: JSON files under the app's local folder (IndexedDB-backed on WebAssembly). Entries are never evicted
 /// automatically. Each entry stores the value with the time it was written, so reads return <see cref="Cached{T}"/>.
 /// </summary>
-[UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "Cached values are HearthCrumb.Core records; LinkerConfig.xml keeps HearthCrumb.Core untrimmed.")]
+[UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "Cached values are Core records (src/HearthCrumb/Core); LinkerConfig.xml keeps the HearthCrumb assembly untrimmed.")]
 [UnconditionalSuppressMessage("AOT", "IL3050", Justification = "Reflection-based JSON on purpose for the generic cache; no NativeAOT target uses it.")]
 public sealed class OfflineCache(IClock clock, ILogger<OfflineCache> logger) : IOfflineCache
 {

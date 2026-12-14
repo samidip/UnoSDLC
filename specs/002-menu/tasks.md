@@ -18,7 +18,7 @@ description: "Task list for 002-menu: Menu & Product Catalog"
 ## Phase 1: Setup (feature-specific)
 
 - [ ] T001 Confirm Foundation F001–F038 are complete (solution builds for all 4 TFMs, DevPanel reachable) and create empty folders src/HearthCrumb/Presentation/Menu/, tests/HearthCrumb.Core.Tests/Menu/, tests/HearthCrumb.Data.Tests/Menu/, tests/HearthCrumb.UITests/Menu/
-- [ ] T002 Merge paths and schemas from specs/002-menu/contracts/menu-api.yaml into src/HearthCrumb.Data/Api/openapi.yaml and regenerate the Kiota client with src/HearthCrumb.Data/Api/generate.sh
+- [ ] T002 Merge paths and schemas from specs/002-menu/contracts/menu-api.yaml into src/HearthCrumb/Data/Api/openapi.yaml and regenerate the Kiota client with src/HearthCrumb/Data/Api/generate.sh
 - [ ] T003 [P] Add branded placeholder and 7 category mock photos (placeholder.png, breads.png, pastries.png, cakes-tarts.png, cookies-bars.png, savory.png, drinks.png, seasonal.png) in src/HearthCrumb/Assets/Menu/
 - [ ] T004 [P] Add `Allergen.<Value>` and `DietaryTag.<Value>` display strings (9 + 5 keys) and the allergen disclaimer text `Menu.AllergenDisclaimer` in src/HearthCrumb/Strings/en/Resources.resw
 
@@ -26,21 +26,21 @@ description: "Task list for 002-menu: Menu & Product Catalog"
 
 ## Phase 2: Foundational (blocking prerequisites for all Menu stories)
 
-- [ ] T005 [P] Create enums `Allergen`, `DietaryTag`, `Availability` (glossary values, kebab-case JSON converters) in src/HearthCrumb.Core/Models/Allergen.cs, src/HearthCrumb.Core/Models/DietaryTag.cs, src/HearthCrumb.Core/Models/Availability.cs
-- [ ] T006 [P] Create records `Category`, `MenuItem`, `OptionGroup`, `Option` with fields per data-model.md in src/HearthCrumb.Core/Models/Category.cs, src/HearthCrumb.Core/Models/MenuItem.cs, src/HearthCrumb.Core/Models/OptionGroup.cs
-- [ ] T007 [P] Create records `StoreAvailability`, `StoreMenu`, `MenuFilter` (with `Empty`, `ActiveCount`), `OptionSelection` (sorted, order-insensitive equality) and `AddDecision` cases in src/HearthCrumb.Core/Models/StoreAvailability.cs, src/HearthCrumb.Core/Models/StoreMenu.cs, src/HearthCrumb.Core/Models/MenuFilter.cs, src/HearthCrumb.Core/Models/OptionSelection.cs, src/HearthCrumb.Core/Models/AddDecision.cs
-- [ ] T008 Fill service signatures `IMenuService` (GetMenuAsync, GetMenuItemAsync, SearchAsync) and `IAvailabilityService` (GetAvailabilityAsync, ObserveAvailability) per data-model.md in src/HearthCrumb.Core/Services/IMenuService.cs and src/HearthCrumb.Core/Services/IAvailabilityService.cs
-- [ ] T009 [P] Add the 16 Menu telemetry constants with story/SC refs from contracts/ui-contract.md in src/HearthCrumb.Core/Telemetry/TelemetryEvents.Menu.cs
-- [ ] T010 [P] Author seed menu (7 categories, 61 items with photos, ingredients, Allergens, may-contain, Dietary Tags, calories, Option Groups; fixtures `latte`, `butter-croissant`, `sourdough-loaf`, `cinnamon-roll`, `cinnamon-raisin-bread`, `snickerdoodle`, `flourless-chocolate-cake`, `vegan-gf-brownie`, `sparkling-water`, `pistachio-macaron`, Seasonal window; `harbor-point` Drinks price override) in src/HearthCrumb.Data/Mock/Seed/menu.json
-- [ ] T011 [P] Author seed availability for every store in stores.json (default Available; `elm-street`: `pistachio-macaron` NotOffered, two LowStock items) in src/HearthCrumb.Data/Mock/Seed/availability.json
+- [ ] T005 [P] Create enums `Allergen`, `DietaryTag`, `Availability` (glossary values, kebab-case JSON converters) in src/HearthCrumb/Core/Models/Allergen.cs, src/HearthCrumb/Core/Models/DietaryTag.cs, src/HearthCrumb/Core/Models/Availability.cs
+- [ ] T006 [P] Create records `Category`, `MenuItem`, `OptionGroup`, `Option` with fields per data-model.md in src/HearthCrumb/Core/Models/Category.cs, src/HearthCrumb/Core/Models/MenuItem.cs, src/HearthCrumb/Core/Models/OptionGroup.cs
+- [ ] T007 [P] Create records `StoreAvailability`, `StoreMenu`, `MenuFilter` (with `Empty`, `ActiveCount`), `OptionSelection` (sorted, order-insensitive equality) and `AddDecision` cases in src/HearthCrumb/Core/Models/StoreAvailability.cs, src/HearthCrumb/Core/Models/StoreMenu.cs, src/HearthCrumb/Core/Models/MenuFilter.cs, src/HearthCrumb/Core/Models/OptionSelection.cs, src/HearthCrumb/Core/Models/AddDecision.cs
+- [ ] T008 Fill service signatures `IMenuService` (GetMenuAsync, GetMenuItemAsync, SearchAsync) and `IAvailabilityService` (GetAvailabilityAsync, ObserveAvailability) per data-model.md in src/HearthCrumb/Core/Services/IMenuService.cs and src/HearthCrumb/Core/Services/IAvailabilityService.cs
+- [ ] T009 [P] Add the 16 Menu telemetry constants with story/SC refs from contracts/ui-contract.md in src/HearthCrumb/Core/Telemetry/TelemetryEvents.Menu.cs
+- [ ] T010 [P] Author seed menu (7 categories, 61 items with photos, ingredients, Allergens, may-contain, Dietary Tags, calories, Option Groups; fixtures `latte`, `butter-croissant`, `sourdough-loaf`, `cinnamon-roll`, `cinnamon-raisin-bread`, `snickerdoodle`, `flourless-chocolate-cake`, `vegan-gf-brownie`, `sparkling-water`, `pistachio-macaron`, Seasonal window; `harbor-point` Drinks price override) in src/HearthCrumb/Data/Mock/Seed/menu.json
+- [ ] T011 [P] Author seed availability for every store in stores.json (default Available; `elm-street`: `pistachio-macaron` NotOffered, two LowStock items) in src/HearthCrumb/Data/Mock/Seed/availability.json
 - [ ] T012 Write seed validation tests (61 items, 7 categories, unique ids, valid CategoryId, Option Group invariants, Dietary Tag/Allergen consistency via `MenuCatalogRules.Validate`) in tests/HearthCrumb.Core.Tests/Menu/MenuSeedValidationTests.cs
-- [ ] T013 Implement `MockMenuService.GetMenuAsync(storeId)` (store prices or catalog when null, writes `IOfflineCache` key `menu:{storeId|catalog}`, returns cache when `SetOffline`) and `GetMenuItemAsync` (null after `RemoveMenuItem`) in src/HearthCrumb.Data/Mock/MockMenuService.cs
-- [ ] T014 Implement `MockAvailabilityService.GetAvailabilityAsync` backed by availability.json and `IMockControl.SetAvailability` overrides in src/HearthCrumb.Data/Mock/MockAvailabilityService.cs
-- [ ] T015 [P] Implement `ApiMenuService.GetMenuAsync`/`GetMenuItemAsync` via the Kiota client (`/menu`, `/stores/{storeId}/menu`) with `IOfflineCache` fallback in src/HearthCrumb.Data/Api/ApiMenuService.cs
-- [ ] T016 [P] Implement `ApiAvailabilityService.GetAvailabilityAsync` (`/stores/{storeId}/availability`) with cache in src/HearthCrumb.Data/Api/ApiAvailabilityService.cs
-- [ ] T017 Register Mock/Api Menu and Availability services by `DataMode` in src/HearthCrumb.Data/ServiceCollectionExtensions.cs
+- [ ] T013 Implement `MockMenuService.GetMenuAsync(storeId)` (store prices or catalog when null, writes `IOfflineCache` key `menu:{storeId|catalog}`, returns cache when `SetOffline`) and `GetMenuItemAsync` (null after `RemoveMenuItem`) in src/HearthCrumb/Data/Mock/MockMenuService.cs
+- [ ] T014 Implement `MockAvailabilityService.GetAvailabilityAsync` backed by availability.json and `IMockControl.SetAvailability` overrides in src/HearthCrumb/Data/Mock/MockAvailabilityService.cs
+- [ ] T015 [P] Implement `ApiMenuService.GetMenuAsync`/`GetMenuItemAsync` via the Kiota client (`/menu`, `/stores/{storeId}/menu`) with `IOfflineCache` fallback in src/HearthCrumb/Data/Api/ApiMenuService.cs
+- [ ] T016 [P] Implement `ApiAvailabilityService.GetAvailabilityAsync` (`/stores/{storeId}/availability`) with cache in src/HearthCrumb/Data/Api/ApiAvailabilityService.cs
+- [ ] T017 Register Mock/Api Menu and Availability services by `DataMode` in src/HearthCrumb/Data/ServiceCollectionExtensions.cs
 - [ ] T018 [P] Write API contract tests deserializing sample payloads for all 4 operations against menu schemas in tests/HearthCrumb.Data.Tests/Menu/MenuApiContractTests.cs
-- [ ] T019 Register mock scenarios `menu-baseline`, `menu-us04-availability` (butter-croissant SoldOut, sourdough-loaf AvailableFrom 11:00, now 09:30), `menu-guest`, `menu-member-gf`, `menu-large` (150 items) per Foundation change request 2 in src/HearthCrumb.Data/Mock/Scenarios/MenuScenarios.cs
+- [ ] T019 Register mock scenarios `menu-baseline`, `menu-us04-availability` (butter-croissant SoldOut, sourdough-loaf AvailableFrom 11:00, now 09:30), `menu-guest`, `menu-member-gf`, `menu-large` (150 items) per Foundation change request 2 in src/HearthCrumb/Data/Mock/Scenarios/MenuScenarios.cs
 - [ ] T020 [P] Create `MenuSession` singleton (session-scoped `MenuFilter`, last `SelectedCategory`, preferences-applied flag) and register it in DI in src/HearthCrumb/Presentation/Menu/MenuSession.cs
 - [ ] T021 Register routes `Menu` (`ViewMap` + `DataViewMap<…, Category>`) and `ItemDetail` (`ResultDataViewMap<ItemDetailPage, ItemDetailModel, ItemDetailArgs, CartLine>`) with stub pages, wired into the shell `Menu` region, in src/HearthCrumb/Presentation/Menu/MenuRoutes.cs
 - [ ] T022 [P] Add UI test helpers (`OpenMenu`, `ApplyScenario` via `DevPanel.Scenario`, `SetPickupStore`, `OpenItem`, `IsCompact`) in tests/HearthCrumb.UITests/Menu/MenuTestHelpers.cs
@@ -63,8 +63,8 @@ description: "Task list for 002-menu: Menu & Product Catalog"
 
 ### Implementation for User Story 1
 
-- [ ] T027 [P] [US1] Implement `MenuCatalogRules.VisibleCategories`, `ItemsInCategory`, `Validate` with `// MENU-FR-001`, `// MENU-FR-002` refs in src/HearthCrumb.Core/Rules/MenuCatalogRules.cs
-- [ ] T028 [P] [US1] Implement `PricingRules.FromPrice` as `static partial class` with `// MENU-FR-002` in src/HearthCrumb.Core/Rules/PricingRules.Menu.cs
+- [ ] T027 [P] [US1] Implement `MenuCatalogRules.VisibleCategories`, `ItemsInCategory`, `Validate` with `// MENU-FR-001`, `// MENU-FR-002` refs in src/HearthCrumb/Core/Rules/MenuCatalogRules.cs
+- [ ] T028 [P] [US1] Implement `PricingRules.FromPrice` as `static partial class` with `// MENU-FR-002` in src/HearthCrumb/Core/Rules/PricingRules.Menu.cs
 - [ ] T029 [P] [US1] Create `MenuItemCard` presentation record (DisplayPrice, IsFromPrice, Availability, IsFavorite) in src/HearthCrumb/Presentation/Menu/MenuItemCard.cs
 - [ ] T030 [US1] Implement `MenuModel`: `PickupStore` feed (003 `IPickupStoreService`, refresh on `EntityMessage<PickupStoreSelection>`), `Menu` feed, `Categories` list feed, `SelectedCategory` state (default first, data-in `Category`, persisted in `MenuSession`), `Items` list feed, `ChooseStore` command → `StorePicker` in src/HearthCrumb/Presentation/Menu/MenuModel.cs
 - [ ] T031 [US1] Build `MenuPage.xaml`: FeedView (Progress/Error+Retry/None/Value), compact `ChipGroup` `Menu.CategorySelector` in horizontal ScrollViewer, expanded `ListView` `Menu.CategoryList`, `{utu:Responsive}` column widths/visibility, virtualized `ListView` `Menu.ItemList` with fixed-size photo box + placeholder, `PriceText`, `Menu.StorePrompt`, `Menu.CartPanel` region; all AutomationIds/x:Uid from ui-contract.md in src/HearthCrumb/Presentation/Menu/MenuPage.xaml
@@ -112,8 +112,8 @@ description: "Task list for 002-menu: Menu & Product Catalog"
 
 ### Implementation for User Story 3
 
-- [ ] T048 [P] [US3] Implement `ItemSelectionRules` with `MaxQuantityPerLine = 24` and `// MENU-FR-005`, `// MENU-FR-007`, `// MENU-FR-008` refs in src/HearthCrumb.Core/Rules/ItemSelectionRules.cs
-- [ ] T049 [P] [US3] Implement `PricingRules.UnitPrice` and `Total` with `// MENU-FR-006` in src/HearthCrumb.Core/Rules/PricingRules.Menu.cs
+- [ ] T048 [P] [US3] Implement `ItemSelectionRules` with `MaxQuantityPerLine = 24` and `// MENU-FR-005`, `// MENU-FR-007`, `// MENU-FR-008` refs in src/HearthCrumb/Core/Rules/ItemSelectionRules.cs
+- [ ] T049 [P] [US3] Implement `PricingRules.UnitPrice` and `Total` with `// MENU-FR-006` in src/HearthCrumb/Core/Rules/PricingRules.Menu.cs
 - [ ] T050 [US3] Extend `ItemDetailModel`: `Selections` state (defaults or `EditLine.Options`), `Quantity` state, `Total`/`CanAdd`/`UnsatisfiedGroups` feeds, `ToggleOption`, `IncreaseQuantity`, `DecreaseQuantity` commands, `AddToCart` (builds 004 `CartLine`, calls `ICartService.AddLineAsync`), `UpdateCartLine` (edit mode, `NavigateBackWithResultAsync(CartLine)`) in src/HearthCrumb/Presentation/Menu/ItemDetailModel.cs
 - [ ] T051 [US3] Add Option Group UI to `ItemDetailPage.xaml`: per group header with `ItemDetail.OptionGroupRequired.<groupId>`, RadioButtons (single) / CheckBoxes (multi) `ItemDetail.Option.<optionId>` with "+$x.xx", `ItemDetail.OptionGroupLimit.<groupId>`, quantity stepper with `ItemDetail.QuantityLimit`, sticky bar `ItemDetail.Total` + `ItemDetail.AddToCart` / `ItemDetail.UpdateCartLine` in src/HearthCrumb/Presentation/Menu/ItemDetailPage.xaml
 - [ ] T052 [P] [US3] Add option/quantity/total strings ("Required", "Up to {0}", "Maximum {0} per item", "Add to cart · {0}", "Update cart line") in src/HearthCrumb/Strings/en/Resources.resw
@@ -135,9 +135,9 @@ description: "Task list for 002-menu: Menu & Product Catalog"
 
 ### Implementation for User Story 4
 
-- [ ] T058 [P] [US4] Implement `AvailabilityRules` (`RefreshInterval`, `Effective`, `IsVisible`, `EvaluateAdd`, `SuggestAlternative`) with `// MENU-FR-009`..`// MENU-FR-012` refs in src/HearthCrumb.Core/Rules/AvailabilityRules.cs
-- [ ] T059 [P] [US4] Implement `MockAvailabilityService.ObserveAvailability` (yield on `SetAvailability` change event and every `RefreshInterval` of `MockClock`) in src/HearthCrumb.Data/Mock/MockAvailabilityService.cs
-- [ ] T060 [P] [US4] Implement `ApiAvailabilityService.ObserveAvailability` polling `/stores/{storeId}/availability?since=` every 30 s, merging deltas, caching `availability:{storeId}` in src/HearthCrumb.Data/Api/ApiAvailabilityService.cs
+- [ ] T058 [P] [US4] Implement `AvailabilityRules` (`RefreshInterval`, `Effective`, `IsVisible`, `EvaluateAdd`, `SuggestAlternative`) with `// MENU-FR-009`..`// MENU-FR-012` refs in src/HearthCrumb/Core/Rules/AvailabilityRules.cs
+- [ ] T059 [P] [US4] Implement `MockAvailabilityService.ObserveAvailability` (yield on `SetAvailability` change event and every `RefreshInterval` of `MockClock`) in src/HearthCrumb/Data/Mock/MockAvailabilityService.cs
+- [ ] T060 [P] [US4] Implement `ApiAvailabilityService.ObserveAvailability` polling `/stores/{storeId}/availability?since=` every 30 s, merging deltas, caching `availability:{storeId}` in src/HearthCrumb/Data/Api/ApiAvailabilityService.cs
 - [ ] T061 [P] [US4] Implement shared `AvailabilityChip` control (text always; Material tokens per status; LowStock text "Only a few left") with `// MENU-FR-010` in src/HearthCrumb/Presentation/Controls/AvailabilityChip.xaml
 - [ ] T062 [US4] Extend `MenuModel`: `Availability` feed via `Feed.AsyncEnumerable(ObserveAvailability)` per Pickup Store, `Feed.Combine` into `Items` cards, filter `IsVisible` (also in `VisibleCategories`), `IsAvailabilityStale` from `IConnectivity` in src/HearthCrumb/Presentation/Menu/MenuModel.cs
 - [ ] T063 [US4] Add `Menu.ItemAvailability.<id>` chip to the item template (hidden with no store) and `Menu.AvailabilityStaleNotice` under `OfflineBanner` in src/HearthCrumb/Presentation/Menu/MenuPage.xaml
@@ -162,8 +162,8 @@ description: "Task list for 002-menu: Menu & Product Catalog"
 
 ### Implementation for User Story 5
 
-- [ ] T072 [P] [US5] Implement `MenuFilterRules.Search` with `MinSearchLength = 2` and `// MENU-FR-013` in src/HearthCrumb.Core/Rules/MenuFilterRules.cs
-- [ ] T073 [P] [US5] Implement `MockMenuService.SearchAsync` (rule over seed) and `ApiMenuService.SearchAsync` (`/menu/search`, falls back to cached menu + rule offline) in src/HearthCrumb.Data/Mock/MockMenuService.cs and src/HearthCrumb.Data/Api/ApiMenuService.cs
+- [ ] T072 [P] [US5] Implement `MenuFilterRules.Search` with `MinSearchLength = 2` and `// MENU-FR-013` in src/HearthCrumb/Core/Rules/MenuFilterRules.cs
+- [ ] T073 [P] [US5] Implement `MockMenuService.SearchAsync` (rule over seed) and `ApiMenuService.SearchAsync` (`/menu/search`, falls back to cached menu + rule offline) in src/HearthCrumb/Data/Mock/MockMenuService.cs and src/HearthCrumb/Data/Api/ApiMenuService.cs
 - [ ] T074 [US5] Extend `MenuModel`: `SearchText` state, `IsSearching`, `SearchResults` list feed (`SelectAsync` with 250 ms `Task.Delay` debounce on the loaded store menu, visible items only), `ClearSearch`, `BrowseCategories` commands in src/HearthCrumb/Presentation/Menu/MenuModel.cs
 - [ ] T075 [US5] Add `Menu.SearchBox` (KeyboardAccelerators Ctrl+F and `/`, Escape clears), `Menu.SearchClear`, `Menu.SearchResults` ListView (same card template), `Menu.SearchEmpty` + `Menu.SearchEmptyBrowse` in src/HearthCrumb/Presentation/Menu/MenuPage.xaml
 - [ ] T076 [P] [US5] Add search strings (placeholder, empty-state text, accessible names) in src/HearthCrumb/Strings/en/Resources.resw
@@ -184,7 +184,7 @@ description: "Task list for 002-menu: Menu & Product Catalog"
 
 ### Implementation for User Story 6
 
-- [ ] T081 [P] [US6] Implement `MenuFilterRules.Matches` and `FromPreferences` with `// MENU-FR-014`, `// MENU-FR-015` in src/HearthCrumb.Core/Rules/MenuFilterRules.cs
+- [ ] T081 [P] [US6] Implement `MenuFilterRules.Matches` and `FromPreferences` with `// MENU-FR-014`, `// MENU-FR-015` in src/HearthCrumb/Core/Rules/MenuFilterRules.cs
 - [ ] T082 [US6] Extend `MenuModel`: `Filter` state backed by `MenuSession`, applied to `Items`, `Categories` (hide categories emptied by filter) and `SearchResults`; pre-apply 006 `IAccountService` Preferences once per session for Members; `ToggleTag`, `ToggleAllergen`, `ClearFilters` commands in src/HearthCrumb/Presentation/Menu/MenuModel.cs
 - [ ] T083 [P] [US6] Build `MenuFilterPanel` (two `ChipGroup SelectionMode=Multiple` filter-chip groups `Menu.FilterTag.<tag>` / `Menu.FilterAllergen.<allergen>`, `Menu.FilterClear`, `Menu.FilterApply`; compact `DrawerFlyoutPresenter` bottom sheet, expanded flyout) in src/HearthCrumb/Presentation/Menu/MenuFilterPanel.xaml
 - [ ] T084 [US6] Add `Menu.FilterButton` with `Menu.FilterCount` badge (text, announced), `Menu.FilterSummary` ("from your preferences"), and `Menu.FilterEmpty` + `Menu.FilterEmptyClear` None template in src/HearthCrumb/Presentation/Menu/MenuPage.xaml
@@ -220,7 +220,7 @@ description: "Task list for 002-menu: Menu & Product Catalog"
 - [ ] T096 [P] UI tests for spec edge cases: price differs by store (switch `elm-street` → `pike-place` updates `Menu.ItemPrice.latte` and open ItemDetail in place), missing photo keeps layout, Seasonal hidden after `SetNow` out of window in tests/HearthCrumb.UITests/Menu/MenuEdgeCaseTests.cs
 - [ ] T097 [P] Accessibility pass: 200% text (names wrap, price/availability/allergens never truncated), contrast in light/dark, keyboard tab order, 44×44 targets, screen-reader labels on all AutomationIds in src/HearthCrumb/Presentation/Menu/ItemDetailPage.xaml
 - [ ] T098 Performance check with `menu-large` (150 items): smooth scroll on Android mid-range emulator and WebAssembly, ItemDetail open < 300 ms, record results in specs/002-menu/quickstart.md
-- [ ] T099 [P] Confirm every `MENU-FR-001`..`017` has a `// MENU-FR-NNN` reference in src/HearthCrumb.Core/Rules/ and every AutomationId in contracts/ui-contract.md exists in src/HearthCrumb/Presentation/Menu/MenuPage.xaml or ItemDetailPage.xaml
+- [ ] T099 [P] Confirm every `MENU-FR-001`..`017` has a `// MENU-FR-NNN` reference in src/HearthCrumb/Core/Rules/ and every AutomationId in contracts/ui-contract.md exists in src/HearthCrumb/Presentation/Menu/MenuPage.xaml or ItemDetailPage.xaml
 - [ ] T100 Run full specs/002-menu/quickstart.md validation on Desktop, WebAssembly and Android and attach compact/expanded screenshots for the I2 and I6 demo gates
 
 ---

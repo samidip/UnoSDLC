@@ -10,10 +10,9 @@
     <PackageReference Include="NUnit" />
     <PackageReference Include="NUnit3TestAdapter" />
     <PackageReference Include="coverlet.collector" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" VersionOverride="10.0.12" />
-    <PackageReference Include="Microsoft.Extensions.Configuration" VersionOverride="10.0.12" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\HearthCrumb.Data\HearthCrumb.Data.csproj" />
+    <!-- Data lives in the single app project (src/HearthCrumb/Data); its net10.0 target is used here. -->
+    <ProjectReference Include="..\..\src\HearthCrumb\HearthCrumb.csproj" />
   </ItemGroup>
 </Project>

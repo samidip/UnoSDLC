@@ -89,7 +89,7 @@ choices are recorded here. No open clarifications remain.
 
 ## R-06 Dietary / allergen filtering location (MENU-FR-014, MENU-FR-015)
 
-- **Decision**: Pure function `MenuFilterRules.Matches(MenuItem, MenuFilter)` in `HearthCrumb.Core/Rules`
+- **Decision**: Pure function `MenuFilterRules.Matches(MenuItem, MenuFilter)` in `src/HearthCrumb/Core/Rules`
   (AND over Dietary Tags; excludes items whose `Allergens` **or** `MayContain` intersect
   `ExcludedAllergens`). Applied client-side via the ListFeed `Where`/`Select` pipeline (U3: if everything
   is filtered out the feed goes to `None` → empty-state template). Filter UI: Toolkit `ChipGroup`

@@ -22,7 +22,7 @@ UI tests use AutomationIds from [ui-contract.md](contracts/ui-contract.md) and s
 **Purpose**: Feature-specific setup only (solution, shell, DI, and test projects already exist from the foundation).
 
 - [ ] T001 Add `Features:HomeReorder`, `Features:HomeAnnouncements`, `Features:HomeRewards` (false in src/HearthCrumb/appsettings.json, true in src/HearthCrumb/appsettings.development.json) and bind them to a `HomeOptions` record in src/HearthCrumb/Presentation/Home/HomeOptions.cs
-- [ ] T002 [P] Append the paths and schemas of specs/001-home/contracts/home-api.yaml to src/HearthCrumb.Data/Api/openapi.yaml and regenerate the Kiota client with src/HearthCrumb.Data/Api/generate.sh
+- [ ] T002 [P] Append the paths and schemas of specs/001-home/contracts/home-api.yaml to src/HearthCrumb/Data/Api/openapi.yaml and regenerate the Kiota client with src/HearthCrumb/Data/Api/generate.sh
 - [ ] T003 [P] Create `HomeUiTestBase` (launch app, open DevPanel, helpers `ResetDeviceState()`, `ChooseStore(id)`, `SignInAs(member)`, `SetNow(t)`, `SetOffline(b)`, `SetAvailability(...)`, return to `Main.Tab.Home`) in tests/HearthCrumb.UITests/Home/HomeUiTestBase.cs
 
 ---
@@ -31,12 +31,12 @@ UI tests use AutomationIds from [ui-contract.md](contracts/ui-contract.md) and s
 
 **Purpose**: Owned models, `IContentService`, mocks, seed data, the Home route and page skeleton. Every story builds on these.
 
-- [ ] T004 [P] Create `FeaturedPlacement` record (Id, MenuItemId, StoreId?, Priority, StartsAt, EndsAt) per data-model.md in src/HearthCrumb.Core/Models/FeaturedPlacement.cs
-- [ ] T005 [P] Create `Announcement`, `AnnouncementLink`, `AnnouncementLinkType` records per data-model.md in src/HearthCrumb.Core/Models/Announcement.cs
-- [ ] T006 [P] Create `CachedContent<T>(T Value, DateTimeOffset LastUpdated, bool IsFromCache)` (see FCR-01) in src/HearthCrumb.Core/Models/CachedContent.cs
-- [ ] T007 Fill `IContentService` signatures (GetFeaturedPlacementsAsync, GetAnnouncementsAsync, GetDismissedAnnouncementIdsAsync, DismissAnnouncementAsync) with `// HOME-FR-001/003/008/011` refs in src/HearthCrumb.Core/Services/IContentService.cs
-- [ ] T008 [P] Add the 12 `home_*` constants from contracts/ui-contract.md, each with an SC/story ref comment, in src/HearthCrumb.Core/Telemetry/TelemetryEvents.cs
-- [ ] T009 [P] Author seed content per quickstart.md §2 in src/HearthCrumb.Data/Mock/Seed/content.json: 10 chain-wide placements, 2 Elm Street placements, and 5 announcements. Start dates in descending order: gingerbread-launch, winter-menu, holiday-hours, oat-milk-week. thanksgiving-preorder ended 2026-11-28
+- [ ] T004 [P] Create `FeaturedPlacement` record (Id, MenuItemId, StoreId?, Priority, StartsAt, EndsAt) per data-model.md in src/HearthCrumb/Core/Models/FeaturedPlacement.cs
+- [ ] T005 [P] Create `Announcement`, `AnnouncementLink`, `AnnouncementLinkType` records per data-model.md in src/HearthCrumb/Core/Models/Announcement.cs
+- [ ] T006 [P] Create `CachedContent<T>(T Value, DateTimeOffset LastUpdated, bool IsFromCache)` (see FCR-01) in src/HearthCrumb/Core/Models/CachedContent.cs
+- [ ] T007 Fill `IContentService` signatures (GetFeaturedPlacementsAsync, GetAnnouncementsAsync, GetDismissedAnnouncementIdsAsync, DismissAnnouncementAsync) with `// HOME-FR-001/003/008/011` refs in src/HearthCrumb/Core/Services/IContentService.cs
+- [ ] T008 [P] Add the 12 `home_*` constants from contracts/ui-contract.md, each with an SC/story ref comment, in src/HearthCrumb/Core/Telemetry/TelemetryEvents.cs
+- [ ] T009 [P] Author seed content per quickstart.md §2 in src/HearthCrumb/Data/Mock/Seed/content.json: 10 chain-wide placements, 2 Elm Street placements, and 5 announcements. Start dates in descending order: gingerbread-launch, winter-menu, holiday-hours, oat-milk-week. thanksgiving-preorder ended 2026-11-28
 - [ ] T010 [P] Write MockContentService tests in tests/HearthCrumb.Data.Tests/Home/MockContentServiceTests.cs:
   - chain-only when storeId is null
   - store + chain when storeId is set
@@ -44,9 +44,9 @@ UI tests use AutomationIds from [ui-contract.md](contracts/ui-contract.md) and s
   - returns the cached copy with IsFromCache when `SetOffline(true)`
   - throws when offline with no cache
 - [ ] T011 [P] Write contract tests in tests/HearthCrumb.Data.Tests/Home/ContentContractTests.cs: the examples in home-api.yaml deserialize into Core records through the ApiContentService mapping, and unknown link types map to "no link"
-- [ ] T012 Implement `MockContentService : IContentService` (seed via SeedLoader, IClock, IConnectivity, cache-through on IOfflineCache keys `home.featured.*` and `home.announcements.*`) in src/HearthCrumb.Data/Mock/MockContentService.cs
-- [ ] T013 Implement `ApiContentService : IContentService` (Kiota client, ETag/304, the same cache-through and offline fallback as T012) in src/HearthCrumb.Data/Api/ApiContentService.cs
-- [ ] T014 Register `IContentService` for both data modes in src/HearthCrumb.Data/ServiceCollectionExtensions.cs
+- [ ] T012 Implement `MockContentService : IContentService` (seed via SeedLoader, IClock, IConnectivity, cache-through on IOfflineCache keys `home.featured.*` and `home.announcements.*`) in src/HearthCrumb/Data/Mock/MockContentService.cs
+- [ ] T013 Implement `ApiContentService : IContentService` (Kiota client, ETag/304, the same cache-through and offline fallback as T012) in src/HearthCrumb/Data/Api/ApiContentService.cs
+- [ ] T014 Register `IContentService` for both data modes in src/HearthCrumb/Data/ServiceCollectionExtensions.cs
 - [ ] T015 Create the `HomeModel` partial record in src/HearthCrumb/Presentation/Home/HomeModel.cs:
   - DI: IContentService, IPickupStoreService, IStoreService, IMenuService, IAvailabilityService, INavigator, ITelemetry, IClock, IMessenger, IOptions<HomeOptions>
   - `IState<PickupStoreSelection?> PickupStore`, subscribed with `messenger.Observe(PickupStore, _ => "current")` (research R-04)
@@ -90,8 +90,8 @@ UI tests use AutomationIds from [ui-contract.md](contracts/ui-contract.md) and s
 
 ### Implementation for User Story 1
 
-- [ ] T020 [P] [US1] Create the `HomeFeaturedItem` record per data-model.md in src/HearthCrumb.Core/Models/HomeFeaturedItem.cs
-- [ ] T021 [US1] Implement `FeaturedRules.SelectForStore` (`// HOME-FR-001`, `// HOME-FR-002`) and `FeaturedRules.SelectChainWide` (`// HOME-FR-003`) in src/HearthCrumb.Core/Rules/FeaturedRules.cs
+- [ ] T020 [P] [US1] Create the `HomeFeaturedItem` record per data-model.md in src/HearthCrumb/Core/Models/HomeFeaturedItem.cs
+- [ ] T021 [US1] Implement `FeaturedRules.SelectForStore` (`// HOME-FR-001`, `// HOME-FR-002`) and `FeaturedRules.SelectChainWide` (`// HOME-FR-003`) in src/HearthCrumb/Core/Rules/FeaturedRules.cs
 - [ ] T022 [US1] Add to HomeModel in src/HearthCrumb/Presentation/Home/HomeModel.cs:
   - `IListFeed<HomeFeaturedItem> Featured`, derived from PickupStore + IContentService + IMenuService + the availability change stream, using `SelectAsync(...).AsListFeed()`
   - `IListFeed<Category> TopCategories` (first 4) for the None state
@@ -138,8 +138,8 @@ UI tests use AutomationIds from [ui-contract.md](contracts/ui-contract.md) and s
 
 ### Implementation for User Story 2
 
-- [ ] T028 [P] [US2] Create the `HomeStoreSummary` record and the `StartOrderMode` enum per data-model.md in src/HearthCrumb.Core/Models/HomeStoreSummary.cs
-- [ ] T029 [US2] Implement `HomeStoreRules.Summarize(Store?, DateTimeOffset now)` using `StoreHoursRules` (003) with `// HOME-FR-004`, `// HOME-FR-005`, `// HOME-FR-006` in src/HearthCrumb.Core/Rules/HomeStoreRules.cs
+- [ ] T028 [P] [US2] Create the `HomeStoreSummary` record and the `StartOrderMode` enum per data-model.md in src/HearthCrumb/Core/Models/HomeStoreSummary.cs
+- [ ] T029 [US2] Implement `HomeStoreRules.Summarize(Store?, DateTimeOffset now)` using `StoreHoursRules` (003) with `// HOME-FR-004`, `// HOME-FR-005`, `// HOME-FR-006` in src/HearthCrumb/Core/Rules/HomeStoreRules.cs
 - [ ] T030 [US2] Add to HomeModel in src/HearthCrumb/Presentation/Home/HomeModel.cs:
   - `IFeed<HomeStoreSummary> StoreSummary` = `Feed.Combine(PickupStore, Tick)` (Tick from IClock: immediately, then every 5 min; research R-05)
   - `StartOrder` command: `Menu`; or `NavigateRouteForResultAsync<Store>("StorePicker")` and then `Menu`
@@ -181,8 +181,8 @@ UI tests use AutomationIds from [ui-contract.md](contracts/ui-contract.md) and s
 
 ### Implementation for User Story 3
 
-- [ ] T036 [P] [US3] Create the `LastOrderSummary` record per data-model.md in src/HearthCrumb.Core/Models/LastOrderSummary.cs
-- [ ] T037 [US3] Implement `LastOrderSummaryRules.Summarize` with `// HOME-FR-007` in src/HearthCrumb.Core/Rules/LastOrderSummaryRules.cs
+- [ ] T036 [P] [US3] Create the `LastOrderSummary` record per data-model.md in src/HearthCrumb/Core/Models/LastOrderSummary.cs
+- [ ] T037 [US3] Implement `LastOrderSummaryRules.Summarize` with `// HOME-FR-007` in src/HearthCrumb/Core/Rules/LastOrderSummaryRules.cs
 - [ ] T038 [US3] Add to HomeModel in src/HearthCrumb/Presentation/Home/HomeModel.cs:
   - `IFeed<LastOrderSummary> LastOrder`: no value for a Guest or a Member with no orders; refreshed on sign-in change and `EntityMessage<Order>`
   - `OrderAgain` command: 005 Reorder, then `NavigateRouteAsync("Cart")`
@@ -226,7 +226,7 @@ UI tests use AutomationIds from [ui-contract.md](contracts/ui-contract.md) and s
 
 ### Implementation for User Story 4
 
-- [ ] T045 [US4] Implement `AnnouncementRules.SelectActive` and `AnnouncementRules.IsValid` with `// HOME-FR-008` in src/HearthCrumb.Core/Rules/AnnouncementRules.cs
+- [ ] T045 [US4] Implement `AnnouncementRules.SelectActive` and `AnnouncementRules.IsValid` with `// HOME-FR-008` in src/HearthCrumb/Core/Rules/AnnouncementRules.cs
 - [ ] T046 [US4] Add to HomeModel in src/HearthCrumb/Presentation/Home/HomeModel.cs:
   - `IListState<Announcement> Announcements` from PickupStore + IContentService + dismissed ids
   - `Dismiss(Announcement)` command: `DismissAnnouncementAsync`, then remove the item from the state
@@ -264,8 +264,8 @@ UI tests use AutomationIds from [ui-contract.md](contracts/ui-contract.md) and s
 
 ### Implementation for User Story 5
 
-- [ ] T052 [P] [US5] Create the `HomeGreeting` record and the `TimeOfDay` enum per data-model.md in src/HearthCrumb.Core/Models/HomeGreeting.cs
-- [ ] T053 [US5] Implement `GreetingRules.ForMember` using `LoyaltyRules` (006) with `// HOME-FR-009` in src/HearthCrumb.Core/Rules/GreetingRules.cs
+- [ ] T052 [P] [US5] Create the `HomeGreeting` record and the `TimeOfDay` enum per data-model.md in src/HearthCrumb/Core/Models/HomeGreeting.cs
+- [ ] T053 [US5] Implement `GreetingRules.ForMember` using `LoyaltyRules` (006) with `// HOME-FR-009` in src/HearthCrumb/Core/Rules/GreetingRules.cs
 - [ ] T054 [US5] Add to HomeModel in src/HearthCrumb/Presentation/Home/HomeModel.cs:
   - `IFeed<HomeGreeting> Greeting`: no value for a Guest; refreshed on sign-in change and on 5-min Tick
   - `OpenRewards` command → `Rewards`
@@ -339,7 +339,7 @@ All stories edit `HomeModel.cs` and `HomePage.xaml`, so those tasks run sequenti
 Task: "T018 FeaturedRulesTests in tests/HearthCrumb.Core.Tests/Home/FeaturedRulesTests.cs"
 Task: "T019 US_HOME_01 UI tests in tests/HearthCrumb.UITests/Home/US_HOME_01Tests.cs"
 # Then models and strings in parallel:
-Task: "T020 HomeFeaturedItem in src/HearthCrumb.Core/Models/HomeFeaturedItem.cs"
+Task: "T020 HomeFeaturedItem in src/HearthCrumb/Core/Models/HomeFeaturedItem.cs"
 Task: "T024 US1 strings in src/HearthCrumb/Strings/en/Resources.resw"
 ```
 

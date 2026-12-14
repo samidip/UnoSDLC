@@ -22,9 +22,9 @@ description: "Task list: 005-order Checkout & Orders"
 ## Phase 1: Setup (feature-specific)
 
 - [ ] T001 Confirm prerequisite Foundation F001–F038 complete (solution builds, DevPanel present, `ActiveOrderBanner` host exists) as listed in sdlc/02-planning/foundation/tasks.md
-- [ ] T002 Append all paths and schemas of specs/005-order/contracts/order-api.yaml to src/HearthCrumb.Data/Api/openapi.yaml and regenerate the Kiota client with src/HearthCrumb.Data/Api/generate.sh
+- [ ] T002 Append all paths and schemas of specs/005-order/contracts/order-api.yaml to src/HearthCrumb/Data/Api/openapi.yaml and regenerate the Kiota client with src/HearthCrumb/Data/Api/generate.sh
 - [ ] T003 [P] Add `Order:StatusPollSeconds=15`, `Order:BannerPollSeconds=60`, `Payments:HostedCardUrl`, `Features:Delivery=false` to src/HearthCrumb/appsettings.json and src/HearthCrumb/appsettings.development.json
-- [ ] T004 [P] Add order telemetry constants (every event in ui-contract.md "Telemetry", each with its SC/story ref in an XML comment) in src/HearthCrumb.Core/Telemetry/TelemetryEvents.Order.cs (needs FCR-05)
+- [ ] T004 [P] Add order telemetry constants (every event in ui-contract.md "Telemetry", each with its SC/story ref in an XML comment) in src/HearthCrumb/Core/Telemetry/TelemetryEvents.Order.cs (needs FCR-05)
 - [ ] T005 [P] Create `OrderUiTestBase` (app launch, sign-in helpers, `IMockControl` seeding via DevPanel AutomationIds, "valid Cart" setup from quickstart §3) in tests/HearthCrumb.UITests/Order/OrderUiTestBase.cs
 
 ---
@@ -33,26 +33,26 @@ description: "Task list: 005-order Checkout & Orders"
 
 **Purpose**: models, service signatures, status rules, and the mock back-office every story uses.
 
-- [ ] T006 [P] Create `OrderStatus` enum, `StatusEventSource`, `OrderStatusEvent` record in src/HearthCrumb.Core/Models/OrderStatus.cs
-- [ ] T007 [P] Create `PickupTimeKind`, `PickupTime` (factories `Asap`, `Scheduled`) in src/HearthCrumb.Core/Models/PickupTime.cs
-- [ ] T008 [P] Create `PickupSlot` and `SlotUnavailableReason` in src/HearthCrumb.Core/Models/PickupSlot.cs
-- [ ] T009 [P] Create `CustomerContact` record in src/HearthCrumb.Core/Models/CustomerContact.cs
-- [ ] T010 [P] Create `Payment`, `Refund`, `PaymentMethodType`, `PaymentOutcome`, `PaymentToken`, `PaymentRequest`, `PaymentTokenResult` (no PAN/CVC fields; `PaymentToken.ToString()` redacts) in src/HearthCrumb.Core/Models/Payment.cs
-- [ ] T011 Create `Order`, `OrderLine`, `OrderLineOption`, `FulfillmentMethod` with ID equality per data-model.md in src/HearthCrumb.Core/Models/Order.cs
-- [ ] T012 [P] Create `Receipt` record in src/HearthCrumb.Core/Models/Receipt.cs
-- [ ] T013 [P] Create `CheckoutDraft`, `CheckoutQuote`, `OrderSubmission`, `CheckoutAttempt`, `AttemptState`, `CheckoutConflict`, `SubmitResult` in src/HearthCrumb.Core/Models/Checkout.cs
-- [ ] T014 [P] Create `OrderSummary`, `OrderPage`, `CancelResult`, `ReorderPlan`, `UnavailableLine`, `ReorderMode`, `OrderLink`, `PushRegistration`, `NotificationPermission` in src/HearthCrumb.Core/Models/OrderQueries.cs
-- [ ] T015 [P] Define `ICheckoutService` signatures exactly as data-model.md in src/HearthCrumb.Core/Services/ICheckoutService.cs
-- [ ] T016 [P] Define `IOrderService` signatures exactly as data-model.md in src/HearthCrumb.Core/Services/IOrderService.cs
-- [ ] T017 [P] Define `IPaymentService` signatures in src/HearthCrumb.Core/Services/IPaymentService.cs (FCR-01)
-- [ ] T018 [P] Define `INotificationService` signatures in src/HearthCrumb.Core/Services/INotificationService.cs (FCR-01)
+- [ ] T006 [P] Create `OrderStatus` enum, `StatusEventSource`, `OrderStatusEvent` record in src/HearthCrumb/Core/Models/OrderStatus.cs
+- [ ] T007 [P] Create `PickupTimeKind`, `PickupTime` (factories `Asap`, `Scheduled`) in src/HearthCrumb/Core/Models/PickupTime.cs
+- [ ] T008 [P] Create `PickupSlot` and `SlotUnavailableReason` in src/HearthCrumb/Core/Models/PickupSlot.cs
+- [ ] T009 [P] Create `CustomerContact` record in src/HearthCrumb/Core/Models/CustomerContact.cs
+- [ ] T010 [P] Create `Payment`, `Refund`, `PaymentMethodType`, `PaymentOutcome`, `PaymentToken`, `PaymentRequest`, `PaymentTokenResult` (no PAN/CVC fields; `PaymentToken.ToString()` redacts) in src/HearthCrumb/Core/Models/Payment.cs
+- [ ] T011 Create `Order`, `OrderLine`, `OrderLineOption`, `FulfillmentMethod` with ID equality per data-model.md in src/HearthCrumb/Core/Models/Order.cs
+- [ ] T012 [P] Create `Receipt` record in src/HearthCrumb/Core/Models/Receipt.cs
+- [ ] T013 [P] Create `CheckoutDraft`, `CheckoutQuote`, `OrderSubmission`, `CheckoutAttempt`, `AttemptState`, `CheckoutConflict`, `SubmitResult` in src/HearthCrumb/Core/Models/Checkout.cs
+- [ ] T014 [P] Create `OrderSummary`, `OrderPage`, `CancelResult`, `ReorderPlan`, `UnavailableLine`, `ReorderMode`, `OrderLink`, `PushRegistration`, `NotificationPermission` in src/HearthCrumb/Core/Models/OrderQueries.cs
+- [ ] T015 [P] Define `ICheckoutService` signatures exactly as data-model.md in src/HearthCrumb/Core/Services/ICheckoutService.cs
+- [ ] T016 [P] Define `IOrderService` signatures exactly as data-model.md in src/HearthCrumb/Core/Services/IOrderService.cs
+- [ ] T017 [P] Define `IPaymentService` signatures in src/HearthCrumb/Core/Services/IPaymentService.cs (FCR-01)
+- [ ] T018 [P] Define `INotificationService` signatures in src/HearthCrumb/Core/Services/INotificationService.cs (FCR-01)
 - [ ] T019 [P] Write `OrderStatusRulesTests` for `CanTransition` (every allowed and forbidden pair of the state machine in data-model.md) in tests/HearthCrumb.Core.Tests/Order/OrderStatusRulesTests.cs
-- [ ] T020 Implement `OrderStatusRules.CanTransition` (`// ORDER-FR-007`) in src/HearthCrumb.Core/Rules/OrderStatusRules.cs
+- [ ] T020 Implement `OrderStatusRules.CanTransition` (`// ORDER-FR-007`) in src/HearthCrumb/Core/Rules/OrderStatusRules.cs
 - [ ] T021 [P] Write `MockOrderBackOfficeTests` (AdvanceOrderStatus moves one valid step; SetSlotCapacity; FailNextPayment(code); DropNextSubmitResponse; idempotency ledger keyed by key) in tests/HearthCrumb.Data.Tests/Order/MockOrderBackOfficeTests.cs
-- [ ] T022 Implement `MockOrderBackOffice` (in-memory orders, idempotency ledger, slot capacity, charge log, status progression through `IMockControl`, `IClock`, publishes `EntityMessage<Order>`) in src/HearthCrumb.Data/Mock/MockOrderBackOffice.cs
-- [ ] T023 [P] Add seed `orders.json` (Maya: 3 orders incl. one at a different store; Daniel: 25 orders; one guest order for `new@example.com`) in src/HearthCrumb.Data/Mock/Seed/orders.json
-- [ ] T024 Implement `MockPaymentService` (deterministic tokens `tok_mock_visa_4242`, `tok_mock_applepay`, `tok_mock_googlepay`; all methods available) in src/HearthCrumb.Data/Mock/MockPaymentService.cs
-- [ ] T025 Register `MockOrderBackOffice`, Mock*/Api* Checkout and Order services by `DataMode` in src/HearthCrumb.Data/ServiceCollectionExtensions.cs
+- [ ] T022 Implement `MockOrderBackOffice` (in-memory orders, idempotency ledger, slot capacity, charge log, status progression through `IMockControl`, `IClock`, publishes `EntityMessage<Order>`) in src/HearthCrumb/Data/Mock/MockOrderBackOffice.cs
+- [ ] T023 [P] Add seed `orders.json` (Maya: 3 orders incl. one at a different store; Daniel: 25 orders; one guest order for `new@example.com`) in src/HearthCrumb/Data/Mock/Seed/orders.json
+- [ ] T024 Implement `MockPaymentService` (deterministic tokens `tok_mock_visa_4242`, `tok_mock_applepay`, `tok_mock_googlepay`; all methods available) in src/HearthCrumb/Data/Mock/MockPaymentService.cs
+- [ ] T025 Register `MockOrderBackOffice`, Mock*/Api* Checkout and Order services by `DataMode` in src/HearthCrumb/Data/ServiceCollectionExtensions.cs
 - [ ] T026 Add DevPanel actions `DevPanel.DropNextSubmitResponse` and `DevPanel.LastOrderLink` (FCR-02) wired to `MockOrderBackOffice` in src/HearthCrumb/Presentation/Dev/DevPanelPage.xaml
 
 **Checkpoint**: models compile on all TFMs, mock back-office tests pass, story phases can start.
@@ -74,9 +74,9 @@ description: "Task list: 005-order Checkout & Orders"
 
 ### Implementation for User Story 1: WI-ORDER-01a guest + card (I1)
 
-- [ ] T032 [US1] Implement `CheckoutRules` (`ValidateContact`/`NormalizeMobile` `// ORDER-FR-003`, `BeginAttempt`/`NextAttempt` `// ORDER-FR-005`, `CanSubmit` `// ORDER-FR-001`, `ValidateTotals` `// ORDER-FR-002` `// ORDER-FR-019`) in src/HearthCrumb.Core/Rules/CheckoutRules.cs
-- [ ] T033 [US1] Implement `MockCheckoutService` (`GetQuoteAsync` from Cart + store tax, `SubmitAsync` via `MockOrderBackOffice` with store-acceptance → quote → charge order, `ResolveAttemptAsync`) in src/HearthCrumb.Data/Mock/MockCheckoutService.cs
-- [ ] T034 [P] [US1] Implement `ApiCheckoutService` on the Kiota client (`POST /checkout/quote`, `POST /checkout/orders` with `Idempotency-Key`, `GET /checkout/attempts/{key}`) in src/HearthCrumb.Data/Api/ApiCheckoutService.cs
+- [ ] T032 [US1] Implement `CheckoutRules` (`ValidateContact`/`NormalizeMobile` `// ORDER-FR-003`, `BeginAttempt`/`NextAttempt` `// ORDER-FR-005`, `CanSubmit` `// ORDER-FR-001`, `ValidateTotals` `// ORDER-FR-002` `// ORDER-FR-019`) in src/HearthCrumb/Core/Rules/CheckoutRules.cs
+- [ ] T033 [US1] Implement `MockCheckoutService` (`GetQuoteAsync` from Cart + store tax, `SubmitAsync` via `MockOrderBackOffice` with store-acceptance → quote → charge order, `ResolveAttemptAsync`) in src/HearthCrumb/Data/Mock/MockCheckoutService.cs
+- [ ] T034 [P] [US1] Implement `ApiCheckoutService` on the Kiota client (`POST /checkout/quote`, `POST /checkout/orders` with `Idempotency-Key`, `GET /checkout/attempts/{key}`) in src/HearthCrumb/Data/Api/ApiCheckoutService.cs
 - [ ] T035 [P] [US1] Implement `HostedCardPaymentService` (WebView2 hosts `Payments:HostedCardUrl`, receives `{token,brand,last4}` via `WebMessageReceived`, cancel → `Cancelled`; never logs token) `// ORDER-FR-004` in src/HearthCrumb/Infrastructure/Platform/Payments/HostedCardPaymentService.cs
 - [ ] T036 [US1] Register payment services (Mock → `MockPaymentService`; Api → `HostedCardPaymentService` on all targets for now) in src/HearthCrumb/Infrastructure/Platform/Payments/PaymentsRegistration.cs
 - [ ] T037 [US1] Implement `CheckoutModel` per ui-contract.md: revalidate Cart via `ICartService` on entry (CART-FR-011, ORDER-FR-001), `Quote` feed, Member pre-fill from `Profile` (006), `PlaceOrder` persists `CheckoutAttempt` to `IKeyValueStorage` before tokenizing, re-entrancy guard, decline/conflict/estimate-changed/store-not-accepting states, offline disable, navigate `-/OrderConfirmation` on success in src/HearthCrumb/Presentation/Order/CheckoutModel.cs
@@ -116,10 +116,10 @@ description: "Task list: 005-order Checkout & Orders"
 
 ### Implementation for User Story 2
 
-- [ ] T056 [US2] Add `IsActive`, `Steps`, `Apply` (`// ORDER-FR-007` `// ORDER-FR-008`) in src/HearthCrumb.Core/Rules/OrderStatusRules.cs
-- [ ] T057 [P] [US2] Implement `OrderLinkRules` (`// ORDER-FR-009`) in src/HearthCrumb.Core/Rules/OrderLinkRules.cs
-- [ ] T058 [US2] Implement `MockOrderService` status members (`ObserveOrderAsync`, `GetOrderAsync`, `GetOrderByLinkAsync`, `ObserveActiveOrderAsync`, `ResendConfirmationAsync`, `IOfflineCache` of last known Order) in src/HearthCrumb.Data/Mock/MockOrderService.cs
-- [ ] T059 [P] [US2] Implement `ApiOrderService` status members (15 s poll with ETag, by-link, `/orders/active`, pause when `CancellationToken` cancelled) in src/HearthCrumb.Data/Api/ApiOrderService.cs
+- [ ] T056 [US2] Add `IsActive`, `Steps`, `Apply` (`// ORDER-FR-007` `// ORDER-FR-008`) in src/HearthCrumb/Core/Rules/OrderStatusRules.cs
+- [ ] T057 [P] [US2] Implement `OrderLinkRules` (`// ORDER-FR-009`) in src/HearthCrumb/Core/Rules/OrderLinkRules.cs
+- [ ] T058 [US2] Implement `MockOrderService` status members (`ObserveOrderAsync`, `GetOrderAsync`, `GetOrderByLinkAsync`, `ObserveActiveOrderAsync`, `ResendConfirmationAsync`, `IOfflineCache` of last known Order) in src/HearthCrumb/Data/Mock/MockOrderService.cs
+- [ ] T059 [P] [US2] Implement `ApiOrderService` status members (15 s poll with ETag, by-link, `/orders/active`, pause when `CancellationToken` cancelled) in src/HearthCrumb/Data/Api/ApiOrderService.cs
 - [ ] T060 [P] [US2] Build `OrderProgress` stepper control (labeled steps, state in `AutomationProperties.Name`, vertical Compact / horizontal Expanded) in src/HearthCrumb/Presentation/Order/OrderProgress.xaml
 - [ ] T061 [US2] Implement `OrderStatusModel` (`Feed.AsyncEnumerable` over `ObserveOrderAsync` or by-link, `LastUpdated`, `Refresh`) in src/HearthCrumb/Presentation/Order/OrderStatusModel.cs
 - [ ] T062 [US2] Build `OrderStatusPage` (FeedView with status, `OrderProgress`, number, estimate, store, pickup instructions at Ready, last-updated when offline; AutomationIds + x:Uid) in src/HearthCrumb/Presentation/Order/OrderStatusPage.xaml
@@ -148,9 +148,9 @@ description: "Task list: 005-order Checkout & Orders"
 
 ### Implementation for User Story 3
 
-- [ ] T073 [US3] Implement `PickupSlotRules` (`GenerateSlots`, `Evaluate`, `Horizon`, `EarliestAsap`; `// ORDER-FR-010`) using 003 `OpeningHours`/`SpecialHours` in src/HearthCrumb.Core/Rules/PickupSlotRules.cs
-- [ ] T074 [US3] Implement slot generation/capacity in `MockCheckoutService.GetPickupSlotsAsync` and slot re-check in submit (`// ORDER-FR-011`) in src/HearthCrumb.Data/Mock/MockCheckoutService.cs
-- [ ] T075 [P] [US3] Implement `GetPickupSlotsAsync` (`GET /stores/{storeId}/pickup-slots`) + `PickupSlotRules.Evaluate` in src/HearthCrumb.Data/Api/ApiCheckoutService.cs
+- [ ] T073 [US3] Implement `PickupSlotRules` (`GenerateSlots`, `Evaluate`, `Horizon`, `EarliestAsap`; `// ORDER-FR-010`) using 003 `OpeningHours`/`SpecialHours` in src/HearthCrumb/Core/Rules/PickupSlotRules.cs
+- [ ] T074 [US3] Implement slot generation/capacity in `MockCheckoutService.GetPickupSlotsAsync` and slot re-check in submit (`// ORDER-FR-011`) in src/HearthCrumb/Data/Mock/MockCheckoutService.cs
+- [ ] T075 [P] [US3] Implement `GetPickupSlotsAsync` (`GET /stores/{storeId}/pickup-slots`) + `PickupSlotRules.Evaluate` in src/HearthCrumb/Data/Api/ApiCheckoutService.cs
 - [ ] T076 [P] [US3] Build `PickupSlotPicker` (date chips, slot grid with disabled-with-reason items, never hidden; `Checkout.Date.*`, `Checkout.Slot.<HHmm>`, `.Reason`) in src/HearthCrumb/Presentation/Order/PickupSlotPicker.xaml
 - [ ] T077 [US3] Add scheduling to `CheckoutModel` (`PickupTimeKind`, `SelectedDate`, `Slots` list feed, `SelectedSlot`, `SlotConflict` handling that clears the slot and keeps the attempt key) in src/HearthCrumb/Presentation/Order/CheckoutModel.cs
 - [ ] T078 [US3] Add ASAP/Schedule toggle, `PickupSlotPicker`, and `Checkout.SlotConflict` panel to src/HearthCrumb/Presentation/Order/CheckoutPage.xaml
@@ -174,8 +174,8 @@ description: "Task list: 005-order Checkout & Orders"
 
 ### Implementation for User Story 4
 
-- [ ] T086 [US4] Implement `GetOrdersAsync` (cursor), `GetLatestOrderAsync`, `GetReceiptAsync`, `ClaimGuestOrdersAsync` (`// ORDER-FR-012` `// ORDER-FR-013` `// ORDER-FR-014`) in src/HearthCrumb.Data/Mock/MockOrderService.cs
-- [ ] T087 [P] [US4] Implement the same members on `/orders`, `/orders/{id}/receipt`, `/orders/claim` in src/HearthCrumb.Data/Api/ApiOrderService.cs
+- [ ] T086 [US4] Implement `GetOrdersAsync` (cursor), `GetLatestOrderAsync`, `GetReceiptAsync`, `ClaimGuestOrdersAsync` (`// ORDER-FR-012` `// ORDER-FR-013` `// ORDER-FR-014`) in src/HearthCrumb/Data/Mock/MockOrderService.cs
+- [ ] T087 [P] [US4] Implement the same members on `/orders`, `/orders/{id}/receipt`, `/orders/claim` in src/HearthCrumb/Data/Api/ApiOrderService.cs
 - [ ] T088 [US4] Implement `OrdersModel` (`ListFeed.AsyncPaginatedByCursor`, 20 per page, first page cached in `IOfflineCache`, `IsMember`) in src/HearthCrumb/Presentation/Order/OrdersModel.cs
 - [ ] T089 [US4] Build `OrdersPage` (FeedView, `ListView` incremental loading, rows with date/store/summary/total/status text, empty + guest sign-in states; Expanded list + detail region) in src/HearthCrumb/Presentation/Order/OrdersPage.xaml
 - [ ] T090 [US4] Implement `OrderDetailModel` (Order feed, `OpenReceipt`, `TrackOrder`) in src/HearthCrumb/Presentation/Order/OrderDetailModel.cs
@@ -203,9 +203,9 @@ description: "Task list: 005-order Checkout & Orders"
 
 ### Implementation for User Story 5
 
-- [ ] T102 [P] [US5] Implement `ReorderRules` (`// ORDER-FR-015`) in src/HearthCrumb.Core/Rules/ReorderRules.cs
-- [ ] T103 [US5] Implement `GetReorderPlanAsync` (availability from 002 mock data for the target store) in src/HearthCrumb.Data/Mock/MockOrderService.cs
-- [ ] T104 [P] [US5] Implement `GetReorderPlanAsync` on `POST /orders/{id}/reorder` in src/HearthCrumb.Data/Api/ApiOrderService.cs
+- [ ] T102 [P] [US5] Implement `ReorderRules` (`// ORDER-FR-015`) in src/HearthCrumb/Core/Rules/ReorderRules.cs
+- [ ] T103 [US5] Implement `GetReorderPlanAsync` (availability from 002 mock data for the target store) in src/HearthCrumb/Data/Mock/MockOrderService.cs
+- [ ] T104 [P] [US5] Implement `GetReorderPlanAsync` on `POST /orders/{id}/reorder` in src/HearthCrumb/Data/Api/ApiOrderService.cs
 - [ ] T105 [US5] Add reorder flow to `OrderDetailModel` (store check → merge choice → Replace: `ICartService.ClearAsync` then `AddLineAsync` per line; Add: `AddLineAsync` per line (IC-06) → summary → open Cart) in src/HearthCrumb/Presentation/Order/OrderDetailModel.cs
 - [ ] T106 [US5] Add `OrderDetail.OrderAgain`, `ReorderStore`, `ReorderMerge`, `ReorderSummary` panels to src/HearthCrumb/Presentation/Order/OrderDetailPage.xaml
 - [ ] T107 [P] [US5] Add reorder strings in src/HearthCrumb/Strings/en/Resources.resw
@@ -227,9 +227,9 @@ description: "Task list: 005-order Checkout & Orders"
 
 ### Implementation for User Story 6
 
-- [ ] T113 [US6] Add `CanCancel` (`// ORDER-FR-016`) in src/HearthCrumb.Core/Rules/OrderStatusRules.cs
-- [ ] T114 [US6] Implement `CancelAsync` with server-side status re-check and refund outcome in src/HearthCrumb.Data/Mock/MockOrderService.cs
-- [ ] T115 [P] [US6] Implement `CancelAsync` on `POST /orders/{id}/cancel` with `Idempotency-Key` (200/409) in src/HearthCrumb.Data/Api/ApiOrderService.cs
+- [ ] T113 [US6] Add `CanCancel` (`// ORDER-FR-016`) in src/HearthCrumb/Core/Rules/OrderStatusRules.cs
+- [ ] T114 [US6] Implement `CancelAsync` with server-side status re-check and refund outcome in src/HearthCrumb/Data/Mock/MockOrderService.cs
+- [ ] T115 [P] [US6] Implement `CancelAsync` on `POST /orders/{id}/cancel` with `Idempotency-Key` (200/409) in src/HearthCrumb/Data/Api/ApiOrderService.cs
 - [ ] T116 [US6] Add cancel flow (`ConfirmingCancel`, `ConfirmCancel`, `CallStore` via `ILauncherService` `tel:`) to src/HearthCrumb/Presentation/Order/OrderStatusModel.cs
 - [ ] T117 [US6] Add `OrderStatus.Cancel`, `CancelConfirm`, `CancelRefused`, `RefundStatus`, `CallStore` to src/HearthCrumb/Presentation/Order/OrderStatusPage.xaml and `OrderDetail.CallStore` to OrderDetailPage.xaml
 - [ ] T118 [P] [US6] Add cancel/refund strings in src/HearthCrumb/Strings/en/Resources.resw
@@ -251,9 +251,9 @@ description: "Task list: 005-order Checkout & Orders"
 
 ### Implementation for User Story 7
 
-- [ ] T124 [P] [US7] Implement `NotificationPromptRules` in src/HearthCrumb.Core/Rules/NotificationPromptRules.cs
-- [ ] T125 [US7] Implement `RegisterPushDeviceAsync` and `OrderReady` event / fallback log (`// ORDER-FR-017`) in src/HearthCrumb.Data/Mock/MockOrderBackOffice.cs
-- [ ] T126 [P] [US7] Implement `RegisterPushDeviceAsync` on `PUT /orders/push-devices/{deviceId}` in src/HearthCrumb.Data/Api/ApiOrderService.cs
+- [ ] T124 [P] [US7] Implement `NotificationPromptRules` in src/HearthCrumb/Core/Rules/NotificationPromptRules.cs
+- [ ] T125 [US7] Implement `RegisterPushDeviceAsync` and `OrderReady` event / fallback log (`// ORDER-FR-017`) in src/HearthCrumb/Data/Mock/MockOrderBackOffice.cs
+- [ ] T126 [P] [US7] Implement `RegisterPushDeviceAsync` on `PUT /orders/push-devices/{deviceId}` in src/HearthCrumb/Data/Api/ApiOrderService.cs
 - [ ] T127 [P] [US7] Implement `FcmNotificationService` (`#if __ANDROID__`; POST_NOTIFICATIONS permission, token, tap → `NotificationOpened`) in src/HearthCrumb/Infrastructure/Platform/Notifications/FcmNotificationService.cs
 - [ ] T128 [P] [US7] Implement `ApnsNotificationService` (`#if __IOS__`; `UNUserNotificationCenter`, token, tap) in src/HearthCrumb/Infrastructure/Platform/Notifications/ApnsNotificationService.cs
 - [ ] T129 [P] [US7] Implement `WebPushNotificationService` (WASM; `JSImport` to subscribe, `Unsupported` when unavailable) with service worker src/HearthCrumb/Platforms/WebAssembly/wwwroot/push-sw.js in src/HearthCrumb/Infrastructure/Platform/Notifications/WebPushNotificationService.cs
@@ -283,11 +283,11 @@ Requires FCR-04 (`OutForDelivery`, `Delivered`). Feature flag `Features:Delivery
 
 ### Implementation for User Story 8
 
-- [ ] T142 [P] [US8] Create `DeliveryDetails` and `DeliveryQuote` records in src/HearthCrumb.Core/Models/DeliveryDetails.cs
-- [ ] T143 [P] [US8] Implement `DeliveryRules` (`// ORDER-FR-018`) in src/HearthCrumb.Core/Rules/DeliveryRules.cs
-- [ ] T144 [US8] Add Delivery transitions to `OrderStatusRules` (FCR-04) in src/HearthCrumb.Core/Rules/OrderStatusRules.cs
-- [ ] T145 [US8] Implement `GetDeliveryQuoteAsync` with seeded zones (postal 10001 in, 99999 out) in src/HearthCrumb.Data/Mock/MockCheckoutService.cs
-- [ ] T146 [P] [US8] Implement `GetDeliveryQuoteAsync` on `POST /checkout/delivery-quote` in src/HearthCrumb.Data/Api/ApiCheckoutService.cs
+- [ ] T142 [P] [US8] Create `DeliveryDetails` and `DeliveryQuote` records in src/HearthCrumb/Core/Models/DeliveryDetails.cs
+- [ ] T143 [P] [US8] Implement `DeliveryRules` (`// ORDER-FR-018`) in src/HearthCrumb/Core/Rules/DeliveryRules.cs
+- [ ] T144 [US8] Add Delivery transitions to `OrderStatusRules` (FCR-04) in src/HearthCrumb/Core/Rules/OrderStatusRules.cs
+- [ ] T145 [US8] Implement `GetDeliveryQuoteAsync` with seeded zones (postal 10001 in, 99999 out) in src/HearthCrumb/Data/Mock/MockCheckoutService.cs
+- [ ] T146 [P] [US8] Implement `GetDeliveryQuoteAsync` on `POST /checkout/delivery-quote` in src/HearthCrumb/Data/Api/ApiCheckoutService.cs
 - [ ] T147 [US8] Add Fulfillment choice and delivery address/quote panel (`Checkout.Fulfillment.*`, `Checkout.Delivery.*`) behind `Features:Delivery` in src/HearthCrumb/Presentation/Order/CheckoutPage.xaml and CheckoutModel.cs
 - [ ] T148 [US8] Add `OutForDelivery` / `Delivered` steps in src/HearthCrumb/Presentation/Order/OrderProgress.xaml
 - [ ] T149 [US8] Emit `order_delivery_quoted` in src/HearthCrumb/Presentation/Order/CheckoutModel.cs
@@ -300,7 +300,7 @@ Requires FCR-04 (`OutForDelivery`, `Delivered`). Feature flag `Features:Delivery
 - [ ] T151 [P] Accessibility pass on all Order pages: screen-reader names, keyboard order through Checkout, 200% text scaling without truncating prices (NFR-A11Y-01..04) in src/HearthCrumb/Presentation/Order/CheckoutPage.xaml
 - [ ] T152 [P] Add `TelemetryPrivacyTests` asserting no order telemetry event carries token, last 4, email, phone or name in tests/HearthCrumb.Data.Tests/Order/TelemetryPrivacyTests.cs
 - [ ] T153 [P] Pause status/banner polling when the app is backgrounded and refresh on resume in src/HearthCrumb/Presentation/Order/ActiveOrderBannerModel.cs
-- [ ] T154 Validate merged contract against src/HearthCrumb.Data/Api/openapi.yaml and re-run all `OrderApiContractTests` in tests/HearthCrumb.Data.Tests/Order/OrderApiContractTests.cs
+- [ ] T154 Validate merged contract against src/HearthCrumb/Data/Api/openapi.yaml and re-run all `OrderApiContractTests` in tests/HearthCrumb.Data.Tests/Order/OrderApiContractTests.cs
 - [ ] T155 Record I1 spike outcomes (WebView2 messaging, wallet bindings, FCM, FileSavePicker, launcher) in specs/005-order/research.md
 - [ ] T156 Run the full quickstart validation for all shipped stories in specs/005-order/quickstart.md
 
@@ -314,8 +314,8 @@ Accepted from Layer 4 [DCR-01](../../sdlc/04-development/change-requests.md#dcr-
 see [integration review](../../sdlc/02-planning/integration-review.md#pcr-01-orders-carry-the-stores-time-zone-dcr-01).
 
 - [ ] T157 [P] [US2] Write `StoreTimeTests` (US_ORDER_02_S1: a 7:45 AM Seattle order reads "8:00 AM" on a device in another zone; across a daylight-saving change; an unknown zone id falls back to UTC and logs) in tests/HearthCrumb.Core.Tests/Order/StoreTimeTests.cs
-- [ ] T158 [US2] Add `StoreTime.ToStoreLocal(DateTimeOffset, string timeZoneId)` reusing the `StoreHoursRules` zone lookup (`// STORE-FR-004`) in src/HearthCrumb.Core/Rules/StoreTime.cs
-- [ ] T159 [US2] Add `StoreTimeZoneId` to `Order`, `OrderSummary` and `CheckoutQuote` in src/HearthCrumb.Core/Models/Order.cs, src/HearthCrumb.Core/Models/OrderQueries.cs and src/HearthCrumb.Core/Models/Checkout.cs; fill it from the seeded `Store` in src/HearthCrumb.Data/Mock/MockCheckoutService.cs and src/HearthCrumb.Data/Mock/MockOrderService.cs
+- [ ] T158 [US2] Add `StoreTime.ToStoreLocal(DateTimeOffset, string timeZoneId)` reusing the `StoreHoursRules` zone lookup (`// STORE-FR-004`) in src/HearthCrumb/Core/Rules/StoreTime.cs
+- [ ] T159 [US2] Add `StoreTimeZoneId` to `Order`, `OrderSummary` and `CheckoutQuote` in src/HearthCrumb/Core/Models/Order.cs, src/HearthCrumb/Core/Models/OrderQueries.cs and src/HearthCrumb/Core/Models/Checkout.cs; fill it from the seeded `Store` in src/HearthCrumb/Data/Mock/MockCheckoutService.cs and src/HearthCrumb/Data/Mock/MockOrderService.cs
 - [ ] T160 [US2] Format every order time with the store's zone (`OrderText.Time(at, timeZoneId)`): Checkout ASAP estimate, confirmation pickup time, status headline, last updated, step times, active-order banner, in src/HearthCrumb/Presentation/Orders/OrderText.cs
 - [ ] T161 [US2] Verify with the Uno App MCP: on a device not on Pacific time, with the DevPanel clock at 7:45 AM Seattle, the confirmation and status read "Ready about 8:00 AM", as the MCP UI test in tests/mcp-ui/tests/18-order-time-store-zone.json
 
@@ -358,7 +358,7 @@ Task: "Write CheckoutRulesTests … in tests/HearthCrumb.Core.Tests/Order/Checko
 Task: "Write IdempotentSubmitTests … in tests/HearthCrumb.Data.Tests/Order/IdempotentSubmitTests.cs"
 Task: "Write UI tests US_ORDER_01_S1… in tests/HearthCrumb.UITests/Order/US_ORDER_01Tests.cs"
 # then
-Task: "Implement ApiCheckoutService … in src/HearthCrumb.Data/Api/ApiCheckoutService.cs"
+Task: "Implement ApiCheckoutService … in src/HearthCrumb/Data/Api/ApiCheckoutService.cs"
 Task: "Implement HostedCardPaymentService … in src/HearthCrumb/Infrastructure/Platform/Payments/HostedCardPaymentService.cs"
 ```
 

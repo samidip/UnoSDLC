@@ -23,9 +23,9 @@ UI test names follow `US_ACCT_0N_S<n>_<Behavior>`, one per Given/When/Then scena
 
 - [ ] T001 Add `AuthenticationOidc` to `UnoFeatures` (FCR-1) in src/HearthCrumb/HearthCrumb.csproj
 - [ ] T002 [P] Add `Auth` section (`Social:Authority`, `ClientId`, `Scopes: openid profile email offline_access`, per-platform `RedirectUri`) and `KeyValueStorageConfiguration:BrowserCacheLocation = SessionStorage` (FCR-7) in src/HearthCrumb/appsettings.json
-- [ ] T003 [P] Merge the paths and schemas from specs/006-customer-account/contracts/account-api.yaml into src/HearthCrumb.Data/Api/openapi.yaml and regenerate the Kiota client with src/HearthCrumb.Data/Api/generate.sh
-- [ ] T004 [P] Add all `acct_*` event constants from contracts/ui-contract.md, each with its SC/story ref comment, to src/HearthCrumb.Core/Telemetry/TelemetryEvents.cs
-- [ ] T005 [P] Add `IAnalyticsConsent` (IsGranted, Changed) (FCR-3) in src/HearthCrumb.Core/Telemetry/IAnalyticsConsent.cs, and make `LoggingTelemetry` drop non-essential events when not granted in src/HearthCrumb/Infrastructure/Telemetry/LoggingTelemetry.cs
+- [ ] T003 [P] Merge the paths and schemas from specs/006-customer-account/contracts/account-api.yaml into src/HearthCrumb/Data/Api/openapi.yaml and regenerate the Kiota client with src/HearthCrumb/Data/Api/generate.sh
+- [ ] T004 [P] Add all `acct_*` event constants from contracts/ui-contract.md, each with its SC/story ref comment, to src/HearthCrumb/Core/Telemetry/TelemetryEvents.cs
+- [ ] T005 [P] Add `IAnalyticsConsent` (IsGranted, Changed) (FCR-3) in src/HearthCrumb/Core/Telemetry/IAnalyticsConsent.cs, and make `LoggingTelemetry` drop non-essential events when not granted in src/HearthCrumb/Infrastructure/Telemetry/LoggingTelemetry.cs
 - [ ] T006 [P] Add Android `WebAuthenticationBrokerCallbackActivity` (inherits `WebAuthenticationBrokerActivityBase`, custom scheme `hearthcrumb`) in src/HearthCrumb/Platforms/Android/WebAuthenticationBrokerCallbackActivity.cs
 - [ ] T007 [P] Add `keychain-access-groups` entitlement and the `hearthcrumb` URL scheme in src/HearthCrumb/Platforms/iOS/Entitlements.plist and src/HearthCrumb/Platforms/iOS/Info.plist
 - [ ] T008 [P] Add the same-origin OIDC callback page for WebAssembly in src/HearthCrumb/Platforms/WebAssembly/wwwroot/authentication-callback.html
@@ -37,29 +37,29 @@ UI test names follow `US_ACCT_0N_S<n>_<Behavior>`, one per Given/When/Then scena
 
 **Purpose**: models, service signatures, auth wiring, mocks and seed. ⚠️ No story work starts until this is done.
 
-- [ ] T010 [P] Create strongly typed ids `MemberId`, `DataRequestId`, `RewardId` in src/HearthCrumb.Core/Models/AccountIds.cs
-- [ ] T011 [P] Create `Member` record per data-model.md in src/HearthCrumb.Core/Models/Member.cs
-- [ ] T012 [P] Create `CustomerAccount`, `AccountStatus`, `AuthIdentity`, `AuthProvider` in src/HearthCrumb.Core/Models/CustomerAccount.cs
-- [ ] T013 [P] Create `Profile` (DietaryPreferences uses 002 `DietaryTag`, PreferredStoreId uses 003 `StoreId`) in src/HearthCrumb.Core/Models/Profile.cs
-- [ ] T014 [P] Create `Preferences`, `ChannelSet`, and `Preferences.Default` (order updates on, marketing off) in src/HearthCrumb.Core/Models/Preferences.cs
-- [ ] T015 [P] Create `Favorite`, `FavoriteEntry`, `FavoriteState` in src/HearthCrumb.Core/Models/Favorite.cs
-- [ ] T016 [P] Create `LoyaltyAccount`, `LoyaltyTransaction`, `LoyaltyTransactionKind`, `Reward`, `RewardKind`, `AppliedReward` in src/HearthCrumb.Core/Models/Loyalty.cs
-- [ ] T017 [P] Create `SavedPaymentMethod` and `CardBrand` (no card-number field, NFR-SEC-01) in src/HearthCrumb.Core/Models/SavedPaymentMethod.cs
-- [ ] T018 [P] Create `DataRequest`, `DataRequestKind`, `DataRequestStatus` in src/HearthCrumb.Core/Models/DataRequest.cs
-- [ ] T019 [P] Create `SignUpRequest`, `SignUpPrefill`, `SignInRequest`, `AuthResult`, `PasswordStrength`, `ReauthToken` in src/HearthCrumb.Core/Models/AuthRequests.cs
-- [ ] T020 [P] Declare `IAuthService` signatures per data-model.md in src/HearthCrumb.Core/Services/IAuthService.cs
-- [ ] T021 [P] Declare `IIdentityService` (FCR-2) signatures in src/HearthCrumb.Core/Services/IIdentityService.cs
-- [ ] T022 [P] Declare `IAccountService` signatures in src/HearthCrumb.Core/Services/IAccountService.cs
-- [ ] T023 [P] Declare `IFavoritesService` signatures in src/HearthCrumb.Core/Services/IFavoritesService.cs
-- [ ] T024 [P] Declare `ILoyaltyService` signatures in src/HearthCrumb.Core/Services/ILoyaltyService.cs
-- [ ] T025 Create the seed members Rosa, Daniel, Maya and the social identities exactly as in quickstart.md §2 in src/HearthCrumb.Data/Mock/Seed/members.json
-- [ ] T026 Implement `MockAccountStore` (in-memory accounts, credentials, sessions, favorites, loyalty, cards, data requests; loads members.json via `SeedLoader`; uses `IClock`) in src/HearthCrumb.Data/Mock/MockAccountStore.cs
-- [ ] T027 [P] Implement `MockOutbox` (captures verification, reset, email-change, and export-ready emails with tokens) in src/HearthCrumb.Data/Mock/MockOutbox.cs
-- [ ] T028 Implement `IAccountMockControl` + `MockAccountControl` (VerifyEmail, OpenResetLink, CompleteDataRequests, ExpireSession, CreditPoints, SetLoyaltyLastActivity, Outbox) (FCR-5) in src/HearthCrumb.Data/Mock/MockAccountControl.cs
+- [ ] T010 [P] Create strongly typed ids `MemberId`, `DataRequestId`, `RewardId` in src/HearthCrumb/Core/Models/AccountIds.cs
+- [ ] T011 [P] Create `Member` record per data-model.md in src/HearthCrumb/Core/Models/Member.cs
+- [ ] T012 [P] Create `CustomerAccount`, `AccountStatus`, `AuthIdentity`, `AuthProvider` in src/HearthCrumb/Core/Models/CustomerAccount.cs
+- [ ] T013 [P] Create `Profile` (DietaryPreferences uses 002 `DietaryTag`, PreferredStoreId uses 003 `StoreId`) in src/HearthCrumb/Core/Models/Profile.cs
+- [ ] T014 [P] Create `Preferences`, `ChannelSet`, and `Preferences.Default` (order updates on, marketing off) in src/HearthCrumb/Core/Models/Preferences.cs
+- [ ] T015 [P] Create `Favorite`, `FavoriteEntry`, `FavoriteState` in src/HearthCrumb/Core/Models/Favorite.cs
+- [ ] T016 [P] Create `LoyaltyAccount`, `LoyaltyTransaction`, `LoyaltyTransactionKind`, `Reward`, `RewardKind`, `AppliedReward` in src/HearthCrumb/Core/Models/Loyalty.cs
+- [ ] T017 [P] Create `SavedPaymentMethod` and `CardBrand` (no card-number field, NFR-SEC-01) in src/HearthCrumb/Core/Models/SavedPaymentMethod.cs
+- [ ] T018 [P] Create `DataRequest`, `DataRequestKind`, `DataRequestStatus` in src/HearthCrumb/Core/Models/DataRequest.cs
+- [ ] T019 [P] Create `SignUpRequest`, `SignUpPrefill`, `SignInRequest`, `AuthResult`, `PasswordStrength`, `ReauthToken` in src/HearthCrumb/Core/Models/AuthRequests.cs
+- [ ] T020 [P] Declare `IAuthService` signatures per data-model.md in src/HearthCrumb/Core/Services/IAuthService.cs
+- [ ] T021 [P] Declare `IIdentityService` (FCR-2) signatures in src/HearthCrumb/Core/Services/IIdentityService.cs
+- [ ] T022 [P] Declare `IAccountService` signatures in src/HearthCrumb/Core/Services/IAccountService.cs
+- [ ] T023 [P] Declare `IFavoritesService` signatures in src/HearthCrumb/Core/Services/IFavoritesService.cs
+- [ ] T024 [P] Declare `ILoyaltyService` signatures in src/HearthCrumb/Core/Services/ILoyaltyService.cs
+- [ ] T025 Create the seed members Rosa, Daniel, Maya and the social identities exactly as in quickstart.md §2 in src/HearthCrumb/Data/Mock/Seed/members.json
+- [ ] T026 Implement `MockAccountStore` (in-memory accounts, credentials, sessions, favorites, loyalty, cards, data requests; loads members.json via `SeedLoader`; uses `IClock`) in src/HearthCrumb/Data/Mock/MockAccountStore.cs
+- [ ] T027 [P] Implement `MockOutbox` (captures verification, reset, email-change, and export-ready emails with tokens) in src/HearthCrumb/Data/Mock/MockOutbox.cs
+- [ ] T028 Implement `IAccountMockControl` + `MockAccountControl` (VerifyEmail, OpenResetLink, CompleteDataRequests, ExpireSession, CreditPoints, SetLoyaltyLastActivity, Outbox) (FCR-5) in src/HearthCrumb/Data/Mock/MockAccountControl.cs
 - [ ] T029 Add the DevPanel "Account" section with buttons `DevPanel.Account.<Action>` bound to `IAccountMockControl` in src/HearthCrumb/Presentation/Dev/DevPanelPage.xaml
 - [ ] T030 [P] Write `MockFavoritesService` tests (toggle add/remove idempotent, newest first, publishes `EntityMessage<Favorite>`, Member-only) in tests/HearthCrumb.Data.Tests/Account/MockFavoritesServiceTests.cs
-- [ ] T031 Implement `MockFavoritesService` and `ApiFavoritesService` (`/favorites/*`, `IOfflineCache` read cache) so 002 US-MENU-07 can toggle in I6, in src/HearthCrumb.Data/Mock/MockFavoritesService.cs and src/HearthCrumb.Data/Api/ApiFavoritesService.cs
-- [ ] T032 Register Identity/Account/Favorites/Loyalty Mock* or Api* implementations by `DataMode` in src/HearthCrumb.Data/ServiceCollectionExtensions.cs
+- [ ] T031 Implement `MockFavoritesService` and `ApiFavoritesService` (`/favorites/*`, `IOfflineCache` read cache) so 002 US-MENU-07 can toggle in I6, in src/HearthCrumb/Data/Mock/MockFavoritesService.cs and src/HearthCrumb/Data/Api/ApiFavoritesService.cs
+- [ ] T032 Register Identity/Account/Favorites/Loyalty Mock* or Api* implementations by `DataMode` in src/HearthCrumb/Data/ServiceCollectionExtensions.cs
 - [ ] T033 Implement `AuthenticationSetup.UseHearthCrumbAuthentication(host)`: `AddCustom<IIdentityService>` named "Password" (Login/Refresh/Logout callbacks → tokens + MemberId), and "Social" = `AddOidc` (Api mode, `idp_hint`) or `AddCustom` (Mock mode). Call it from src/HearthCrumb/App.xaml.cs. File: src/HearthCrumb/Infrastructure/Authentication/AuthenticationSetup.cs
 - [ ] T034 Implement `AuthService : IAuthService` wrapping `IAuthenticationService` (LoginAsync with provider name, Logout, `LoggedOut` → publish `EntityMessage<Member>(Deleted)` and navigate `-/Main/Account`) and publishing `EntityMessage<Member>(Created)` on success, in src/HearthCrumb/Infrastructure/Authentication/AuthService.cs
 - [ ] T035 Implement `MemberGuard.EnsureMemberAsync(INavigator)` using `NavigateRouteForResultAsync<Member>("SignIn")` (research R-04) in src/HearthCrumb/Infrastructure/Authentication/MemberGuard.cs
@@ -85,10 +85,10 @@ UI test names follow `US_ACCT_0N_S<n>_<Behavior>`, one per Given/When/Then scena
 
 ### Implementation for User Story 1
 
-- [ ] T043 [P] [US1] Implement `PasswordRules` (`// ACCT-FR-001`) in src/HearthCrumb.Core/Rules/PasswordRules.cs
-- [ ] T044 [P] [US1] Implement `SignUpRules` (`// ACCT-FR-001`, `// ACCT-FR-004`) in src/HearthCrumb.Core/Rules/SignUpRules.cs
-- [ ] T045 [US1] Implement `MockIdentityService.SignUpAsync` / `SignInWithProviderAsync` (create account, verification email to `MockOutbox`, link guest order via token, `// ACCT-FR-002`, `// ACCT-FR-003`) in src/HearthCrumb.Data/Mock/MockIdentityService.cs
-- [ ] T046 [P] [US1] Implement `ApiIdentityService` sign-up (`POST /auth/signup`, `/auth/signin/{provider}`, 409 → `EmailUnavailable`) in src/HearthCrumb.Data/Api/ApiIdentityService.cs
+- [ ] T043 [P] [US1] Implement `PasswordRules` (`// ACCT-FR-001`) in src/HearthCrumb/Core/Rules/PasswordRules.cs
+- [ ] T044 [P] [US1] Implement `SignUpRules` (`// ACCT-FR-001`, `// ACCT-FR-004`) in src/HearthCrumb/Core/Rules/SignUpRules.cs
+- [ ] T045 [US1] Implement `MockIdentityService.SignUpAsync` / `SignInWithProviderAsync` (create account, verification email to `MockOutbox`, link guest order via token, `// ACCT-FR-002`, `// ACCT-FR-003`) in src/HearthCrumb/Data/Mock/MockIdentityService.cs
+- [ ] T046 [P] [US1] Implement `ApiIdentityService` sign-up (`POST /auth/signup`, `/auth/signin/{provider}`, 409 → `EmailUnavailable`) in src/HearthCrumb/Data/Api/ApiIdentityService.cs
 - [ ] T047 [US1] Add `SignUpAsync` / `SignUpWithProviderAsync` to `AuthService` (signs in on success, publishes `EntityMessage<Member>(Created)`) in src/HearthCrumb/Infrastructure/Authentication/AuthService.cs
 - [ ] T048 [US1] Implement `SignUpModel` (IState fields from `SignUpPrefill`, `PasswordStrength` feed, `CanSubmit`, Submit/Apple/Google commands, `EmailUnavailable` state, telemetry `acct_signup_started`/`acct_signup_completed` {method, source, duration_ms}/`acct_signup_failed`) in src/HearthCrumb/Presentation/Account/SignUpModel.cs
 - [ ] T049 [US1] Build `SignUpPage` auth card (CardContentControl, Responsive MaxWidth, InputExtensions, strength text + bar, separate terms/marketing CheckBoxes, `SignUp.EmailUnavailable` panel, `SignUp.CheckEmail`, all AutomationIds + x:Uid from ui-contract.md) in src/HearthCrumb/Presentation/Account/SignUpPage.xaml
@@ -115,10 +115,10 @@ UI test names follow `US_ACCT_0N_S<n>_<Behavior>`, one per Given/When/Then scena
 
 ### Implementation for User Story 2
 
-- [ ] T058 [P] [US2] Implement `SignInThrottleRules` (`// ACCT-FR-007`) in src/HearthCrumb.Core/Rules/SignInThrottleRules.cs
-- [ ] T059 [P] [US2] Implement `SessionRules` (`// ACCT-FR-006`) in src/HearthCrumb.Core/Rules/SessionRules.cs
-- [ ] T060 [US2] Implement `MockIdentityService` SignIn/Refresh/SignOut/RequestPasswordReset (`// ACCT-FR-005`, `// ACCT-FR-007`) in src/HearthCrumb.Data/Mock/MockIdentityService.cs
-- [ ] T061 [P] [US2] Implement `ApiIdentityService` signin/refresh/signout/password-reset (429 + Retry-After → `Throttled`) in src/HearthCrumb.Data/Api/ApiIdentityService.cs
+- [ ] T058 [P] [US2] Implement `SignInThrottleRules` (`// ACCT-FR-007`) in src/HearthCrumb/Core/Rules/SignInThrottleRules.cs
+- [ ] T059 [P] [US2] Implement `SessionRules` (`// ACCT-FR-006`) in src/HearthCrumb/Core/Rules/SessionRules.cs
+- [ ] T060 [US2] Implement `MockIdentityService` SignIn/Refresh/SignOut/RequestPasswordReset (`// ACCT-FR-005`, `// ACCT-FR-007`) in src/HearthCrumb/Data/Mock/MockIdentityService.cs
+- [ ] T061 [P] [US2] Implement `ApiIdentityService` signin/refresh/signout/password-reset (429 + Retry-After → `Throttled`) in src/HearthCrumb/Data/Api/ApiIdentityService.cs
 - [ ] T062 [US2] Add `SignInAsync`, `SignInWithProviderAsync`, `RestoreSessionAsync` (SessionRules check, then `RefreshAsync`), and `SignOutAsync` (logout, await 004 `ICartService.OnSignedOutAsync()`, clear `IOfflineCache` Member keys, publish `EntityMessage<Member>(Deleted)`; sign-in paths await `ICartService.MergeOnSignInAsync()` before publishing `EntityMessage<Member>(Created)` per IC-02, `// ACCT-FR-008`) to src/HearthCrumb/Infrastructure/Authentication/AuthService.cs
 - [ ] T063 [P] [US2] Implement `IWebSessionPersistence` (WASM localStorage refresh token only when "Keep me signed in"; no-op elsewhere) in src/HearthCrumb/Infrastructure/Platform/WebSessionPersistence.cs
 - [ ] T064 [US2] Call `IAuthService.RestoreSessionAsync()` before navigating to Main (research R-03) in src/HearthCrumb/Presentation/Shell/ShellModel.cs
@@ -147,9 +147,9 @@ UI test names follow `US_ACCT_0N_S<n>_<Behavior>`, one per Given/When/Then scena
 
 ### Implementation for User Story 3
 
-- [ ] T075 [P] [US3] Implement `DataRetentionRules` (`// ACCT-FR-009`, `// ACCT-FR-010`, D-13) in src/HearthCrumb.Core/Rules/DataRetentionRules.cs
-- [ ] T076 [US3] Implement `MockAccountService` RequestExport/RequestDeletion/GetDataRequests (active-order check via 005 `IOrderService`, `EntityMessage<Order>` unblocks, anonymize orders in mock) in src/HearthCrumb.Data/Mock/MockAccountService.cs
-- [ ] T077 [P] [US3] Implement `ApiAccountService` data requests (`/account/data-requests`) in src/HearthCrumb.Data/Api/ApiAccountService.cs
+- [ ] T075 [P] [US3] Implement `DataRetentionRules` (`// ACCT-FR-009`, `// ACCT-FR-010`, D-13) in src/HearthCrumb/Core/Rules/DataRetentionRules.cs
+- [ ] T076 [US3] Implement `MockAccountService` RequestExport/RequestDeletion/GetDataRequests (active-order check via 005 `IOrderService`, `EntityMessage<Order>` unblocks, anonymize orders in mock) in src/HearthCrumb/Data/Mock/MockAccountService.cs
+- [ ] T077 [P] [US3] Implement `ApiAccountService` data requests (`/account/data-requests`) in src/HearthCrumb/Data/Api/ApiAccountService.cs
 - [ ] T078 [US3] Add `ReauthenticateAsync` (password or provider) to `AuthService`; on confirmed deletion run local sign-out and navigate `-/Main/Account`, in src/HearthCrumb/Infrastructure/Authentication/AuthService.cs
 - [ ] T079 [US3] Implement `PrivacyDataModel` (DataRequests feed, Export command, Download via `ILauncherService`, delete flow states Consequences→Reauth→Confirm→Waiting/Done, telemetry `acct_data_export_requested`/`acct_data_export_downloaded`/`acct_deletion_requested`/`acct_deletion_confirmed`) in src/HearthCrumb/Presentation/Account/PrivacyDataModel.cs
 - [ ] T080 [US3] Build `PrivacyDataPage` (FeedView, consequences text including forfeited points and D-13 retention, re-auth fields, AutomationIds + x:Uid) in src/HearthCrumb/Presentation/Account/PrivacyDataPage.xaml
@@ -174,9 +174,9 @@ UI test names follow `US_ACCT_0N_S<n>_<Behavior>`, one per Given/When/Then scena
 
 ### Implementation for User Story 4
 
-- [ ] T087 [P] [US4] Implement `ProfileRules` (`// ACCT-FR-011`, `// ACCT-FR-002`) in src/HearthCrumb.Core/Rules/ProfileRules.cs
-- [ ] T088 [US4] Implement `MockAccountService` GetProfile/UpdateProfile/ChangeEmail (publish `EntityMessage<Profile>`) in src/HearthCrumb.Data/Mock/MockAccountService.cs
-- [ ] T089 [P] [US4] Implement `ApiAccountService` profile + email-change with `IOfflineCache` read cache and queued offline edits (research R-12) in src/HearthCrumb.Data/Api/ApiAccountService.cs
+- [ ] T087 [P] [US4] Implement `ProfileRules` (`// ACCT-FR-011`, `// ACCT-FR-002`) in src/HearthCrumb/Core/Rules/ProfileRules.cs
+- [ ] T088 [US4] Implement `MockAccountService` GetProfile/UpdateProfile/ChangeEmail (publish `EntityMessage<Profile>`) in src/HearthCrumb/Data/Mock/MockAccountService.cs
+- [ ] T089 [P] [US4] Implement `ApiAccountService` profile + email-change with `IOfflineCache` read cache and queued offline edits (research R-12) in src/HearthCrumb/Data/Api/ApiAccountService.cs
 - [ ] T090 [US4] Populate `Member.PreferredStoreId` on sign-in so 003 can set the default Pickup Store (US-ACCT-04 S4), in src/HearthCrumb/Infrastructure/Authentication/AuthService.cs
 - [ ] T091 [US4] Implement `ProfileModel` (Profile feed → editable states, Save, ChangeEmail, preferred store via 003 `StorePicker` result navigation, dietary multi-select, telemetry `acct_profile_updated`/`acct_email_change_requested`) in src/HearthCrumb/Presentation/Account/ProfileModel.cs
 - [ ] T092 [US4] Build `ProfilePage` (FeedView, ChipGroup `Profile.Dietary.<tag>` with text labels, PendingEmail notice, Queued notice, AutomationIds + x:Uid) in src/HearthCrumb/Presentation/Account/ProfilePage.xaml
@@ -199,7 +199,7 @@ UI test names follow `US_ACCT_0N_S<n>_<Behavior>`, one per Given/When/Then scena
 
 ### Implementation for User Story 5
 
-- [ ] T099 [P] [US5] Implement `FavoriteRules` (`// ACCT-FR-012`) in src/HearthCrumb.Core/Rules/FavoriteRules.cs
+- [ ] T099 [P] [US5] Implement `FavoriteRules` (`// ACCT-FR-012`) in src/HearthCrumb/Core/Rules/FavoriteRules.cs
 - [ ] T100 [US5] Implement `FavoritesModel` (ListFeed combining `IFavoritesService`, 002 `IMenuService` + `IAvailabilityService`, 003 `IPickupStoreService`; refresh on `EntityMessage<Favorite>` and Pickup Store change; Add → 004 `ICartService.AddLineAsync` or navigate `ItemDetail` with `MenuItem`; Remove; telemetry `acct_favorites_viewed`/`acct_favorite_added_to_cart`/`acct_favorite_removed`) in src/HearthCrumb/Presentation/Account/FavoritesModel.cs
 - [ ] T101 [US5] Build `FavoritesPage` (FeedView with `Favorites.Empty` None template, ItemsRepeater with Responsive layout list/2-col/grid, Availability chip as text + icon, AutomationIds + x:Uid) in src/HearthCrumb/Presentation/Account/FavoritesPage.xaml
 - [ ] T102 [US5] Register the `Favorites` route (Member-guarded) in src/HearthCrumb/Presentation/Account/AccountRoutes.cs
@@ -221,8 +221,8 @@ UI test names follow `US_ACCT_0N_S<n>_<Behavior>`, one per Given/When/Then scena
 
 ### Implementation for User Story 6
 
-- [ ] T108 [US6] Implement `MockAccountService` GetPreferences/UpdatePreferences (`// ACCT-FR-014`) in src/HearthCrumb.Data/Mock/MockAccountService.cs
-- [ ] T109 [P] [US6] Implement `ApiAccountService` preferences (`/account/preferences`) in src/HearthCrumb.Data/Api/ApiAccountService.cs
+- [ ] T108 [US6] Implement `MockAccountService` GetPreferences/UpdatePreferences (`// ACCT-FR-014`) in src/HearthCrumb/Data/Mock/MockAccountService.cs
+- [ ] T109 [P] [US6] Implement `ApiAccountService` preferences (`/account/preferences`) in src/HearthCrumb/Data/Api/ApiAccountService.cs
 - [ ] T110 [P] [US6] Implement `AnalyticsConsentStore : IAnalyticsConsent` (device `IKeyValueStorage`, immediate Changed event, NFR-OBS-03) and register it, in src/HearthCrumb/Infrastructure/Telemetry/AnalyticsConsentStore.cs
 - [ ] T111 [US6] Implement `SettingsModel` (device Preferences for Guests, `IAccountService` sync for Members, updates `AnalyticsConsentStore` immediately, telemetry `acct_preferences_updated`, `acct_analytics_consent_granted` on grant only) in src/HearthCrumb/Presentation/Account/SettingsModel.cs
 - [ ] T112 [US6] Build `SettingsPage` (grouped ToggleSwitches with text headers, `Settings.GuestNote`, AutomationIds + x:Uid) in src/HearthCrumb/Presentation/Account/SettingsPage.xaml
@@ -245,9 +245,9 @@ UI test names follow `US_ACCT_0N_S<n>_<Behavior>`, one per Given/When/Then scena
 
 ### Implementation for User Story 7
 
-- [ ] T119 [P] [US7] Implement `PaymentMethodRules` (`// ACCT-FR-015`) in src/HearthCrumb.Core/Rules/PaymentMethodRules.cs
-- [ ] T120 [US7] Implement `MockAccountService` saved payment methods + `GetCheckoutPaymentDefaultAsync` for 005 checkout in src/HearthCrumb.Data/Mock/MockAccountService.cs
-- [ ] T121 [P] [US7] Implement `ApiAccountService` payment methods (`/account/payment-methods*`) in src/HearthCrumb.Data/Api/ApiAccountService.cs
+- [ ] T119 [P] [US7] Implement `PaymentMethodRules` (`// ACCT-FR-015`) in src/HearthCrumb/Core/Rules/PaymentMethodRules.cs
+- [ ] T120 [US7] Implement `MockAccountService` saved payment methods + `GetCheckoutPaymentDefaultAsync` for 005 checkout in src/HearthCrumb/Data/Mock/MockAccountService.cs
+- [ ] T121 [P] [US7] Implement `ApiAccountService` payment methods (`/account/payment-methods*`) in src/HearthCrumb/Data/Api/ApiAccountService.cs
 - [ ] T122 [US7] Implement `PaymentMethodsModel` (ListFeed, Add via 005 `IPaymentService` tokenize sheet with "Save for next time", SetDefault, Remove with confirm, telemetry `acct_payment_method_saved`/`acct_payment_method_default_set`/`acct_payment_method_removed`) in src/HearthCrumb/Presentation/Account/PaymentMethodsModel.cs
 - [ ] T123 [US7] Build `PaymentMethodsPage` (FeedView, rows with brand + "•••• last4" + expiry, `Default`/`Expired` text chips, AutomationIds + x:Uid) in src/HearthCrumb/Presentation/Account/PaymentMethodsPage.xaml
 - [ ] T124 [US7] Register the `PaymentMethods` route (Member-guarded, page + `AccountDetail` nested) in src/HearthCrumb/Presentation/Account/AccountRoutes.cs
@@ -269,9 +269,9 @@ UI test names follow `US_ACCT_0N_S<n>_<Behavior>`, one per Given/When/Then scena
 
 ### Implementation for User Story 8
 
-- [ ] T130 [P] [US8] Implement `LoyaltyRules` (`// ACCT-FR-013`, D-10) in src/HearthCrumb.Core/Rules/LoyaltyRules.cs
-- [ ] T131 [US8] Implement `MockLoyaltyService` (subscribe to 005 `EntityMessage<Order>`, credit/restore/expire, ApplyReward/ReleaseReward, `GetSummaryAsync` for 001, publish `EntityMessage<LoyaltyAccount>`) in src/HearthCrumb.Data/Mock/MockLoyaltyService.cs
-- [ ] T132 [P] [US8] Implement `ApiLoyaltyService` (`/loyalty`, `/loyalty/rewards`, `/loyalty/redemptions`) in src/HearthCrumb.Data/Api/ApiLoyaltyService.cs
+- [ ] T130 [P] [US8] Implement `LoyaltyRules` (`// ACCT-FR-013`, D-10) in src/HearthCrumb/Core/Rules/LoyaltyRules.cs
+- [ ] T131 [US8] Implement `MockLoyaltyService` (subscribe to 005 `EntityMessage<Order>`, credit/restore/expire, ApplyReward/ReleaseReward, `GetSummaryAsync` for 001, publish `EntityMessage<LoyaltyAccount>`) in src/HearthCrumb/Data/Mock/MockLoyaltyService.cs
+- [ ] T132 [P] [US8] Implement `ApiLoyaltyService` (`/loyalty`, `/loyalty/rewards`, `/loyalty/redemptions`) in src/HearthCrumb/Data/Api/ApiLoyaltyService.cs
 - [ ] T133 [US8] Implement `RewardsModel` (LoyaltyAccount + rewards feeds, progress text, expiry warning, verify-required state, telemetry `acct_rewards_viewed`) in src/HearthCrumb/Presentation/Account/RewardsModel.cs
 - [ ] T134 [US8] Build `RewardsPage` (balance, ProgressBar + "x of y points" text, rewards list with status text, history, `Rewards.ExpiryWarning` card, AutomationIds + x:Uid) in src/HearthCrumb/Presentation/Account/RewardsPage.xaml
 - [ ] T135 [US8] Register the `Rewards` route (Member-guarded) and show the `Account.Section.Rewards` entry in src/HearthCrumb/Presentation/Account/AccountRoutes.cs
@@ -314,9 +314,9 @@ Tests (fail first) → rules → mock service → API service → model → page
 
 ```bash
 # Phase 2: all models and interfaces in parallel
-Task: "Create Member record in src/HearthCrumb.Core/Models/Member.cs"
-Task: "Create Profile in src/HearthCrumb.Core/Models/Profile.cs"
-Task: "Declare IAccountService in src/HearthCrumb.Core/Services/IAccountService.cs"
+Task: "Create Member record in src/HearthCrumb/Core/Models/Member.cs"
+Task: "Create Profile in src/HearthCrumb/Core/Models/Profile.cs"
+Task: "Declare IAccountService in src/HearthCrumb/Core/Services/IAccountService.cs"
 
 # US1 tests together
 Task: "PasswordRules tests in tests/HearthCrumb.Core.Tests/Account/PasswordRulesTests.cs"
@@ -325,8 +325,8 @@ Task: "MockIdentityService sign-up tests in tests/HearthCrumb.Data.Tests/Account
 Task: "UI tests in tests/HearthCrumb.UITests/Account/US_ACCT_01Tests.cs"
 
 # US8 rules and API in parallel
-Task: "Implement LoyaltyRules in src/HearthCrumb.Core/Rules/LoyaltyRules.cs"
-Task: "Implement ApiLoyaltyService in src/HearthCrumb.Data/Api/ApiLoyaltyService.cs"
+Task: "Implement LoyaltyRules in src/HearthCrumb/Core/Rules/LoyaltyRules.cs"
+Task: "Implement ApiLoyaltyService in src/HearthCrumb/Data/Api/ApiLoyaltyService.cs"
 ```
 
 ## Implementation Strategy (backlog iterations)

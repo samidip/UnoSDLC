@@ -3,7 +3,7 @@ info:
   title: Hearth & Crumb back-office — Stores (003-stores)
   version: 1.0.0
   description: >
-    Fragment owned by specs/003-stores. Merged into src/HearthCrumb.Data/Api/openapi.yaml (F017).
+    Fragment owned by specs/003-stores. Merged into src/HearthCrumb/Data/Api/openapi.yaml (F017).
     Device coordinates are never sent (NFR-SEC-05); distance is computed on the client.
     Menu/availability under /stores/{storeId}/menu|availability are owned by 002; pickup slots by 005.
 paths:

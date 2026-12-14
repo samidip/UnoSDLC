@@ -10,7 +10,7 @@ Run and validate every story in `DataMode=Mock` with the Uno App MCP. Convention
 - Unit tests green: `dotnet test tests/HearthCrumb.Core.Tests --filter FullyQualifiedName~Account` and
   `dotnet test tests/HearthCrumb.Data.Tests --filter FullyQualifiedName~Account`.
 
-## 2. Seeded Members (`src/HearthCrumb.Data/Mock/Seed/members.json`)
+## 2. Seeded Members (`src/HearthCrumb/Data/Mock/Seed/members.json`)
 
 | Seed | Sign-in | Data | Used by |
 |---|---|---|---|

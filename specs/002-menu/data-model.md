@@ -1,6 +1,6 @@
 # Data Model: Menu & Product Catalog (002-menu)
 
-**Phase 1 output** for [plan.md](plan.md). C# immutable records in `src/HearthCrumb.Core/Models/`
+**Phase 1 output** for [plan.md](plan.md). C# immutable records in `src/HearthCrumb/Core/Models/`
 (namespace `HearthCrumb.Core.Models`), names per the [glossary](../../sdlc/01-requirements/glossary.md).
 `Money` is foundation (F012). Ids are lowercase kebab-case slugs (e.g., `butter-croissant`) and are
 reused in AutomationIds. Records expose `Id` so MVUX key equality matches list items.
@@ -125,7 +125,7 @@ construction) so 004 can merge identical configurations (US-CART-01 S2).
 Relationships: `Category 1─* MenuItem 1─* OptionGroup 1─* Option`; `MenuItem *─* Store` via
 `StoreAvailability`; `MenuItem 1─* CartLine` (004); `Member *─* MenuItem` via `Favorite` (006).
 
-## Core rule classes — `src/HearthCrumb.Core/Rules/`
+## Core rule classes — `src/HearthCrumb/Core/Rules/`
 
 Static, pure, deterministic (time passed in). Each public method carries its `// MENU-FR-NNN` comment.
 
@@ -143,13 +143,13 @@ Static, pure, deterministic (time passed in). Each public method carries its `//
 ## Service interfaces (signatures filled into foundation files F013)
 
 ```csharp
-// src/HearthCrumb.Core/Services/IMenuService.cs (owner 002)
+// src/HearthCrumb/Core/Services/IMenuService.cs (owner 002)
 public interface IMenuService {
     ValueTask<StoreMenu> GetMenuAsync(string? storeId, CancellationToken ct);           // MENU-FR-001, -017 (offline cache)
     ValueTask<MenuItem?> GetMenuItemAsync(string menuItemId, string? storeId, CancellationToken ct); // null = removed
     ValueTask<IImmutableList<MenuItem>> SearchAsync(string query, string? storeId, CancellationToken ct); // MENU-FR-013
 }
-// src/HearthCrumb.Core/Services/IAvailabilityService.cs (owner 002)
+// src/HearthCrumb/Core/Services/IAvailabilityService.cs (owner 002)
 public interface IAvailabilityService {
     ValueTask<IImmutableList<StoreAvailability>> GetAvailabilityAsync(string storeId, CancellationToken ct);
     IAsyncEnumerable<IImmutableList<StoreAvailability>> ObserveAvailability(string storeId, CancellationToken ct); // MENU-FR-010
@@ -160,7 +160,7 @@ and honor `IMockControl` (`SetAvailability`, `SetOffline`, `SetNow`). Api implem
 [contracts/menu-api.yaml](contracts/menu-api.yaml) and write successful responses to `IOfflineCache`
 keys `menu:{storeId|catalog}` and `availability:{storeId}`.
 
-## Seed data — `src/HearthCrumb.Data/Mock/Seed/menu.json`, `availability.json`
+## Seed data — `src/HearthCrumb/Data/Mock/Seed/menu.json`, `availability.json`
 
 61 items in 7 categories (Breads 9, Pastries 10, Cakes & Tarts 8, Cookies & Bars 9, Savory 8,
 Drinks 12, Seasonal 5). Required fixtures for acceptance tests:

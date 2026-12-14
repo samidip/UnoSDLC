@@ -109,30 +109,30 @@ src/
 │   │   ├── HomeOptions.cs         # feature flags bound from configuration
 │   │   ├── HomeModel.cs           # MVUX partial record: 5 section feeds + commands
 │   │   ├── HomePage.xaml(.cs)     # FeedView per section, responsive layout
-│   └── Strings/en/Resources.resw  # edit: Home.* x:Uid strings
-├── HearthCrumb.Core/
-│   ├── Models/
-│   │   ├── FeaturedPlacement.cs
-│   │   ├── Announcement.cs        # + AnnouncementLink, AnnouncementLinkType
-│   │   ├── CachedContent.cs       # until FCR-01 lands
-│   │   ├── HomeFeaturedItem.cs
-│   │   ├── HomeStoreSummary.cs    # + StartOrderMode
-│   │   ├── LastOrderSummary.cs
-│   │   └── HomeGreeting.cs        # + TimeOfDay
-│   ├── Rules/
-│   │   ├── FeaturedRules.cs
-│   │   ├── HomeStoreRules.cs
-│   │   ├── LastOrderSummaryRules.cs
-│   │   ├── AnnouncementRules.cs
-│   │   └── GreetingRules.cs
-│   ├── Services/IContentService.cs   # fill signatures (F013 stub)
-│   └── Telemetry/TelemetryEvents.cs  # edit: Home constants
-└── HearthCrumb.Data/
-    ├── Mock/MockContentService.cs
-    ├── Mock/Seed/content.json
-    ├── Api/ApiContentService.cs
-    ├── Api/openapi.yaml              # edit: append home-api.yaml
-    └── ServiceCollectionExtensions.cs # edit: register IContentService
+│   ├── Strings/en/Resources.resw  # edit: Home.* x:Uid strings
+│   ├── Core/
+│   │   ├── Models/
+│   │   │   ├── FeaturedPlacement.cs
+│   │   │   ├── Announcement.cs        # + AnnouncementLink, AnnouncementLinkType
+│   │   │   ├── CachedContent.cs       # until FCR-01 lands
+│   │   │   ├── HomeFeaturedItem.cs
+│   │   │   ├── HomeStoreSummary.cs    # + StartOrderMode
+│   │   │   ├── LastOrderSummary.cs
+│   │   │   └── HomeGreeting.cs        # + TimeOfDay
+│   │   ├── Rules/
+│   │   │   ├── FeaturedRules.cs
+│   │   │   ├── HomeStoreRules.cs
+│   │   │   ├── LastOrderSummaryRules.cs
+│   │   │   ├── AnnouncementRules.cs
+│   │   │   └── GreetingRules.cs
+│   │   ├── Services/IContentService.cs   # fill signatures (F013 stub)
+│   │   └── Telemetry/TelemetryEvents.cs  # edit: Home constants
+│   └── Data/
+│       ├── Mock/MockContentService.cs
+│       ├── Mock/Seed/content.json
+│       ├── Api/ApiContentService.cs
+│       ├── Api/openapi.yaml              # edit: append home-api.yaml
+│       └── ServiceCollectionExtensions.cs # edit: register IContentService
 tests/
 ├── HearthCrumb.Core.Tests/Home/      # FeaturedRulesTests, HomeStoreRulesTests, LastOrderSummaryRulesTests,
 │                                     #   AnnouncementRulesTests, GreetingRulesTests

@@ -70,21 +70,21 @@ exhaustive tests.
 specs/005-order/
 ├── plan.md  research.md  data-model.md  quickstart.md  tasks.md
 └── contracts/
-    ├── order-api.yaml          # OpenAPI 3.1, merged into src/HearthCrumb.Data/Api/openapi.yaml
+    ├── order-api.yaml          # OpenAPI 3.1, merged into src/HearthCrumb/Data/Api/openapi.yaml
     └── ui-contract.md          # routes, AutomationIds, telemetry, ActiveOrderBanner
 ```
 
 ### Source code (files added inside foundation folders only)
 
 ```text
-src/HearthCrumb.Core/
+src/HearthCrumb/Core/
 ├── Models/        Order.cs  OrderStatus.cs  PickupTime.cs  PickupSlot.cs  Payment.cs  Receipt.cs
 │                  CustomerContact.cs  DeliveryDetails.cs  Checkout.cs  OrderQueries.cs
 ├── Rules/         PickupSlotRules.cs  OrderStatusRules.cs  CheckoutRules.cs  OrderLinkRules.cs
 │                  NotificationPromptRules.cs  ReorderRules.cs  DeliveryRules.cs
 ├── Services/      ICheckoutService.cs  IPaymentService.cs  IOrderService.cs  INotificationService.cs
 └── Telemetry/     TelemetryEvents.Order.cs
-src/HearthCrumb.Data/
+src/HearthCrumb/Data/
 ├── Mock/          MockOrderBackOffice.cs  MockCheckoutService.cs  MockOrderService.cs  MockPaymentService.cs
 │   └── Seed/      orders.json
 └── Api/           ApiCheckoutService.cs  ApiOrderService.cs  (Kiota client from order-api.yaml)
@@ -115,7 +115,7 @@ tests/
 ```
 
 **Structure decision**: Foundation's three-project layout, unchanged. Domain rules in Core, mock/live services in
-Data, pages/models/platform seams in the app. Service interfaces live in `HearthCrumb.Core/Services/`
+Data, pages/models/platform seams in the app. Service interfaces live in `src/HearthCrumb/Core/Services/`
 (foundation Services table; see FCR-01).
 
 ## Cross-spec dependencies
@@ -132,7 +132,7 @@ Data, pages/models/platform seams in the app. Service interfaces live in `Hearth
 
 | ID | Request | Reason |
 |---|---|---|
-| FCR-01 | Resolve the location of `IPaymentService` / `INotificationService`: Services table says Core, F032 says `Infrastructure/Platform/`. 005 assumes interfaces in `HearthCrumb.Core/Services/` and implementations in `Infrastructure/Platform/`. | Mock implementations in `HearthCrumb.Data` must reference the interface |
+| FCR-01 | Resolve the location of `IPaymentService` / `INotificationService`: Services table says Core, F032 says `Infrastructure/Platform/`. 005 assumes interfaces in `src/HearthCrumb/Core/Services/` and implementations in `Infrastructure/Platform/`. | Mock implementations in `HearthCrumb.Data` must reference the interface |
 | FCR-02 | `IMockControl.FailNextPayment(string declineCode = "card_declined")`, new `DropNextSubmitResponse()` (back-office processes the submit but the client sees a timeout), and a DevPanel read-out `DevPanel.LastOrderLink` (guest status token of the last order). | Deterministic tests for decline reasons and the lost-response case of NFR-REL-03 |
 | FCR-03 | Define `IShareService` members `SaveAsync(byte[] bytes, string fileName, string mimeType)`, `ShareUriAsync(Uri uri, string title, string text)`, `bool CanPrint`, and `ILauncherService.LaunchAsync(Uri)`. | Receipt save/print/share and `.ics` / `tel:` (R-06, R-07) |
 | FCR-04 | Extend `OrderStatus` with `OutForDelivery`, `Delivered` in R3 only (gated PD-08). | US-ORDER-08 S3 |

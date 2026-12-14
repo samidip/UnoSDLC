@@ -48,12 +48,12 @@ Treat them as frozen: if you need a change to a seam you don't own, don't make i
   and add your entries in one block `<!-- ==== <Area> ==== -->` inserted just before `</root>`.
 - **Data**: services implement the Core interfaces. Mock services call `await control.SimulateRequestAsync("<AREA>", ct)` first, read seeds with
   `SeedLoader.Load<T>`, use `IClock` for time, and publish changes as `EntityMessage<T>` (or the spec's message record) via `IMessenger`.
-  Register them in `src/HearthCrumb.Data/ServiceCollectionExtensions.<Area>.cs` by implementing the partial methods
+  Register them in `src/HearthCrumb/Data/ServiceCollectionExtensions.<Area>.cs` by implementing the partial methods
   `Add<Area>Shared` / `Add<Area>Mock` / `Add<Area>Api` (Api may stay unimplemented in I1: leave the partial empty and say so).
   App-side services (platform seams, presentation services) go in `src/HearthCrumb/Infrastructure/AppServices.<Area>.cs` via the partial `Add<Area>`.
   Mock controls go in `IMockControl.<Area>.cs` + `MockControl.<Area>.cs` (use `Update(() => …)` to change state and raise `Changed`;
   implement `partial void Reset<Area>()`). Named scenarios: `services.AddSingleton(new MockScenario(...))` in your `Add<Area>Mock`.
-- **Rules**: business rules live in `src/HearthCrumb.Core/Rules/` as pure static methods with `// <AREA>-FR-NNN` comments, so they get fast unit tests.
+- **Rules**: business rules live in `src/HearthCrumb/Core/Rules/` as pure static methods with `// <AREA>-FR-NNN` comments, so they get fast unit tests.
 - **Telemetry**: track the events your plan names via `ITelemetry` with constants in `TelemetryEvents.<Area>.cs`.
 - **Traceability**: put the story ID (`US-<AREA>-NN`) in the XML doc comment of each page, model, service and rule class you write for it.
   Test names are `<StoryId>_S<n>_<Behavior>` with underscores (`US_STORE_03_S1_SearchByCityListsMatches`), one per acceptance scenario where it is
@@ -98,8 +98,8 @@ Treat them as frozen: if you need a change to a seam you don't own, don't make i
 
 | Area | Your folders and files |
 |---|---|
-| any | `src/HearthCrumb.Core/Rules/<YourRules>.cs` and `*.<Area>.cs` partials · `src/HearthCrumb.Core/Telemetry/TelemetryEvents.<Area>.cs` · `src/HearthCrumb.Data/Mock/*<Area-noun>*` · `src/HearthCrumb.Data/Mock/IMockControl.<Area>.cs`, `MockControl.<Area>.cs` · `src/HearthCrumb.Data/ServiceCollectionExtensions.<Area>.cs` · `src/HearthCrumb/Presentation/<AreaFolder>/**` · `src/HearthCrumb/Infrastructure/AppServices.<Area>.cs` · `tests/*/<Area>/**` · your block in `Strings/en/Resources.resw` |
-| Stores (003) | also `src/HearthCrumb.Data/Shared/PickupStoreService.cs`, `src/HearthCrumb/Presentation/Controls/StoreChip.*`, `src/HearthCrumb/Presentation/Shell/MainModel.Stores.cs` (adds `IFeed<string> StoreName`), `Infrastructure/Platform/Location*` |
+| any | `src/HearthCrumb/Core/Rules/<YourRules>.cs` and `*.<Area>.cs` partials · `src/HearthCrumb/Core/Telemetry/TelemetryEvents.<Area>.cs` · `src/HearthCrumb/Data/Mock/*<Area-noun>*` · `src/HearthCrumb/Data/Mock/IMockControl.<Area>.cs`, `MockControl.<Area>.cs` · `src/HearthCrumb/Data/ServiceCollectionExtensions.<Area>.cs` · `src/HearthCrumb/Presentation/<AreaFolder>/**` · `src/HearthCrumb/Infrastructure/AppServices.<Area>.cs` · `tests/*/<Area>/**` · your block in `Strings/en/Resources.resw` |
+| Stores (003) | also `src/HearthCrumb/Data/Shared/PickupStoreService.cs`, `src/HearthCrumb/Presentation/Controls/StoreChip.*`, `src/HearthCrumb/Presentation/Shell/MainModel.Stores.cs` (adds `IFeed<string> StoreName`), `Infrastructure/Platform/Location*` |
 | Menu (002) | also `Presentation/Controls/AvailabilityTag.*`, `ProductCard.*`, `DietaryTag.*`, `PriceText.*`, `AllergenList.*` |
 | Cart (004) | also `Presentation/Controls/CartBadge.*` (+ `CartBadgeModel`), `QuantityStepper.*`, `PriceSummary.*`, `Presentation/Shell/MainModel.Cart.cs` (adds `IFeed<int> CartCount`) |
 | Order (005) | also `Presentation/Controls/OrderProgress.*`, `ActiveOrderBanner.*` (fill the I0 host), `Infrastructure/Platform/Payment*`, `Notification*` |
@@ -114,9 +114,7 @@ Other agents build at the same time. Use your own artifacts path so builds don't
 
 ```bash
 A=/private/tmp/claude-501/s/582544030104/scratchpad/artifacts-<area>
-dotnet build src/HearthCrumb.Core/HearthCrumb.Core.csproj --artifacts-path $A
-dotnet build src/HearthCrumb.Data/HearthCrumb.Data.csproj --artifacts-path $A
-dotnet build src/HearthCrumb/HearthCrumb.csproj -f net10.0-desktop --artifacts-path $A
+dotnet build src/HearthCrumb/HearthCrumb.csproj -f net10.0-desktop --artifacts-path $A   # includes Core/ and Data/
 dotnet test tests/HearthCrumb.Core.Tests --artifacts-path $A
 dotnet test tests/HearthCrumb.Data.Tests --artifacts-path $A
 dotnet build tests/HearthCrumb.UITests --artifacts-path $A

@@ -151,7 +151,7 @@ devices); `IShareService` save (rejected for R1: platform differences; the launc
 
 **Decision**: Foundation `LoggingTelemetry` (F031) already "honors the analytics consent flag". 006
 supplies the flag. **FCR-3**: add `IAnalyticsConsent { bool IsGranted { get; } event Changed; }` to
-`src/HearthCrumb.Core/Telemetry/`. `LoggingTelemetry` drops non-essential events when not granted.
+`src/HearthCrumb/Core/Telemetry/`. `LoggingTelemetry` drops non-essential events when not granted.
 006 implements `AnalyticsConsentStore` (device `IKeyValueStorage`, so it works for Guests), and
 `SettingsModel` updates it immediately (US-ACCT-06 S2). For Members, `IAccountService.UpdatePreferencesAsync`
 syncs it. On sign-in, the more restrictive of device and account values wins.

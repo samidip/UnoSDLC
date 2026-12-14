@@ -23,7 +23,7 @@ running app. Conventions are in the [foundation plan](../../sdlc/02-planning/fou
   dotnet test tests/HearthCrumb.Data.Tests --filter FullyQualifiedName~Home
   ```
 
-## 2. Seed data (`src/HearthCrumb.Data/Mock/Seed/content.json`)
+## 2. Seed data (`src/HearthCrumb/Data/Mock/Seed/content.json`)
 
 | Content | Seed |
 |---|---|

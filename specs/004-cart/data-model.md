@@ -2,7 +2,7 @@
 
 **Phase 1 output** · **Date**: 2026-12-07 · **Plan**: [plan.md](plan.md) · **Research**: [research.md](research.md)
 
-All records are immutable C# `record`s in `src/HearthCrumb.Core/Models/` (namespace
+All records are immutable C# `record`s in `src/HearthCrumb/Core/Models/` (namespace
 `HearthCrumb.Core.Models`), named per the [glossary](../../sdlc/01-requirements/glossary.md).
 Collections are `IImmutableList<T>`. Money uses the foundation `Money` record (F012).
 
@@ -15,7 +15,7 @@ Collections are `IImmutableList<T>`. Money uses the foundation `Money` record (F
 | `Store` (incl. `TaxRate`, see plan.md cross-spec dependencies), `PickupStoreSelection` | defined in [specs/003-stores/data-model.md](../003-stores/data-model.md) |
 | `Order` (consumes `Cart` at checkout start) | defined in [specs/005-order/data-model.md](../005-order/data-model.md) |
 | `CustomerAccount` (Member identity for the Cart owner) | defined in [specs/006-customer-account/data-model.md](../006-customer-account/data-model.md) |
-| `Money` | foundation F012, `src/HearthCrumb.Core/Models/Common.cs` |
+| `Money` | foundation F012, `src/HearthCrumb/Core/Models/Common.cs` |
 
 ## Owned entities
 
@@ -125,7 +125,7 @@ Computed only by `CartRules.Summarize` (CART-FR-005). Tax = rate of `Store.TaxRa
 | `CartNotice(Guid NoticeId, CartNoticeKind Kind, IImmutableList<string> Args, DateTimeOffset CreatedAt)`; `CartNoticeKind { Merged, Expired, PriceChanged, StoreChanged, SyncConflict, PromoRemoved, LineLimitReached, CartLimitReached }` | `Models/CartNotice.cs` | Localized via `x:Uid` `Cart.Notice.<Kind>` |
 | `PendingCartOperation(Guid OperationId, CartOperationKind Kind, Guid? LineId, CartLine? Payload, DateTimeOffset BaseUpdatedAt)` | `Models/PendingCartOperation.cs` | Offline outbox (research R4) |
 
-## Rule classes (pure, `src/HearthCrumb.Core/Rules/`)
+## Rule classes (pure, `src/HearthCrumb/Core/Rules/`)
 
 | Class / method | Enforces | Notes |
 |---|---|---|

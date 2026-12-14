@@ -4,7 +4,7 @@ info:
   version: 0.1.0
   description: >
     Owned endpoints /auth/*, /account/*, /favorites/*, /loyalty/*. Merged into
-    src/HearthCrumb.Data/Api/openapi.yaml (foundation F017). Errors never reveal whether an
+    src/HearthCrumb/Data/Api/openapi.yaml (foundation F017). Errors never reveal whether an
     email is registered (ACCT-FR-007). Card data never appears (NFR-SEC-01).
 servers:
   - url: https://api.hearthandcrumb.example/v1

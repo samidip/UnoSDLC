@@ -1,6 +1,6 @@
 # Data Model: Home & Discovery (001-home)
 
-**Plan**: [plan.md](plan.md) · Conventions: [foundation plan](../../sdlc/02-planning/foundation/plan.md#conventions). All records are C# immutable `record`s in `src/HearthCrumb.Core/Models/`. Names follow the [glossary](../../sdlc/01-requirements/glossary.md).
+**Plan**: [plan.md](plan.md) · Conventions: [foundation plan](../../sdlc/02-planning/foundation/plan.md#conventions). All records are C# immutable `record`s in `src/HearthCrumb/Core/Models/`. Names follow the [glossary](../../sdlc/01-requirements/glossary.md).
 
 ## Owned entities (persisted by the back-office, API `/content/*`)
 
@@ -95,7 +95,7 @@ LastOrderSummary  ← Order (005)              HomeGreeting ← Profile × Loyal
 **Home store card (`StartOrderMode`)**:
 `NoStore` → (store chosen) → `Asap` ⇄ `Scheduled` (as `IClock` crosses opening and closing times, re-evaluated every 5 min). Either state → `Unavailable` when the store stops accepting orders. `Unavailable` → `Asap`/`Scheduled` when it resumes, or when the customer chooses another store.
 
-## Core rules (`src/HearthCrumb.Core/Rules/`)
+## Core rules (`src/HearthCrumb/Core/Rules/`)
 
 All rules are pure static methods. Time comes in as an argument, never from `DateTime.Now`. Each method carries its `// HOME-FR-NNN` comments.
 
@@ -110,7 +110,7 @@ All rules are pure static methods. Time comes in as an argument, never from `Dat
 
 HOME-FR-010 and HOME-FR-011 are enforced in `HomeModel` (separate feeds) and in the `IContentService` implementations (cache-through), not in Core rules.
 
-## Service: `IContentService` (`src/HearthCrumb.Core/Services/IContentService.cs`, owner 001)
+## Service: `IContentService` (`src/HearthCrumb/Core/Services/IContentService.cs`, owner 001)
 
 ```csharp
 public interface IContentService

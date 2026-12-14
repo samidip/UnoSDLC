@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -20,6 +21,8 @@ public static class SeedLoader
     private static readonly ConcurrentDictionary<(string, Type), object> Cache = new();
 
     /// <summary>Loads <c>Mock/Seed/&lt;fileName&gt;</c>, e.g. <c>Load&lt;StoreSeed[]&gt;("stores.json")</c>.</summary>
+    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "Seed DTOs live in this assembly; LinkerConfig.xml keeps the HearthCrumb assembly untrimmed.")]
+    [UnconditionalSuppressMessage("AOT", "IL3050", Justification = "Reflection-based JSON on purpose for mock seed data; no NativeAOT target uses it.")]
     public static T Load<T>(string fileName) =>
         (T)Cache.GetOrAdd((fileName, typeof(T)), static key =>
         {

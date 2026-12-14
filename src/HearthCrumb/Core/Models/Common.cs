@@ -6,8 +6,41 @@ namespace HearthCrumb.Models;
 /// An amount of money in USD (glossary: prices are tax-exclusive). Arithmetic keeps full precision;
 /// <see cref="Round"/> applies half-away-from-zero to the cent, the rounding receipts use (F012).
 /// </summary>
-public readonly record struct Money(decimal Amount, string Currency = "USD") : IComparable<Money>
+/// <remarks>
+/// Written as a plain readonly struct with the members a <c>record struct</c> would generate (value equality,
+/// <c>with</c>, Deconstruct). Since Core lives in the single app project, MVUX would otherwise treat a source
+/// record struct as a bindable record and wrap every Money property; as a plain struct it stays a simple value.
+/// </remarks>
+public readonly struct Money : IComparable<Money>, IEquatable<Money>
 {
+    public Money(decimal Amount, string Currency = "USD")
+    {
+        this.Amount = Amount;
+        this.Currency = Currency;
+    }
+
+    public decimal Amount { get; init; }
+
+    public string Currency { get; init; }
+
+    public void Deconstruct(out decimal Amount, out string Currency)
+    {
+        Amount = this.Amount;
+        Currency = this.Currency;
+    }
+
+    public bool Equals(Money other) =>
+        EqualityComparer<decimal>.Default.Equals(Amount, other.Amount)
+        && EqualityComparer<string>.Default.Equals(Currency, other.Currency);
+
+    public override bool Equals(object? obj) => obj is Money other && Equals(other);
+
+    public override int GetHashCode() => HashCode.Combine(Amount, Currency);
+
+    public static bool operator ==(Money a, Money b) => a.Equals(b);
+
+    public static bool operator !=(Money a, Money b) => !a.Equals(b);
+
     public static Money Zero { get; } = new(0m);
 
     public static Money Usd(decimal amount) => new(amount);

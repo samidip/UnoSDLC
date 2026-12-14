@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+using KeyAttribute = System.ComponentModel.DataAnnotations.KeyAttribute;
 
 namespace HearthCrumb.Models;
 
