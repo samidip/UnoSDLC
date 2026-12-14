@@ -29,9 +29,9 @@ Don't start the app yourself first: the runner does it. Don't run the tests unle
 |---|---|
 | all | `node tests/mcp-ui/runner/run.mjs` |
 | some tests | `node tests/mcp-ui/runner/run.mjs <id> [<id>…]` (ids: `--list`) |
-| one screen | `node tests/mcp-ui/runner/run.mjs --screen <Shell, StorePicker, Menu, ItemDetail, Cart, Checkout or OrderStatus>` |
+| one screen | `node tests/mcp-ui/runner/run.mjs --screen <Shell, Home, StorePicker, Menu, ItemDetail, Cart, Checkout, OrderStatus, SignUp or Settings>` |
 
-Use a 10-minute timeout; the whole suite takes about 50 s once the app is up. The command exits 1 if any test fails.
+Use a 10-minute timeout; the whole suite (47 tests) takes about 3 minutes once the app is up. The command exits 1 if any test fails.
 For a failure, show the failing step's error and Read the `failure` screenshot under
 `tests/mcp-ui/results/<run-id>/<test-id>/`. Tell the user whether the cause is the app or the test.
 

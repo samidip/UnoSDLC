@@ -1,0 +1,51 @@
+{
+  "id": "home-fresh-today",
+  "title": "Home shows what's fresh today at the Pickup Store, with price and availability, and hides sold-out items",
+  "screen": "Home",
+  "area": "HOME",
+  "stories": [
+    "US-HOME-01"
+  ],
+  "refs": [
+    "HOME-FR-001",
+    "HOME-FR-002"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/Home-Compact.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "home-us01-elm-street",
+    "tab": "Home"
+  },
+  "steps": [
+    {
+      "expect": "Home.FeaturedSection",
+      "visible": true,
+      "timeout": 10000
+    },
+    {
+      "expect": "Home.Featured.Item.almond-croissant.Name",
+      "equals": "Almond croissant"
+    },
+    {
+      "expect": "Home.Featured.Item.almond-croissant.Price",
+      "equals": "$4.75"
+    },
+    {
+      "expect": "Home.Featured.Item.sourdough-loaf.Availability",
+      "contains": "11:00",
+      "say": "Expect the sourdough loaf to say when it's available (S2)"
+    },
+    {
+      "expect": "Home.Featured.Item.butter-croissant",
+      "absent": true,
+      "say": "Expect the sold-out butter croissant to be hidden"
+    },
+    {
+      "expect": "Home.ChooseStorePrompt",
+      "absent": true
+    },
+    {
+      "screenshot": "Fresh today at Elm Street"
+    }
+  ]
+}

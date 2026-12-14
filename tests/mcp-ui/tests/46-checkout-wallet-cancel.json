@@ -1,0 +1,66 @@
+{
+  "id": "checkout-wallet-cancel",
+  "title": "Dismissing the wallet sheet leaves checkout unchanged and charges nothing",
+  "screen": "Checkout",
+  "area": "ORDER",
+  "stories": [
+    "US-ORDER-01"
+  ],
+  "refs": [
+    "ORDER-FR-004"
+  ],
+  "mockup": "sdlc/03-design/mockups/checkout/Checkout-States.png",
+  "setup": {
+    "size": "compact",
+    "scenario": [
+      "cart-with-items",
+      "order-wallet-cancel-next"
+    ]
+  },
+  "steps": [
+    {
+      "invoke": "CartBadge.Button"
+    },
+    {
+      "invoke": "Cart.Checkout"
+    },
+    {
+      "type": "Checkout.Contact.Name",
+      "text": "Test Guest"
+    },
+    {
+      "type": "Checkout.Contact.Email",
+      "text": "guest@example.com"
+    },
+    {
+      "type": "Checkout.Contact.Phone",
+      "text": "2065550100"
+    },
+    {
+      "invoke": "Checkout.PaymentMethod.GooglePay"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "expect": "Checkout.Page",
+      "visible": true
+    },
+    {
+      "expect": "Checkout.Error",
+      "absent": true
+    },
+    {
+      "expect": "OrderConfirmation.OrderNumber",
+      "absent": true
+    },
+    {
+      "expect": "Checkout.Contact.Name",
+      "equals": "Test Guest",
+      "say": "Expect the contact details kept"
+    },
+    {
+      "screenshot": "Still on checkout"
+    }
+  ]
+}

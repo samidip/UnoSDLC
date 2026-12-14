@@ -1,0 +1,38 @@
+{
+  "id": "home-sellout-backfill",
+  "title": "When a featured item sells out, its tile disappears and the next item fills in",
+  "screen": "Home",
+  "area": "HOME",
+  "stories": [
+    "US-HOME-01"
+  ],
+  "refs": [
+    "HOME-FR-001",
+    "HOME-FR-002"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/Home-Compact.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "home-us01-sourdough-sold-out",
+    "tab": "Home"
+  },
+  "steps": [
+    {
+      "expect": "Home.FeaturedSection",
+      "visible": true,
+      "timeout": 10000
+    },
+    {
+      "expect": "Home.Featured.Item.sourdough-loaf",
+      "absent": true
+    },
+    {
+      "expect": "Home.Featured.Item.pain-au-chocolat",
+      "visible": true,
+      "say": "Expect pain au chocolat to backfill the sourdough slot"
+    },
+    {
+      "screenshot": "Sourdough sold out"
+    }
+  ]
+}

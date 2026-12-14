@@ -1,0 +1,88 @@
+{
+  "id": "signup-create-account",
+  "title": "A guest creates an account with email and is signed in as a Member",
+  "screen": "SignUp",
+  "area": "ACCT",
+  "stories": [
+    "US-ACCT-01"
+  ],
+  "refs": [
+    "ACCT-FR-001",
+    "ACCT-FR-002"
+  ],
+  "mockup": "sdlc/03-design/mockups/auth/SignUp-Compact.png",
+  "setup": {
+    "size": "compact",
+    "tab": "Account"
+  },
+  "steps": [
+    {
+      "invoke": "Account.SignUp"
+    },
+    {
+      "expect": "SignUp.Page",
+      "visible": true
+    },
+    {
+      "type": "SignUp.Name",
+      "text": "Test Member"
+    },
+    {
+      "type": "SignUp.Email",
+      "text": "new.member@example.com"
+    },
+    {
+      "type": "SignUp.Password",
+      "text": "warm rye loaf daily"
+    },
+    {
+      "expect": "SignUp.PasswordStrength",
+      "contains": "Strong"
+    },
+    {
+      "expect": "SignUp.MarketingConsent",
+      "checked": false,
+      "say": "Expect offers email off by default"
+    },
+    {
+      "toggle": "SignUp.AcceptTerms"
+    },
+    {
+      "screenshot": "Filled in"
+    },
+    {
+      "invoke": "SignUp.Submit"
+    },
+    {
+      "expect": "SignUp.CheckEmail.Title",
+      "equals": "Welcome, Test",
+      "timeout": 10000,
+      "say": "Expect a welcome by first name"
+    },
+    {
+      "expect": "SignUp.CheckEmail.Message",
+      "contains": "new.member@example.com"
+    },
+    {
+      "screenshot": "Check your email"
+    },
+    {
+      "invoke": "SignUp.CheckEmail.Done"
+    },
+    {
+      "expect": "Account.Header.Name",
+      "equals": "Test Member"
+    },
+    {
+      "expect": "Account.Header.Email",
+      "equals": "new.member@example.com"
+    },
+    {
+      "expect": "Account.VerifyBanner",
+      "visible": true
+    },
+    {
+      "screenshot": "Member account"
+    }
+  ]
+}

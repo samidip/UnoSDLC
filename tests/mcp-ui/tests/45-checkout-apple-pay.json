@@ -1,0 +1,67 @@
+{
+  "id": "checkout-apple-pay",
+  "title": "With wallets available, a guest pays with Apple Pay and gets an order number",
+  "screen": "Checkout",
+  "area": "ORDER",
+  "stories": [
+    "US-ORDER-01"
+  ],
+  "refs": [
+    "ORDER-FR-001",
+    "ORDER-FR-004"
+  ],
+  "mockup": "sdlc/03-design/mockups/checkout/Checkout-Compact.png",
+  "setup": {
+    "size": "compact",
+    "scenario": [
+      "cart-with-items",
+      "order-wallets-all"
+    ]
+  },
+  "steps": [
+    {
+      "invoke": "CartBadge.Button"
+    },
+    {
+      "invoke": "Cart.Checkout"
+    },
+    {
+      "expect": "Checkout.PaymentMethod.ApplePay",
+      "visible": true
+    },
+    {
+      "expect": "Checkout.PaymentMethod.GooglePay",
+      "visible": true
+    },
+    {
+      "expect": "Checkout.PaymentMethod.Card",
+      "visible": true
+    },
+    {
+      "screenshot": "Wallets offered"
+    },
+    {
+      "type": "Checkout.Contact.Name",
+      "text": "Test Guest"
+    },
+    {
+      "type": "Checkout.Contact.Email",
+      "text": "guest@example.com"
+    },
+    {
+      "type": "Checkout.Contact.Phone",
+      "text": "2065550100"
+    },
+    {
+      "invoke": "Checkout.PaymentMethod.ApplePay"
+    },
+    {
+      "expect": "OrderConfirmation.OrderNumber",
+      "matches": "^#A\\d+$",
+      "timeout": 15000
+    },
+    {
+      "screenshot": "Order confirmation"
+    }
+  ]
+}

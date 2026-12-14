@@ -1,0 +1,40 @@
+{
+  "id": "home-featured-retry",
+  "title": "If Home can't load what's fresh, Try again loads it",
+  "screen": "Home",
+  "area": "HOME",
+  "stories": [
+    "US-HOME-01"
+  ],
+  "refs": [
+    "HOME-FR-010"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/HomeCart-States.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "home-featured-fails",
+    "tab": "Home"
+  },
+  "steps": [
+    {
+      "expect": "Home.Featured.Error",
+      "visible": true,
+      "timeout": 10000
+    },
+    {
+      "screenshot": "Couldn't load"
+    },
+    {
+      "invoke": "Home.Featured.Retry"
+    },
+    {
+      "expect": "Home.Featured.Item.almond-croissant.Price",
+      "equals": "$4.75",
+      "timeout": 10000
+    },
+    {
+      "expect": "Home.Featured.Error",
+      "absent": true
+    }
+  ]
+}

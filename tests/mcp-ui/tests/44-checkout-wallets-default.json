@@ -1,0 +1,40 @@
+{
+  "id": "checkout-wallets-default",
+  "title": "On desktop, checkout offers card only unless a wallet is available",
+  "screen": "Checkout",
+  "area": "ORDER",
+  "stories": [
+    "US-ORDER-01"
+  ],
+  "refs": [
+    "ORDER-FR-004"
+  ],
+  "mockup": "sdlc/03-design/mockups/checkout/Checkout-Compact.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "cart-with-items"
+  },
+  "steps": [
+    {
+      "invoke": "CartBadge.Button"
+    },
+    {
+      "invoke": "Cart.Checkout"
+    },
+    {
+      "expect": "Checkout.PaymentMethod.Card",
+      "visible": true
+    },
+    {
+      "expect": "Checkout.PaymentMethod.ApplePay",
+      "absent": true
+    },
+    {
+      "expect": "Checkout.PaymentMethod.GooglePay",
+      "absent": true
+    },
+    {
+      "screenshot": "Card only"
+    }
+  ]
+}

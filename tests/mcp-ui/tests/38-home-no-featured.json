@@ -1,0 +1,33 @@
+{
+  "id": "home-no-featured",
+  "title": "With every featured item sold out, Home shows the store's top categories instead",
+  "screen": "Home",
+  "area": "HOME",
+  "stories": [
+    "US-HOME-01"
+  ],
+  "refs": [
+    "HOME-FR-001",
+    "HOME-FR-002"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/HomeCart-States.png",
+  "setup": {
+    "size": "compact",
+    "scenario": "home-us01-no-featured",
+    "tab": "Home"
+  },
+  "steps": [
+    {
+      "expect": "Home.TopCategories",
+      "visible": true,
+      "timeout": 10000
+    },
+    {
+      "expect": "Home.Featured.List",
+      "absent": true
+    },
+    {
+      "screenshot": "Top categories"
+    }
+  ]
+}

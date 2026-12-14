@@ -1,0 +1,60 @@
+{
+  "id": "signup-email-unavailable",
+  "title": "Signing up with an email that already has an account offers sign in or reset, without saying whether it exists",
+  "screen": "SignUp",
+  "area": "ACCT",
+  "stories": [
+    "US-ACCT-01"
+  ],
+  "refs": [
+    "ACCT-FR-001"
+  ],
+  "mockup": "sdlc/03-design/mockups/auth/SignUp-Compact.png",
+  "setup": {
+    "size": "compact",
+    "tab": "Account"
+  },
+  "steps": [
+    {
+      "invoke": "Account.SignUp"
+    },
+    {
+      "type": "SignUp.Name",
+      "text": "Rosa"
+    },
+    {
+      "type": "SignUp.Email",
+      "text": "rosa@example.com"
+    },
+    {
+      "type": "SignUp.Password",
+      "text": "warm rye loaf daily"
+    },
+    {
+      "toggle": "SignUp.AcceptTerms"
+    },
+    {
+      "invoke": "SignUp.Submit"
+    },
+    {
+      "expect": "SignUp.EmailUnavailable",
+      "visible": true,
+      "timeout": 10000
+    },
+    {
+      "expect": "SignUp.EmailUnavailable.SignIn",
+      "visible": true
+    },
+    {
+      "expect": "SignUp.EmailUnavailable.Reset",
+      "visible": true
+    },
+    {
+      "expect": "SignUp.CheckEmail",
+      "absent": true
+    },
+    {
+      "screenshot": "Email can't be used"
+    }
+  ]
+}

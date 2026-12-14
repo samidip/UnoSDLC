@@ -1,0 +1,59 @@
+{
+  "id": "checkout-wallet-decline",
+  "title": "A declined wallet payment explains what happened and offers a card",
+  "screen": "Checkout",
+  "area": "ORDER",
+  "stories": [
+    "US-ORDER-01"
+  ],
+  "refs": [
+    "ORDER-FR-004"
+  ],
+  "mockup": "sdlc/03-design/mockups/checkout/Checkout-States.png",
+  "setup": {
+    "size": "compact",
+    "scenario": [
+      "cart-with-items",
+      "order-wallet-decline-next"
+    ]
+  },
+  "steps": [
+    {
+      "invoke": "CartBadge.Button"
+    },
+    {
+      "invoke": "Cart.Checkout"
+    },
+    {
+      "type": "Checkout.Contact.Name",
+      "text": "Test Guest"
+    },
+    {
+      "type": "Checkout.Contact.Email",
+      "text": "guest@example.com"
+    },
+    {
+      "type": "Checkout.Contact.Phone",
+      "text": "2065550100"
+    },
+    {
+      "invoke": "Checkout.PaymentMethod.ApplePay"
+    },
+    {
+      "expect": "Checkout.Error",
+      "visible": true,
+      "timeout": 10000
+    },
+    {
+      "expect": "Checkout.ChooseOtherMethod",
+      "visible": true
+    },
+    {
+      "expect": "OrderConfirmation.OrderNumber",
+      "absent": true
+    },
+    {
+      "screenshot": "Apple Pay declined"
+    }
+  ]
+}

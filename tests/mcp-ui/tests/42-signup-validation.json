@@ -1,0 +1,87 @@
+{
+  "id": "signup-validation",
+  "title": "Sign-up explains an invalid email, a short password and the required Terms as you fill it in",
+  "screen": "SignUp",
+  "area": "ACCT",
+  "stories": [
+    "US-ACCT-01"
+  ],
+  "refs": [
+    "ACCT-FR-001"
+  ],
+  "mockup": "sdlc/03-design/mockups/auth/SignUp-Compact.png",
+  "setup": {
+    "size": "compact",
+    "tab": "Account"
+  },
+  "steps": [
+    {
+      "invoke": "Account.SignUp"
+    },
+    {
+      "expect": "SignUp.Page",
+      "visible": true
+    },
+    {
+      "type": "SignUp.Email",
+      "text": "not-an-email"
+    },
+    {
+      "expect": "SignUp.Email.Error",
+      "equals": "Enter an email like name@example.com"
+    },
+    {
+      "type": "SignUp.Password",
+      "text": "short"
+    },
+    {
+      "expect": "SignUp.Password.Error",
+      "equals": "Use at least 10 characters"
+    },
+    {
+      "expect": "SignUp.PasswordStrength",
+      "contains": "Too short"
+    },
+    {
+      "toggle": "SignUp.AcceptTerms"
+    },
+    {
+      "toggle": "SignUp.AcceptTerms"
+    },
+    {
+      "expect": "SignUp.AcceptTerms.Error",
+      "equals": "Accept the Terms to create your account",
+      "say": "Expect the Terms error after unticking them"
+    },
+    {
+      "screenshot": "Errors"
+    },
+    {
+      "type": "SignUp.Email",
+      "text": "@example.com",
+      "say": "Type the rest of a valid email"
+    },
+    {
+      "expect": "SignUp.Email.Error",
+      "absent": true
+    },
+    {
+      "type": "SignUp.Password",
+      "text": " rye loaf daily"
+    },
+    {
+      "expect": "SignUp.Password.Error",
+      "absent": true
+    },
+    {
+      "toggle": "SignUp.AcceptTerms"
+    },
+    {
+      "expect": "SignUp.AcceptTerms.Error",
+      "absent": true
+    },
+    {
+      "screenshot": "Errors cleared"
+    }
+  ]
+}

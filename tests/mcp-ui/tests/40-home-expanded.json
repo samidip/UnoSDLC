@@ -1,0 +1,32 @@
+{
+  "id": "home-expanded",
+  "title": "Home on a wide window lays the featured tiles out in several columns",
+  "screen": "Home",
+  "area": "HOME",
+  "stories": [
+    "US-HOME-01"
+  ],
+  "refs": [
+    "HOME-FR-001"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/Home-Expanded.png",
+  "setup": {
+    "size": "expanded",
+    "scenario": "home-us01-elm-street",
+    "tab": "Home"
+  },
+  "steps": [
+    {
+      "expect": "Home.FeaturedSection",
+      "visible": true,
+      "timeout": 10000
+    },
+    {
+      "expect": "Home.Featured.Item.almond-croissant.Price",
+      "equals": "$4.75"
+    },
+    {
+      "screenshot": "Fresh today, expanded"
+    }
+  ]
+}
