@@ -756,6 +756,13 @@
   <data name="Checkout.Contact.PhoneHint.Text" xml:space="preserve"><value>Only used if there is a problem with your order</value></data>
   <data name="Checkout.PaymentHeader.Text" xml:space="preserve"><value>Payment</value></data>
   <data name="Checkout.PaymentMethod.Card.Content" xml:space="preserve"><value>Credit or debit card</value></data>
+  <data name="Checkout.PaymentMethod.ApplePay.Content" xml:space="preserve"><value>Pay with Apple Pay</value></data>
+  <data name="Checkout.PaymentMethod.GooglePay.Content" xml:space="preserve"><value>Pay with Google Pay</value></data>
+  <data name="Checkout.OrPayByCard.Text" xml:space="preserve"><value>or pay by card</value></data>
+  <data name="Checkout.WalletName.ApplePay" xml:space="preserve"><value>Apple Pay</value></data>
+  <data name="Checkout.WalletName.GooglePay" xml:space="preserve"><value>Google Pay</value></data>
+  <data name="Checkout.Decline.Wallet.Format" xml:space="preserve"><value>Your {0} payment was declined. You haven't been charged and your cart is saved: try again or use a different card.</value></data>
+  <data name="Checkout.Decline.WalletUnavailable.Format" xml:space="preserve"><value>{0} isn't available on this device right now. You haven't been charged and your cart is saved: pay by card instead.</value></data>
   <data name="Checkout.CardSecure.Text" xml:space="preserve"><value>Entered in our payment partner's secure form. We never see your full card number.</value></data>
   <data name="Checkout.SummaryHeader.Text" xml:space="preserve"><value>Order summary</value></data>
   <data name="Checkout.SubtotalLabel.Text" xml:space="preserve"><value>Subtotal</value></data>

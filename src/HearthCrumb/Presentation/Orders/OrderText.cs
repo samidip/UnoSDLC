@@ -54,6 +54,18 @@ internal static class OrderText
             ? $"({e164[2..5]}) {e164[5..8]}-{e164[8..]}"
             : e164;
 
+    /// <summary>
+    /// Plain decline reason (US-ORDER-01 S6). Card codes keep their card wording; a wallet payment names the wallet and
+    /// points to the card form as the other method (WI-ORDER-01b).
+    /// </summary>
+    public static string DeclineReason(string? code, PaymentMethodType method) =>
+        PaymentMethodRules.IsWallet(method)
+            ? Strings.Format(code == "wallet_unavailable" ? "Checkout.Decline.WalletUnavailable.Format" : "Checkout.Decline.Wallet.Format", WalletName(method))
+            : DeclineReason(code);
+
+    /// <summary>"Apple Pay" / "Google Pay" (brand names, not translated).</summary>
+    public static string WalletName(PaymentMethodType method) => Strings.Get($"Checkout.WalletName.{method}");
+
     public static string DeclineReason(string? code) => code switch
     {
         "card_declined" => Strings.Get("Checkout.Decline.CardDeclined"),

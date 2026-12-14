@@ -9,7 +9,7 @@ release, iteration, and feature.** `scripts/validate-plan.mjs` reads it and cont
 - **Size**: S ≈ 1–2 days · M ≈ 3–5 days · L ≈ 1–2 weeks (agent-assisted estimates, recalibrated after I1).
 - **Tasks**: the Spec Kit task list that implements the item, plus the story label inside it.
 - One row per story. US-ORDER-01 is split into two work items (PD-02), so it appears twice.
-- **Status**: ✅ Done when the item is built, unit-tested and verified in the running app (Layer 4 gate reports the story *Built*), with the iteration it shipped in. Blank = not done. Updated 2026-12-10.
+- **Status**: ✅ Done when the item is built, unit-tested and verified in the running app (Layer 4 gate reports the story *Built*), with the iteration it shipped in. Blank = not done. Updated 2026-12-13.
 
 | Rank | WI | Story | Title | Feature | Release | Iter | Size | Depends on | Tasks | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ release, iteration, and feature.** `scripts/validate-plan.mjs` reads it and cont
 | 16 | WI-ACCT-03 | US-ACCT-03 | Delete my account and export my data | F-11 | R1 | I3 | M | WI-ACCT-02 | [006 US3](../../specs/006-customer-account/tasks.md) |  |
 | 17 | WI-HOME-01 | US-HOME-01 | See what's fresh today at my store | F-03 | R1 | I3 | M | WI-MENU-04 | [001 US1](../../specs/001-home/tasks.md) |  |
 | 18 | WI-HOME-02 | US-HOME-02 | Start an order in one step | F-03 | R1 | I3 | S | WI-HOME-01 | [001 US2](../../specs/001-home/tasks.md) |  |
-| 19 | WI-ORDER-01b | US-ORDER-01 | Checkout: Apple Pay & Google Pay | F-07 | R1 | I3 | M | WI-ORDER-01a | [005 US1](../../specs/005-order/tasks.md) |  |
+| 19 | WI-ORDER-01b | US-ORDER-01 | Checkout: Apple Pay & Google Pay | F-07 | R1 | I3 | M | WI-ORDER-01a | [005 US1](../../specs/005-order/tasks.md) | ✅ Done (I3): wallets in Mock mode; native PassKit/Google Pay (T045–T047) pending |
 | — | WI-R1-HARDEN | (enabler) | R1 hardening: full platform matrix, a11y audit, perf, store submission | n/a | R1 | I4 | L | all R1 | Layers 5–6 |  |
 | 20 | WI-ORDER-04 | US-ORDER-04 | View order history and receipts | F-09 | R2 | I5 | M | WI-ACCT-02 | [005 US4](../../specs/005-order/tasks.md) |  |
 | 21 | WI-ORDER-05 | US-ORDER-05 | Reorder a past order | F-09 | R2 | I5 | S | WI-ORDER-04 | [005 US5](../../specs/005-order/tasks.md) |  |

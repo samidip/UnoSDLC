@@ -8,10 +8,13 @@
       Background="{ThemeResource BackgroundBrush}"
       AutomationProperties.AutomationId="Checkout.Page">
   <!--
-    US-ORDER-01 / WI-ORDER-01a (screens/checkout.md, ui-contract "Checkout"): ASAP pickup, Guest + card.
+    US-ORDER-01 / WI-ORDER-01a + WI-ORDER-01b (screens/checkout.md, ui-contract "Checkout"): ASAP pickup, Guest, card or wallet.
     Compact: one column, Place order in a footer outside the scroller (DI-13: it never covers the summary).
     Medium/Expanded: form left, order summary right; the footer's button aligns under the summary column.
-    Scheduled pickup is shown disabled with an explanation (PD-12, DI-12). Wallets are WI-ORDER-01b (I3).
+    Scheduled pickup is shown disabled with an explanation (PD-12, DI-12).
+    Wallets (WI-ORDER-01b): Apple Pay / Google Pay buttons render only when IPaymentService offers them (D-03, research R-01);
+    each pays at once (express) with the same contact validation and idempotent submit as Place order. Stacked full width at
+    every breakpoint: a real device offers one wallet, so a side-by-side pair would leave a half-width button.
     Pushed page: NavigationBar with back, no store chip (RC-1). Full-width text fields (RC-2).
   -->
   <Page.Resources>
@@ -212,9 +215,49 @@
                     </StackPanel>
                   </StackPanel>
 
-                  <!-- Payment: card via the processor's hosted element (R-01, NFR-SEC-01). Wallets: WI-ORDER-01b. -->
+                  <!-- Payment: wallets where available (WI-ORDER-01b), then card via the processor's hosted element (R-01, NFR-SEC-01) -->
                   <StackPanel Spacing="12">
                     <TextBlock x:Uid="Checkout.PaymentHeader" Text="Payment" Style="{StaticResource TitleLarge}" AutomationProperties.HeadingLevel="Level2" />
+                    <StackPanel Spacing="12" Visibility="{Binding Data.HasWallets, Converter={StaticResource VisibleWhen}}">
+                      <!-- Apple Pay: inverse filled pill (screens/checkout.md). Production swaps in PassKit's button (brand rules). -->
+                      <Button x:Uid="Checkout.PaymentMethod.ApplePay"
+                              Content="Pay with Apple Pay"
+                              Command="{Binding Parent.PayWithApplePay}"
+                              Style="{StaticResource FilledButtonStyle}"
+                              Background="{ThemeResource SurfaceInverseBrush}"
+                              Foreground="{ThemeResource OnSurfaceInverseBrush}"
+                              HorizontalAlignment="Stretch"
+                              MinHeight="{StaticResource MinTouchTarget}"
+                              IsEnabled="{Binding Data.CanPlaceOrder}"
+                              Visibility="{Binding Data.ShowApplePay, Converter={StaticResource VisibleWhen}}"
+                              AutomationProperties.AutomationId="Checkout.PaymentMethod.ApplePay" />
+                      <!-- Google Pay: outlined pill. Production swaps in the Google Pay button (brand rules). -->
+                      <Button x:Uid="Checkout.PaymentMethod.GooglePay"
+                              Content="Pay with Google Pay"
+                              Command="{Binding Parent.PayWithGooglePay}"
+                              Style="{StaticResource OutlinedButtonStyle}"
+                              Foreground="{ThemeResource OnSurfaceBrush}"
+                              HorizontalAlignment="Stretch"
+                              MinHeight="{StaticResource MinTouchTarget}"
+                              IsEnabled="{Binding Data.CanPlaceOrder}"
+                              Visibility="{Binding Data.ShowGooglePay, Converter={StaticResource VisibleWhen}}"
+                              AutomationProperties.AutomationId="Checkout.PaymentMethod.GooglePay" />
+                      <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <utu:Divider VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1"
+                                   x:Uid="Checkout.OrPayByCard"
+                                   Text="or pay by card"
+                                   Style="{StaticResource LabelLarge}"
+                                   Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                                   TextWrapping="NoWrap" />
+                        <utu:Divider Grid.Column="2" VerticalAlignment="Center" />
+                      </Grid>
+                    </StackPanel>
                     <utu:CardContentControl HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Style="{StaticResource OutlinedCardContentControlStyle}">
                       <StackPanel Spacing="12" Padding="16">
                         <RadioButton x:Uid="Checkout.PaymentMethod.Card"
@@ -340,7 +383,7 @@
                                 AutomationProperties.AutomationId="Checkout.ChooseOtherMethod" />
                         <Button x:Uid="Checkout.Retry"
                                 Content="Try again"
-                                Command="{Binding Parent.PlaceOrder}"
+                                Command="{Binding Parent.Retry}"
                                 Style="{StaticResource OutlinedButtonStyle}"
                                 MinHeight="{StaticResource MinTouchTarget}"
                                 AutomationProperties.AutomationId="Checkout.Retry" />

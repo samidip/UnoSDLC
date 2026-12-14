@@ -5,9 +5,12 @@ namespace HearthCrumb.Presentation.Orders;
 
 /// <summary>
 /// What Checkout shows after start-of-checkout revalidation (CART-FR-011): Pickup Store, ASAP estimate, the quote.
-/// <see cref="IsBlocked"/> when the Cart cannot be checked out. US-ORDER-01 S1. ORDER-FR-001, ORDER-FR-002.
+/// <see cref="IsBlocked"/> when the Cart cannot be checked out. <see cref="PaymentMethods"/> are the methods this device
+/// offers (card always; Apple Pay / Google Pay only where available, WI-ORDER-01b).
+/// US-ORDER-01 S1, S4. ORDER-FR-001, ORDER-FR-002, ORDER-FR-004.
 /// </summary>
-public sealed record CheckoutSession(Cart Cart, Store Store, CheckoutQuote? Quote, AsapAvailability Asap, bool CanCheckout)
+public sealed record CheckoutSession(
+    Cart Cart, Store Store, CheckoutQuote? Quote, AsapAvailability Asap, bool CanCheckout, IImmutableList<PaymentMethodType> PaymentMethods)
 {
     public bool IsBlocked => !CanCheckout || Quote is null;
 
@@ -46,6 +49,15 @@ public sealed record CheckoutSession(Cart Cart, Store Store, CheckoutQuote? Quot
     public string TaxText => Quote is null ? "" : OrderText.Money(Quote.Tax);
 
     public string TotalText => Quote is null ? "" : OrderText.Money(Quote.Total);
+
+    /// <summary>US-ORDER-01 S4: rendered only when the device offers it (D-03).</summary>
+    public bool ShowApplePay => PaymentMethods.Contains(PaymentMethodType.ApplePay);
+
+    /// <summary>US-ORDER-01 S4: rendered only when the device or browser offers it (D-03).</summary>
+    public bool ShowGooglePay => PaymentMethods.Contains(PaymentMethodType.GooglePay);
+
+    /// <summary>Shows the wallet buttons and the "or pay by card" divider.</summary>
+    public bool HasWallets => ShowApplePay || ShowGooglePay;
 
     public string PlaceOrderText => Strings.Format("Checkout.PlaceOrder.Format", TotalText);
 }

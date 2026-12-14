@@ -9,10 +9,12 @@ using HearthCrumb.Telemetry;
 namespace HearthCrumb.Presentation.Orders;
 
 /// <summary>
-/// Checkout for ASAP pickup, Guest + card (WI-ORDER-01a). Starts with Cart revalidation (CART-FR-011) and proceeds only
-/// when it can check out; quotes the Cart; validates Guest contact; tokenizes the card (never card data, NFR-SEC-01);
-/// submits with an idempotency key persisted before payment (NFR-REL-03); clears the Cart and opens OrderConfirmation.
-/// US-ORDER-01. ORDER-FR-001, ORDER-FR-002, ORDER-FR-003, ORDER-FR-004, ORDER-FR-005, ORDER-FR-006, ORDER-FR-019, D-09.
+/// Checkout for ASAP pickup, Guest + card (WI-ORDER-01a) or Apple Pay / Google Pay (WI-ORDER-01b). Starts with Cart
+/// revalidation (CART-FR-011) and proceeds only when it can check out; quotes the Cart; offers the payment methods this
+/// device supports (wallets only where available, D-03); validates Guest contact; tokenizes with the chosen method (never
+/// card data or wallet cryptograms, NFR-SEC-01); submits with an idempotency key persisted before payment (NFR-REL-03);
+/// clears the Cart and opens OrderConfirmation. A dismissed wallet sheet leaves Checkout as it was (nothing charged).
+/// US-ORDER-01. ORDER-FR-001, ORDER-FR-002, ORDER-FR-003, ORDER-FR-004, ORDER-FR-005, ORDER-FR-006, ORDER-FR-019, D-03, D-09.
 /// </summary>
 public partial record CheckoutModel
 {
@@ -25,15 +27,17 @@ public partial record CheckoutModel
     private readonly IClock _clock;
     private readonly IOfflineCache _cache;
     private readonly ITelemetry _telemetry;
+    private readonly PaymentDevice _device;
     private readonly Signal _reload = new();
     private readonly Stopwatch _sinceStart = new();
     private int _submitting;
     private bool _startTracked;
+    private bool _walletsTracked;
     private CheckoutAttempt? _attempt;
 
     public CheckoutModel(
         INavigator navigator, ICartService cart, IStoreService stores, ICheckoutService checkout, IPaymentService payment,
-        IConnectivity connectivity, IClock clock, IOfflineCache cache, ITelemetry telemetry, IConfiguration config)
+        IConnectivity connectivity, IClock clock, IOfflineCache cache, ITelemetry telemetry, IConfiguration config, PaymentDevice device)
     {
         _navigator = navigator;
         _cart = cart;
@@ -44,11 +48,18 @@ public partial record CheckoutModel
         _clock = clock;
         _cache = cache;
         _telemetry = telemetry;
+        _device = device;
         CardHostText = Strings.Get(config.GetDataMode() == DataMode.Mock ? "Checkout.CardHost.Mock" : "Checkout.CardHost.Live");
     }
 
     /// <summary>Revalidated Cart, Pickup Store, ASAP availability and quote. ORDER-FR-001, ORDER-FR-002.</summary>
     public IFeed<CheckoutSession> Session => Feed.Async(LoadAsync, _reload);
+
+    /// <summary>Methods offered on this device: Apple Pay, Google Pay (only where available), then card. US-ORDER-01 S4, ORDER-FR-004.</summary>
+    public IFeed<IImmutableList<PaymentMethodType>> PaymentMethods => Session.Select(s => s.PaymentMethods);
+
+    /// <summary>The method of the last payment attempt: Try again re-uses it (US-ORDER-01 S6).</summary>
+    public IState<PaymentMethodType> SelectedMethod => State.Value(this, () => PaymentMethodType.Card);
 
     /// <summary>D-09.</summary>
     public IFeed<bool> IsOnline => Feed.AsyncEnumerable(ct => OrderFeeds.ObserveOnline(_connectivity, ct));
@@ -76,12 +87,26 @@ public partial record CheckoutModel
 
     public IState<bool> IsSubmitting => State.Value(this, () => false);
 
-    /// <summary>Place order. Disabled while executing; a re-entrancy guard ignores a second tap (R-02). US-ORDER-01 S5–S7.</summary>
-    public async ValueTask PlaceOrder(CheckoutSession session, CancellationToken ct)
+    /// <summary>Place order with the card. Disabled while executing; a re-entrancy guard ignores a second tap (R-02). US-ORDER-01 S5–S7.</summary>
+    public ValueTask PlaceOrder(CheckoutSession session, CancellationToken ct) => PayAsync(session, PaymentMethodType.Card, ct);
+
+    /// <summary>Pay with Apple Pay (only rendered where available). US-ORDER-01 S4–S7, ORDER-FR-004.</summary>
+    public ValueTask PayWithApplePay(CheckoutSession session, CancellationToken ct) => PayAsync(session, PaymentMethodType.ApplePay, ct);
+
+    /// <summary>Pay with Google Pay (only rendered where available). US-ORDER-01 S4–S7, ORDER-FR-004.</summary>
+    public ValueTask PayWithGooglePay(CheckoutSession session, CancellationToken ct) => PayAsync(session, PaymentMethodType.GooglePay, ct);
+
+    /// <summary>"Try again" after a decline or network error, with the same method as the last attempt. US-ORDER-01 S6.</summary>
+    public async ValueTask Retry(CheckoutSession session, CancellationToken ct) => await PayAsync(session, await SelectedMethod, ct);
+
+    private async ValueTask PayAsync(CheckoutSession session, PaymentMethodType method, CancellationToken ct)
     {
         if (Interlocked.Exchange(ref _submitting, 1) == 1) return;
         try
         {
+            // ORDER-FR-004: only methods this device offers (wallet buttons render only when available)
+            if (!session.PaymentMethods.Contains(method)) method = PaymentMethodType.Card;
+            await SelectedMethod.UpdateAsync(_ => method, ct);
             await ErrorMessage.UpdateAsync(_ => "", ct);
             await IsDeclined.UpdateAsync(_ => false, ct);
             if (!session.CanPlaceOrder || session.Quote is not { } quote) return;
@@ -117,17 +142,20 @@ public partial record CheckoutModel
             var result = await TryResolveAsync(attempt.IdempotencyKey, ct);
             if (result?.State is not (AttemptState.Succeeded or AttemptState.InProgress))
             {
-                // ORDER-FR-004, NFR-SEC-01: only a single-use token, never card data
-                var token = await _payment.TokenizeAsync(PaymentMethodType.Card,
+                // ORDER-FR-004, NFR-SEC-01: only a single-use token, never card data or wallet cryptograms
+                var token = await _payment.TokenizeAsync(method,
                     new PaymentRequest(quote.Total, session.StoreName, Strings.Format("Checkout.PaymentLabel.Format", session.StoreName)), ct);
-                if (token.Cancelled) return;
-                if (token.Token is null)
+                switch (PaymentMethodRules.Classify(token))
                 {
-                    await ShowDeclineAsync(token.ErrorCode, ct);
-                    return;
+                    case PaymentSheetOutcome.Cancelled:
+                        return; // the customer dismissed the sheet: nothing charged, Checkout unchanged (US-ORDER-01 S6)
+                    case PaymentSheetOutcome.Failed:
+                        Track(TelemetryEvents.OrderSubmitFailed, "declined", method);
+                        await ShowDeclineAsync(token.ErrorCode, method, ct);
+                        return;
                 }
 
-                var submission = new OrderSubmission(quote.QuoteId, contact, PickupTime.Asap(quote.AsapEstimate), FulfillmentMethod.Pickup, null, token.Token);
+                var submission = new OrderSubmission(quote.QuoteId, contact, PickupTime.Asap(quote.AsapEstimate), FulfillmentMethod.Pickup, null, token.Token!);
                 try
                 {
                     result = await _checkout.SubmitAsync(submission, attempt.IdempotencyKey, ct);
@@ -139,7 +167,7 @@ public partial record CheckoutModel
                 }
             }
 
-            await HandleResultAsync(session, attempt, result, ct);
+            await HandleResultAsync(attempt, result, method, ct);
         }
         finally
         {
@@ -148,9 +176,13 @@ public partial record CheckoutModel
         }
     }
 
-    /// <summary>"Use a different card": clears the decline so the card element can be re-entered. US-ORDER-01 S6.</summary>
+    /// <summary>
+    /// "Use a different card": clears the decline so the card element can be re-entered, and makes card the method for
+    /// Try again (the wallet buttons stay available above it). US-ORDER-01 S6.
+    /// </summary>
     public async ValueTask ChooseOtherMethod(CancellationToken ct)
     {
+        await SelectedMethod.UpdateAsync(_ => PaymentMethodType.Card, ct);
         await ErrorMessage.UpdateAsync(_ => "", ct);
         await IsDeclined.UpdateAsync(_ => false, ct);
     }
@@ -165,6 +197,7 @@ public partial record CheckoutModel
         var cart = revalidation.Cart;
         var store = await _stores.GetStoreAsync(cart.StoreId, ct) ?? throw new InvalidOperationException($"Unknown store {cart.StoreId}");
         var asap = CheckAsap(store);
+        var methods = await GetPaymentMethodsAsync(ct);
         CheckoutQuote? quote = null;
         if (revalidation.CanCheckout)
         {
@@ -184,7 +217,32 @@ public partial record CheckoutModel
                 ["cartItemCount"] = cart.ItemCount,
             });
         }
-        return new CheckoutSession(cart, store, quote, asap, revalidation.CanCheckout);
+        if (!_walletsTracked)
+        {
+            _walletsTracked = true;
+            foreach (var wallet in PaymentMethodRules.Unavailable(methods))
+            {
+                _telemetry.Track(TelemetryEvents.OrderWalletUnavailable, new Dictionary<string, object?>
+                {
+                    ["method"] = wallet.ToString(),
+                    ["platform"] = _device.Platform.ToString(),
+                });
+            }
+        }
+        return new CheckoutSession(cart, store, quote, asap, revalidation.CanCheckout, methods);
+    }
+
+    /// <summary>ORDER-FR-004: what the device offers; if that can't be read, card only (checkout never blocks on wallets).</summary>
+    private async ValueTask<IImmutableList<PaymentMethodType>> GetPaymentMethodsAsync(CancellationToken ct)
+    {
+        try
+        {
+            return PaymentMethodRules.Offered(await _payment.GetAvailableMethodsAsync(ct));
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
+        {
+            return PaymentMethodRules.Offered([]);
+        }
     }
 
     private AsapAvailability CheckAsap(Store store)
@@ -212,12 +270,12 @@ public partial record CheckoutModel
         }
     }
 
-    private async ValueTask HandleResultAsync(CheckoutSession session, CheckoutAttempt attempt, SubmitResult? result, CancellationToken ct)
+    private async ValueTask HandleResultAsync(CheckoutAttempt attempt, SubmitResult? result, PaymentMethodType method, CancellationToken ct)
     {
         if (result is null)
         {
             // Outcome unknown: keep the key so a retry cannot double-charge (NFR-REL-03)
-            Track(TelemetryEvents.OrderSubmitFailed, "network");
+            Track(TelemetryEvents.OrderSubmitFailed, "network", method);
             await ErrorMessage.UpdateAsync(_ => Strings.Get("Checkout.Error.Network"), ct);
             return;
         }
@@ -244,12 +302,12 @@ public partial record CheckoutModel
             case AttemptState.Declined:
                 // US-ORDER-01 S6: Cart kept intact; a new key for the next try
                 await PendingAttemptReconciler.ClearAsync(_cache, ct);
-                Track(TelemetryEvents.OrderSubmitFailed, "declined");
-                await ShowDeclineAsync(result.DeclineReason, ct);
+                Track(TelemetryEvents.OrderSubmitFailed, "declined", method);
+                await ShowDeclineAsync(result.DeclineReason, method, ct);
                 break;
 
             case AttemptState.Conflict:
-                Track(TelemetryEvents.OrderSubmitFailed, "conflict");
+                Track(TelemetryEvents.OrderSubmitFailed, "conflict", method);
                 await ErrorMessage.UpdateAsync(_ => result.Conflict switch
                 {
                     CheckoutConflict.StoreNotAccepting => Strings.Get("Checkout.Error.StoreNotAccepting"),
@@ -264,20 +322,20 @@ public partial record CheckoutModel
                 break;
 
             default:
-                Track(TelemetryEvents.OrderSubmitFailed, "network");
+                Track(TelemetryEvents.OrderSubmitFailed, "network", method);
                 await ErrorMessage.UpdateAsync(_ => Strings.Get("Checkout.Error.Network"), ct);
                 break;
         }
     }
 
-    private async ValueTask ShowDeclineAsync(string? code, CancellationToken ct)
+    private async ValueTask ShowDeclineAsync(string? code, PaymentMethodType method, CancellationToken ct)
     {
-        await ErrorMessage.UpdateAsync(_ => OrderText.DeclineReason(code), ct);
+        await ErrorMessage.UpdateAsync(_ => OrderText.DeclineReason(code, method), ct);
         await IsDeclined.UpdateAsync(_ => true, ct);
     }
 
-    private void Track(string name, string reasonCode) =>
-        _telemetry.Track(name, new Dictionary<string, object?> { ["reasonCode"] = reasonCode, ["method"] = PaymentMethodType.Card.ToString() });
+    private void Track(string name, string reasonCode, PaymentMethodType method) =>
+        _telemetry.Track(name, new Dictionary<string, object?> { ["reasonCode"] = reasonCode, ["method"] = method.ToString() });
 
     private static string FieldError(string field, ContactFieldError error) =>
         error == ContactFieldError.None ? "" : Strings.Get($"Checkout.Contact.{field}.Error.{error}");

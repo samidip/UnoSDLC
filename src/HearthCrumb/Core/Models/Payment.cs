@@ -53,3 +53,31 @@ public sealed record PaymentRequest(Money Amount, string StoreName, string Order
 /// <summary>Result of <c>IPaymentService.TokenizeAsync</c>.</summary>
 /// <param name="ErrorCode">Processor code, e.g. card_declined, wallet_cancelled.</param>
 public sealed record PaymentTokenResult(PaymentToken? Token, bool Cancelled, string? ErrorCode);
+
+/// <summary>
+/// Where the app runs, for wallet availability (research R-01): Apple Pay on iOS, Google Pay on Android and WebAssembly,
+/// no wallet on Desktop (Windows, macOS, Linux). US-ORDER-01 S4. ORDER-FR-004.
+/// </summary>
+public enum PaymentPlatform
+{
+    Desktop,
+    Ios,
+    Android,
+    WebAssembly,
+}
+
+/// <summary>The device's payment platform, registered by the app (Infrastructure/Platform/Payments). US-ORDER-01 S4.</summary>
+public sealed record PaymentDevice(PaymentPlatform Platform);
+
+/// <summary>What a payment sheet (card element or wallet) returned. US-ORDER-01 S5, S6.</summary>
+public enum PaymentSheetOutcome
+{
+    /// <summary>A single-use token: submit the order.</summary>
+    Tokenized,
+
+    /// <summary>The customer dismissed the sheet: nothing was charged, stay on Checkout.</summary>
+    Cancelled,
+
+    /// <summary>The sheet could not authorize (wallet unavailable, processor error): show the reason.</summary>
+    Failed,
+}
