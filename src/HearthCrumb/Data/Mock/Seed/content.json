@@ -1,0 +1,167 @@
+{
+  "//": "Home (001) content seed: featured placements and announcements for the shared scenario (specs/001-home/quickstart.md section 2). Menu item ids come from menu.json; stores from stores.json.",
+  "featuredPlacements": [
+    {
+      "id": "fp-almond-croissant-chain",
+      "menuItemId": "almond-croissant",
+      "storeId": null,
+      "priority": 1,
+      "startsAt": "2026-11-01T00:00:00-08:00",
+      "endsAt": "2027-12-31T23:59:59-08:00"
+    },
+    {
+      "id": "fp-cinnamon-roll-chain",
+      "menuItemId": "cinnamon-roll",
+      "storeId": null,
+      "priority": 2,
+      "startsAt": "2026-11-01T00:00:00-08:00",
+      "endsAt": "2027-12-31T23:59:59-08:00"
+    },
+    {
+      "id": "fp-sourdough-loaf-chain",
+      "menuItemId": "sourdough-loaf",
+      "storeId": null,
+      "priority": 3,
+      "startsAt": "2026-11-01T00:00:00-08:00",
+      "endsAt": "2027-12-31T23:59:59-08:00"
+    },
+    {
+      "id": "fp-butter-croissant-chain",
+      "menuItemId": "butter-croissant",
+      "storeId": null,
+      "priority": 4,
+      "startsAt": "2026-11-01T00:00:00-08:00",
+      "endsAt": "2027-12-31T23:59:59-08:00"
+    },
+    {
+      "id": "fp-latte-chain",
+      "menuItemId": "latte",
+      "storeId": null,
+      "priority": 5,
+      "startsAt": "2026-11-01T00:00:00-08:00",
+      "endsAt": "2027-12-31T23:59:59-08:00"
+    },
+    {
+      "id": "fp-flourless-chocolate-cake-chain",
+      "menuItemId": "flourless-chocolate-cake",
+      "storeId": null,
+      "priority": 6,
+      "startsAt": "2026-11-01T00:00:00-08:00",
+      "endsAt": "2027-12-31T23:59:59-08:00"
+    },
+    {
+      "id": "fp-vegan-gf-brownie-chain",
+      "menuItemId": "vegan-gf-brownie",
+      "storeId": null,
+      "priority": 7,
+      "startsAt": "2026-11-01T00:00:00-08:00",
+      "endsAt": "2027-12-31T23:59:59-08:00"
+    },
+    {
+      "id": "fp-snickerdoodle-chain",
+      "menuItemId": "snickerdoodle",
+      "storeId": null,
+      "priority": 8,
+      "startsAt": "2026-11-01T00:00:00-08:00",
+      "endsAt": "2027-12-31T23:59:59-08:00"
+    },
+    {
+      "id": "fp-pain-au-chocolat-chain",
+      "menuItemId": "pain-au-chocolat",
+      "storeId": null,
+      "priority": 9,
+      "startsAt": "2026-11-01T00:00:00-08:00",
+      "endsAt": "2027-12-31T23:59:59-08:00"
+    },
+    {
+      "id": "fp-kouign-amann-chain",
+      "menuItemId": "kouign-amann",
+      "storeId": null,
+      "priority": 10,
+      "startsAt": "2026-11-01T00:00:00-08:00",
+      "endsAt": "2027-12-31T23:59:59-08:00"
+    },
+    {
+      "id": "fp-gingerbread-cookie-elm-street",
+      "menuItemId": "gingerbread-cookie",
+      "storeId": "elm-street",
+      "priority": 1,
+      "startsAt": "2026-11-20T00:00:00-08:00",
+      "endsAt": "2027-01-06T23:59:59-08:00"
+    },
+    {
+      "id": "fp-sourdough-loaf-elm-street",
+      "menuItemId": "sourdough-loaf",
+      "storeId": "elm-street",
+      "priority": 2,
+      "startsAt": "2026-11-01T00:00:00-08:00",
+      "endsAt": "2027-12-31T23:59:59-08:00"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "gingerbread-launch",
+      "title": "Gingerbread is back",
+      "body": "Our gingerbread cookies are back for the holidays, baked fresh every morning.",
+      "imageUrl": null,
+      "link": {
+        "type": "MenuItem",
+        "target": "gingerbread-cookie"
+      },
+      "storeIds": null,
+      "startsAt": "2026-12-05T00:00:00-08:00",
+      "endsAt": "2027-01-06T23:59:59-08:00",
+      "isDismissible": true
+    },
+    {
+      "id": "winter-menu",
+      "title": "The Seasonal menu is here",
+      "body": "Gingerbread cookies, stollen and peppermint mocha, through Wed, Jan 6.",
+      "imageUrl": "https://images.hearthandcrumb.example/winter-menu.jpg",
+      "link": {
+        "type": "Category",
+        "target": "seasonal"
+      },
+      "storeIds": null,
+      "startsAt": "2026-12-01T00:00:00-08:00",
+      "endsAt": "2027-01-06T23:59:59-08:00",
+      "isDismissible": true
+    },
+    {
+      "id": "holiday-hours",
+      "title": "Christmas Eve hours",
+      "body": "All stores close at 2:00 PM on Thu, Dec 24 and stay closed Dec 25.",
+      "imageUrl": null,
+      "link": {
+        "type": "Store",
+        "target": "elm-street"
+      },
+      "storeIds": null,
+      "startsAt": "2026-11-30T00:00:00-08:00",
+      "endsAt": "2026-12-26T00:00:00-08:00",
+      "isDismissible": true
+    },
+    {
+      "id": "oat-milk-week",
+      "title": "Oat milk week",
+      "body": "Oat milk at no extra charge in any drink this week.",
+      "imageUrl": null,
+      "link": null,
+      "storeIds": null,
+      "startsAt": "2026-11-25T00:00:00-08:00",
+      "endsAt": "2027-01-31T23:59:59-08:00",
+      "isDismissible": true
+    },
+    {
+      "id": "thanksgiving-preorder",
+      "title": "Pre-order your Thanksgiving pies",
+      "body": "Order by Mon, Nov 23 for pickup on Wed, Nov 25.",
+      "imageUrl": null,
+      "link": null,
+      "storeIds": null,
+      "startsAt": "2026-11-10T00:00:00-08:00",
+      "endsAt": "2026-11-28T00:00:00-08:00",
+      "isDismissible": true
+    }
+  ]
+}

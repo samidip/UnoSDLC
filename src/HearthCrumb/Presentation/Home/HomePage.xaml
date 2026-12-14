@@ -1,13 +1,228 @@
 <Page x:Class="HearthCrumb.Presentation.Home.HomePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      xmlns:ut="using:Uno.Themes"
       xmlns:controls="using:HearthCrumb.Presentation.Controls"
+      xmlns:local="using:HearthCrumb.Presentation.Home"
       Background="{ThemeResource BackgroundBrush}"
       AutomationProperties.AutomationId="Home.Page">
-  <!-- I0 placeholder (F022/F024). Replaced by specs/001-home. -->
-  <controls:EmptyState
-                       Glyph="&#xE80F;"
-                       Title="Home"
-                       Message="Coming soon"
-                       VerticalAlignment="Center" />
+  <!--
+    Home (specs/001-home/contracts/ui-contract.md, sdlc/03-design/screens/home-cart.md). One visual tree at every width
+    (AutomationIds stay stable); only Grid placement and spacing change via {utu:Responsive}. The featured grid auto-fills by width
+    (home-cart.md: up to 4 columns, min 160): {utu:Responsive} on a Layout object (not a FrameworkElement) does not
+    track breakpoints and stuck at Narrow=2.
+      Compact/Medium: one column. Left stack (greeting, store card, last order) above the right stack (featured, announcements).
+      Expanded: left 1* | right 2*.
+    Each section is its own FeedView (HOME-FR-010). Built in I3: US-HOME-01 featured section. The other sections slot into
+    the marked places: WI-HOME-02 (I3, next), WI-HOME-03 (R2), WI-HOME-04/05 (R3).
+    Sold Out tiles are hidden and backfilled (research R-03), so the mockup's dimmed "Sold out" tile is intentionally not built.
+  -->
+  <Page.Resources>
+    <local:HomeBoolToVisibilityConverter x:Key="TrueToVisible" />
+    <local:HomeAutomationKeyConverter x:Key="AutomationKey" />
+  </Page.Resources>
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+    <Grid MaxWidth="{utu:Responsive Narrow={StaticResource MaxContentWidth}, Normal=840, Wide={StaticResource MaxContentWidth}}"
+          Padding="{utu:Responsive Narrow={StaticResource PageGutterCompact}, Normal={StaticResource PageGutterMedium}, Wide={StaticResource PageGutterExpanded}}"
+          ColumnSpacing="{utu:Responsive Narrow=0, Normal=0, Wide=32}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="2*" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <!-- Offline: cached content with "Last updated <time>" (HOME-FR-011, D-09) -->
+      <controls:OfflineBanner Grid.ColumnSpan="2"
+                              Margin="0,0,0,16"
+                              LastUpdated="{Binding LastUpdated}"
+                              Visibility="{Binding IsShowingCachedContent, Converter={StaticResource TrueToVisible}}"
+                              AutomationProperties.AutomationId="Home.OfflineBanner" />
+
+      <!-- Left stack: Greeting (Home.GreetingSection, WI-HOME-05) · Store card + Start order (Home.StoreSection, WI-HOME-02)
+           · Last order (Home.LastOrderSection, WI-HOME-03). Not built in WI-HOME-01. At Compact/Medium the stack needs a
+           bottom margin (24) once it has content; there is no Grid RowSpacing so the empty row takes no space now. -->
+      <StackPanel Grid.Row="1"
+                  Grid.Column="0"
+                  Grid.ColumnSpan="{utu:Responsive Narrow=2, Normal=2, Wide=1}"
+                  Spacing="24" />
+
+      <!-- Right stack: Fresh today (US-HOME-01) · Announcements (Home.AnnouncementsSection, WI-HOME-04) -->
+      <StackPanel Grid.Row="{utu:Responsive Narrow=2, Normal=2, Wide=1}"
+                  Grid.Column="{utu:Responsive Narrow=0, Normal=0, Wide=1}"
+                  Grid.ColumnSpan="{utu:Responsive Narrow=2, Normal=2, Wide=1}"
+                  Spacing="12">
+        <TextBlock x:Uid="Home.Featured.Header"
+                   Text="Fresh today"
+                   Style="{StaticResource TitleLarge}"
+                   TextWrapping="WrapWholeWords"
+                   AutomationProperties.HeadingLevel="Level2" />
+
+        <!-- No Pickup Store: chain-wide tiles and a clear prompt to choose a store (US-HOME-01 S3, HOME-FR-003) -->
+        <Border CornerRadius="12"
+                Padding="16"
+                Background="{ThemeResource PrimaryContainerBrush}"
+                Visibility="{Binding NeedsStore, Converter={StaticResource TrueToVisible}}"
+                AutomationProperties.AutomationId="Home.ChooseStorePrompt">
+          <Grid RowSpacing="12">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid ColumnSpacing="12">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <FontIcon Glyph="&#xE707;"
+                        FontSize="20"
+                        VerticalAlignment="Top"
+                        Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                        AutomationProperties.AccessibilityView="Raw" />
+              <TextBlock Grid.Column="1"
+                         x:Uid="Home.ChooseStorePrompt.Message"
+                         Text="Choose your Pickup Store to see prices and what's available today."
+                         Style="{StaticResource BodyMedium}"
+                         Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                         TextWrapping="WrapWholeWords" />
+            </Grid>
+            <Button Grid.Row="1"
+                    x:Uid="Home.ChooseStorePrompt.Action"
+                    Content="Choose a store"
+                    Style="{StaticResource FilledButtonStyle}"
+                    MinHeight="{StaticResource MinTouchTarget}"
+                    Command="{Binding ChooseStore}"
+                    AutomationProperties.AutomationId="Home.ChooseStorePrompt.Action" />
+          </Grid>
+        </Border>
+
+        <!-- Featured tiles: Progress / Error + Retry / None (top categories) / Value (HOME-FR-001, HOME-FR-010) -->
+        <mvux:FeedView Source="{Binding Featured}"
+                       ProgressTemplate="{StaticResource FeedProgressTemplate}"
+                       HorizontalContentAlignment="Stretch"
+                       AutomationProperties.AutomationId="Home.FeaturedSection">
+          <mvux:FeedView.ValueTemplate>
+            <DataTemplate>
+              <ItemsRepeater ItemsSource="{Binding Data}"
+                             x:Uid="Home.Featured.List"
+                             AutomationProperties.AutomationId="Home.Featured.List">
+                <ItemsRepeater.Layout>
+                  <local:FeaturedGridLayout MaxColumns="4"
+                                            MinItemWidth="160"
+                                            ColumnSpacing="12"
+                                            RowSpacing="12" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                  <DataTemplate>
+                    <local:FeaturedTile ItemId="{Binding MenuItemId}"
+                                        ItemName="{Binding Name}"
+                                        PhotoUrl="{Binding ImageUrl}"
+                                        Price="{Binding Price}"
+                                        IsFromPrice="{Binding IsFromPrice}"
+                                        Status="{Binding Availability}"
+                                        AvailableFrom="{Binding AvailableFrom}"
+                                        Command="{utu:AncestorBinding AncestorType=ItemsRepeater, Path=DataContext.Parent.SelectFeatured}"
+                                        CommandParameter="{Binding}" />
+                  </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+              </ItemsRepeater>
+            </DataTemplate>
+          </mvux:FeedView.ValueTemplate>
+          <!-- Before the first message the default Undefined template is blank: show loading instead -->
+          <mvux:FeedView.UndefinedTemplate>
+            <DataTemplate>
+              <ProgressRing IsActive="True"
+                            Width="48"
+                            Height="48"
+                            Margin="0,48"
+                            HorizontalAlignment="Center"
+                            x:Uid="Home.Featured.Loading"
+                            AutomationProperties.AutomationId="FeedView.Progress" />
+            </DataTemplate>
+          </mvux:FeedView.UndefinedTemplate>
+          <mvux:FeedView.ErrorTemplate>
+            <DataTemplate>
+              <!-- ErrorState pattern (F027) with the contract's retry id; the rest of Home keeps working (HOME-FR-010) -->
+              <utu:AutoLayout Spacing="12"
+                              Padding="24,32"
+                              PrimaryAxisAlignment="Center"
+                              HorizontalAlignment="Center"
+                              MaxWidth="420"
+                              AutomationProperties.AutomationId="Home.Featured.Error">
+                <FontIcon Glyph="&#xE783;"
+                          FontSize="40"
+                          Foreground="{ThemeResource ErrorBrush}"
+                          utu:AutoLayout.CounterAlignment="Center"
+                          AutomationProperties.AccessibilityView="Raw" />
+                <TextBlock x:Uid="Home.Featured.ErrorTitle"
+                           Text="Couldn't load what's fresh today"
+                           Style="{StaticResource TitleMedium}"
+                           TextAlignment="Center"
+                           TextWrapping="WrapWholeWords"
+                           AutomationProperties.HeadingLevel="Level3" />
+                <TextBlock x:Uid="ErrorState.Message"
+                           Text="Check your connection and try again."
+                           Style="{StaticResource BodyMedium}"
+                           Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                           TextAlignment="Center"
+                           TextWrapping="WrapWholeWords" />
+                <Button x:Uid="ErrorState.Retry"
+                        Content="Try again"
+                        Style="{StaticResource FilledTonalButtonStyle}"
+                        MinHeight="{StaticResource MinTouchTarget}"
+                        Command="{Binding Refresh}"
+                        utu:AutoLayout.CounterAlignment="Center"
+                        AutomationProperties.AutomationId="Home.Featured.Retry">
+                  <ut:ControlExtensions.Icon>
+                    <FontIcon Glyph="&#xE72C;" />
+                  </ut:ControlExtensions.Icon>
+                </Button>
+              </utu:AutoLayout>
+            </DataTemplate>
+          </mvux:FeedView.ErrorTemplate>
+          <mvux:FeedView.NoneTemplate>
+            <DataTemplate>
+              <!-- Edge case "No featured items": the store's top categories instead of an empty section -->
+              <StackPanel Spacing="12">
+                <TextBlock x:Uid="Home.TopCategories.Header"
+                           Text="Nothing featured right now. Browse the menu:"
+                           Style="{StaticResource BodyMedium}"
+                           Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                           TextWrapping="WrapWholeWords" />
+                <ItemsRepeater ItemsSource="{Binding Parent.TopCategories}"
+                               AutomationProperties.AutomationId="Home.TopCategories">
+                  <ItemsRepeater.Layout>
+                    <local:FeaturedGridLayout MaxColumns="4"
+                                              MinItemWidth="140"
+                                              ColumnSpacing="12"
+                                              RowSpacing="12" />
+                  </ItemsRepeater.Layout>
+                  <ItemsRepeater.ItemTemplate>
+                    <DataTemplate>
+                      <Button Style="{StaticResource OutlinedButtonStyle}"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch"
+                              MinHeight="{StaticResource MinTouchTarget}"
+                              Command="{utu:AncestorBinding AncestorType=ItemsRepeater, Path=DataContext.Parent.SelectCategory}"
+                              CommandParameter="{Binding}"
+                              AutomationProperties.Name="{Binding Name}"
+                              AutomationProperties.AutomationId="{Binding Id, Converter={StaticResource AutomationKey}, ConverterParameter='Home.TopCategories.Item.'}">
+                        <TextBlock Text="{Binding Name}" TextWrapping="WrapWholeWords" TextAlignment="Center" />
+                      </Button>
+                    </DataTemplate>
+                  </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+              </StackPanel>
+            </DataTemplate>
+          </mvux:FeedView.NoneTemplate>
+        </mvux:FeedView>
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
 </Page>

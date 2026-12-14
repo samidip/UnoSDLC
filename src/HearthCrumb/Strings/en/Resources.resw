@@ -881,6 +881,14 @@
   <data name="Settings.DesignSystem.Pending.Text" xml:space="preserve"><value>Takes effect the next time you open the app.</value></data>
   <data name="Settings.DesignSystem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Simple design system</value></data>
   <data name="Settings.GuestNote.Text" xml:space="preserve"><value>Saved on this device</value></data>
+  <!-- ==== Home ==== -->
+  <data name="Home.Featured.Header.Text" xml:space="preserve"><value>Fresh today</value></data>
+  <data name="Home.Featured.List.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fresh today</value></data>
+  <data name="Home.Featured.Loading.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Loading what's fresh today</value></data>
+  <data name="Home.Featured.ErrorTitle.Text" xml:space="preserve"><value>Couldn't load what's fresh today</value></data>
+  <data name="Home.ChooseStorePrompt.Message.Text" xml:space="preserve"><value>Choose your Pickup Store to see prices and what's available today.</value></data>
+  <data name="Home.ChooseStorePrompt.Action.Content" xml:space="preserve"><value>Choose a store</value></data>
+  <data name="Home.TopCategories.Header.Text" xml:space="preserve"><value>Nothing featured right now. Browse the menu:</value></data>
   <!-- ==== Account ==== -->
   <!-- US-ACCT-01 Account hub: Guest card, Member header, verification banner (ACCT-FR-002) -->
   <data name="Account.Guest.Title.Text" xml:space="preserve"><value>Your bakery, on every device</value></data>

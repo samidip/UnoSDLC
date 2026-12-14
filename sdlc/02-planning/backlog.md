@@ -30,7 +30,7 @@ release, iteration, and feature.** `scripts/validate-plan.mjs` reads it and cont
 | 14 | WI-ACCT-01 | US-ACCT-01 | Create an account | F-10 | R1 | I3 | M | WI-FND | [006 US1](../../specs/006-customer-account/tasks.md) | ✅ Done (I3): Mock mode; Uno Authentication wiring and Api services pending |
 | 15 | WI-ACCT-02 | US-ACCT-02 | Sign in, stay signed in, sign out, reset password | F-10 | R1 | I3 | M | WI-ACCT-01 | [006 US2](../../specs/006-customer-account/tasks.md) |  |
 | 16 | WI-ACCT-03 | US-ACCT-03 | Delete my account and export my data | F-11 | R1 | I3 | M | WI-ACCT-02 | [006 US3](../../specs/006-customer-account/tasks.md) |  |
-| 17 | WI-HOME-01 | US-HOME-01 | See what's fresh today at my store | F-03 | R1 | I3 | M | WI-MENU-04 | [001 US1](../../specs/001-home/tasks.md) |  |
+| 17 | WI-HOME-01 | US-HOME-01 | See what's fresh today at my store | F-03 | R1 | I3 | M | WI-MENU-04 | [001 US1](../../specs/001-home/tasks.md) | ✅ Done (I3): Mock mode; Api content service pending |
 | 18 | WI-HOME-02 | US-HOME-02 | Start an order in one step | F-03 | R1 | I3 | S | WI-HOME-01 | [001 US2](../../specs/001-home/tasks.md) |  |
 | 19 | WI-ORDER-01b | US-ORDER-01 | Checkout: Apple Pay & Google Pay | F-07 | R1 | I3 | M | WI-ORDER-01a | [005 US1](../../specs/005-order/tasks.md) | ✅ Done (I3): wallets in Mock mode; native PassKit/Google Pay (T045–T047) pending |
 | — | WI-R1-HARDEN | (enabler) | R1 hardening: full platform matrix, a11y audit, perf, store submission | n/a | R1 | I4 | L | all R1 | Layers 5–6 |  |
