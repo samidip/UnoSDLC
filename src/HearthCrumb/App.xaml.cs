@@ -20,7 +20,7 @@ public partial class App : Application
     {
         InitializeComponent();
 
-        // Material (App.xaml) or Simple, as last chosen in Settings. Before any page loads, so no page needs rebuilding.
+        // Simple (App.xaml) unless Material was last chosen in Settings. Before any page loads, so no page needs rebuilding.
         DesignSystemSwitcher.ApplySaved(this);
         _ui = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
     }
@@ -28,7 +28,7 @@ public partial class App : Application
     private static Microsoft.UI.Dispatching.DispatcherQueue? _ui;
 
     /// <summary>
-    /// Saves Material or Simple (Settings → Simple design system, Debug builds) and restarts the app to apply it, because a
+    /// Saves Simple or Material (Settings → Simple design system, Debug builds) and restarts the app to apply it, because a
     /// theme swap in a running app leaves already-built controls half-styled. Desktop relaunches itself and WebAssembly
     /// reloads the page. Phones can't restart themselves, so the choice applies the next time the app opens.
     /// </summary>

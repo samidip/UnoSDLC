@@ -52,7 +52,7 @@ and 6 open questions for the PM and BA, collected from the seven designers' hand
 
 | Developer needs | Where |
 |---|---|
-| Theme resources | Copy `generated/*.xaml` to `src/HearthCrumb/Themes/`, and set `ColorOverrideSource` / `FontOverrideSource` on `MaterialToolkitTheme` (replaces foundation F026's placeholder). Add `Assets/Fonts/Fraunces.ttf` |
+| Theme resources | Copy `generated/*.xaml` to `src/HearthCrumb/Themes/`, and set the palette on `SimpleToolkitTheme` in App.xaml (the default), and the palette and fonts on `MaterialToolkitTheme` in `DesignSystemSwitcher` (the Settings toggle) (replaces foundation F026's placeholder). Add `Assets/Fonts/Fraunces.ttf` |
 | What each element is in XAML | [design-system.md §2](design-system.md#2-components-canvas--uno) and the component tables in [screens/](screens/) |
 | AutomationIds | `data-automation-id` on the mockup elements = `AutomationProperties.AutomationId` in XAML = the selectors in Layer 5 UI tests |
 | Responsive behavior | Each screen spec's Layout section, written as Toolkit `Responsive` / `VisualStateManager` intent at the 600 / 1024 breakpoints |

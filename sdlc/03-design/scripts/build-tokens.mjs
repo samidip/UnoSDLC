@@ -66,7 +66,7 @@ const xamlDict = (theme, key) => [
   `    </ResourceDictionary>`,
 ].join('\n');
 writeFileSync(join(gen, 'ColorPaletteOverride.xaml'), `<!-- ${header('')} -->
-<!-- Referenced from App.xaml: <MaterialToolkitTheme ColorOverrideSource="ms-appx:///Themes/ColorPaletteOverride.xaml" ... /> -->
+<!-- Palette of both themes (ThemeColors.OverrideSource): Simple in App.xaml, Material in DesignSystemSwitcher.cs. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ResourceDictionary.ThemeDictionaries>
@@ -81,7 +81,7 @@ const disp = t.typography.displayFamily;
 const fontUri = `ms-appx:///Assets/Fonts/${disp.file}#${disp.name}`;
 const fontKeys = disp.uses.flatMap((u) => ['Large', 'Medium', 'Small'].map((s) => `${u}${s}FontFamily`));
 writeFileSync(join(gen, 'MaterialFontsOverride.xaml'), `<!-- ${header('')} -->
-<!-- Referenced from App.xaml: <MaterialToolkitTheme FontOverrideSource="ms-appx:///Themes/MaterialFontsOverride.xaml" ... /> -->
+<!-- Material only: FontOverrideSource in DesignSystemSwitcher.cs. -->
 <!-- ${disp.name} (${disp.license}) ships in Assets/Fonts/${disp.file}. Title/Body/Label keep the Material default (Roboto). -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -103,7 +103,7 @@ const brushDict = (theme, key) => [
   `    </ResourceDictionary>`,
 ].join('\n');
 writeFileSync(join(gen, 'HearthCrumbBrushes.xaml'), `<!-- ${header('')} -->
-<!-- Merged in App.xaml after MaterialToolkitTheme. Use with {ThemeResource HC...Brush}. -->
+<!-- Merged in App.xaml after the theme. Use with {ThemeResource HC...Brush}. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ResourceDictionary.ThemeDictionaries>

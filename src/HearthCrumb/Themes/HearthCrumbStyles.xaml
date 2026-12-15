@@ -1,4 +1,4 @@
-<!-- Hand-written app styles that compose Material styles with Layer 3 tokens. No hex colors, no font sizes. -->
+<!-- Hand-written app styles that compose theme styles (Simple or Material) with Layer 3 tokens. No hex colors, no font sizes. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 

@@ -49,6 +49,11 @@
       "say": "Expect analytics on by default (PD-13)"
     },
     {
+      "expect": "Settings.DesignSystem",
+      "checked": true,
+      "say": "Expect the Simple design system on (the default; the suite runs against Simple)"
+    },
+    {
       "expect": "Settings.GuestNote",
       "equals": "Saved on this device"
     },

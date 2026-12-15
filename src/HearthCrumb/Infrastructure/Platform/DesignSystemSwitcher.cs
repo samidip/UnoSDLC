@@ -6,30 +6,34 @@ namespace HearthCrumb.Infrastructure.Platform;
 /// <summary>The Uno theme the app's controls are styled with.</summary>
 public enum DesignSystem
 {
-    /// <summary>The shipping design: Material with the Hearth &amp; Crumb palette and fonts (App.xaml).</summary>
-    Material,
-
-    /// <summary>Uno's Simple theme (controls, Inter type) with the Hearth &amp; Crumb palette, for work in Uno Platform Studio.</summary>
+    /// <summary>The default: Uno's Simple theme (controls, Inter type) with the Hearth &amp; Crumb palette (App.xaml). Uno Platform Studio supports only this one.</summary>
     Simple,
+
+    /// <summary>Material with the Hearth &amp; Crumb palette and fonts, loaded only when chosen in Settings.</summary>
+    Material,
 }
 
 /// <summary>
-/// Picks the app's theme at startup: Material (App.xaml, the default) or Uno's Simple theme, as last chosen in Settings and
+/// Picks the app's theme at startup: Uno's Simple theme (App.xaml, the default) or Material, as last chosen in Settings and
 /// remembered on the device. Both themes share the semantic style keys (FilledButtonStyle, BodyMedium, BottomTabBarItemStyle…),
 /// so pages need no changes. The swap happens only before the UI exists: changing the theme under built controls leaves them
 /// half-styled, so Settings restarts the app instead (App.SwitchDesignSystemAsync).
+/// Material is looked up by name, never as a compile-time type: Uno Platform Studio builds don't have it. Without it the app stays on Simple.
 /// </summary>
 public static class DesignSystemSwitcher
 {
     private const string SettingKey = "hc.designSystem";
 
-    /// <summary>The generated brand palette (Layer 3 tokens), shared with Material in App.xaml.</summary>
+    /// <summary>The generated brand palette (Layer 3 tokens), shared with Simple in App.xaml.</summary>
     private const string BrandPaletteSource = "ms-appx:///Themes/ColorPaletteOverride.xaml";
 
-    /// <summary>Merged only with Simple, right after its theme dictionary.</summary>
-    private const string SimpleOverridesSource = "ms-appx:///Themes/SimpleOverrides.xaml";
+    /// <summary>The generated brand fonts (Layer 3 tokens), used only with Material.</summary>
+    private const string MaterialFontsSource = "ms-appx:///Themes/MaterialFontsOverride.xaml";
 
-    /// <summary>The app's own dictionaries after the theme. They are re-created after a swap so their BasedOn styles bind to the new theme.</summary>
+    /// <summary>
+    /// The app's own dictionaries after the theme, without SimpleOverrides.xaml. They are re-created after a swap so their
+    /// BasedOn styles bind to Material.
+    /// </summary>
     private static readonly string[] ThemeDependentSources =
     [
         "ms-appx:///Themes/HearthCrumbBrushes.xaml",
@@ -38,9 +42,9 @@ public static class DesignSystemSwitcher
     ];
 
     /// <summary>The theme this run of the app uses.</summary>
-    public static DesignSystem Current { get; private set; } = DesignSystem.Material;
+    public static DesignSystem Current { get; private set; } = DesignSystem.Simple;
 
-    /// <summary>The choice saved on this device, Material when none was saved. It applies from the next launch.</summary>
+    /// <summary>The choice saved on this device, Simple when none was saved. It applies from the next launch.</summary>
     public static DesignSystem Saved
     {
         get
@@ -48,11 +52,11 @@ public static class DesignSystemSwitcher
             try
             {
                 return ApplicationData.Current.LocalSettings.Values.TryGetValue(SettingKey, out var value)
-                    && Enum.TryParse<DesignSystem>(value as string, out var saved) ? saved : DesignSystem.Material;
+                    && Enum.TryParse<DesignSystem>(value as string, out var saved) ? saved : DesignSystem.Simple;
             }
             catch (Exception)
             {
-                return DesignSystem.Material;
+                return DesignSystem.Simple;
             }
         }
     }
@@ -72,44 +76,51 @@ public static class DesignSystemSwitcher
     /// <summary>Applies the saved choice. Call from the App constructor, after InitializeComponent and before any page loads.</summary>
     public static void ApplySaved(Application app)
     {
-        if (Saved != DesignSystem.Simple)
+        if (Saved == DesignSystem.Material)
         {
-            return;
+            UseMaterial(app);
         }
+    }
 
+    /// <summary>
+    /// Replaces App.xaml's Simple theme with Material, when this build has it.
+    /// </summary>
+    private static void UseMaterial(Application app)
+    {
         var merged = app.Resources.MergedDictionaries;
         var index = -1;
         for (var i = 0; i < merged.Count; i++)
         {
-            if (merged[i].GetType().Name == "MaterialToolkitTheme")
+            if (merged[i] is SimpleToolkitTheme)
             {
                 index = i;
                 break;
             }
         }
 
-        if (index < 0)
+        // A literal name, so trimming keeps the type in builds that have it.
+        var materialType = Type.GetType("Uno.Toolkit.UI.Material.MaterialToolkitTheme, Uno.Toolkit.WinUI.Material");
+        if (index < 0 || materialType is null || Activator.CreateInstance(materialType) is not Uno.Themes.BaseTheme material)
         {
             return;
         }
 
-        // Simple's controls and Inter type with the Hearth & Crumb palette: Simple reads the same colour keys as Material,
-        // so the generated Layer 3 palette applies as is.
-        merged[index] = new SimpleToolkitTheme { Colors = new Uno.Themes.ThemeColors { OverrideSource = BrandPaletteSource } };
+        material.Colors = new Uno.Themes.ThemeColors { OverrideSource = BrandPaletteSource };
+        material.FontOverrideSource = MaterialFontsSource;
+        merged[index] = material;
 
-        // Everything after the theme in App.xaml is ThemeDependentSources: re-create it so styles BasedOn theme keys
-        // (HeadlineSmall, FilledCardContentControlStyle…) bind to Simple's versions.
+        // Everything after the theme in App.xaml is SimpleOverrides.xaml (dropped: Simple only) and ThemeDependentSources:
+        // re-create those so styles BasedOn theme keys (HeadlineSmall, FilledCardContentControlStyle…) bind to Material's versions.
         for (var i = merged.Count - 1; i > index; i--)
         {
             merged.RemoveAt(i);
         }
 
-        merged.Add(new ResourceDictionary { Source = new Uri(SimpleOverridesSource) });
         foreach (var source in ThemeDependentSources)
         {
             merged.Add(new ResourceDictionary { Source = new Uri(source) });
         }
 
-        Current = DesignSystem.Simple;
+        Current = DesignSystem.Material;
     }
 }

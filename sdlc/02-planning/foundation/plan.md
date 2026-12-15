@@ -16,8 +16,8 @@ it.** If a feature plan needs a change here, it raises a change to this plan.
 
 **Language/Version**: C# 14 / .NET 10 (LTS). Uno Platform 7.x default; .NET 11 STS not adopted.
 **Primary Dependencies**: `Uno.Sdk` single project with `UnoFeatures`:
-`Material; Toolkit; Hosting; Configuration; Logging; MVUX; Mvvm; Navigation; Http; HttpKiota; Serialization; Localization; Storage; Authentication; AuthenticationOidc`
-(`Mvvm` supplies the CommunityToolkit.Mvvm `IMessenger` that MVUX messaging observes. `AuthenticationOidc` supports Apple/Google sign-in, per 006 research.)
+`SimpleTheme; Material; Toolkit; Hosting; Configuration; Logging; MVUX; Mvvm; Navigation; Http; HttpKiota; Serialization; Localization; Storage; Authentication; AuthenticationOidc`
+(`SimpleTheme` is the default theme, in App.xaml. `Material` is there for the Settings toggle and loaded only when chosen. `Mvvm` supplies the CommunityToolkit.Mvvm `IMessenger` that MVUX messaging observes. `AuthenticationOidc` supports Apple/Google sign-in, per 006 research.)
 **Storage**: Uno.Extensions.Storage. `IKeyValueStorage` is secure on iOS (Keychain) and Android (Keystore), but **not** on every target: Skia Desktop defaults to an unencrypted file, and WebAssembly to browser storage. Credentials therefore go through an `ISecureStorage` seam (the OS secret store on Desktop; tokens handled per 006 research on Web) to meet NFR-SEC-02. `IOfflineCache` (file storage) holds the JSON offline cache and durable device state.
 **Testing**: NUnit unit tests for `Core` (domain rules, `HearthCrumb.Core.Tests`) and `Data` (mock and API services, `HearthCrumb.Data.Tests`), both referencing the app's `net10.0` target. Uno.UITest UI tests for journeys. MVUX feed mocks (`Uno.HotTesting.Reactive`, auto-referenced in Debug) for state previews. Agents verify against the running app with the Uno App MCP.
 **Target Platform**: `net10.0-android; net10.0-ios; net10.0-browserwasm; net10.0-desktop`. Desktop covers Windows, macOS, and Linux via Skia. Uno 7 removed the Mac Catalyst head. No WinAppSDK head (see Complexity Tracking).
@@ -32,7 +32,7 @@ it.** If a feature plan needs a change here, it raises a change to this plan.
 |---|---|---|
 | I. Spec Before Code | Every route, service, and telemetry event below traces to a feature (F-xx) or story | ✅ PASS |
 | II. One Codebase | Single Uno project, 4 TFMs; platform code isolated under `Infrastructure/Platform/` behind interfaces | ✅ PASS (seams justified below) |
-| III. Design System | `MaterialToolkitTheme` + `Themes/ColorPaletteOverride.xaml` (from Layer 3); no hex colors or font sizes in pages | ✅ PASS |
+| III. Design System | `SimpleToolkitTheme` (default; `MaterialToolkitTheme` by Settings toggle) + `Themes/ColorPaletteOverride.xaml` (from Layer 3); no hex colors or font sizes in pages | ✅ PASS |
 | IV. Grounded, Verified | Grounding sources listed above; Uno App MCP verification task in every story phase | ✅ PASS |
 | V. Scenarios → Tests | Test projects created in I0; AutomationId convention defined; each story phase has test tasks | ✅ PASS |
 | VI. Accessible | AutomationId + `AutomationProperties.Name` convention; text-and-icon status chips; 44×44 targets | ✅ PASS |

@@ -1,10 +1,14 @@
 <!--
-  Lightweight-styling fixes for Uno's Simple theme, merged only when Settings → Simple design system is on
-  (Infrastructure/Platform/DesignSystemSwitcher.cs). Material never loads this file.
+  Lightweight-styling fixes for Uno's Simple theme, the default, merged in App.xaml right after it.
+  Material never loads this file (Infrastructure/Platform/DesignSystemSwitcher.cs drops it).
   Hand-written. Simple loads the generated brand palette (Themes/ColorPaletteOverride.xaml); only these control fixes live here.
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Cart count badge: Simple gives the number its default text colour whatever the badge's foreground is, unreadable on the accent
+    fill. A container fill contrasts with that text in light and dark.
+  -->
   <!--
     Filter chips (Menu categories, Settings → Appearance), shaped like Material's: unselected chips are outlined on the page
     surface and the selected one is filled. Simple's own look didn't work here: it fills selected chips with Primary while their
@@ -20,6 +24,7 @@
       <StaticResource x:Key="ChipBackgroundChecked" ResourceKey="SecondaryContainerBrush" />
       <StaticResource x:Key="ChipBackgroundCheckedPointerOver" ResourceKey="SecondaryContainerBrush" />
       <StaticResource x:Key="ChipForegroundChecked" ResourceKey="OnSecondaryContainerBrush" />
+      <StaticResource x:Key="InfoBadgeBackground" ResourceKey="PrimaryContainerBrush" />
     </ResourceDictionary>
     <ResourceDictionary x:Key="Default">
       <StaticResource x:Key="ChipBackground" ResourceKey="SurfaceBrush" />
@@ -28,6 +33,7 @@
       <StaticResource x:Key="ChipBackgroundChecked" ResourceKey="SecondaryContainerBrush" />
       <StaticResource x:Key="ChipBackgroundCheckedPointerOver" ResourceKey="SecondaryContainerBrush" />
       <StaticResource x:Key="ChipForegroundChecked" ResourceKey="OnSecondaryContainerBrush" />
+      <StaticResource x:Key="InfoBadgeBackground" ResourceKey="PrimaryContainerBrush" />
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>

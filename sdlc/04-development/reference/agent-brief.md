@@ -21,7 +21,7 @@ Treat them as frozen: if you need a change to a seam you don't own, don't make i
 - Load the matching `uno-platform-studio:*` skill before you write that kind of code: `uno-mvux-feed-basics`, `uno-mvux-feedview`,
   `uno-mvux-listfeed`, `uno-mvux-state-basics`, `uno-mvux-commands`, `uno-mvux-messaging`, `uno-mvux-selection`, `uno-navigation-routes`,
   `uno-navigation-data`, `uno-navigation-xaml`, `uno-navigation-code`, `uno-navigation-qualifiers`, `uno-toolkit-chip`, `uno-toolkit-card`,
-  `uno-toolkit-autolayout`, `uno-toolkit-responsive`, `uno-toolkit-navigationbar`, `uno-themes-material`.
+  `uno-toolkit-autolayout`, `uno-toolkit-responsive`, `uno-toolkit-navigationbar`, `uno-themes-semantic-colors-brushes`, `uno-themes-simple`.
 - Ask the Uno docs MCP (`uno_platform_docs_search`, then `uno_platform_docs_fetch`) for any API you aren't certain of.
 - **Do not use the Uno App MCP** (`uno-app`): one app instance is shared, and the integrator runs it after all areas merge.
 
@@ -34,7 +34,7 @@ Treat them as frozen: if you need a change to a seam you don't own, don't make i
 - **Navigation**: register views and routes only in your `Presentation/<Area>/<Area>Routes.cs` (`app.Regions` for tab roots, `app.Pages`
   for pushed pages). Navigate with `uen:Navigation.Request` / `uen:Navigation.Data` in XAML, or `INavigator` in the model.
   Pushed pages use a Toolkit `NavigationBar` (back + title) and **no store chip** (RC-1).
-- **Theme**: Material styles and theme resources only (`PrimaryBrush`, `HC*Brush` from `Themes/HearthCrumbBrushes.xaml`). No hex colors.
+- **Theme**: the app runs on Uno Simple by default, Material by Settings toggle. Use only style keys and theme resources both share (`PrimaryBrush`, `HC*Brush` from `Themes/HearthCrumbBrushes.xaml`). No hex colors.
   Typography via styles (`HeadlineSmall`, `TitleMedium`, `BodyMedium`, `LabelLarge`…); never `FontSize` on a `TextBlock`.
   Cards are `utu:CardContentControl`; chips `utu:Chip`/`ChipGroup`; icon-only buttons put the `FontIcon` as content with `IconButtonStyle`.
   Shared gutters/max width: `PageGutterCompact|Medium|Expanded`, `MaxContentWidth` (Themes/HearthCrumbStyles.xaml).

@@ -5,6 +5,12 @@ Sync Impact Report
 - Sections added: Technology Constraints, SDLC Layers & Quality Gates, Governance
 - Templates requiring updates: none (plan-template "Constitution Check" reads gates from this file) ✅
 - Follow-up TODOs: none
+
+- Version change: 1.0.0 → 1.0.1 (2026-12-15, clarification)
+- Rationale: Uno Platform Studio builds support only Uno's Simple theme, so Simple is the app's default theme. Material stays
+  available through the Settings toggle. The brand tokens and shared semantic style keys are unchanged.
+- Sections changed: Principle III wording, Technology Constraints (Theming)
+- Templates requiring updates: none ✅
 -->
 
 # Hearth & Crumb Constitution
@@ -30,7 +36,7 @@ in the plan's Complexity Tracking table. A feature is not "done" until it is ver
 one mobile, one desktop, and the Web target.
 
 ### III. The Design System Is the Contract
-UI is built only from the shared design system: Uno Themes (Material) color, typography, shape, and
+UI is built only from the shared design system: Uno Themes color, typography, shape, and
 elevation tokens, plus Uno Toolkit controls. Hard-coded colors, font sizes, or one-off styles in
 pages are defects. Layouts MUST adapt across phone, tablet, and desktop breakpoints using the
 Toolkit's responsive tools rather than per-platform forks.
@@ -75,7 +81,7 @@ everything not in the current release slice.
 | Markup | XAML for pages (designer-friendly, Hot Design compatible) |
 | Architecture | MVUX (feeds/states, immutable records) |
 | Navigation | Uno Navigation Extensions; responsive shell (TabBar on mobile, NavigationView on wide screens) |
-| Theming | Uno Material theme + Uno Toolkit, tokens sourced from the design system (`sdlc/03-design`) |
+| Theming | Uno Simple theme by default (the one Uno Platform Studio supports), Uno Material as an opt-in switch; pages use only the style keys both share. Uno Toolkit, tokens sourced from the design system (`sdlc/03-design`) |
 | Data access | HTTP client via Uno Extensions; services behind interfaces; mock services for dev/test |
 | Testing | Unit tests per model/service; UI tests via Uno App MCP and automated UI test project |
 | Payments | Third-party processor with tokenization; the app never sees or stores raw card numbers |
@@ -103,4 +109,4 @@ added principles or sections, PATCH for clarifications, and (3) a check of depen
 Every plan's "Constitution Check" gate and every code review MUST verify compliance. Any violation
 must be justified in Complexity Tracking or fixed.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-04
+**Version**: 1.0.1 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-15

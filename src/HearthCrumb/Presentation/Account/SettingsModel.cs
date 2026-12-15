@@ -90,7 +90,7 @@ public partial record SettingsModel
 
     /// <summary>"Privacy policy" (<c>Settings.PrivacyPolicy</c>): opens the policy in the browser.</summary>
     /// <summary>
-    /// <c>Settings.DesignSystem</c>: Material (off) or Uno's Simple theme (on), for working on the app in Uno Platform Studio.
+    /// <c>Settings.DesignSystem</c>: Uno's Simple theme (on, the default and the only one Uno Platform Studio supports) or Material (off).
     /// A developer tool, not part of US-ACCT-06: shown in Debug builds only.
     /// </summary>
     public IState<bool> SimpleDesignSystem => State.Value(this, () => DesignSystemSwitcher.Saved == DesignSystem.Simple)

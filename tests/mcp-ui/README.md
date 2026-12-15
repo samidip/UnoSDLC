@@ -117,5 +117,7 @@ kept. `results/` and `snapshot/` are git-ignored.
   to whatever app is already running.
 - DevPanel commands are async: setup waits for each button to re-enable before the next command.
   Without that wait, a slow reset could clear the store chosen right after it.
+- The suite runs against the default Simple theme. If you turned Settings → Simple design system off on this machine, turn it
+  back on first: a device reset doesn't change it, and `settings-toggles` checks it.
 - Hot Reload doesn't work in this solution yet (O-11). After a code change, restart the app (the
   dashboard keeps working; the runner reattaches).

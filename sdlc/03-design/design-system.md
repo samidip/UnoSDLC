@@ -9,12 +9,17 @@ Principle III ("the design system is the contract") in practice. Designers mock 
 developers will actually write, and every token has exactly one XAML key.
 
 ```
-tokens/hearth-crumb.tokens.json  ──build-tokens.mjs──►  generated/ColorPaletteOverride.xaml   → src/HearthCrumb/Themes/ (MaterialToolkitTheme ColorOverrideSource)
-        (source of truth)                               generated/MaterialFontsOverride.xaml  → src/HearthCrumb/Themes/ (FontOverrideSource)
+tokens/hearth-crumb.tokens.json  ──build-tokens.mjs──►  generated/ColorPaletteOverride.xaml   → src/HearthCrumb/Themes/ (both themes: Colors.OverrideSource)
+        (source of truth)                               generated/MaterialFontsOverride.xaml  → src/HearthCrumb/Themes/ (Material only: FontOverrideSource)
                                                         generated/HearthCrumbBrushes.xaml     → merged in App.xaml
                                                         generated/hearth-crumb.css            → the Claude Design canvas (overrides DS CSS vars)
                                                         generated/contrast-report.md          → WCAG gate (fails the build below AA)
 ```
+
+**Default theme in the app**: the running app uses Uno's **Simple** theme, because Uno Platform Studio supports only Simple. It takes
+the same palette and brushes, but Simple's own control shapes and Inter type (no Fraunces). The mockups and the Material details below
+apply when Settings → Simple design system is off (Debug builds). Use only style keys both themes share. Simple-only fixes live in
+`src/HearthCrumb/Themes/SimpleOverrides.xaml`.
 
 ## 1. Foundations
 
