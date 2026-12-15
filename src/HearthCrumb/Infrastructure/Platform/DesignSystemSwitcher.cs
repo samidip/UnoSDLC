@@ -1,4 +1,3 @@
-using Uno.Toolkit.UI.Material;
 using Uno.Toolkit.UI.Simple;
 using Windows.Storage;
 
@@ -82,7 +81,7 @@ public static class DesignSystemSwitcher
         var index = -1;
         for (var i = 0; i < merged.Count; i++)
         {
-            if (merged[i] is MaterialToolkitTheme)
+            if (merged[i].GetType().Name == "MaterialToolkitTheme")
             {
                 index = i;
                 break;
