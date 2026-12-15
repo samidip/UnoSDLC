@@ -1,0 +1,8 @@
+<hd:Preview x:Class="HearthCrumb.HotDesignPreviews.HomeOpenDarkPreview"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:home="using:HearthCrumb.Presentation.Home"
+            xmlns:hd="using:Uno.UI.HotDesign">
+  <!-- Pickup Store open, dark theme (NFR-A11Y-05). -->
+  <home:HomePage RequestedTheme="Dark" />
+</hd:Preview>

@@ -1,0 +1,48 @@
+{
+  "id": "home-store-offline",
+  "title": "Offline, Home shows the saved store without an estimate and offers the saved menu",
+  "screen": "Home",
+  "area": "HOME",
+  "stories": [
+    "US-HOME-02"
+  ],
+  "refs": [
+    "HOME-FR-011"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/HomeCart-States.png",
+  "setup": {
+    "size": "compact",
+    "tab": "Home",
+    "scenario": "home-us02-offline"
+  },
+  "steps": [
+    {
+      "expect": "Home.Store.Offline",
+      "visible": true,
+      "timeout": 10000
+    },
+    {
+      "expect": "Home.OfflineBanner",
+      "visible": true
+    },
+    {
+      "expect": "Home.Store.OfflineNote",
+      "visible": true
+    },
+    {
+      "expect": "Home.Store.Estimate",
+      "absent": true
+    },
+    {
+      "screenshot": "Offline"
+    },
+    {
+      "invoke": "Home.StartOrder"
+    },
+    {
+      "expect": "Menu.Page",
+      "visible": true,
+      "timeout": 10000
+    }
+  ]
+}

@@ -23,7 +23,7 @@
             <Setter Target="TagBorder.Background" Value="{ThemeResource HCSoldOutContainerBrush}" />
             <Setter Target="Icon.Foreground" Value="{ThemeResource HCOnSoldOutContainerBrush}" />
             <Setter Target="Label.Foreground" Value="{ThemeResource HCOnSoldOutContainerBrush}" />
-            <Setter Target="Icon.Glyph" Value="&#xE733;" />
+            <Setter Target="Icon.Glyph" Value="&#xF140;" />
           </VisualState.Setters>
         </VisualState>
         <VisualState x:Name="AvailableFromState">

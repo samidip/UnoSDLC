@@ -2,7 +2,7 @@
 // Builds the "story to running app" infographic data: specs + traceability matrix (L1–L4) + mockup boards (L3)
 // + running-app screenshots (L4). Output: site/data.json and site/img/*.jpg (resized with macOS `sips`).
 // Usage: node sdlc/04-development/trace-infographic/build.mjs
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -51,7 +51,7 @@ const stories = matrix.split('\n').filter((l) => /^\| `US-/.test(l)).map((l) => 
 // ---- images ----
 const jpg = (src, name, max) => {
   const out = join(site, 'img', name);
-  if (!existsSync(out)) execFileSync('sips', ['-Z', String(max), '-s', 'format', 'jpeg', '-s', 'formatOptions', '72', src, '--out', out], { stdio: 'ignore' });
+  if (!existsSync(out) || statSync(src).mtimeMs > statSync(out).mtimeMs) execFileSync('sips', ['-Z', String(max), '-s', 'format', 'jpeg', '-s', 'formatOptions', '72', src, '--out', out], { stdio: 'ignore' });
   return `img/${name}`;
 };
 const mockDir = join(root, 'sdlc/03-design/mockups');

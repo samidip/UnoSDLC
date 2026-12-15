@@ -1,0 +1,8 @@
+<hd:Preview x:Class="HearthCrumb.HotDesignPreviews.HomeNoStorePreview"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:home="using:HearthCrumb.Presentation.Home"
+            xmlns:hd="using:Uno.UI.HotDesign">
+  <!-- No Pickup Store: choose-store prompt and chain-wide tiles (US-HOME-02 S3, US-HOME-01 S3). -->
+  <home:HomePage />
+</hd:Preview>

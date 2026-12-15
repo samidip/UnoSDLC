@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace HearthCrumb.Data;
 
-/// <summary>Home (001) data registrations: <see cref="IContentService"/> and the US-HOME-01 DevPanel scenarios.</summary>
+/// <summary>Home (001) data registrations: <see cref="IContentService"/> and the US-HOME-01 and US-HOME-02 DevPanel scenarios.</summary>
 public static partial class ServiceCollectionExtensions
 {
     /// <summary>Pause between a device reset (which reloads Home) and arming a failure, so the reset's reload does not use it up.</summary>
@@ -52,6 +52,38 @@ public static partial class ServiceCollectionExtensions
                 await Task.Delay(HomeReloadSettle, ct);
                 c.FailNextRequest("HOME");
                 await c.SetPickupStoreAsync("elm-street", ct);
+            }));
+
+        services.AddSingleton(new MockScenario("home-us02-closed", "HOME",
+            "Elm Street at 7:40 PM on Mon, Dec 7, 2026: closed, opens tomorrow at 7:00 AM, Schedule pickup (US-HOME-02 S4)",
+            async (c, ct) =>
+            {
+                await HomeElmStreetAsync(c, ct);
+                c.SetNow(new DateTimeOffset(2026, 12, 7, 19, 40, 0, HomeScenarioOffset));
+            }));
+
+        services.AddSingleton(new MockScenario("home-us02-not-accepting", "HOME",
+            "Elm Street is the Pickup Store and stops taking app orders: reason and Choose another store (US-HOME-02 edge case)",
+            async (c, ct) =>
+            {
+                await HomeElmStreetAsync(c, ct);
+                c.SetStoreAcceptingOrders("elm-street", false, "Oven maintenance: back tomorrow");
+            }));
+
+        services.AddSingleton(new MockScenario("home-us02-offline", "HOME",
+            "Elm Street with Home saved at 9:30 AM, then offline: Browse saved menu, no pickup estimate (US-HOME-02, HOME-FR-011)",
+            async (c, ct) =>
+            {
+                await HomeElmStreetAsync(c, ct);
+                await c.GoOfflineAfterHomeAsync("elm-street", ct);
+            }));
+
+        services.AddSingleton(new MockScenario("home-us02-store-fails", "HOME",
+            "Elm Street chosen, then offline with no saved stores: the store section shows Try again and still offers Choose a store (HOME-FR-010)",
+            async (c, ct) =>
+            {
+                await HomeElmStreetAsync(c, ct);
+                await c.GoOfflineWithoutStoresAsync(ct);
             }));
     }
 

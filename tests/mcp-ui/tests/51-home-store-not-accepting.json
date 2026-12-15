@@ -1,0 +1,43 @@
+{
+  "id": "home-store-not-accepting",
+  "title": "A Pickup Store that can't take orders shows why and offers another store",
+  "screen": "Home",
+  "area": "HOME",
+  "stories": [
+    "US-HOME-02"
+  ],
+  "refs": [
+    "HOME-FR-006"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/HomeCart-States.png",
+  "setup": {
+    "size": "compact",
+    "tab": "Home",
+    "scenario": "home-us02-not-accepting"
+  },
+  "steps": [
+    {
+      "expect": "Home.Store.UnavailableReason",
+      "contains": "Oven maintenance",
+      "timeout": 10000
+    },
+    {
+      "expect": "Home.Store.Status",
+      "equals": "Not taking orders"
+    },
+    {
+      "expect": "Home.StartOrder",
+      "absent": true
+    },
+    {
+      "screenshot": "Not taking orders"
+    },
+    {
+      "invoke": "Home.Store.ChooseAnother"
+    },
+    {
+      "expect": "StorePicker.Page",
+      "visible": true
+    }
+  ]
+}

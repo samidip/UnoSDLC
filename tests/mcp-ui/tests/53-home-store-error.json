@@ -1,0 +1,45 @@
+{
+  "id": "home-store-error",
+  "title": "If the Pickup Store can't load, Home offers Try again and Choose a store",
+  "screen": "Home",
+  "area": "HOME",
+  "stories": [
+    "US-HOME-02"
+  ],
+  "refs": [
+    "HOME-FR-005",
+    "HOME-FR-010"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/HomeCart-States.png",
+  "setup": {
+    "size": "compact",
+    "tab": "Home",
+    "scenario": "home-us02-store-fails"
+  },
+  "steps": [
+    {
+      "expect": "Home.Store.Error",
+      "visible": true,
+      "timeout": 10000
+    },
+    {
+      "expect": "Home.Store.Retry",
+      "visible": true
+    },
+    {
+      "expect": "Home.StartOrder",
+      "visible": true
+    },
+    {
+      "screenshot": "Couldn't load the store"
+    },
+    {
+      "invoke": "Home.Store.Retry"
+    },
+    {
+      "expect": "Home.Store.Error",
+      "visible": true,
+      "timeout": 10000
+    }
+  ]
+}

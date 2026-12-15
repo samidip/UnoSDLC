@@ -72,7 +72,7 @@
                 Background="{ThemeResource HCSoldOutContainerBrush}"
                 Visibility="{Binding FlagVisibility}">
           <StackPanel Orientation="Horizontal" Spacing="6">
-            <FontIcon Glyph="&#xE733;" FontSize="14" Foreground="{ThemeResource HCOnSoldOutContainerBrush}" AutomationProperties.AccessibilityView="Raw" />
+            <FontIcon Glyph="&#xF140;" FontSize="14" Foreground="{ThemeResource HCOnSoldOutContainerBrush}" AutomationProperties.AccessibilityView="Raw" />
             <TextBlock Text="{Binding FlagText}"
                        Style="{StaticResource LabelMedium}"
                        Foreground="{ThemeResource HCOnSoldOutContainerBrush}"

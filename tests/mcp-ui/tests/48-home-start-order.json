@@ -1,0 +1,53 @@
+{
+  "id": "home-start-order",
+  "title": "Home shows the open Pickup Store with its estimate, and Start order opens the Menu",
+  "screen": "Home",
+  "area": "HOME",
+  "stories": [
+    "US-HOME-02"
+  ],
+  "refs": [
+    "HOME-FR-004",
+    "HOME-FR-005"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/Home-Compact.png",
+  "setup": {
+    "size": "compact",
+    "tab": "Home",
+    "scenario": "home-us01-elm-street"
+  },
+  "steps": [
+    {
+      "expect": "Home.Store.Name",
+      "equals": "Elm Street",
+      "timeout": 10000
+    },
+    {
+      "expect": "Home.Store.Status",
+      "matches": "^Open until 7:00.PM$"
+    },
+    {
+      "expect": "Home.Store.Estimate",
+      "contains": "Ready in ~15 min"
+    },
+    {
+      "expect": "Home.Store.NextOpening",
+      "absent": true
+    },
+    {
+      "expect": "Home.ChooseStorePrompt",
+      "absent": true
+    },
+    {
+      "screenshot": "Open store"
+    },
+    {
+      "invoke": "Home.StartOrder"
+    },
+    {
+      "expect": "Menu.Page",
+      "visible": true,
+      "timeout": 10000
+    }
+  ]
+}

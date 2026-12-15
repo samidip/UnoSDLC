@@ -34,16 +34,16 @@ internal static class PreviewServices
 
     /// <summary>A Cart page view model pinned to <paramref name="mode"/>.</summary>
     public static CartViewModel Cart(PreviewCartMode mode) =>
-        Create<CartViewModel>(new PreviewCartService(mode), NavigatorOrThrow());
+        Create<CartViewModel>(new PreviewCartService(mode), Navigator);
 
     /// <summary>The Cart page view model on the app's real (Mock-mode) Cart, for the Value state.</summary>
-    public static CartViewModel CartFromApp() => Create<CartViewModel>(NavigatorOrThrow());
+    public static CartViewModel CartFromApp() => Create<CartViewModel>(Navigator);
 
     /// <summary>A Settings view model showing <paramref name="theme"/> as the selected Appearance, isolated from the app's settings.</summary>
     public static SettingsViewModel Settings(AppTheme theme) =>
         Create<SettingsViewModel>(new PreviewThemeService(theme), new PreviewOfflineCache());
 
-    private static INavigator NavigatorOrThrow() => App.RootNavigator
+    public static INavigator Navigator => App.RootNavigator
         ?? throw new InvalidOperationException("Hot Design previews need the running app's navigator.");
 }
 

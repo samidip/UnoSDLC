@@ -1,13 +1,15 @@
 {
   "id": "home-no-store",
-  "title": "Without a Pickup Store, Home shows chain-wide items without prices and asks for a store",
+  "title": "Without a Pickup Store, Home shows chain-wide items without prices; choosing a store continues to the Menu",
   "screen": "Home",
   "area": "HOME",
   "stories": [
-    "US-HOME-01"
+    "US-HOME-01",
+    "US-HOME-02"
   ],
   "refs": [
-    "HOME-FR-003"
+    "HOME-FR-003",
+    "HOME-FR-005"
   ],
   "mockup": "sdlc/03-design/mockups/home-cart/HomeCart-States.png",
   "setup": {
@@ -34,11 +36,27 @@
       "screenshot": "Choose a store prompt"
     },
     {
-      "invoke": "Home.ChooseStorePrompt.Action"
+      "expect": "Home.StartOrder",
+      "visible": true
+    },
+    {
+      "invoke": "Home.StartOrder"
     },
     {
       "expect": "StorePicker.Page",
       "visible": true
+    },
+    {
+      "invoke": "StorePicker.Store.elm-street.OrderFromHere"
+    },
+    {
+      "expect": "Menu.Page",
+      "visible": true,
+      "timeout": 10000,
+      "say": "Expect the Menu to open once a store is chosen (US-HOME-02 S3)"
+    },
+    {
+      "screenshot": "Menu for the chosen store"
     }
   ]
 }

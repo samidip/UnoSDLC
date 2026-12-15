@@ -15,13 +15,16 @@
     track breakpoints and stuck at Narrow=2.
       Compact/Medium: one column. Left stack (greeting, store card, last order) above the right stack (featured, announcements).
       Expanded: left 1* | right 2*.
-    Each section is its own FeedView (HOME-FR-010). Built in I3: US-HOME-01 featured section. The other sections slot into
-    the marked places: WI-HOME-02 (I3, next), WI-HOME-03 (R2), WI-HOME-04/05 (R3).
+    Each section is its own FeedView (HOME-FR-010). Built in I3: US-HOME-01 featured section, US-HOME-02 store card and Start order.
+    The other sections slot into the marked places: WI-HOME-03 (R2), WI-HOME-04/05 (R3).
     Sold Out tiles are hidden and backfilled (research R-03), so the mockup's dimmed "Sold out" tile is intentionally not built.
   -->
   <Page.Resources>
     <local:HomeBoolToVisibilityConverter x:Key="TrueToVisible" />
     <local:HomeAutomationKeyConverter x:Key="AutomationKey" />
+    <!-- Gap between the left and right stacks while they are one column -->
+    <Thickness x:Key="HomeStackedSectionMargin">0,0,0,24</Thickness>
+    <Thickness x:Key="HomeColumnSectionMargin">0</Thickness>
   </Page.Resources>
 
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
@@ -45,13 +48,236 @@
                               Visibility="{Binding IsShowingCachedContent, Converter={StaticResource TrueToVisible}}"
                               AutomationProperties.AutomationId="Home.OfflineBanner" />
 
-      <!-- Left stack: Greeting (Home.GreetingSection, WI-HOME-05) · Store card + Start order (Home.StoreSection, WI-HOME-02)
-           · Last order (Home.LastOrderSection, WI-HOME-03). Not built in WI-HOME-01. At Compact/Medium the stack needs a
-           bottom margin (24) once it has content; there is no Grid RowSpacing so the empty row takes no space now. -->
+      <!-- Left stack: Greeting (Home.GreetingSection, WI-HOME-05) · Store card + Start order (US-HOME-02)
+           · Last order (Home.LastOrderSection, WI-HOME-03). -->
       <StackPanel Grid.Row="1"
                   Grid.Column="0"
                   Grid.ColumnSpan="{utu:Responsive Narrow=2, Normal=2, Wide=1}"
-                  Spacing="24" />
+                  Margin="{utu:Responsive Narrow={StaticResource HomeStackedSectionMargin}, Normal={StaticResource HomeStackedSectionMargin}, Wide={StaticResource HomeColumnSectionMargin}}"
+                  Spacing="24">
+        <!-- HOME-FR-004..006: Progress / Error + Retry / Value by StartOrderMode (no store is a value, not None) -->
+        <mvux:FeedView Source="{Binding StoreSummary}"
+                       ProgressTemplate="{StaticResource FeedProgressTemplate}"
+                       HorizontalContentAlignment="Stretch"
+                       AutomationProperties.AutomationId="Home.StoreSection">
+          <mvux:FeedView.ValueTemplate>
+            <DataTemplate>
+              <Grid>
+                <!-- Background by state; the content is one stack so Home.StartOrder exists once in the tree -->
+                <Border CornerRadius="12"
+                        Background="{ThemeResource PrimaryContainerBrush}"
+                        Visibility="{Binding Data.PromptVisibility}" />
+                <utu:CardContentControl Style="{StaticResource FilledCardContentControlStyle}"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch"
+                                        IsTabStop="False"
+                                        IsHitTestVisible="False"
+                                        Visibility="{Binding Data.CardVisibility}"
+                                        AutomationProperties.AccessibilityView="Raw" />
+
+                <StackPanel Padding="16" Spacing="8">
+                  <!-- S3 and US-HOME-01 S3: no Pickup Store. Start order reads "Choose a store" and continues to the Menu -->
+                  <StackPanel Spacing="8"
+                              Visibility="{Binding Data.PromptVisibility}"
+                              AutomationProperties.AutomationId="Home.ChooseStorePrompt">
+                    <TextBlock x:Uid="Home.ChooseStorePrompt.Title"
+                               Text="Where are you picking up?"
+                               Style="{StaticResource TitleMedium}"
+                               Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                               TextWrapping="WrapWholeWords"
+                               AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock x:Uid="Home.ChooseStorePrompt.Message"
+                               Text="Choose a Pickup Store to see prices, what's available today, and pickup times."
+                               Style="{StaticResource BodyMedium}"
+                               Foreground="{ThemeResource OnPrimaryContainerBrush}"
+                               TextWrapping="WrapWholeWords" />
+                  </StackPanel>
+
+                  <StackPanel Spacing="8" Visibility="{Binding Data.CardVisibility}">
+                    <TextBlock x:Uid="Home.Store.Label"
+                               Text="Your Pickup Store"
+                               Style="{StaticResource LabelLarge}"
+                               Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                               TextWrapping="WrapWholeWords" />
+                    <Grid ColumnSpacing="8">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                      </Grid.ColumnDefinitions>
+                      <!-- S5, HOME-FR-006 -->
+                      <Button Style="{StaticResource TextButtonStyle}"
+                              Padding="0"
+                              MinHeight="{StaticResource MinTouchTarget}"
+                              HorizontalAlignment="Left"
+                              HorizontalContentAlignment="Left"
+                              Command="{Binding Parent.ChangeStore}"
+                              CommandParameter="store_name"
+                              AutomationProperties.Name="{Binding Data.StoreAutomationName}"
+                              AutomationProperties.AutomationId="Home.Store">
+                        <Grid ColumnSpacing="8">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Text="{Binding Data.StoreName}"
+                                     Style="{StaticResource TitleLarge}"
+                                     Foreground="{ThemeResource OnSurfaceBrush}"
+                                     TextWrapping="WrapWholeWords"
+                                     AutomationProperties.AutomationId="Home.Store.Name" />
+                          <FontIcon Grid.Column="1"
+                                    Glyph="&#xE70D;"
+                                    FontSize="14"
+                                    VerticalAlignment="Center"
+                                    Foreground="{ThemeResource OnSurfaceBrush}"
+                                    AutomationProperties.AccessibilityView="Raw" />
+                        </Grid>
+                      </Button>
+                      <controls:AvailabilityTag Grid.Column="1"
+                                                VerticalAlignment="Center"
+                                                Status="{Binding Data.StatusStyle}"
+                                                TextOverride="{Binding Data.StatusText}"
+                                                TextAutomationId="Home.Store.Status" />
+                    </Grid>
+
+                    <!-- S1: ASAP estimate -->
+                    <Grid ColumnSpacing="8" Visibility="{Binding Data.EstimateVisibility}">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <FontIcon Glyph="&#xE823;"
+                                FontSize="16"
+                                VerticalAlignment="Center"
+                                Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                                AutomationProperties.AccessibilityView="Raw" />
+                      <TextBlock Grid.Column="1"
+                                 Text="{Binding Data.EstimateText}"
+                                 Style="{StaticResource BodyMedium}"
+                                 Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                                 TextWrapping="WrapWholeWords"
+                                 AutomationProperties.AutomationId="Home.Store.Estimate" />
+                    </Grid>
+
+                    <!-- S4: next opening -->
+                    <Grid ColumnSpacing="8" Visibility="{Binding Data.NextOpeningVisibility}">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <FontIcon Glyph="&#xE823;"
+                                FontSize="16"
+                                VerticalAlignment="Center"
+                                Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                                AutomationProperties.AccessibilityView="Raw" />
+                      <TextBlock Grid.Column="1"
+                                 Text="{Binding Data.NextOpeningText}"
+                                 Style="{StaticResource BodyMedium}"
+                                 Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                                 TextWrapping="WrapWholeWords"
+                                 AutomationProperties.AutomationId="Home.Store.NextOpening" />
+                    </Grid>
+
+                    <!-- Offline (D-09): the saved store, no live estimate -->
+                    <TextBlock Text="{Binding Data.OfflineText}"
+                               Style="{StaticResource BodyMedium}"
+                               Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                               TextWrapping="WrapWholeWords"
+                               Visibility="{Binding Data.OfflineVisibility}"
+                               AutomationProperties.AutomationId="Home.Store.Offline" />
+
+                    <!-- Edge case: the store can't take orders -->
+                    <StackPanel Spacing="12" Visibility="{Binding Data.UnavailableVisibility}">
+                      <TextBlock Text="{Binding Data.UnavailableText}"
+                                 Style="{StaticResource BodyMedium}"
+                                 Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                                 TextWrapping="WrapWholeWords"
+                                 AutomationProperties.AutomationId="Home.Store.UnavailableReason" />
+                      <Button x:Uid="Home.Store.ChooseAnother"
+                              Content="Choose another store"
+                              Style="{StaticResource FilledButtonStyle}"
+                              HorizontalAlignment="Stretch"
+                              MinHeight="{StaticResource MinTouchTarget}"
+                              Command="{Binding Parent.ChangeStore}"
+                              CommandParameter="choose_another"
+                              AutomationProperties.AutomationId="Home.Store.ChooseAnother" />
+                    </StackPanel>
+
+                  </StackPanel>
+
+                  <!-- S2, S3, S4: the one primary action (HOME-FR-005) -->
+                  <Button Content="{Binding Data.StartOrderText}"
+                          Style="{StaticResource FilledButtonStyle}"
+                          HorizontalAlignment="Stretch"
+                          MinHeight="{StaticResource MinTouchTarget}"
+                          Visibility="{Binding Data.StartOrderVisibility}"
+                          Command="{Binding Parent.StartOrder}"
+                          AutomationProperties.Name="{Binding Data.StartOrderText}"
+                          AutomationProperties.AutomationId="Home.StartOrder" />
+                  <TextBlock x:Uid="Home.Store.OfflineNote"
+                             Text="Checkout needs a connection. You can still build your Cart."
+                             Style="{StaticResource BodySmall}"
+                             Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                             TextWrapping="WrapWholeWords"
+                             Visibility="{Binding Data.OfflineVisibility}"
+                             AutomationProperties.AutomationId="Home.Store.OfflineNote" />
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </mvux:FeedView.ValueTemplate>
+          <mvux:FeedView.UndefinedTemplate>
+            <DataTemplate>
+              <ProgressRing IsActive="True"
+                            Width="48"
+                            Height="48"
+                            Margin="0,48"
+                            HorizontalAlignment="Center"
+                            x:Uid="Home.Store.Loading"
+                            AutomationProperties.AutomationId="FeedView.Progress" />
+            </DataTemplate>
+          </mvux:FeedView.UndefinedTemplate>
+          <mvux:FeedView.ErrorTemplate>
+            <DataTemplate>
+              <!-- 001 ui-contract: retry, and Start order still works (through StorePicker) -->
+              <utu:CardContentControl Style="{StaticResource FilledCardContentControlStyle}"
+                                      HorizontalAlignment="Stretch"
+                                      HorizontalContentAlignment="Stretch"
+                                      IsTabStop="False"
+                                      AutomationProperties.AutomationId="Home.Store.Error">
+                <StackPanel Padding="16" Spacing="12">
+                  <TextBlock x:Uid="Home.Store.ErrorTitle"
+                             Text="Couldn't load your Pickup Store"
+                             Style="{StaticResource TitleMedium}"
+                             TextWrapping="WrapWholeWords"
+                             AutomationProperties.HeadingLevel="Level2" />
+                  <TextBlock x:Uid="ErrorState.Message"
+                             Text="Check your connection and try again."
+                             Style="{StaticResource BodyMedium}"
+                             Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                             TextWrapping="WrapWholeWords" />
+                  <Button x:Uid="ErrorState.Retry"
+                          Content="Try again"
+                          Style="{StaticResource FilledTonalButtonStyle}"
+                          HorizontalAlignment="Stretch"
+                          MinHeight="{StaticResource MinTouchTarget}"
+                          Command="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=DataContext.RetryStore}"
+                          AutomationProperties.AutomationId="Home.Store.Retry">
+                    <ut:ControlExtensions.Icon>
+                      <FontIcon Glyph="&#xE72C;" />
+                    </ut:ControlExtensions.Icon>
+                  </Button>
+                  <Button x:Uid="Home.StartOrder.NoStore"
+                          Content="Choose a store"
+                          Style="{StaticResource FilledButtonStyle}"
+                          HorizontalAlignment="Stretch"
+                          MinHeight="{StaticResource MinTouchTarget}"
+                          Command="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=DataContext.StartOrder}"
+                          AutomationProperties.AutomationId="Home.StartOrder" />
+                </StackPanel>
+              </utu:CardContentControl>
+            </DataTemplate>
+          </mvux:FeedView.ErrorTemplate>
+        </mvux:FeedView>
+      </StackPanel>
 
       <!-- Right stack: Fresh today (US-HOME-01) · Announcements (Home.AnnouncementsSection, WI-HOME-04) -->
       <StackPanel Grid.Row="{utu:Responsive Narrow=2, Normal=2, Wide=1}"
@@ -63,44 +289,6 @@
                    Style="{StaticResource TitleLarge}"
                    TextWrapping="WrapWholeWords"
                    AutomationProperties.HeadingLevel="Level2" />
-
-        <!-- No Pickup Store: chain-wide tiles and a clear prompt to choose a store (US-HOME-01 S3, HOME-FR-003) -->
-        <Border CornerRadius="12"
-                Padding="16"
-                Background="{ThemeResource PrimaryContainerBrush}"
-                Visibility="{Binding NeedsStore, Converter={StaticResource TrueToVisible}}"
-                AutomationProperties.AutomationId="Home.ChooseStorePrompt">
-          <Grid RowSpacing="12">
-            <Grid.RowDefinitions>
-              <RowDefinition Height="Auto" />
-              <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <Grid ColumnSpacing="12">
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-              </Grid.ColumnDefinitions>
-              <FontIcon Glyph="&#xE707;"
-                        FontSize="20"
-                        VerticalAlignment="Top"
-                        Foreground="{ThemeResource OnPrimaryContainerBrush}"
-                        AutomationProperties.AccessibilityView="Raw" />
-              <TextBlock Grid.Column="1"
-                         x:Uid="Home.ChooseStorePrompt.Message"
-                         Text="Choose your Pickup Store to see prices and what's available today."
-                         Style="{StaticResource BodyMedium}"
-                         Foreground="{ThemeResource OnPrimaryContainerBrush}"
-                         TextWrapping="WrapWholeWords" />
-            </Grid>
-            <Button Grid.Row="1"
-                    x:Uid="Home.ChooseStorePrompt.Action"
-                    Content="Choose a store"
-                    Style="{StaticResource FilledButtonStyle}"
-                    MinHeight="{StaticResource MinTouchTarget}"
-                    Command="{Binding ChooseStore}"
-                    AutomationProperties.AutomationId="Home.ChooseStorePrompt.Action" />
-          </Grid>
-        </Border>
 
         <!-- Featured tiles: Progress / Error + Retry / None (top categories) / Value (HOME-FR-001, HOME-FR-010) -->
         <mvux:FeedView Source="{Binding Featured}"

@@ -886,8 +886,28 @@
   <data name="Home.Featured.List.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fresh today</value></data>
   <data name="Home.Featured.Loading.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Loading what's fresh today</value></data>
   <data name="Home.Featured.ErrorTitle.Text" xml:space="preserve"><value>Couldn't load what's fresh today</value></data>
-  <data name="Home.ChooseStorePrompt.Message.Text" xml:space="preserve"><value>Choose your Pickup Store to see prices and what's available today.</value></data>
-  <data name="Home.ChooseStorePrompt.Action.Content" xml:space="preserve"><value>Choose a store</value></data>
+  <data name="Home.ChooseStorePrompt.Message.Text" xml:space="preserve"><value>Choose a Pickup Store to see prices, what's available today, and pickup times.</value></data>
+  <data name="Home.ChooseStorePrompt.Title.Text" xml:space="preserve"><value>Where are you picking up?</value></data>
+  <data name="Home.StartOrder.NoStore.Content" xml:space="preserve"><value>Choose a store</value></data>
+  <data name="Home.StartOrder.Asap" xml:space="preserve"><value>Start order</value></data>
+  <data name="Home.StartOrder.Scheduled" xml:space="preserve"><value>Schedule pickup</value></data>
+  <data name="Home.StartOrder.Offline" xml:space="preserve"><value>Browse saved menu</value></data>
+  <data name="Home.Store.Label.Text" xml:space="preserve"><value>Your Pickup Store</value></data>
+  <data name="Home.Store.AutomationName.Format" xml:space="preserve"><value>Pickup Store: {0}, {1}. Change store</value></data>
+  <data name="Home.Store.Status.Open.Format" xml:space="preserve"><value>Open until {0}</value></data>
+  <data name="Home.Store.Status.ClosingSoon.Format" xml:space="preserve"><value>Closing soon · {0}</value></data>
+  <data name="Home.Store.Status.Closed" xml:space="preserve"><value>Closed</value></data>
+  <data name="Home.Store.Status.NotTakingOrders" xml:space="preserve"><value>Not taking orders</value></data>
+  <data name="Home.Store.Estimate.Format" xml:space="preserve"><value>Ready in ~{0} min for ASAP pickup</value></data>
+  <data name="Home.Store.NextOpening.Today.Format" xml:space="preserve"><value>Opens today at {0}. Schedule a pickup for then.</value></data>
+  <data name="Home.Store.NextOpening.Tomorrow.Format" xml:space="preserve"><value>Opens tomorrow at {0}. Schedule a pickup for then.</value></data>
+  <data name="Home.Store.NextOpening.Day.Format" xml:space="preserve"><value>Opens {0} at {1}. Schedule a pickup for then.</value></data>
+  <data name="Home.Store.Offline.Format" xml:space="preserve"><value>Last updated {0} · pickup estimate unavailable offline</value></data>
+  <data name="Home.Store.Offline.NoData" xml:space="preserve"><value>Pickup estimate unavailable offline</value></data>
+  <data name="Home.Store.OfflineNote.Text" xml:space="preserve"><value>Checkout needs a connection. You can still build your Cart.</value></data>
+  <data name="Home.Store.ChooseAnother.Content" xml:space="preserve"><value>Choose another store</value></data>
+  <data name="Home.Store.Loading.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Loading your Pickup Store</value></data>
+  <data name="Home.Store.ErrorTitle.Text" xml:space="preserve"><value>Couldn't load your Pickup Store</value></data>
   <data name="Home.TopCategories.Header.Text" xml:space="preserve"><value>Nothing featured right now. Browse the menu:</value></data>
   <!-- ==== Account ==== -->
   <!-- US-ACCT-01 Account hub: Guest card, Member header, verification banner (ACCT-FR-002) -->

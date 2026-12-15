@@ -55,7 +55,7 @@ public class US_HOME_01Tests : HomeUiTestBase
             IsVisible($"{Tile(id)}.Price").Should().BeFalse(id);
             IsVisible($"{Tile(id)}.Availability").Should().BeFalse(id);
         }
-        IsVisible("Home.ChooseStorePrompt.Action").Should().BeTrue();
+        IsVisible("Home.StartOrder").Should().BeTrue("it reads Choose a store (US-HOME-02 S3)");
     }
 
     [Test]

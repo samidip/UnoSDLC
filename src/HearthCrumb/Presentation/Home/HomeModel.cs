@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using Uno.Extensions.Reactive;
 using HearthCrumb.Abstractions;
 using HearthCrumb.Presentation.Menu;
+using HearthCrumb.Presentation.Orders;
 using HearthCrumb.Rules;
 using HearthCrumb.Services;
 using HearthCrumb.Telemetry;
@@ -34,15 +35,20 @@ public sealed record HomeAvailabilitySnapshot(string? StoreId, IReadOnlyDictiona
 /// never blocks another (HOME-FR-010, research R-01). US-HOME-01 builds the featured section: up to 8 tiles for the Pickup
 /// Store with price and live Availability, Sold Out hidden and backfilled, or chain-wide tiles and a choose-store prompt
 /// without a store; tapping a tile opens ItemDetail (002). Reloads when the Pickup Store changes. HOME-FR-001, HOME-FR-002,
-/// HOME-FR-003, HOME-FR-011. The store card (WI-HOME-02), last order (WI-HOME-03), announcements (WI-HOME-04) and greeting
+/// HOME-FR-003, HOME-FR-011. US-HOME-02 adds the store card and the one primary action, Start order: HOME-FR-004, HOME-FR-005,
+/// HOME-FR-006. The last order (WI-HOME-03), announcements (WI-HOME-04) and greeting
 /// (WI-HOME-05) add their feeds here.
 /// </summary>
 public partial record HomeModel
 {
     private const string FeaturedSection = "featured";
+    private const string StoreSection = "store";
+    private const string MenuRoute = "-/Main/Menu";
 
     private readonly IContentService _content;
     private readonly IPickupStoreService _pickupStore;
+    private readonly IStoreService _stores;
+    private readonly IConnectivity _connectivity;
     private readonly IMenuService _menu;
     private readonly IAvailabilityService _availability;
     private readonly IClock _clock;
@@ -50,20 +56,26 @@ public partial record HomeModel
     private readonly INavigator _navigator;
     private readonly MenuSession _menuSession;
     private readonly Signal _reload = new();
+    private readonly Signal _reloadStore = new();
     private readonly long _createdAt = Stopwatch.GetTimestamp();
 
     /// <summary>Cancelled on every Pickup Store change so the availability observation restarts for the new store.</summary>
     private CancellationTokenSource _storeEpoch = new();
     private int _contentShown;
+    private int _storeVersion;
+    private (string? StoreId, string Status)? _statusShown;
 
     // One instance of each source feed, shared by every derived feed (one load and one availability observation per store).
     private readonly IFeed<HomeFeaturedSource> _source;
     private readonly IFeed<HomeAvailabilitySnapshot> _liveAvailability;
     private readonly IFeed<IImmutableList<HomeFeaturedItem>> _featured;
+    private readonly IFeed<HomeStoreCard> _storeSummary;
 
     public HomeModel(
         IContentService content,
         IPickupStoreService pickupStore,
+        IStoreService stores,
+        IConnectivity connectivity,
         IMenuService menu,
         IAvailabilityService availability,
         IClock clock,
@@ -74,6 +86,8 @@ public partial record HomeModel
     {
         _content = content;
         _pickupStore = pickupStore;
+        _stores = stores;
+        _connectivity = connectivity;
         _menu = menu;
         _availability = availability;
         _clock = clock;
@@ -83,6 +97,12 @@ public partial record HomeModel
         _source = Feed.Async(LoadFeaturedAsync, _reload);
         _liveAvailability = Feed.AsyncEnumerable(ObserveAvailabilityAsync);
         _featured = Feed.Combine(_source, _liveAvailability).Select(t => BuildFeatured(t.Item1, t.Item2));
+        // Research R-05: reload on a store change or retry, every 5 minutes, and when the device goes on or offline.
+        _storeSummary = Feed.Combine(
+                Feed.Async(_ => ValueTask.FromResult(Interlocked.Increment(ref _storeVersion)), _reloadStore),
+                Feed.AsyncEnumerable(TickAsync),
+                Feed.AsyncEnumerable(ct => OrderFeeds.ObserveOnline(_connectivity, ct)))
+            .SelectAsync((t, ct) => LoadStoreCardAsync(t.Item3, ct));
         // Same propagation as the Menu (002): PickupStoreService sends PickupStoreChangedMessage after every change.
         messenger.Register<HomeModel, PickupStoreChangedMessage>(this, static (model, _) => model.OnPickupStoreChanged());
     }
@@ -94,8 +114,8 @@ public partial record HomeModel
     public IListFeed<Category> TopCategories =>
         _source.Select(s => FeaturedRules.TopCategories(s.Menu, s.Availability, DateOnly.FromDateTime(s.Now.DateTime))).AsListFeed();
 
-    /// <summary>True shows <c>Home.ChooseStorePrompt</c> (US-HOME-01 S3). False while loading.</summary>
-    public IFeed<bool> NeedsStore => _source.Select(s => s.Store is null);
+    /// <summary>The store card, or the choose-store prompt without a Pickup Store (FeedView <c>Home.StoreSection</c>). US-HOME-02.</summary>
+    public IFeed<HomeStoreCard> StoreSummary => _storeSummary;
 
     /// <summary>True when the featured content came from the offline cache (HOME-FR-011): shows <c>Home.OfflineBanner</c>.</summary>
     public IFeed<bool> IsShowingCachedContent => _source.Select(s => s.IsFromCache);
@@ -119,7 +139,7 @@ public partial record HomeModel
     public async ValueTask SelectCategory(Category category, CancellationToken ct)
     {
         _menuSession.SelectedCategoryId = category.Id;
-        await _navigator.NavigateRouteAsync(this, "-/Main/Menu", cancellation: ct);
+        await _navigator.NavigateRouteAsync(this, MenuRoute, cancellation: ct);
     }
 
     /// <summary>
@@ -128,17 +148,103 @@ public partial record HomeModel
     /// </summary>
     public void Retry() => _reload.Raise();
 
-    /// <summary>"Choose a store" (US-HOME-01 S3) → 003 StorePicker; Home reloads through PickupStoreChangedMessage.</summary>
-    public async ValueTask ChooseStore(CancellationToken ct)
+    /// <summary>"Try again" on the store section's error state (<c>Home.Store.Retry</c>, HOME-FR-010).</summary>
+    public void RetryStore() => _reloadStore.Raise();
+
+    /// <summary>
+    /// Home's one primary action (HOME-FR-005): opens the Menu for the Pickup Store (US-HOME-02 S2, S4). With no store, or
+    /// when it can't be read, StorePicker opens first and the Menu follows once a store is chosen (S3); backing out stays on Home.
+    /// </summary>
+    public async ValueTask StartOrder(CancellationToken ct)
     {
-        _telemetry.Track(TelemetryEvents.HomeStorePickerOpened, new Dictionary<string, object?> { ["trigger"] = "choose_store_prompt" });
+        var mode = await GetStartOrderModeAsync(ct);
+        _telemetry.Track(TelemetryEvents.HomeOrderStarted, new Dictionary<string, object?> { ["mode"] = mode.ToString() });
+        if (mode == StartOrderMode.NoStore)
+        {
+            TrackStorePickerOpened("start_order");
+            // Pushing StorePicker unloads HomePage, which disposes this model and cancels ct: the rest must not depend on it.
+            var response = await _navigator.NavigateRouteForResultAsync<Store>(this, "StorePicker", cancellation: CancellationToken.None);
+            if (response?.Result is not { } result || !(await result).IsSome(out _)) return;
+            // This model's navigator belongs to the replaced page: from it "-/Main/Menu" stops at Main and Home shows again.
+            // The app's root navigator is the live one.
+            await (App.RootNavigator ?? _navigator).NavigateRouteAsync(this, MenuRoute, cancellation: CancellationToken.None);
+            return;
+        }
+        await _navigator.NavigateRouteAsync(this, MenuRoute, cancellation: ct);
+    }
+
+    /// <summary>
+    /// The store name or "Choose another store" (US-HOME-02 S5, HOME-FR-006) → 003 StorePicker; Home reloads through
+    /// PickupStoreChangedMessage. <paramref name="trigger"/> is the telemetry value.
+    /// </summary>
+    public async ValueTask ChangeStore(string trigger, CancellationToken ct)
+    {
+        TrackStorePickerOpened(trigger);
         await _navigator.NavigateRouteForResultAsync<Store>(this, "StorePicker", cancellation: ct);
+    }
+
+    private void TrackStorePickerOpened(string trigger) =>
+        _telemetry.Track(TelemetryEvents.HomeStorePickerOpened, new Dictionary<string, object?> { ["trigger"] = trigger });
+
+    private async ValueTask<StartOrderMode> GetStartOrderModeAsync(CancellationToken ct)
+    {
+        try { return HomeStoreRules.Summarize(await _pickupStore.GetPickupStoreAsync(ct), _clock.Now).Mode; }
+        catch (Exception ex) when (ex is not OperationCanceledException) { return StartOrderMode.NoStore; }
+    }
+
+    /// <summary>The store section's value (HOME-FR-004). Errors surface as this section's Error state only (HOME-FR-010).</summary>
+    private async ValueTask<HomeStoreCard> LoadStoreCardAsync(bool isOnline, CancellationToken ct)
+    {
+        try
+        {
+            var store = await _pickupStore.GetPickupStoreAsync(ct);
+            var now = _clock.Now;
+            var summary = HomeStoreRules.Summarize(store, now);
+            // HOME-FR-011: offline, say when the saved store details are from
+            DateTimeOffset? savedAt = isOnline || store is null ? null : (await _stores.GetStoresAsync(ct)).RetrievedAt;
+            TrackStatusShown(summary);
+            return new HomeStoreCard(summary, now, !isOnline, savedAt);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            TrackSectionFailed(StoreSection, ex);
+            throw;
+        }
+    }
+
+    /// <summary>SC-HOME-004: once per store and status, not on every 5-minute refresh.</summary>
+    private void TrackStatusShown(HomeStoreSummary summary)
+    {
+        if (summary.StoreId is null) return;
+        var status = summary.Mode switch
+        {
+            StartOrderMode.Unavailable => "unavailable",
+            StartOrderMode.Scheduled => "closed",
+            _ => "open",
+        };
+        if (_statusShown == (summary.StoreId, status)) return;
+        _statusShown = (summary.StoreId, status);
+        _telemetry.Track(TelemetryEvents.HomeStoreStatusShown, new Dictionary<string, object?> { ["storeId"] = summary.StoreId, ["status"] = status });
+    }
+
+    private void TrackSectionFailed(string section, Exception ex) =>
+        _telemetry.Track(TelemetryEvents.HomeSectionFailed, new Dictionary<string, object?> { ["section"] = section, ["errorType"] = ex.GetType().Name });
+
+    /// <summary>Now, then every <see cref="HomeStoreRules.RefreshInterval"/> while Home is shown (research R-05).</summary>
+    private static async IAsyncEnumerable<int> TickAsync([EnumeratorCancellation] CancellationToken ct)
+    {
+        for (var i = 0; !ct.IsCancellationRequested; i++)
+        {
+            yield return i;
+            await WaitAsync(HomeStoreRules.RefreshInterval, ct);
+        }
     }
 
     private void OnPickupStoreChanged()
     {
         Interlocked.Exchange(ref _storeEpoch, new CancellationTokenSource()).Cancel();
         _reload.Raise();
+        _reloadStore.Raise();
     }
 
     /// <summary>Loads the featured section's inputs. Errors surface as the section's Error state only (HOME-FR-010).</summary>
@@ -156,11 +262,7 @@ public partial record HomeModel
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            _telemetry.Track(TelemetryEvents.HomeSectionFailed, new Dictionary<string, object?>
-            {
-                ["section"] = FeaturedSection,
-                ["errorType"] = ex.GetType().Name,
-            });
+            TrackSectionFailed(FeaturedSection, ex);
             throw;
         }
     }

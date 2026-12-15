@@ -19,6 +19,9 @@ public sealed partial class AvailabilityTag : UserControl
     public static readonly DependencyProperty StoreNameProperty =
         DependencyProperty.Register(nameof(StoreName), typeof(string), typeof(AvailabilityTag), new PropertyMetadata(null, Changed));
 
+    public static readonly DependencyProperty TextOverrideProperty =
+        DependencyProperty.Register(nameof(TextOverride), typeof(string), typeof(AvailabilityTag), new PropertyMetadata(null, Changed));
+
     public static readonly DependencyProperty TextAutomationIdProperty =
         DependencyProperty.Register(nameof(TextAutomationId), typeof(string), typeof(AvailabilityTag),
             new PropertyMetadata(null, (d, e) => AutomationProperties.SetAutomationId(((AvailabilityTag)d).Label, e.NewValue as string ?? string.Empty)));
@@ -37,6 +40,9 @@ public sealed partial class AvailabilityTag : UserControl
 
     /// <summary>Optional: "Available at Elm Street" on ItemDetail.</summary>
     public string? StoreName { get => (string?)GetValue(StoreNameProperty); set => SetValue(StoreNameProperty, value); }
+
+    /// <summary>Optional: replaces the Availability text, for other statuses in the same style (Home store card "Closed", US-HOME-02).</summary>
+    public string? TextOverride { get => (string?)GetValue(TextOverrideProperty); set => SetValue(TextOverrideProperty, value); }
 
     public string? TextAutomationId { get => (string?)GetValue(TextAutomationIdProperty); set => SetValue(TextAutomationIdProperty, value); }
 
@@ -62,7 +68,7 @@ public sealed partial class AvailabilityTag : UserControl
         TagBorder.Visibility = Visibility.Visible;
         var from = AvailableFrom as DateTimeOffset?;
         var state = status == Availability.AvailableFrom && from is null ? Availability.Available : status;
-        Label.Text = Text(state, from, StoreName);
+        Label.Text = string.IsNullOrEmpty(TextOverride) ? Text(state, from, StoreName) : TextOverride;
         VisualStateManager.GoToState(this, state + "State", false);
     }
 }

@@ -1,0 +1,43 @@
+{
+  "id": "home-change-store",
+  "title": "Selecting the store name on Home opens StorePicker, and the card follows the new store",
+  "screen": "Home",
+  "area": "HOME",
+  "stories": [
+    "US-HOME-02"
+  ],
+  "refs": [
+    "HOME-FR-006"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/Home-Compact.png",
+  "setup": {
+    "size": "compact",
+    "tab": "Home",
+    "scenario": "home-us01-elm-street"
+  },
+  "steps": [
+    {
+      "expect": "Home.Store.Name",
+      "equals": "Elm Street",
+      "timeout": 10000
+    },
+    {
+      "invoke": "Home.Store"
+    },
+    {
+      "expect": "StorePicker.Page",
+      "visible": true
+    },
+    {
+      "invoke": "StorePicker.Store.ballard.OrderFromHere"
+    },
+    {
+      "expect": "Home.Store.Name",
+      "equals": "Ballard",
+      "timeout": 10000
+    },
+    {
+      "screenshot": "Ballard"
+    }
+  ]
+}

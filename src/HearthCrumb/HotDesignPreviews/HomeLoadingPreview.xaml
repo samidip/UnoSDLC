@@ -1,0 +1,8 @@
+<hd:Preview x:Class="HearthCrumb.HotDesignPreviews.HomeLoadingPreview"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:home="using:HearthCrumb.Presentation.Home"
+            xmlns:hd="using:Uno.UI.HotDesign">
+  <!-- Every section loading (HOME-FR-010). -->
+  <home:HomePage />
+</hd:Preview>

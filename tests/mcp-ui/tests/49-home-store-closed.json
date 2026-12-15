@@ -1,0 +1,51 @@
+{
+  "id": "home-store-closed",
+  "title": "When the Pickup Store is closed, Home says when it opens and offers Schedule pickup",
+  "screen": "Home",
+  "area": "HOME",
+  "stories": [
+    "US-HOME-02"
+  ],
+  "refs": [
+    "HOME-FR-004",
+    "HOME-FR-005"
+  ],
+  "mockup": "sdlc/03-design/mockups/home-cart/Home-Expanded.png",
+  "setup": {
+    "size": "expanded",
+    "tab": "Home",
+    "scenario": "home-us02-closed"
+  },
+  "steps": [
+    {
+      "expect": "Home.Store.Status",
+      "equals": "Closed",
+      "timeout": 10000
+    },
+    {
+      "expect": "Home.Store.NextOpening",
+      "matches": "^Opens tomorrow at 7:00.AM"
+    },
+    {
+      "expect": "Home.Store.Estimate",
+      "absent": true
+    },
+    {
+      "expect": "Home.StartOrder",
+      "visible": true
+    },
+    {
+      "screenshot": "Closed store, expanded"
+    },
+    {
+      "resize": "compact"
+    },
+    {
+      "expect": "Home.Store.NextOpening",
+      "visible": true
+    },
+    {
+      "screenshot": "Closed store, compact"
+    }
+  ]
+}

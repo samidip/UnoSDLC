@@ -20,8 +20,8 @@ follow the chain from requirement to running code to production signal.
 
 | Story | Title | Pri | Release | Spec | Scenarios | Feature (L2) | Screen (L3) | Code (L4) | Tests (L5) | Telemetry (L7) | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `US-HOME-01` | See what's fresh today at my store | P1 | R1 | [001-home](../../specs/001-home/spec.md) | 4 | F-03 · I3 | Home (C+E) · [spec](../03-design/screens/home-cart.md) | FeaturedRules, HomeModel, HomePage, MockContentService (+9) · 25 unit test(s) | · | · | Built |
-| `US-HOME-02` | Start an order in one step | P1 | R1 | [001-home](../../specs/001-home/spec.md) | 5 | F-03 · I3 | Home (C+E) · [spec](../03-design/screens/home-cart.md) | · | · | · | Designed |
+| `US-HOME-01` | See what's fresh today at my store | P1 | R1 | [001-home](../../specs/001-home/spec.md) | 4 | F-03 · I3 | Home (C+E) · [spec](../03-design/screens/home-cart.md) | FeaturedRules, HomeModel, HomePage, MockContentService (+12) · 25 unit test(s) | · | · | Built |
+| `US-HOME-02` | Start an order in one step | P1 | R1 | [001-home](../../specs/001-home/spec.md) | 5 | F-03 · I3 | Home (C+E) · [spec](../03-design/screens/home-cart.md) | HomeModel, HomePage, HomeStoreRules (+8) · 14 unit test(s) | · | · | Built |
 | `US-HOME-03` | Reorder my usual from Home | P2 | R2 | [001-home](../../specs/001-home/spec.md) | 3 | F-03 · I5 | Home (C+E) · [spec](../03-design/screens/home-cart.md) | · | · | · | Designed |
 | `US-HOME-04` | See bakery announcements | P3 | R3 | [001-home](../../specs/001-home/spec.md) | 4 | F-03 · I9 | Home (C+E) · [spec](../03-design/screens/home-cart.md) | · | · | · | Designed |
 | `US-HOME-05` | Personalized greeting and rewards snapshot | P3 | R3 | [001-home](../../specs/001-home/spec.md) | 3 | F-03 · I9 | Home (C+E) · [spec](../03-design/screens/home-cart.md) | · | · | · | Designed |

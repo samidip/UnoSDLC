@@ -1,6 +1,10 @@
 {
   "US-HOME-01": {
-    "code": "FeaturedRules, HomeModel, HomePage, MockContentService (+9) · 25 unit test(s)",
+    "code": "FeaturedRules, HomeModel, HomePage, MockContentService (+12) · 25 unit test(s)",
+    "status": "Built"
+  },
+  "US-HOME-02": {
+    "code": "HomeModel, HomePage, HomeStoreRules (+8) · 14 unit test(s)",
     "status": "Built"
   },
   "US-MENU-01": {
