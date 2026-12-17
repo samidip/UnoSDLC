@@ -134,12 +134,13 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 let data = { tests: [], latest: { tests: {} } };
 let live = false, running = new Set(), runningIds = null, current = null, filter = 'All';
 const progress = {}; // id → in-flight result while running
+const finished = new Set(); // ids already done in the current run, so they don't fall back to "queued"
 let liveTimer = null;
 
 const shotUrl = (s) => s.url ?? `results/${s.file}`;
 const mockUrl = (t) => t.mockupUrl ?? (t.mockup ? `mockups/${t.mockup.replace(/^sdlc\/03-design\/mockups\//, '')}` : null);
 const resultOf = (id) => progress[id] ?? data.latest.tests[id];
-const stateOf = (id) => progress[id]?.status === 'running' ? 'running' : runningIds?.includes(id) && !progress[id] ? 'queued' : resultOf(id)?.status ?? 'todo';
+const stateOf = (id) => progress[id]?.status === 'running' ? 'running' : runningIds?.includes(id) && !progress[id] && !finished.has(id) ? 'queued' : resultOf(id)?.status ?? 'todo';
 
 async function load() {
   try {
@@ -165,17 +166,17 @@ function connect() {
   es.onmessage = (m) => {
     const e = JSON.parse(m.data);
     if (e.type === 'hello') { runningIds = e.running; }
-    if (e.type === 'run-start') { runningIds = e.ids; for (const id of e.ids) delete progress[id]; startLive(); }
+    if (e.type === 'run-start') { runningIds = e.ids; finished.clear(); for (const id of e.ids) delete progress[id]; startLive(); }
     if (e.type === 'test-start') { progress[e.id] = { id: e.id, status: 'running', steps: [], shots: [] }; if (runningIds?.length > 1) select(e.id, false); }
     if (e.type === 'step') {
       const p = progress[e.id]; if (!p) return;
       p.steps[e.step.index] = e.step;
       if (e.step.shot && !p.shots.some((s) => s.file === e.step.shot)) p.shots.push({ label: e.step.status === 'fail' ? 'At failure' : e.step.say.replace(/^Screenshot: /, ''), file: e.step.shot });
     }
-    if (e.type === 'test-end') { data.latest.tests[e.id] = e.result; delete progress[e.id]; }
+    if (e.type === 'test-end') { data.latest.tests[e.id] = e.result; delete progress[e.id]; finished.add(e.id); }
     if (e.type === 'log') $('#status').textContent = e.message;
     if (e.type === 'run-end') { const s = e.summary; $('#status').textContent = `Last run: ${s.passed} of ${s.total} passed in ${(s.ms / 1000).toFixed(1)} s`; }
-    if (e.type === 'idle') { runningIds = null; stopLive(); }
+    if (e.type === 'idle') { runningIds = null; finished.clear(); stopLive(); }
     render();
   };
   es.onerror = () => { $('#status').textContent = 'Lost the connection to the dashboard server.'; };
@@ -207,7 +208,9 @@ function figs() {
 function list() {
   const screens = ['All', ...new Set(data.tests.map((t) => t.screen))];
   $('#chips').innerHTML = screens.map((s) => `<button class="chip" aria-pressed="${s === filter}" data-f="${esc(s)}">${esc(s)}</button>`).join('');
-  const shown = data.tests.filter((t) => filter === 'All' || t.screen === filter);
+  // Group by screen (first-seen order) so each heading appears once; the run itself keeps file order.
+  const shown = data.tests.filter((t) => filter === 'All' || t.screen === filter)
+    .sort((a, b) => screens.indexOf(a.screen) - screens.indexOf(b.screen));
   let html = '', grp = null;
   for (const t of shown) {
     if (t.screen !== grp) { grp = t.screen; html += `<div class="grp">${esc(grp)}</div>`; }
